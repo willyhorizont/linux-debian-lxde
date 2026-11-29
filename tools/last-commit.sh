@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux/confirm-cmd.sh --msg "Confirm Commit" || exi
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.11.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.12.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,23 +15,55 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
-update create-desktop-shortcut.sh, small fix in cmatrix.desktop;
-update wrkspc-indctr.sh, add debounce;
+-- try xfdesktop4 --;
+-- add tilix window rule --;
+-- add kitty window rule --;
+-- add tilda window rule --;
+-- add l3afpad window rule --;
+-- add caja config --;
+-- fix xfce4-panel --quit and --restart if still buggy --;
+add rofi to .windowignore;
+fix xfce4-panel genmon stuck on startup;
+update lxde openbox, replace caja --force-desktop with xfdesktop;
+update i3, replace caja --no-desktop with xfdesktop;
+update .windowignore, replace desktop_window.Caja with xfdesktop.Xfdesktop, add rofi.Rofi;
+add i3 .windowignore, copy of .windowignore but without xfdesktop.Xfdesktop Desktop, add rofi.Rofi;
+update create-desktop-shortcuts.sh, add org.gnome.Terminal.desktop caja-browser.desktop, add rofi-manage-apps.sh --clear cache;
+move get-open-wrkspc.sh here;
+update get-open-wrkspc.sh kb-tile-cur-wrkspc.sh path to this repo;
+update install.sh, make start-desktop.sh --kill run sync, make rofi-manage-apps.sh --clear-cache run sync, fix copy xfce4 config, add i3 .windowignore; make style-selector.sh --default run sync;
+move kb-tile-cur-wrkspc.sh here;
+update README.md, add mousepad pluma to Text Editor install command, add xfce4-terminal gnome-terminal tilix tilda alacritty kitty to Terminal Emulator install command, replace caja with xfdesktop4 in Desktop install command, add thunar caja to File Manager install command, add Setup Mate, add Setup Plank;
+update run-session.sh, update thunar launch script append new tabs with existing tabs;
+delete lxde openbox setup-desktop.sh;
+add setup-desktop.sh, setup xfdesktop;
+update unshow-desktop.sh, replace desktop_window.Caja with xfdesktop.Xfdesktop;
+update wrkspc-indctr.sh, replace caja.Caja with xfdesktop.Xfdesktop, replace caja --no-desktop with xfdesktop, add close_unwanted_wins;
+update gtk-3.0 gtk.css, remove caja css rule;
+update thunar.xml config, set misc-open-new-window-as-tab to false, remove hardcoded last-tabs;
+add xfce4-desktop.xml config;
+delete caja.ini;
+add mate.ini;
+add plank.ini;
+delete old plank.ini;
+update i3 config, replace caja --no-desktop with xfdesktop, add Xfdesktop window rule, add Tilda window rule, remove blu-lght-fltr.sh hsetroot setup-desktop.sh;
+update and fix start-desktop.sh, replace dash with bash, add close_unwanted_wins, fix killing using new kill-until-die.sh, add xfdesktop --quit for i3, add blu-lght-fltr.sh hsetroot setup-desktop.sh, wait whiskermenu, wait docklike, wait all genmon, wait systray;
+update and fix lxde autostart, remove --daemon from picom, fix hsetroot, replace caja --force-desktop with xfdesktop, fix blu-lght-fltr.sh, fix start-desktop.sh, remove blu-lght-fltr.sh hsetroot setup-desktop.sh;
+update and fix openbox autostart, remove --daemon from picom, replace caja --force-desktop with xfdesktop, remove blu-lght-fltr.sh hsetroot setup-desktop.sh;
+replace echo error with append-log-msg.sh;
+purge l3afpad;
 
 [working on]
-add text editor to fav apps;
-create caja config;
+purge pcmanfm;
+purge lxterminal;
+rename rofi-manage-apps.sh to rofi-apps-provider.sh
 create mousepad config;
 create pluma config;
 create tilix config;
-create tilix window rule;
 create kitty config;
-create kitty window rule;
-try xfdesktop4;
 create tilda config;
-create tilda window rule;
-create l3afpad config;
-create l3afpad window rule;
+create snap-win.sh;
+add text editor to fav apps;
 add fastfetch on click avatar whiskermenu;
 change caja .desktop icon;
 create lock.sh, open idle win on lock kb press in lxde openbox;
@@ -49,7 +81,6 @@ create base lxde openbox start-desktop.sh;
 create base lxde openbox autostart;
 rename styles windows-7-or-10-style to tint2;
 rename i3 styles windows-7-or-10-style to tint2;
-fix xfce4-panel --quit and --restart if still buggy;
 add styles xfce4-panel;
 add i3 styles xfce4-panel;
 update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool>;

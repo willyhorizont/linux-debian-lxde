@@ -5,18 +5,18 @@ SCRIPT_NAME="wrkspc-indctr.sh"
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
         if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            echo "Error: missing dependencies 'wmctrl xprop xdotool'"
+            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
             exit 1
         fi
         ;;
     i3)
         if ! command -v i3-msg >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
-            echo "Error: missing dependencies 'i3-msg jq'"
+            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
             exit 1
         fi
         ;;
     *)
-        echo "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[$SCRIPT_NAME] Error: Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac
@@ -108,7 +108,7 @@ fetch_workspaces() {
                 local max_non_empty_or_cur_ws_i
                 local ws_nms_len_nu
                 cur_ws_i=$(xdotool get_desktop 2>/dev/null)
-                ls_ws=$("$HOME/willyhorizont.github.io/linux/get-open-wins.sh" | awk '{print $2}')
+                ls_ws=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2}')
                 max_open_wins_ws_i=-1
                 if [ -n "$ls_ws" ]; then
                     max_open_wins_ws_i=$(echo "$ls_ws" | sort -nu | tail -n 1)
@@ -192,7 +192,7 @@ fetch_workspaces() {
                 done <<< "$parsed_ws"
                 ;;
             *)
-                echo "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+                notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
                 exit 1
                 ;;
         esac
@@ -332,6 +332,24 @@ render_output() {
     fi
 }
 
+close_unwanted_wins() {
+    [ -z "$OPEN_WINS_DATA" ] && return 0
+    local wids_xfce4_panel_error_dialog
+    local wids_xfce4_panel_plugin_restart_dialog
+    wids_xfce4_panel_error_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" {print $1}')
+    wids_xfce4_panel_plugin_restart_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "Plugin" && $10 == "Restart" {print $1}')
+    if [ -n "$wids_xfce4_panel_error_dialog" ]; then
+        while read -r wid; do
+            [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
+        done <<< "$wids_xfce4_panel_error_dialog"
+    fi
+    if [ -n "$wids_xfce4_panel_plugin_restart_dialog" ]; then
+        while read -r wid; do
+            [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
+        done <<< "$wids_xfce4_panel_plugin_restart_dialog"
+    fi
+}
+
 handle_change() {
     if [ "$IS_DSKTP_MODE" = true ]; then
         local cur_ws_i
@@ -340,28 +358,26 @@ handle_change() {
         local wid_desktop_in_cur_ws
         local wids_desktop_in_other_ws
         cur_ws_i=$(xdotool get_desktop 2>/dev/null)
-        open_wins_data=$("$HOME/willyhorizont.github.io/linux/get-open-wins.sh")
-        cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && $7 != "caja.Caja" {print $1}')
-        wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && $7 == "caja.Caja" {print $1}')
+        open_wins_data=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
+        OPEN_WINS_DATA="$open_wins_data"
+        close_unwanted_wins
+        cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && $7 != "xfdesktop.Xfdesktop" && $7 != "xfce4-panel.Xfce4-panel" {print $1}')
+        wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && $7 == "xfdesktop.Xfdesktop" {print $1}')
         if [ -n "$wids_desktop_in_other_ws" ]; then
-            while read -r wid; do
-                [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
-            done <<< "$wids_desktop_in_other_ws"
+            xfdesktop --quit >/dev/null 2>&1
         fi
-        wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && $7 == "caja.Caja" {print $1}')
+        wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && $7 == "xfdesktop.Xfdesktop" {print $1}')
         if [ -n "$cur_ws_wins" ]; then
             if [ -n "$wid_desktop_in_cur_ws" ]; then
-                while read -r wid; do
-                    [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
-                done <<< "$wid_desktop_in_cur_ws"
+                xfdesktop --quit >/dev/null 2>&1
             fi
         elif [ -z "$wid_desktop_in_cur_ws" ]; then
             case "$DESKTOP_SESSION" in
                 i3)
-                    i3-msg "exec --no-startup-id caja --no-desktop ~/Desktop"
+                    i3-msg "exec --no-startup-id xfdesktop"
                     ;;
                 *)
-                    setsid -f caja --no-desktop ~/Desktop >/dev/null 2>&1
+                    setsid -f xfdesktop >/dev/null 2>&1
                     ;;
             esac
         fi
@@ -392,35 +408,26 @@ EOF
 )
 printf "%s" "$TOOLTIP_TXT" 1>&2
 
-DEBOUNCE_PID=""
-
-trigger_debounced() {
-    if [ -n "$DEBOUNCE_PID" ]; then
-        kill "$DEBOUNCE_PID" 2>/dev/null
-    fi
-    (
-        sleep 0.2
-        handle_change
-    ) &
-    DEBOUNCE_PID=$!
-}
-
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
         xprop -root -spy _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS | while read -r _; do
-            trigger_debounced
+            sleep 0.2
+            handle_change
         done
         ;;
     i3)
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
-            if echo "$event" | jq -e '.container.window_properties.class == "Caja"' >/dev/null 2>&1; then
+            if echo "$event" | jq -e '.container.window_properties.class == "Xfdesktop"' >/dev/null 2>&1; then
+                OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
+                close_unwanted_wins
                 continue
             fi
-            trigger_debounced
+            sleep 0.2
+            handle_change
         done
         ;;
     *)
-        echo "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac

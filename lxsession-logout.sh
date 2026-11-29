@@ -7,7 +7,7 @@ case "$DESKTOP_SESSION" in
     openbox)
         ;;
     *)
-        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac

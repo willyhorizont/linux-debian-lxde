@@ -1,8 +1,19 @@
 #!/bin/bash
 
-gsettings set org.mate.background show-desktop-icons true
-gsettings set org.mate.background picture-filename "'$HOME/willyhorizont.github.io/linux/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg'"
-gsettings set org.mate.background picture-options "'zoom'"
-gsettings set org.mate.caja.desktop home-icon-visible false
-gsettings set org.mate.caja.desktop trash-icon-visible false
-gsettings set org.mate.caja.desktop computer-icon-visible false
+WALLPAPER="$HOME/willyhorizont.github.io/linux/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
+
+MONITORS=$(xrandr --query 2>/dev/null | awk '/ connected/ {print "monitor"$1}')
+MONITORS="$MONITORS monitor0"
+
+for mon in $MONITORS; do
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/last-image" -n -t string -s "$WALLPAPER" 2>/dev/null || \
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/last-image" -s "$WALLPAPER"
+
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/image-style" -n -t int -s 5 2>/dev/null || \
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/image-style" -s 5
+
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/color-style" -n -t int -s 0 2>/dev/null || \
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/color-style" -s 0
+done
+
+exec xfdesktop

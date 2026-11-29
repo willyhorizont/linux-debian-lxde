@@ -136,7 +136,7 @@ case "$DESKTOP_SESSION" in
         notify-send "$SCRIPT_NAME" "$I3_SELECTION applied"
         ;;
     *)
-        echo "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+        notify-send "$SCRIPT_NAME Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac

@@ -58,6 +58,9 @@ echo "blacklist uvcvideo" | sudo tee /etc/modprobe.d/block-camera.conf
 
 ## Install packages
 ```sh
+## conf editor
+sudo apt install -y --no-install-recommends dconf-cli
+
 # Utils
 sudo apt install -y --no-install-recommends \
     wmctrl \
@@ -69,12 +72,20 @@ sudo apt install -y --no-install-recommends \
 # Text Editor
 sudo apt install -y --no-install-recommends \
     micro \
+    nano \
+    mousepad \
+    pluma \
     ""
 
 # Terminal Emulator
 sudo apt install -y --no-install-recommends \
-    alacritty \
     fzf \
+    xfce4-terminal \
+    gnome-terminal \
+    tilix \
+    tilda \
+    alacritty \
+    kitty \
     ""
 
 # Version Control
@@ -112,53 +123,47 @@ sudo apt install -y --no-install-recommends \
     ""
 
 # Desktop
-sudo apt install -y --no-install-recommends caja
+sudo apt install -y --no-install-recommends xfdesktop4
 
-# Setup Desktop
-gsettings list-recursively org.mate.background
+# File Manager
+sudo apt install -y --no-install-recommends \
+    thunar \
+    caja \
+    ""
+
+# Setup Mate
+dconf reset -f /org/mate/
+grep -rn "path=\"/org/mate/" /usr/share/glib-2.0/schemas/
+gsettings list-recursively | grep "^org\.mate\."
+
 gsettings set org.mate.background show-desktop-icons false
+gsettings set org.mate.media-handling autorun-never true
+gsettings set org.mate.media-handling automount-open false
 gsettings set org.mate.caja.preferences always-use-browser true
-gsettings set org.mate.caja.preferences default-folder-viewer "'icon-view'"
 gsettings set org.mate.caja.preferences show-hidden-files true
-gsettings set org.mate.caja.preferences click-policy "'double'"
-gsettings set org.mate.caja.preferences always-use-browser true
-gsettings set org.mate.caja.preferences executable-text-activation "'ask'"
+gsettings set org.mate.caja.preferences default-folder-viewer 'icon-view'
+gsettings set org.mate.caja.preferences click-policy 'double'
+gsettings set org.mate.caja.preferences executable-text-activation 'ask'
 gsettings set org.mate.caja.preferences confirm-trash true
 gsettings set org.mate.caja.preferences confirm-move-to-trash false
 gsettings set org.mate.caja.preferences enable-delete false
 gsettings set org.mate.caja.preferences show-backup-files false
-gsettings set org.mate.media-handling autorun-never true
-gsettings set org.mate.media-handling automount-open false
-gsettings set org.mate.caja.window-state start-with-toolbar false
-gsettings set org.mate.caja.window-state start-with-sidebar false
-gsettings set org.mate.caja.window-state start-with-location-bar false
-gsettings set org.mate.caja.window-state start-with-status-bar false
-# gsettings set org.mate.caja.window-state start-with-extra-pane false
-gsettings list-recursively org.mate.background
+gsettings set org.mate.caja.window-state start-with-toolbar true
+gsettings set org.mate.caja.window-state start-with-sidebar true
+gsettings set org.mate.caja.window-state start-with-location-bar true
+gsettings set org.mate.caja.window-state start-with-status-bar true
+gsettings set org.mate.caja.desktop home-icon-visible false
+gsettings set org.mate.caja.desktop trash-icon-visible false
+gsettings set org.mate.caja.desktop computer-icon-visible false
+gsettings list-recursively | grep "^org\.mate\."
+
 gio info ~/Desktop | grep metadata::
-dconf dump /org/mate/caja/
-dconf write /org/mate/caja/icon-view/default-use-tighter-layout false
-dconf write /org/mate/caja/list-view/default-column-order "['name', 'size', 'type', 'date_modified', 'date_accessed', 'date_created', 'extension', 'group', 'where', 'mime_type', 'octal_permissions', 'owner', 'permissions', 'selinux_context', 'size_on_disk']"
-dconf write /org/mate/caja/list-view/default-visible-columns "['name', 'size', 'type', 'date_modified']"
-dconf write /org/mate/caja/preferences/always-use-browser true
-dconf write /org/mate/caja/preferences/background-color "''"
-dconf write /org/mate/caja/preferences/background-set false
-dconf write /org/mate/caja/preferences/background-uri "'file://$HOME/willyhorizont.github.io/linux/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg'"
-dconf write /org/mate/caja/preferences/click-policy "'double'"
-dconf write /org/mate/caja/preferences/confirm-move-to-trash false
-dconf write /org/mate/caja/preferences/confirm-trash true
-dconf write /org/mate/caja/preferences/default-folder-viewer "'icon-view'"
-dconf write /org/mate/caja/preferences/enable-delete false
-dconf write /org/mate/caja/preferences/executable-text-activation "'ask'"
-dconf write /org/mate/caja/preferences/show-backup-files false
-dconf write /org/mate/caja/preferences/show-hidden-files true
-dconf write /org/mate/caja/window-state/start-with-location-bar false
-dconf write /org/mate/caja/window-state/start-with-sidebar false
-dconf write /org/mate/caja/window-state/start-with-status-bar false
-dconf write /org/mate/caja/window-state/start-with-toolbar false
-dconf dump /org/mate/caja/
-cat "$HOME/willyhorizont.github.io/linux-debian-lxde/caja/caja.ini" | dconf load /org/mate/caja/
-dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/caja/caja.ini"
+
+dconf dump /org/mate/
+
+mkdir -p "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/"
+dconf dump /org/mate/ > "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/mate.ini"
+dconf load /org/mate/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/mate.ini"
 
 # Panel
 sudo apt install -y --no-install-recommends tint2
@@ -168,9 +173,6 @@ sudo apt install -y --no-install-recommends \
     xfce4-docklike-plugin \
     xfce4-genmon-plugin \
     ""
-
-## conf editor
-sudo apt install -y --no-install-recommends dconf-cli
 
 ## Screenshot
 sudo apt install -y --no-install-recommends scrot
@@ -228,42 +230,38 @@ PS1="\[\e[1;96m\]\u\[\e[1;94m\]@\[\e[1;95m\]\h\[\e[1;94m\]@\[\e[1;96m\][\$PROMPT
 
 ## Setup Plank
 ```sh
+dconf reset -f /net/launchpad/plank/
+grep -rn 'id="net.launchpad.plank' /usr/share/glib-2.0/schemas/
+gsettings list-recursively | grep "^net\.launchpad\.plank"
+gsettings list-recursively net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/
+
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ alignment 'center'
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ auto-pinning true
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ current-workspace-only false
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'chromium.dockitem', 'com.microsoft.VSCode.dockitem']"
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-delay 0
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-mode 'none'
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ icon-size 36
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ items-alignment 'center'
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ lock-items false
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ monitor ''
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ offset -94
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ pinned-only false
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ position 'bottom'
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ pressure-reveal false
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ show-dock-item false
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ theme 'windows-7-or-10-style'
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ tooltips-enabled true
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ unhide-delay 0
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ zoom-enabled false
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ zoom-percent 150
+gsettings set net.launchpad.plank enabled-docks "['dock1']"
+
 dconf dump /net/launchpad/plank/
 
-dconf write /net/launchpad/plank/docks/dock1/alignment "'center'"
-dconf write /net/launchpad/plank/docks/dock1/auto-pinning true
-dconf write /net/launchpad/plank/docks/dock1/current-workspace-only false
-dconf write /net/launchpad/plank/docks/dock1/dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'chromium.dockitem', 'com.microsoft.VSCode.dockitem']"
-dconf write /net/launchpad/plank/docks/dock1/hide-delay 0
-dconf write /net/launchpad/plank/docks/dock1/hide-mode "'none'"
-dconf write /net/launchpad/plank/docks/dock1/icon-size 36
-dconf write /net/launchpad/plank/docks/dock1/items-alignment "'center'"
-dconf write /net/launchpad/plank/docks/dock1/lock-items false
-dconf write /net/launchpad/plank/docks/dock1/monitor "''"
-dconf write /net/launchpad/plank/docks/dock1/offset -94
-dconf write /net/launchpad/plank/docks/dock1/pinned-only false
-dconf write /net/launchpad/plank/docks/dock1/position "'bottom'"
-dconf write /net/launchpad/plank/docks/dock1/pressure-reveal false
-dconf write /net/launchpad/plank/docks/dock1/show-dock-item false
-dconf write /net/launchpad/plank/docks/dock1/theme "'windows-7-or-10-style'"
-dconf write /net/launchpad/plank/docks/dock1/tooltips-enabled true
-dconf write /net/launchpad/plank/docks/dock1/unhide-delay 0
-dconf write /net/launchpad/plank/docks/dock1/zoom-enabled false
-dconf write /net/launchpad/plank/docks/dock1/zoom-percent 150
-
-dconf dump /net/launchpad/plank/
-
-# or
-
-cat "$HOME/willyhorizont.github.io/linux-debian-lxde/styles/windows-7-or-10-style/plank.ini" | dconf load /net/launchpad/plank/docks/
-dconf load /net/launchpad/plank/docks/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/styles/windows-7-or-10-style/plank.ini"
-
-dconf read /net/launchpad/plank/enabled-docks
-dconf write /net/launchpad/plank/enabled-docks "['dock1']"
-dconf read /net/launchpad/plank/enabled-docks
-
-# to reset something:
-# dconf reset /net/launchpad/plank/docks/dock1/icon-size
+mkdir -p "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/net/launchpad/plank/"
+dconf dump /net/launchpad/plank/ > "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/net/launchpad/plank/plank.ini"
+dconf load /net/launchpad/plank/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/net/launchpad/plank/plank.ini"
 ```
 
 ## Disable Daemon

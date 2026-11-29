@@ -26,7 +26,7 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --clear-cache)
             rm -f "$CACHE_FILE"
-            echo "[rofi-manage-apps.sh] cache cleared!"
+            notify-send "[rofi-manage-apps.sh] cache cleared!"
             exit 0
             ;;
         --exit-mode)

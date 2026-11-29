@@ -1,15 +1,17 @@
 #!/bin/sh
 
-setsid -f "$HOME/.config/start-desktop.sh" --kill >/dev/null 2>&1
-setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-manage-apps.sh" --clear-cache >/dev/null 2>&1
-rm -rf ~/.config/xfce4/
+"$HOME/.config/start-desktop.sh" --kill >/dev/null 2>&1
+"$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-manage-apps.sh" --clear-cache >/dev/null 2>&1
+find ~/.config/xfce4/ -type f -delete 2>/dev/null
 mkdir -p ~/.config/xfce4/
-cp -r ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/* ~/.config/xfce4/
+cp -rf ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/* ~/.config/xfce4/
 mkdir -p ~/.local/share/plank/themes/windows-7-or-10-style/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.local/share/plank/themes/windows-7-or-10-style/dock.theme ~/.local/share/plank/themes/windows-7-or-10-style/dock.theme
 cp ~/willyhorizont.github.io/linux-debian-lxde/.fzfrc ~/.fzfrc
 mkdir -p ~/willyhorizont.github.io/.config/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/.windowignore
+mkdir -p ~/willyhorizont.github.io/.config/i3/
+cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
 mkdir -p ~/.config/fresh/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.config/fresh/config.json ~/.config/fresh/config.json
 mkdir -p ~/.config/gtk-3.0/
@@ -37,4 +39,4 @@ grep -qxF "$CMD_SET_CUR_DESKTOP" ~/.profile || echo "$CMD_SET_CUR_DESKTOP" >> ~/
 # update-desktop-database ~/.local/share/applications && sudo update-desktop-database /usr/share/applications
 
 xdg-mime default thunar.desktop inode/directory
-setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/style-selector.sh"  --default >/dev/null 2>&1
+"$HOME/willyhorizont.github.io/linux-debian-lxde/style-selector.sh" --default >/dev/null 2>&1

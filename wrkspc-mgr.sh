@@ -4,18 +4,18 @@ SCRIPT_NAME="wrkspc-mgr.sh"
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
         if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME]" "Error: missing dependencies 'wmctrl xprop xdotool'"
+            notify-send "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
             exit 1
         fi
         ;;
     i3)
         if ! command -v i3-msg >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME]" "Error: missing dependencies 'i3-msg jq'"
+            notify-send "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
             exit 1
         fi
         ;;
     *)
-        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+        notify-send "[$SCRIPT_NAME] Error: Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac
@@ -101,7 +101,7 @@ while [[ $# -gt 0 ]]; do
                 notify-send "[$SCRIPT_NAME]" "Error: active window not found!"
                 exit 1
             fi
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/get-open-wins.sh")
+            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
             TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID" 2>/dev/null)
             WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v wid="$TRGT_WIN_ID" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(wid) || tolower($1) == tolower(widhex) {print $0}')
             WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
@@ -118,7 +118,7 @@ while [[ $# -gt 0 ]]; do
                 LXDE|openbox)
                     if [ "$IS_I3_MODE" = true ]; then
                         CUR_WS_NM=$(( $(xdotool get_desktop 2>/dev/null) + 1 ))
-                        LS_WS_NM=$("$HOME/willyhorizont.github.io/linux/get-open-wins.sh" | awk '{print $2 + 1}')
+                        LS_WS_NM=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2 + 1}')
                         MAX_OPEN_WINS_WS_NM=0
                         if [ -n "$LS_WS_NM" ]; then
                             MAX_OPEN_WINS_WS_NM=$(echo "$LS_WS_NM" | sort -nu | tail -n 1)
@@ -150,7 +150,7 @@ while [[ $# -gt 0 ]]; do
                     if [ "$IS_I3_MODE" = true ]; then
                         WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
                         CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
-                        LS_WS_I=$("$HOME/willyhorizont.github.io/linux/get-open-wins.sh" | awk '{print $2}')
+                        LS_WS_I=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2}')
                         NON_EMPTY_AND_CUR_WS_I_LS=()
                         for ((I=0; I<WS_NMS_LEN; I++)); do
                             OPEN_WINS_COUNT=0
@@ -209,7 +209,7 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-OPEN_WINS_DATA=${OPEN_WINS_DATA:-$("$HOME/willyhorizont.github.io/linux/get-open-wins.sh")}
+OPEN_WINS_DATA=${OPEN_WINS_DATA:-$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")}
 WS_NMS=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')
 CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
 

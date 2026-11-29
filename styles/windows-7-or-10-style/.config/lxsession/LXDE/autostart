@@ -1,13 +1,4 @@
-@picom --backend=xrender --daemon --no-fading-openclose --no-fading-destroyed-argb --shadow-opacity=0 --blur-method=none --active-opacity=1.0 --inactive-opacity=1.0 --inactive-dim=0 --corner-radius=0
-
+@picom --backend=xrender --no-fading-openclose --no-fading-destroyed-argb --shadow-opacity=0 --blur-method=none --active-opacity=1.0 --inactive-opacity=1.0 --inactive-dim=0 --corner-radius=0
 @dunst
-
-@hsetroot -fill ~/willyhorizont.github.io/linux/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg
-
-setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
-
-@caja --force-desktop
-
-setsid -f "$HOME/willyhorizont.github.io/linux/blu-lght-fltr.sh" >/dev/null 2>&1
-
-setsid -f "$HOME/.config/start-desktop.sh" >/dev/null 2>&1
+@xfdesktop
+bash -c "$HOME/.config/start-desktop.sh"

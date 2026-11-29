@@ -108,11 +108,13 @@ modify_desktop_shorcuts() {
 }
 
 for KV in \
-    'rxvt-unicode.desktop;  s|^Icon=.*|Icon=utilities-terminal|; s|^Name=.*|Name=URxvt|; s|^OnlyShowIn=.*||g' \
-    'Alacritty.desktop;     s|^Icon=.*|Icon=utilities-terminal|' \
-    'btop.desktop;          s|^Exec=.*|Exec=xfce4-terminal -e btop|' \
-    'cmatrix.desktop;       s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xterm -xrm "XTerm*color2: #008000" -xrm "XTerm*color7: #FFFFFF" -e cmatrix -a|' \
-    'fresh.desktop;         s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|' \
+    'org.gnome.Terminal.desktop;  s|^Name=.*|Name=Gnome Terminal|; s|^OnlyShowIn=.*||g' \
+    'caja-browser.desktop;        s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g' \
+    'rxvt-unicode.desktop;        s|^Icon=.*|Icon=utilities-terminal|; s|^Name=.*|Name=URxvt|; s|^OnlyShowIn=.*||g' \
+    'Alacritty.desktop;           s|^Icon=.*|Icon=utilities-terminal|' \
+    'btop.desktop;                s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e btop|' \
+    'cmatrix.desktop;             s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xterm -xrm "XTerm*color2: #008000" -xrm "XTerm*color7: #FFFFFF" -e cmatrix -a|' \
+    'fresh.desktop;               s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|' \
 ; do
     FILE_NAME="${KV%%;*}"
     RAW_SED="${KV#*;}"
@@ -121,3 +123,5 @@ for KV in \
 done
 
 update-desktop-database ~/.local/share/applications && sudo update-desktop-database /usr/share/applications
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-manage-apps.sh" --clear-cache >/dev/null 2>&1

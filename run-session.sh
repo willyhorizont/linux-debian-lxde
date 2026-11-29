@@ -8,15 +8,13 @@ for pid in $(pgrep -f ".*willyhorizont.*${SCRIPT_NAME}.*"); do
     fi
 done
 
-pkill -9 -f ".*willyhorizont.*${SCRIPT_NAME}.*" 2>/dev/null
-
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
         ;;
     i3)
         ;;
     *)
-        echo "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: '$DESKTOP_SESSION'"
+        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac
@@ -90,15 +88,27 @@ set_ws_nms_len 6
 goto_ws 3
 xfconf-query -c thunar -p /last-restore-tabs -n -t bool -s true 2>/dev/null || \
 xfconf-query -c thunar -p /last-restore-tabs -s true
+NEW_TABS=(
+    "file://$HOME/Codes/linux-debian-lxde"
+    "file://$HOME/Codes/linux"
+    "file://$HOME/Pictures/Screenshots"
+    "file://$HOME/.local/share/applications"
+    "file:///usr/share/applications"
+    "file://$HOME/.config/xfce4"
+)
+EXISTING_TABS=$(xfconf-query -c thunar -p /last-tabs-left 2>/dev/null | tail -n +3)
+ALL_TABS=$(printf "%s\n" "$EXISTING_TABS" "${NEW_TABS[@]}" | awk '!seen[$0]++ && NF')
+ARGS=()
+while IFS= read -r uri; do
+    [ -n "$uri" ] && ARGS+=(-t string -s "$uri")
+done <<< "$ALL_TABS"
 xfconf-query -c thunar -p /last-tabs-left -r -R 2>/dev/null
-xfconf-query -c thunar -p /last-tabs-left -n \
-    -t string -s "file://$HOME/Codes/linux-debian-lxde" \
-    -t string -s "file://$HOME/Codes/linux" \
-    -t string -s "file://$HOME/Pictures/Screenshots" \
-    --force-array
+xfconf-query -c thunar -p /last-tabs-left -n "${ARGS[@]}" --force-array
+thunar -q 2>/dev/null
+sleep 0.2
 setsid -f thunar >/dev/null 2>&1
 while true; do
-    wid_fm=$(wmctrl -l -x -G | awk '$7 == "thunar.Thunar" {print $1}' 2>/dev/null)
+    wid_fm=$(wmctrl -l -x -G | awk '$7 == "Thunar.Thunar" || $7 == "thunar.Thunar" {print $1}' 2>/dev/null)
     if [ -n "$wid_fm" ]; then
         break
     fi

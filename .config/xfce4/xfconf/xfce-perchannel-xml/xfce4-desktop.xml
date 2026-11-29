@@ -1,0 +1,114 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-desktop" version="1.0">
+    <property name="backdrop" type="empty">
+        <property name="screen0" type="empty">
+            <property name="monitor0" type="empty">
+                <property name="brightness" type="empty" />
+                <property name="color1" type="empty" />
+                <property name="color2" type="empty" />
+                <property name="color-style" type="empty" />
+                <property name="image-path" type="empty" />
+                <property name="image-show" type="empty" />
+                <property name="last-image" type="empty" />
+                <property name="last-single-image" type="empty" />
+                <property name="workspace0" type="empty">
+                    <property name="image-style" type="int" value="5" />
+                    <property name="color-style" type="int" value="0" />
+                    <property name="rgba1" type="array">
+                        <value type="double" value="0" />
+                        <value type="double" value="0.67843137254901975" />
+                        <value type="double" value="0.84705882352941175" />
+                        <value type="double" value="1" />
+                    </property>
+                    <property name="backdrop-cycle-enable" type="bool" value="false" />
+                    <property name="backdrop-cycle-random-order" type="bool" value="false" />
+                    <property name="backdrop-cycle-timer" type="uint" value="10" />
+                    <property name="backdrop-cycle-period" type="int" value="1" />
+                </property>
+            </property>
+            <property name="monitor1" type="empty">
+                <property name="brightness" type="empty" />
+                <property name="color1" type="empty" />
+                <property name="color2" type="empty" />
+                <property name="color-style" type="empty" />
+                <property name="image-path" type="empty" />
+                <property name="image-show" type="empty" />
+                <property name="last-image" type="empty" />
+                <property name="last-single-image" type="empty" />
+            </property>
+            <property name="monitorLVDS-1" type="empty">
+                <property name="workspace0" type="empty">
+                    <property name="image-style" type="int" value="5" />
+                    <property name="color-style" type="int" value="0" />
+                    <property name="rgba1" type="array">
+                        <value type="double" value="0" />
+                        <value type="double" value="0.67843137254901975" />
+                        <value type="double" value="0.84705882352941175" />
+                        <value type="double" value="1" />
+                    </property>
+                    <property name="backdrop-cycle-enable" type="bool" value="false" />
+                    <property name="backdrop-cycle-random-order" type="bool" value="false" />
+                    <property name="backdrop-cycle-timer" type="uint" value="10" />
+                    <property name="backdrop-cycle-period" type="int" value="1" />
+                </property>
+            </property>
+        </property>
+    </property>
+    <property name="last-settings-migration-version" type="uint" value="1" />
+    <property name="desktop-menu" type="empty">
+        <property name="show" type="bool" value="false" />
+        <property name="show-icons" type="bool" value="false" />
+        <property name="show-delete" type="bool" value="true" />
+    </property>
+    <property name="windowlist-menu" type="empty">
+        <property name="show-submenus" type="bool" value="false" />
+        <property name="show-sticky-once" type="bool" value="false" />
+        <property name="show-urgent-windows-section" type="bool" value="false" />
+        <property name="show-add-remove-workspaces" type="bool" value="false" />
+        <property name="show-workspace-names" type="bool" value="false" />
+        <property name="show-all-workspaces" type="bool" value="false" />
+        <property name="show-icons" type="bool" value="false" />
+        <property name="show" type="bool" value="false" />
+    </property>
+    <property name="desktop-icons" type="empty">
+        <property name="style" type="int" value="2" />
+        <property name="icon-size" type="uint" value="32" />
+        <property name="use-custom-font-size" type="bool" value="true" />
+        <property name="font-size" type="double" value="10" />
+        <property name="use-custom-label-text-color" type="bool" value="true" />
+        <property name="label-text-color" type="array">
+            <value type="double" value="0.80000000000000004" />
+            <value type="double" value="1" />
+            <value type="double" value="0" />
+            <value type="double" value="1" />
+        </property>
+        <property name="use-custom-label-background-color" type="bool" value="false" />
+        <property name="label-background-color" type="array">
+            <value type="double" value="1" />
+            <value type="double" value="1" />
+            <value type="double" value="1" />
+            <value type="double" value="1" />
+        </property>
+        <property name="show-tooltips" type="bool" value="true" />
+        <property name="tooltip-size" type="double" value="32" />
+        <property name="gravity" type="int" value="0" />
+        <property name="primary" type="bool" value="false" />
+        <property name="single-click" type="bool" value="false" />
+        <property name="single-click-underline-hover" type="bool" value="false" />
+        <property name="confirm-sorting" type="bool" value="false" />
+        <property name="show-hidden-files" type="bool" value="true" />
+        <property name="show-thumbnails" type="bool" value="true" />
+        <property name="sort-folders-before-files" type="bool" value="true" />
+        <property name="file-icons" type="empty">
+            <property name="show-home" type="bool" value="false" />
+            <property name="show-filesystem" type="bool" value="false" />
+            <property name="show-trash" type="bool" value="false" />
+            <property name="show-unknown-removable" type="bool" value="false" />
+            <property name="show-device-fixed" type="bool" value="false" />
+            <property name="show-device-removable" type="bool" value="false" />
+            <property name="show-network-removable" type="bool" value="false" />
+            <property name="show-removable" type="bool" value="false" />
+        </property>
+    </property>
+</channel>

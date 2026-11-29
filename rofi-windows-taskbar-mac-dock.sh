@@ -90,7 +90,7 @@ APP_TOOLTIP["chromium"]="Chromium Web Browser"
 APP_TOOLTIP["com.microsoft.VSCode"]="Visual Studio Code"
 APP_TOOLTIP["rofi-windows-task-view-mac-mission-control.sh"]="rofi Windows Task View / Mac Mission Control"
 
-GET_OPEN_WINS_SCRIPT="$HOME/willyhorizont.github.io/linux/get-open-wins.sh"
+GET_OPEN_WINS_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh"
 
 if [ ! -f "$GET_OPEN_WINS_SCRIPT" ]; then
     notify-send "[$SCRIPT_NAME]" "Error: $GET_OPEN_WINS_SCRIPT not found."

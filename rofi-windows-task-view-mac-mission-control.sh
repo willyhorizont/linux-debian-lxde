@@ -1,7 +1,7 @@
 #!/bin/bash
 
 SCRIPT_NAME="rofi-windows-task-view-mac-mission-control.sh"
-GET_OPEN_WINS_SCRIPT="$HOME/willyhorizont.github.io/linux/get-open-wins.sh"
+GET_OPEN_WINS_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh"
 
 if [ ! -f "$GET_OPEN_WINS_SCRIPT" ]; then
     notify-send "[$SCRIPT_NAME]" "Error: $GET_OPEN_WINS_SCRIPT not found!"
