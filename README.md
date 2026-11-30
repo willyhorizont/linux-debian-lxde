@@ -62,12 +62,15 @@ echo "blacklist uvcvideo" | sudo tee /etc/modprobe.d/block-camera.conf
 sudo apt install -y --no-install-recommends dconf-cli
 
 # Utils
-sudo apt install -y --no-install-recommends \
-    wmctrl \
-    xdotool \
-    xprop \
-    # xcape \
-    ""
+LS_PKG=(
+    wmctrl
+    xdotool
+    xprop
+    bc
+    jq
+    # xcape
+)
+sudo apt install -y --no-install-recommends "${LS_PKG[@]}"
 
 # Text Editor
 sudo apt install -y --no-install-recommends \

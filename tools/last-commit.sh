@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux/confirm-cmd.sh --msg "Confirm Commit" || exi
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.13.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.13.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,39 +15,24 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
-purge pcmanfm;
-purge lxterminal;
-set default pinned apps to xfce4-terminal thunar firefox-esr org.gnome.Epiphany chromium pluma;
--- add text editor to fav apps --;
-rename install.sh to reset.sh;
--- create setup-pinned-apps.sh for rofi-apps-provider.sh rofi-windows-taskbar-mac-dock.sh rofi-windows-start-menu-mac-launchpad.sh xfce4-whiskermenu xfce4-docklike tint2 plank --;
-update create-desktop-shortcuts.sh, hide tilda-dbus.desktop, add xfce4-terminal.desktop thunar.desktop firefox-esr.desktop org.gnome.Epiphany.desktop chromium.desktop pluma.desktop org.gnome.TextEditor.desktop org.gnome.Terminal.desktop;
-update fav-apps.txt, index filename wmclassname.WmClass iconname descnametooltip, set default to xfce4-terminal thunar firefox-esr org.gnome.Epiphany chromium pluma;
-update README.md, update Text Editor install command to install micro nano pluma gedit geany mousepad gnome-text-editor, update Terminal Emulator install command to install fzf xfce4-terminal gnome-terminal tilix alacritty kitty tilda, update Web Browser install command to install firefox-esr chromium epiphany-browser, add Setup Epiphany GNOME Web Browser, update plank dock-items to xfce4-terminal.dockitem thunar.dockitem firefox-esr.dockitem org.gnome.Epiphany.dockitem chromium.dockitem pluma.dockitem, add Adjust Default Terminal command, add Adjust Default File Manager command, add Adjust Default Text Editor command, add Adjust Default Web Browser command, add Cursor Theme command, add Icon Theme command, add pcmanfm lxterminal to Cleanup command;
-rename rofi-manage-apps.sh to rofi-apps-provider.sh;
-update rofi-apps-provider.sh, use new local fav-apps.txt and use repo fav-apps.txt if local not exist, use fav-apps.txt as display_name and icon_name first;
-update rofi-windows-start-menu-mac-launchpad.sh, fix fallback icon, add set_fallback_icon_path;
-big update in rofi-windows-taskbar-mac-dock.sh, use APP_INDEX FILE_NAME WM_CLASS ICON_NAME DISP_NM from new fav-apps.txt, rename --number to --index, fix fallback icon, add set_fallback_icon_path;
-update tint2-bottom-panel, use new rofi-windows-taskbar-mac-dock.sh --index;
-update wrkspc-mgr.sh, fix --i3-mode tint2 --plus --prev --next --number;
-add plank org.gnome.Epiphany.dockitem pluma.dockitem;
-update xfce4-panel docklike rc config, set pinned to xfce4-terminal thunar firefox-esr org.gnome.Epiphany chromium pluma;
-update xfce4-panel whiskermenu xml config, set favorites to xfce4-terminal.desktop thunar.desktop firefox-esr.desktop org.gnome.Epiphany.desktop chromium.desktop pluma.desktop;
-update plank.ini, update dock-items to xfce4-terminal.dockitem thunar.dockitem firefox-esr.dockitem org.gnome.Epiphany.dockitem chromium.dockitem pluma.dockitem;
--- add org.gnome.Epiphany config --;
-add epiphany.ini;
-update start-desktop.sh, add use new .bar-panel config;
-update lxde desktop.conf, update text_editor to pluma, update webbrowser to firefox-esr;
+update create-desktop-shortcuts.sh, fix org.gnome.Terminal.desktop remove OnlyShowIn, hide and update apps;
 
 [working on]
-create snap-win.sh;
+delete exit.desktop;
+delete lock.desktop;
+delete logout.desktop;
+delete suspend.desktop;
+delete reboot.desktop;
+delete shutdown.desktop;
+add gen-config.sh;
+add windows-control-panel.sh;
+add snap-win.sh;
+add lock.sh, open idle win on lock kb press in lxde openbox;
+add panic.sh, cover screen with windows bsod or windows update;
+add lock-mgr.sh;
+add mac-control-center.sh;
 add fastfetch on click avatar whiskermenu;
 change caja .desktop icon;
-create lock.sh, open idle win on lock kb press in lxde openbox;
-create panic.sh, cover screen with windows bsod or windows update;
-create control-center.sh;
-create lock-mgr.sh;
-create windows-control-panel.sh;
 try running xpenguins on i3 container;
 try running xpenguins on caja;
 tinkering with lightdm, theming, session position;

@@ -70,6 +70,13 @@ dconf load /org/mate/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/o
 
 # gnome-text-editor config
 
+# firefox-esr config
+
+# epiphany-browser config
+dconf load /org/gnome/epiphany/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
+
+# chromium config
+
 # rofi config
 mkdir -p ~/.config/rofi/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.config/rofi/config.rasi ~/.config/rofi/config.rasi
@@ -79,12 +86,5 @@ cp ~/willyhorizont.github.io/linux-debian-lxde/.config/rofi/config.rasi ~/.confi
 # xfce4-appfinder config
 
 # lxlauncher config
-
-# firefox-esr config
-
-# epiphany-browser config
-dconf load /org/gnome/epiphany/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
-
-# chromium config
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/style-selector.sh" --default >/dev/null 2>&1
