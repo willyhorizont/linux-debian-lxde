@@ -1,0 +1,11 @@
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'chromium.dockitem', 'com.microsoft.VSCode.dockitem']"
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'org.gnome.Epiphany.dockitem', 'chromium.dockitem', 'pluma.dockitem']"
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'org.gnome.Epiphany.dockitem', 'chromium.dockitem', 'pluma.dockitem']"
+
+pinned=xfce4-terminal;thunar;firefox-esr;com.brave.Browser;vivaldi-stable;chromium;com.microsoft.VSCode;
+pinned=xfce4-terminal;thunar;firefox-esr;com.brave.Browser;vivaldi-stable;org.gnome.Epiphany;chromium;pluma;
+pinned=xfce4-terminal;thunar;firefox-esr;org.gnome.Epiphany;chromium;pluma;
+
+dock-items=['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'chromium.dockitem', 'com.microsoft.VSCode.dockitem']
+dock-items=['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'org.gnome.Epiphany', 'chromium.dockitem', 'pluma.dockitem']
+dock-items=['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'org.gnome.Epiphany.dockitem', 'chromium.dockitem', 'pluma.dockitem']

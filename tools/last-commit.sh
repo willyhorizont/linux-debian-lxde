@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux/confirm-cmd.sh --msg "Confirm Commit" || exi
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.12.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.13.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,55 +15,32 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
--- try xfdesktop4 --;
--- add tilix window rule --;
--- add kitty window rule --;
--- add tilda window rule --;
--- add l3afpad window rule --;
--- add caja config --;
--- fix xfce4-panel --quit and --restart if still buggy --;
-add rofi to .windowignore;
-fix xfce4-panel genmon stuck on startup;
-update lxde openbox, replace caja --force-desktop with xfdesktop;
-update i3, replace caja --no-desktop with xfdesktop;
-update .windowignore, replace desktop_window.Caja with xfdesktop.Xfdesktop, add rofi.Rofi;
-add i3 .windowignore, copy of .windowignore but without xfdesktop.Xfdesktop Desktop, add rofi.Rofi;
-update create-desktop-shortcuts.sh, add org.gnome.Terminal.desktop caja-browser.desktop, add rofi-manage-apps.sh --clear cache;
-move get-open-wrkspc.sh here;
-update get-open-wrkspc.sh kb-tile-cur-wrkspc.sh path to this repo;
-update install.sh, make start-desktop.sh --kill run sync, make rofi-manage-apps.sh --clear-cache run sync, fix copy xfce4 config, add i3 .windowignore; make style-selector.sh --default run sync;
-move kb-tile-cur-wrkspc.sh here;
-update README.md, add mousepad pluma to Text Editor install command, add xfce4-terminal gnome-terminal tilix tilda alacritty kitty to Terminal Emulator install command, replace caja with xfdesktop4 in Desktop install command, add thunar caja to File Manager install command, add Setup Mate, add Setup Plank;
-update run-session.sh, update thunar launch script append new tabs with existing tabs;
-delete lxde openbox setup-desktop.sh;
-add setup-desktop.sh, setup xfdesktop;
-update unshow-desktop.sh, replace desktop_window.Caja with xfdesktop.Xfdesktop;
-update wrkspc-indctr.sh, replace caja.Caja with xfdesktop.Xfdesktop, replace caja --no-desktop with xfdesktop, add close_unwanted_wins;
-update gtk-3.0 gtk.css, remove caja css rule;
-update thunar.xml config, set misc-open-new-window-as-tab to false, remove hardcoded last-tabs;
-add xfce4-desktop.xml config;
-delete caja.ini;
-add mate.ini;
-add plank.ini;
-delete old plank.ini;
-update i3 config, replace caja --no-desktop with xfdesktop, add Xfdesktop window rule, add Tilda window rule, remove blu-lght-fltr.sh hsetroot setup-desktop.sh;
-update and fix start-desktop.sh, replace dash with bash, add close_unwanted_wins, fix killing using new kill-until-die.sh, add xfdesktop --quit for i3, add blu-lght-fltr.sh hsetroot setup-desktop.sh, wait whiskermenu, wait docklike, wait all genmon, wait systray;
-update and fix lxde autostart, remove --daemon from picom, fix hsetroot, replace caja --force-desktop with xfdesktop, fix blu-lght-fltr.sh, fix start-desktop.sh, remove blu-lght-fltr.sh hsetroot setup-desktop.sh;
-update and fix openbox autostart, remove --daemon from picom, replace caja --force-desktop with xfdesktop, remove blu-lght-fltr.sh hsetroot setup-desktop.sh;
-replace echo error with append-log-msg.sh;
-purge l3afpad;
-
-[working on]
 purge pcmanfm;
 purge lxterminal;
-rename rofi-manage-apps.sh to rofi-apps-provider.sh
-create mousepad config;
-create pluma config;
-create tilix config;
-create kitty config;
-create tilda config;
+set default pinned apps to xfce4-terminal thunar firefox-esr org.gnome.Epiphany chromium pluma;
+-- add text editor to fav apps --;
+rename install.sh to reset.sh;
+-- create setup-pinned-apps.sh for rofi-apps-provider.sh rofi-windows-taskbar-mac-dock.sh rofi-windows-start-menu-mac-launchpad.sh xfce4-whiskermenu xfce4-docklike tint2 plank --;
+update create-desktop-shortcuts.sh, hide tilda-dbus.desktop, add xfce4-terminal.desktop thunar.desktop firefox-esr.desktop org.gnome.Epiphany.desktop chromium.desktop pluma.desktop org.gnome.TextEditor.desktop org.gnome.Terminal.desktop;
+update fav-apps.txt, index filename wmclassname.WmClass iconname descnametooltip, set default to xfce4-terminal thunar firefox-esr org.gnome.Epiphany chromium pluma;
+update README.md, update Text Editor install command to install micro nano pluma gedit geany mousepad gnome-text-editor, update Terminal Emulator install command to install fzf xfce4-terminal gnome-terminal tilix alacritty kitty tilda, update Web Browser install command to install firefox-esr chromium epiphany-browser, add Setup Epiphany GNOME Web Browser, update plank dock-items to xfce4-terminal.dockitem thunar.dockitem firefox-esr.dockitem org.gnome.Epiphany.dockitem chromium.dockitem pluma.dockitem, add Adjust Default Terminal command, add Adjust Default File Manager command, add Adjust Default Text Editor command, add Adjust Default Web Browser command, add Cursor Theme command, add Icon Theme command, add pcmanfm lxterminal to Cleanup command;
+rename rofi-manage-apps.sh to rofi-apps-provider.sh;
+update rofi-apps-provider.sh, use new local fav-apps.txt and use repo fav-apps.txt if local not exist, use fav-apps.txt as display_name and icon_name first;
+update rofi-windows-start-menu-mac-launchpad.sh, fix fallback icon, add set_fallback_icon_path;
+big update in rofi-windows-taskbar-mac-dock.sh, use APP_INDEX FILE_NAME WM_CLASS ICON_NAME DISP_NM from new fav-apps.txt, rename --number to --index, fix fallback icon, add set_fallback_icon_path;
+update tint2-bottom-panel, use new rofi-windows-taskbar-mac-dock.sh --index;
+update wrkspc-mgr.sh, fix --i3-mode tint2 --plus --prev --next --number;
+add plank org.gnome.Epiphany.dockitem pluma.dockitem;
+update xfce4-panel docklike rc config, set pinned to xfce4-terminal thunar firefox-esr org.gnome.Epiphany chromium pluma;
+update xfce4-panel whiskermenu xml config, set favorites to xfce4-terminal.desktop thunar.desktop firefox-esr.desktop org.gnome.Epiphany.desktop chromium.desktop pluma.desktop;
+update plank.ini, update dock-items to xfce4-terminal.dockitem thunar.dockitem firefox-esr.dockitem org.gnome.Epiphany.dockitem chromium.dockitem pluma.dockitem;
+-- add org.gnome.Epiphany config --;
+add epiphany.ini;
+update start-desktop.sh, add use new .bar-panel config;
+update lxde desktop.conf, update text_editor to pluma, update webbrowser to firefox-esr;
+
+[working on]
 create snap-win.sh;
-add text editor to fav apps;
 add fastfetch on click avatar whiskermenu;
 change caja .desktop icon;
 create lock.sh, open idle win on lock kb press in lxde openbox;

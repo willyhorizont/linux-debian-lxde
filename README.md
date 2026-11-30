@@ -73,8 +73,11 @@ sudo apt install -y --no-install-recommends \
 sudo apt install -y --no-install-recommends \
     micro \
     nano \
-    mousepad \
     pluma \
+    gedit \
+    geany \
+    mousepad \
+    gnome-text-editor \
     ""
 
 # Terminal Emulator
@@ -83,9 +86,9 @@ sudo apt install -y --no-install-recommends \
     xfce4-terminal \
     gnome-terminal \
     tilix \
-    tilda \
     alacritty \
     kitty \
+    tilda \
     ""
 
 # Version Control
@@ -131,6 +134,13 @@ sudo apt install -y --no-install-recommends \
     caja \
     ""
 
+# Web Browser
+sudo apt install -y --no-install-recommends \
+    firefox-esr \
+    chromium \
+    epiphany-browser \
+    ""
+
 # Setup Mate
 dconf reset -f /org/mate/
 grep -rn "path=\"/org/mate/" /usr/share/glib-2.0/schemas/
@@ -164,6 +174,9 @@ dconf dump /org/mate/
 mkdir -p "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/"
 dconf dump /org/mate/ > "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/mate.ini"
 dconf load /org/mate/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/mate.ini"
+
+# Setup Epiphany GNOME Web Browser
+dconf load /org/gnome/epiphany/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
 
 # Panel
 sudo apt install -y --no-install-recommends tint2
@@ -238,7 +251,7 @@ gsettings list-recursively net.launchpad.plank.dock.settings:/net/launchpad/plan
 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ alignment 'center'
 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ auto-pinning true
 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ current-workspace-only false
-gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'brave-browser.dockitem', 'vivaldi-stable.dockitem', 'chromium.dockitem', 'com.microsoft.VSCode.dockitem']"
+gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'org.gnome.Epiphany.dockitem', 'chromium.dockitem', 'pluma.dockitem']"
 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-delay 0
 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-mode 'none'
 gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ icon-size 36
@@ -374,9 +387,50 @@ sed -i "s|#clock-format=|#clock-format=\nclock-format=%a, %d %b %Y \| %I:%M:%S %
 ## Restart Display Manager
 ```sudo systemctl restart lightdm```
 
-## Adjust default terminal:
+## Adjust Default Terminal
+check [https://github.com/willyhorizont/linux/blob/main/top-best-list/terminal-emulator.csv](https://github.com/willyhorizont/linux/blob/main/top-best-list/terminal-emulator.csv)
 ```sh
+sudo update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal.wrapper
 sudo update-alternatives --config x-terminal-emulator
+```
+
+## Adjust Default File Manager
+check [https://github.com/willyhorizont/linux/blob/main/top-best-list/file-manager.csv](https://github.com/willyhorizont/linux/blob/main/top-best-list/file-manager.csv)
+```sh
+xdg-mime default thunar.desktop inode/directory
+```
+
+## Adjust Default Text Editor
+check [https://github.com/willyhorizont/linux/blob/main/top-best-list/text-editor.csv](https://github.com/willyhorizont/linux/blob/main/top-best-list/text-editor.csv)
+```sh
+xdg-mime default pluma.desktop text/plain
+sudo update-alternatives --config editor
+```
+
+## Adjust Default Web Browser
+check [https://github.com/willyhorizont/linux/blob/main/top-best-list/web-browser.csv](https://github.com/willyhorizont/linux/blob/main/top-best-list/web-browser.csv)
+```sh
+xdg-settings set default-web-browser firefox-esr.desktop
+sudo update-alternatives --config x-www-browser
+sudo update-alternatives --config gnome-www-browser
+```
+
+## Cursor Theme
+```
+sudo apt install -y --no-install-recommends \
+    dmz-cursor-theme \
+    breeze-cursor-theme \
+    ""
+```
+
+## Icon Theme
+```
+sudo apt install -y --no-install-recommends \
+    hicolor-icon-theme \
+    breeze-icon-theme \
+    adwaita-icon-theme \
+    papirus-icon-theme \
+    ""
 ```
 
 ## Cleanup:
@@ -385,6 +439,8 @@ sudo update-alternatives --config x-terminal-emulator
 sudo apt purge -y \
     lxpanel \
     lxlauncher \
+    lxterminal \
+    pcmanfm \
     && sudo apt autoremove -y --purge
 
 # GUI user management tools

@@ -85,6 +85,7 @@ for APP_NAME in \
     "rofi-theme-selector" \
     "rofi" \
     "vim" \
+    "tilda-dbus" \
 ; do
     if [ -f "/usr/share/applications/$APP_NAME.desktop" ]; then
         cp "/usr/share/applications/$APP_NAME.desktop" ~/.local/share/applications/ && {
@@ -108,13 +109,20 @@ modify_desktop_shorcuts() {
 }
 
 for KV in \
-    'org.gnome.Terminal.desktop;  s|^Name=.*|Name=Gnome Terminal|; s|^OnlyShowIn=.*||g' \
-    'caja-browser.desktop;        s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g' \
-    'rxvt-unicode.desktop;        s|^Icon=.*|Icon=utilities-terminal|; s|^Name=.*|Name=URxvt|; s|^OnlyShowIn=.*||g' \
-    'Alacritty.desktop;           s|^Icon=.*|Icon=utilities-terminal|' \
-    'btop.desktop;                s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e btop|' \
-    'cmatrix.desktop;             s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xterm -xrm "XTerm*color2: #008000" -xrm "XTerm*color7: #FFFFFF" -e cmatrix -a|' \
-    'fresh.desktop;               s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|' \
+    'xfce4-terminal.desktop;        s|^Name=.*|Name=Xfce Terminal Emulator|' \
+    'thunar.desktop;                s|^Name=.*|Name=Thunar Xfce File Manager|' \
+    'firefox-esr.desktop;           s|^Name=.*|Name=Firefox Web Browser|' \
+    'org.gnome.Epiphany.desktop;    s|^Name=.*|Name=Epiphany GNOME Web Browser|' \
+    'chromium.desktop;              s|^Name=.*|Name=Chromium Web Browser|' \
+    'pluma.desktop;                 s|^Name=.*|Name=Pluma MATE Text Editor|' \
+    'org.gnome.TextEditor.desktop;  s|^Name=.*|Name=GNOME Text Editor|' \
+    'org.gnome.Terminal.desktop;    s|^Name=.*|Name=GNOME Terminal|' \
+    'caja-browser.desktop;          s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g' \
+    'rxvt-unicode.desktop;          s|^Icon=.*|Icon=utilities-terminal|; s|^Name=.*|Name=URxvt|' \
+    'Alacritty.desktop;             s|^Icon=.*|Icon=utilities-terminal|' \
+    'btop.desktop;                  s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e btop|' \
+    'cmatrix.desktop;               s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xterm -xrm "XTerm*color2: #008000" -xrm "XTerm*color7: #FFFFFF" -e cmatrix -a|' \
+    'fresh.desktop;                 s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|' \
 ; do
     FILE_NAME="${KV%%;*}"
     RAW_SED="${KV#*;}"
@@ -124,4 +132,4 @@ done
 
 update-desktop-database ~/.local/share/applications && sudo update-desktop-database /usr/share/applications
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-manage-apps.sh" --clear-cache >/dev/null 2>&1
+"$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-apps-provider.sh" --clear-cache >/dev/null 2>&1

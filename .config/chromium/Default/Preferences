@@ -1,0 +1,10 @@
+{
+    "search": { "suggest_enabled": false },
+    "session": { "restore_on_startup": 1 },
+    "browser": {
+        "check_default_browser": false,
+        "custom_chrome_frame": false,
+        "enable_spellchecking": false,
+        "show_home_button": false
+    }
+}

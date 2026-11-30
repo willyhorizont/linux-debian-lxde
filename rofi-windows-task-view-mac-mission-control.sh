@@ -1,12 +1,6 @@
 #!/bin/bash
 
 SCRIPT_NAME="rofi-windows-task-view-mac-mission-control.sh"
-GET_OPEN_WINS_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh"
-
-if [ ! -f "$GET_OPEN_WINS_SCRIPT" ]; then
-    notify-send "[$SCRIPT_NAME]" "Error: $GET_OPEN_WINS_SCRIPT not found!"
-    exit 1
-fi
 
 PRINT_MODE=false
 TITLE="$SCRIPT_NAME"
@@ -28,7 +22,7 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-WINS_RAW=$("$GET_OPEN_WINS_SCRIPT")
+WINS_RAW=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
 
 if [ -z "$WINS_RAW" ]; then
     notify-send "[$SCRIPT_NAME]" "Info: no any window found!"
@@ -37,20 +31,20 @@ fi
 
 WS_NMS=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')
 
-ROFI_LIST=$(echo "$WINS_RAW" | awk -v names_str="$WS_NMS" '
+ROFI_LIST=$(echo "$WINS_RAW" | awk -v ws_nms="$WS_NMS" '
     BEGIN {
-        split(names_str, names_arr, "\n");
+        split(ws_nms, ws_nms_arr, "\n");
     }
     {
         if (NF == 0 || $2 == -1) next;
-        ws_name = names_arr[$2 + 1];
-        if (ws_name == "") ws_name = $2;
-        gsub(/[^0-9]/, "", ws_name);
+        ws_nm = ws_nms_arr[$2 + 1];
+        if (ws_nm == "") ws_nm = $2;
+        gsub(/[^0-9]/, "", ws_nm);
         window_title = "";
         for(i=9; i<=NF; i++) {
             window_title = (window_title == "" ? $i : window_title " " $i);
         }
-        lns[NR] = $1 " " ws_name " " window_title
+        lns[NR] = $1 " " ws_nm " " window_title
         wm_classes[NR] = $7
         if (length($7) > max_7) {
             max_7 = length($7)

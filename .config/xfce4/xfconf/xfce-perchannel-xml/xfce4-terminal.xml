@@ -3,7 +3,7 @@
 <channel name="xfce4-terminal" version="1.0">
     <property name="color-foreground" type="string" value="#CCFF00" />
     <property name="color-palette" type="string" value="#000000;#FF1493;#FF1493;#00ADD8;#CCFF00;#CCFF00;#FF1493;#00ADD8;#00ADD8;#FF1493;#FF1493;#FF1493;#00ADD8;#FF1493;#CCFF00;#FFFFFF;" />
-    <property name="title-initial" type="string" value="Xfce4 Terminal" />
+    <property name="title-initial" type="string" value="Xfce Terminal Emulator" />
     <property name="use-default-working-dir" type="bool" value="true" />
     <property name="default-working-dir" type="string" value="~" />
     <property name="scrolling-lines" type="uint" value="2000" />

@@ -68,6 +68,9 @@ FULL_NM=""
 CUR_WS_NM=""
 CUR_WS_WIDS=""
 
+ACTION=""
+TRGT_WS_NM=""
+
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --i3-mode)
@@ -113,101 +116,113 @@ while [[ $# -gt 0 ]]; do
             MOV_WS_MODE=true
             shift
             ;;
-        --plus)
-            case "$DESKTOP_SESSION" in
-                LXDE|openbox)
-                    if [ "$IS_I3_MODE" = true ]; then
-                        CUR_WS_NM=$(( $(xdotool get_desktop 2>/dev/null) + 1 ))
-                        LS_WS_NM=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2 + 1}')
-                        MAX_OPEN_WINS_WS_NM=0
-                        if [ -n "$LS_WS_NM" ]; then
-                            MAX_OPEN_WINS_WS_NM=$(echo "$LS_WS_NM" | sort -nu | tail -n 1)
-                        fi
-                        if [ "$CUR_WS_NM" -gt "$MAX_OPEN_WINS_WS_NM" ]; then
-                            MAX_NON_EMPTY_OR_CUR_WS_NM=$CUR_WS_NM
-                        else
-                            MAX_NON_EMPTY_OR_CUR_WS_NM=$MAX_OPEN_WINS_WS_NM
-                        fi
-                        if [ "$MAX_NON_EMPTY_OR_CUR_WS_NM" -lt 1 ]; then
-                            MAX_NON_EMPTY_OR_CUR_WS_NM=1
-                        fi
-                        TRGT_WS_NM=$((MAX_NON_EMPTY_OR_CUR_WS_NM + 1))
-                    else
-                        WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
-                        TRGT_WS_NM="$WS_NMS_LEN"
-                    fi
-                    ;;
-                i3)
-                    TRGT_WS_NM=$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
-                    ;;
-            esac
-            switch_workspace "$TRGT_WS_NM"
-            exit 0
-            ;;
-        --prev|--next)
-            case "$DESKTOP_SESSION" in
-                LXDE|openbox)
-                    if [ "$IS_I3_MODE" = true ]; then
-                        WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
-                        CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
-                        LS_WS_I=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2}')
-                        NON_EMPTY_AND_CUR_WS_I_LS=()
-                        for ((I=0; I<WS_NMS_LEN; I++)); do
-                            OPEN_WINS_COUNT=0
-                            if [ -n "$LS_WS_I" ]; then
-                                OPEN_WINS_COUNT=$(echo "$LS_WS_I" | grep -c -w "$I")
-                            fi
-                            if [ "$OPEN_WINS_COUNT" -gt 0 ] || [ "$I" -eq "$CUR_WS_I" ]; then
-                                NON_EMPTY_AND_CUR_WS_I_LS+=("$I")
-                            fi
-                        done
-                        NON_EMPTY_AND_CUR_WS_I_LS_LEN=${#NON_EMPTY_AND_CUR_WS_I_LS[@]}
-                        CUR_WS_I_NU=0
-                        for I in "${!NON_EMPTY_AND_CUR_WS_I_LS[@]}"; do
-                            if [ "${NON_EMPTY_AND_CUR_WS_I_LS[$I]}" -eq "$CUR_WS_I" ] 2>/dev/null; then
-                                CUR_WS_I_NU=$I
-                                break
-                            fi
-                        done
-                        if [ "$1" = "--next" ]; then
-                            NON_EMPTY_AND_CUR_WS_I_LS_I=$(( (CUR_WS_I_NU + 1) % NON_EMPTY_AND_CUR_WS_I_LS_LEN ))
-                        else
-                            NON_EMPTY_AND_CUR_WS_I_LS_I=$(( (CUR_WS_I_NU - 1 + NON_EMPTY_AND_CUR_WS_I_LS_LEN) % NON_EMPTY_AND_CUR_WS_I_LS_LEN ))
-                        fi
-                        TRGT_WS_NM=$((${NON_EMPTY_AND_CUR_WS_I_LS[$NON_EMPTY_AND_CUR_WS_I_LS_I]} + 1))
-                        switch_workspace "$TRGT_WS_NM"
-                    else
-                        WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
-                        CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
-                        if [ "$1" = "--next" ]; then
-                            TRGT_WS_I=$(( (CUR_WS_I + 1) % WS_NMS_LEN ))
-                        else
-                            TRGT_WS_I=$(( (CUR_WS_I - 1 + WS_NMS_LEN) % WS_NMS_LEN ))
-                        fi
-                        TRGT_WS_NM=$((TRGT_WS_I + 1))
-                        switch_workspace "$TRGT_WS_NM"
-                    fi
-                    ;;
-                i3)
-                    if [ "$1" = "--next" ]; then
-                        i3-msg workspace next >/dev/null
-                    else
-                        i3-msg workspace prev >/dev/null
-                    fi
-                    ;;
-            esac
-            exit 0
+        --plus|--prev|--next)
+            ACTION="$1"
+            shift
             ;;
         --number)
-            switch_workspace "$2"
-            exit 0
+            ACTION="--number"
+            TRGT_WS_NM="$2"
+            shift 2
             ;;
         *)
-            echo "Usage: $0 [--goto] [--mov] [--mov-cur-win] [--mov-cur-ws] [--plus] [--prev] [--next] [--number workspace_number]"
+            echo "Usage: $0 [--i3-mode] [--goto] [--mov] [--mov-cur-win] [--mov-cur-ws] [--plus] [--prev] [--next] [--number workspace_number]"
             exit 1
             ;;
     esac
 done
+
+case "$ACTION" in
+    --plus)
+        case "$DESKTOP_SESSION" in
+            LXDE|openbox)
+                if [ "$IS_I3_MODE" = true ]; then
+                    CUR_WS_NM=$(( $(xdotool get_desktop 2>/dev/null) + 1 ))
+                    LS_WS_NM=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2 + 1}')
+                    MAX_OPEN_WINS_WS_NM=0
+                    if [ -n "$LS_WS_NM" ]; then
+                        MAX_OPEN_WINS_WS_NM=$(echo "$LS_WS_NM" | sort -nu | tail -n 1)
+                    fi
+                    if [ "$CUR_WS_NM" -gt "$MAX_OPEN_WINS_WS_NM" ]; then
+                        MAX_NON_EMPTY_OR_CUR_WS_NM=$CUR_WS_NM
+                    else
+                        MAX_NON_EMPTY_OR_CUR_WS_NM=$MAX_OPEN_WINS_WS_NM
+                    fi
+                    if [ "$MAX_NON_EMPTY_OR_CUR_WS_NM" -lt 1 ]; then
+                        MAX_NON_EMPTY_OR_CUR_WS_NM=1
+                    fi
+                    TRGT_WS_NM=$((MAX_NON_EMPTY_OR_CUR_WS_NM + 1))
+                else
+                    WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
+                    TRGT_WS_NM="$WS_NMS_LEN"
+                fi
+                ;;
+            i3)
+                TRGT_WS_NM=$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
+                ;;
+        esac
+        switch_workspace "$TRGT_WS_NM"
+        exit 0
+        ;;
+    --prev|--next)
+        case "$DESKTOP_SESSION" in
+            LXDE|openbox)
+                if [ "$IS_I3_MODE" = true ]; then
+                    WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
+                    CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
+                    LS_WS_I=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2}')
+                    NON_EMPTY_AND_CUR_WS_I_LS=()
+                    for ((I=0; I<WS_NMS_LEN; I++)); do
+                        OPEN_WINS_COUNT=0
+                        if [ -n "$LS_WS_I" ]; then
+                            OPEN_WINS_COUNT=$(echo "$LS_WS_I" | awk -v trgt_ws_i="$I" '$1 == trgt_ws_i {c++} END {print c+0}')
+                        fi
+                        if [ "$OPEN_WINS_COUNT" -gt 0 ] || [ "$I" -eq "$CUR_WS_I" ]; then
+                            NON_EMPTY_AND_CUR_WS_I_LS+=("$I")
+                        fi
+                    done
+                    NON_EMPTY_AND_CUR_WS_I_LS_LEN=${#NON_EMPTY_AND_CUR_WS_I_LS[@]}
+                    CUR_WS_I_NU=0
+                    for I in "${!NON_EMPTY_AND_CUR_WS_I_LS[@]}"; do
+                        if [ "${NON_EMPTY_AND_CUR_WS_I_LS[$I]}" -eq "$CUR_WS_I" ] 2>/dev/null; then
+                            CUR_WS_I_NU=$I
+                            break
+                        fi
+                    done
+                    if [ "$ACTION" = "--next" ]; then
+                        NON_EMPTY_AND_CUR_WS_I_LS_I=$(( (CUR_WS_I_NU + 1) % NON_EMPTY_AND_CUR_WS_I_LS_LEN ))
+                    else
+                        NON_EMPTY_AND_CUR_WS_I_LS_I=$(( (CUR_WS_I_NU - 1 + NON_EMPTY_AND_CUR_WS_I_LS_LEN) % NON_EMPTY_AND_CUR_WS_I_LS_LEN ))
+                    fi
+                    TRGT_WS_NM=$((${NON_EMPTY_AND_CUR_WS_I_LS[$NON_EMPTY_AND_CUR_WS_I_LS_I]} + 1))
+                    switch_workspace "$TRGT_WS_NM"
+                else
+                    WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
+                    CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
+                    if [ "$ACTION" = "--next" ]; then
+                        TRGT_WS_I=$(( (CUR_WS_I + 1) % WS_NMS_LEN ))
+                    else
+                        TRGT_WS_I=$(( (CUR_WS_I - 1 + WS_NMS_LEN) % WS_NMS_LEN ))
+                    fi
+                    TRGT_WS_NM=$((TRGT_WS_I + 1))
+                    switch_workspace "$TRGT_WS_NM"
+                fi
+                ;;
+            i3)
+                if [ "$ACTION" = "--next" ]; then
+                    i3-msg workspace next >/dev/null
+                else
+                    i3-msg workspace prev >/dev/null
+                fi
+                ;;
+        esac
+        exit 0
+        ;;
+    --number)
+        switch_workspace "$TRGT_WS_NM"
+        exit 0
+        ;;
+esac
 
 OPEN_WINS_DATA=${OPEN_WINS_DATA:-$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")}
 WS_NMS=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')

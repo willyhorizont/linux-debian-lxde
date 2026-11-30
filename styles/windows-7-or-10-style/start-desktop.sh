@@ -125,6 +125,10 @@ while true; do
     sleep 0.2
 done
 
+BAR_PANEL_FILE="$HOME/willyhorizont.github.io/.config/.bar-panel"
+BAR_PANEL=$(cat "$BAR_PANEL_FILE" 2>/dev/null | xargs)
+[ -z "$BAR_PANEL" ] && BAR_PANEL="xfce4-panel"
+
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --kill)
@@ -151,85 +155,86 @@ hsetroot -fill "$HOME/willyhorizont.github.io/linux/wallpapers/pexels-arina-dmit
 
 setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
 
-setsid -f xfce4-panel >/dev/null 2>&1
-declare -A GENMON_MAP=(
-    [21]="Toggle Show Desktop"
-    [22]="Toggle Notification History"
-    [23]="powr-indctr.sh"
-    [24]="vol.sh"
-    [25]="mic.sh"
-    [26]="cam.sh"
-    [27]="net.sh"
-    [28]="bt.sh"
-    [29]="tux-indctr.sh"
-    [41]="SPRM"
-    [42]="uptime"
-    [43]="SuckMyClock"
-    [44]="WhoAmI"
-    [45]="WhatIsThis"
-    [46]="Available"
-    [47]="Space"
-)
-get_genmon_ids
-is_all_genmons_ready() {
-    for genmon_id in $GENMON_IDS; do
-        local desc="${GENMON_MAP[$genmon_id]:-Unknown ($genmon_id)}"
-        if pgrep -f ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*" >/dev/null; then
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[GENMON_READY_STATUS] [READY] $genmon_id - $desc"
-        else
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[GENMON_READY_STATUS] [WAITING] $genmon_id - $desc"
-            return 1
+if [ "$BAR_PANEL" = "tint2" ]; then
+    tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-bottom-panel" &
+    while true; do
+        OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+        if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
+            break
         fi
+        close_unwanted_wins
+        sleep 0.2
     done
-    return 0
-}
-MAX_WAIT=25 # 5 sec (25 x 0.2s)
-wc=0
-while [ "$wc" -lt "$MAX_WAIT" ]; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
-    close_unwanted_wins
-    IS_PANEL_READY=$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)
-    IS_START_MENU_READY=$(pgrep -f ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*")
-    IS_DOCKLIKE_READY=$(pgrep -f ".*libdocklike.*so 2 .*docklike Docklike.*")
-    IS_SYSTRAY_READY=$(pgrep -f ".*libsystray.*so 4 .*systray Status Tray Plugin.*")
-    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[PANEL_READY_STATUS] ${IS_PANEL_READY:-WAITING}"
-    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[START_MENU_READY_STATUS] ${IS_START_MENU_READY:-WAITING}"
-    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[DOCKLIKE_READY_STATUS] ${IS_DOCKLIKE_READY:-WAITING}"
-    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[SYSTRAY_READY_STATUS] ${IS_SYSTRAY_READY:-WAITING}"
-    if true &&
-        [ -n "$IS_PANEL_READY" ] &&
-        [ -n "$IS_START_MENU_READY" ] &&
-        [ -n "$IS_DOCKLIKE_READY" ] &&
-        is_all_genmons_ready &&
-        [ -n "$IS_SYSTRAY_READY" ] &&
-        true; then
-        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[PANEL_INIT] All panel items ready!"
-        break
-    fi
-    wc=$((wc + 1))
-    sleep 0.2
-done
-setsid -f xfce4-panel --restart >/dev/null 2>&1
-
-# tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-bottom-panel" &
-# while true; do
-#     OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
-#     if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
-#         break
-#     fi
-#     close_unwanted_wins
-#     sleep 0.2
-# done
-
-# tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-top-bar" &
-# while true; do
-#     OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
-#     if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
-#         break
-#     fi
-#     close_unwanted_wins
-#     sleep 0.2
-# done
+    tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-top-bar" &
+    while true; do
+        OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+        if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
+            break
+        fi
+        close_unwanted_wins
+        sleep 0.2
+    done
+else
+    setsid -f xfce4-panel >/dev/null 2>&1
+    declare -A GENMON_MAP=(
+        [21]="Toggle Show Desktop"
+        [22]="Toggle Notification History"
+        [23]="powr-indctr.sh"
+        [24]="vol.sh"
+        [25]="mic.sh"
+        [26]="cam.sh"
+        [27]="net.sh"
+        [28]="bt.sh"
+        [29]="tux-indctr.sh"
+        [41]="SPRM"
+        [42]="uptime"
+        [43]="SuckMyClock"
+        [44]="WhoAmI"
+        [45]="WhatIsThis"
+        [46]="Available"
+        [47]="Space"
+    )
+    get_genmon_ids
+    is_all_genmons_ready() {
+        for genmon_id in $GENMON_IDS; do
+            local desc="${GENMON_MAP[$genmon_id]:-Unknown ($genmon_id)}"
+            if pgrep -f ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*" >/dev/null; then
+                "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[GENMON_READY_STATUS] [READY] $genmon_id - $desc"
+            else
+                "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[GENMON_READY_STATUS] [WAITING] $genmon_id - $desc"
+                return 1
+            fi
+        done
+        return 0
+    }
+    MAX_WAIT=25 # 5 sec (25 x 0.2s)
+    wc=0
+    while [ "$wc" -lt "$MAX_WAIT" ]; do
+        OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+        close_unwanted_wins
+        IS_PANEL_READY=$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)
+        IS_START_MENU_READY=$(pgrep -f ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*")
+        IS_DOCKLIKE_READY=$(pgrep -f ".*libdocklike.*so 2 .*docklike Docklike.*")
+        IS_SYSTRAY_READY=$(pgrep -f ".*libsystray.*so 4 .*systray Status Tray Plugin.*")
+        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[PANEL_READY_STATUS] ${IS_PANEL_READY:-WAITING}"
+        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[START_MENU_READY_STATUS] ${IS_START_MENU_READY:-WAITING}"
+        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[DOCKLIKE_READY_STATUS] ${IS_DOCKLIKE_READY:-WAITING}"
+        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[SYSTRAY_READY_STATUS] ${IS_SYSTRAY_READY:-WAITING}"
+        if true &&
+            [ -n "$IS_PANEL_READY" ] &&
+            [ -n "$IS_START_MENU_READY" ] &&
+            [ -n "$IS_DOCKLIKE_READY" ] &&
+            is_all_genmons_ready &&
+            [ -n "$IS_SYSTRAY_READY" ] &&
+            true; then
+            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[PANEL_INIT] All panel items ready!"
+            break
+        fi
+        wc=$((wc + 1))
+        sleep 0.2
+    done
+    setsid -f xfce4-panel --restart >/dev/null 2>&1
+fi
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)

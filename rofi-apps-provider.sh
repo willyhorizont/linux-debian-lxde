@@ -1,13 +1,12 @@
 #!/bin/bash
 
+SCRIPT_NAME="rofi-apps-provider.sh"
 FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
+[ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
 
 FAV_APPS=()
 if [ -f "$FAV_APPS_LIST_FILE_PATH" ]; then
-    while read -r line || [ -n "$line" ]; do
-        [[ -z "$line" || "$line" =~ ^# ]] && continue
-        FAV_APPS+=("${line//[[:space:]]/}")
-    done < "$FAV_APPS_LIST_FILE_PATH"
+    mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ {print $2}' "$FAV_APPS_LIST_FILE_PATH")
 fi
 
 EXIT_APPS=(
@@ -26,7 +25,7 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --clear-cache)
             rm -f "$CACHE_FILE"
-            notify-send "[rofi-manage-apps.sh] cache cleared!"
+            notify-send "[$SCRIPT_NAME] cache cleared!"
             exit 0
             ;;
         --exit-mode)
@@ -115,6 +114,16 @@ generate_app_list_raw() {
             if app_metadata=$(validate_and_get_metadata "$desktop_path"); then
                 local display_name="${app_metadata%%|*}"
                 local icon_name="${app_metadata#*|}"
+                local app_data_ln
+                app_data_ln=$(awk -v target="$app" '!/^[[:space:]]*(#|$)/ && $2 == target {print; exit}' "$FAV_APPS_LIST_FILE_PATH")
+                if [ -n "$app_data_ln" ]; then
+                    local icon_nm
+                    icon_nm=$(echo "$app_data_ln" | awk '{print $4}')
+                    [ -n "$icon_nm" ] && icon_name="$icon_nm"
+                    local disp_nm
+                    disp_nm=$(echo "$app_data_ln" | awk '{$1=$2=$3=$4=""; sub(/^[ \t]+/, ""); print}')
+                    [ -n "$disp_nm" ] && display_name="$disp_nm"
+                fi
                 printf "⭐ %s\0icon\x1f%s\x1finfo\x1f%s\n" "$display_name" "$icon_name" "$app"
                 printed_apps["$app"]=1
             fi
