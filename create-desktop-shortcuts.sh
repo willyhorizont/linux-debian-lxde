@@ -2,81 +2,6 @@
 
 mkdir -p ~/.local/share/applications/
 
-cat << EOF > ~/.local/share/applications/exit.desktop
-[Desktop Entry]
-Name=Exit
-Comment=Exit
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"
-Terminal=false
-Type=Application
-Icon=system-shutdown
-Categories=System;Utility;Settings;
-OnlyShowIn=LXDE;openbox;i3;
-EOF
-
-cat << EOF > ~/.local/share/applications/lock.desktop
-[Desktop Entry]
-Name=Lock
-Comment=Lock
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --lock"
-Terminal=false
-Type=Application
-Icon=system-lock-screen
-Categories=System;Utility;Settings;
-OnlyShowIn=LXDE;openbox;i3;
-EOF
-
-cat << EOF > ~/.local/share/applications/logout.desktop
-[Desktop Entry]
-Name=Logout
-Comment=Logout
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --logout"
-Terminal=false
-Type=Application
-Icon=system-log-out
-Categories=System;Utility;Settings;
-OnlyShowIn=LXDE;openbox;i3;
-EOF
-
-cat << EOF > ~/.local/share/applications/suspend.desktop
-[Desktop Entry]
-Name=Suspend
-Comment=suspend
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --suspend"
-Terminal=false
-Type=Application
-Icon=system-suspend
-Categories=System;Utility;Settings;
-Keywords=sleep;
-OnlyShowIn=LXDE;openbox;i3;
-EOF
-
-cat << EOF > ~/.local/share/applications/reboot.desktop
-[Desktop Entry]
-Name=Reboot
-Comment=reboot
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --reboot"
-Terminal=false
-Type=Application
-Icon=system-reboot
-Categories=System;Utility;Settings;
-Keywords=restart;
-OnlyShowIn=LXDE;openbox;i3;
-EOF
-
-cat << EOF > ~/.local/share/applications/shutdown.desktop
-[Desktop Entry]
-Name=Shutdown
-Comment=shutdown
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --shutdown"
-Terminal=false
-Type=Application
-Icon=system-shutdown
-Categories=System;Utility;Settings;
-Keywords=poweroff;
-OnlyShowIn=LXDE;openbox;i3;
-EOF
-
 LS_APP_NAME=(
     "display-im7.q16"
     "libreoffice-startcenter"
@@ -85,14 +10,19 @@ LS_APP_NAME=(
     "rofi-theme-selector"
     "rofi"
     "xfce4-appfinder"
+    "xfce4-run"
+    "kupfer"
+    "synapse"
     "vim"
     "micro"
     "tilda-dbus"
-    "org.xfce.mousepad-settings"
-    "xfce4-terminal-settings"
-    "thunar-settings"
     "thunar-bulk-rename"
-    "tint2conf"
+    "org.xfce.mousepad-settings"
+    "xfce4-terminal-settings" # todo
+    "thunar-settings" # todo
+    "panel-preferences" # todo
+    "tint2conf" # todo
+    "xfce-backdrop-settings" # todo
     "lxhotkey-gtk" # todo
     "lxinput" # todo
     "lxrandr" # todo
@@ -167,7 +97,7 @@ LS_KV=(
     # 'obconf.desktop;                     s|^Name=.*|Name=obconf Openbox Control Panel|'
     # 'org.gnome.DiskUtility.desktop;      s|^Name=.*|Name=GNOME Disk Partition Manager|'
     'lxtask.desktop;                     s|^Name=.*|Name=LXTask LXDE Task Manager|'
-    'btop.desktop;                       s|^Name=.*|Name=btop Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e btop|'
+    'btop.desktop;                       s|^Name=.*|Name=BTOP++ Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e btop|'
     'htop.desktop;                       s|^Name=.*|Name=htop Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e htop|'
     'cmatrix.desktop;                    s|^Name=.*|Name=cmatrix|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xterm -xrm "XTerm*color2: #008000" -xrm "XTerm*color7: #FFFFFF" -e cmatrix -a|'
     # 'rxvt-unicode.desktop;          s|^Icon=.*|Icon=utilities-terminal|; s|^Name=.*|Name=URxvt|'

@@ -27,12 +27,12 @@ get_style_subdir() {
     target_default_style=$(cat "$target_default_style_file" 2>/dev/null | xargs)
 
     if [ -z "$target_default_style" ]; then
-        notify-send "$SCRIPT_NAME" "Error: '$target_default_style_file' invalid!"
+        notify-send "[$SCRIPT_NAME]" "Error: '$target_default_style_file' invalid!"
         exit 1
     fi
 
     if [ ! -d "$target_style_dir/$target_default_style" ]; then
-        notify-send "$SCRIPT_NAME" "Error: directory '$target_style_dir/$target_default_style' not found!"
+        notify-send "[$SCRIPT_NAME]" "Error: directory '$target_style_dir/$target_default_style' not found!"
         exit 1
     fi
 
@@ -68,7 +68,10 @@ get_style_subdir() {
 
         process_dir "$target_default_style"
 
-        for style_subdir in $(ls "$target_style_dir/"); do
+        for dir_path in "$target_style_dir"/*/; do
+            [ -d "$dir_path" ] || continue
+            local style_subdir
+            style_subdir=$(basename "$dir_path")
             if [ "$style_subdir" != "$target_default_style" ]; then
                 process_dir "$style_subdir"
             fi
@@ -83,7 +86,7 @@ get_style_subdir() {
         SELECTED_STYLE_SUBDIR="${style_map[$SELECTED_TITLE]}"
 
         if [ -z "$SELECTED_STYLE_SUBDIR" ]; then
-            notify-send "$SCRIPT_NAME" "Error: Invalid input!"
+            notify-send "[$SCRIPT_NAME]" "Error: Invalid input!"
             exit 1
         fi
     fi
@@ -96,6 +99,11 @@ SELECTION="$SELECTED_TITLE"
 get_style_subdir "$I3_STYLE_DIR" "Choose i3 Style"
 I3_STYLE_SUBDIR="$SELECTED_STYLE_SUBDIR"
 I3_SELECTION="$SELECTED_TITLE"
+
+mkdir -p "$HOME/.config/i3/"
+mkdir -p "$HOME/.config/lxsession/LXDE/"
+mkdir -p "$HOME/.config/openbox/"
+mkdir -p "$HOME/willyhorizont.github.io/.config/"
 
 I3_CONF="$HOME/.config/i3/config"
 LX_DESKTOP_CONF="$HOME/.config/lxsession/LXDE/desktop.conf"
@@ -130,13 +138,13 @@ ln -sf "$STYLE_DIR/$STYLE_SUBDIR/start-desktop.sh" "$HOME/.config/start-desktop.
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
-        notify-send "$SCRIPT_NAME" "$SELECTION applied"
+        notify-send "[$SCRIPT_NAME]" "$SELECTION applied"
         ;;
     i3)
-        notify-send "$SCRIPT_NAME" "$I3_SELECTION applied"
+        notify-send "[$SCRIPT_NAME]" "$I3_SELECTION applied"
         ;;
     *)
-        notify-send "$SCRIPT_NAME Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
+        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac

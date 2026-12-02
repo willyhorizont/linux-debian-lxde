@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Application Launcher
+Comment=rofi-windows-start-menu-mac-launchpad.sh
+Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32"
+Icon=distributor-logo-debian
+Path=
+Terminal=false
+StartupNotify=false

@@ -32,8 +32,27 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-if [ "$INDICATOR_MODE" = false ] && [ "$SPOTLIGHT_MODE" = false ] && command -v xfce4-popup-whiskermenu >/dev/null 2>&1; then
-    xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 0
+APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/.app-launcher"
+APP_LAUNCHER=$(cat "$APP_LAUNCHER_FILE" 2>/dev/null | xargs)
+[ -z "$APP_LAUNCHER" ] && APP_LAUNCHER="xfce4-popup-whiskermenu"
+if [ "$INDICATOR_MODE" = false ] && [ "$SPOTLIGHT_MODE" = false ]; then
+    case "$APP_LAUNCHER" in
+        xfce4-popup-whiskermenu)
+            ! command -v xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 1
+            xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 0
+            ;;
+        xfce4-appfinder)
+            ! command -v xfce4-appfinder >/dev/null 2>&1 && exit 1
+            if pgrep -x "xfce4-appfinder" >/dev/null; then
+                xfce4-appfinder --quit >/dev/null 2>&1
+            else
+                xfce4-appfinder >/dev/null 2>&1 &
+            fi
+            exit 0
+            ;;
+        *)
+            ;;
+    esac
 fi
 
 if [ "$SPOTLIGHT_MODE" = true ]; then

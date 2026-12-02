@@ -332,23 +332,23 @@ render_output() {
     fi
 }
 
-close_unwanted_wins() {
-    [ -z "$OPEN_WINS_DATA" ] && return 0
-    local wids_xfce4_panel_error_dialog
-    local wids_xfce4_panel_plugin_restart_dialog
-    wids_xfce4_panel_error_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" {print $1}')
-    wids_xfce4_panel_plugin_restart_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "Plugin" && $10 == "Restart" {print $1}')
-    if [ -n "$wids_xfce4_panel_error_dialog" ]; then
-        while read -r wid; do
-            [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
-        done <<< "$wids_xfce4_panel_error_dialog"
-    fi
-    if [ -n "$wids_xfce4_panel_plugin_restart_dialog" ]; then
-        while read -r wid; do
-            [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
-        done <<< "$wids_xfce4_panel_plugin_restart_dialog"
-    fi
-}
+# close_unwanted_wins() {
+#     [ -z "$OPEN_WINS_DATA" ] && return 0
+#     # local wids_xfce4_panel_error_dialog
+#     wids_xfce4_panel_error_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "" {print $1}')
+#     if [ -n "$wids_xfce4_panel_error_dialog" ]; then
+#         while read -r wid; do
+#             [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
+#         done <<< "$wids_xfce4_panel_error_dialog"
+#     fi
+#     local wids_xfce4_panel_plugin_restart_dialog
+#     wids_xfce4_panel_plugin_restart_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "Plugin" && $10 == "Restart" {print $1}')
+#     if [ -n "$wids_xfce4_panel_plugin_restart_dialog" ]; then
+#         while read -r wid; do
+#             [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
+#         done <<< "$wids_xfce4_panel_plugin_restart_dialog"
+#     fi
+# }
 
 handle_change() {
     if [ "$IS_DSKTP_MODE" = true ]; then
@@ -360,7 +360,7 @@ handle_change() {
         cur_ws_i=$(xdotool get_desktop 2>/dev/null)
         open_wins_data=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
         OPEN_WINS_DATA="$open_wins_data"
-        close_unwanted_wins
+        # close_unwanted_wins
         cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && $7 != "xfdesktop.Xfdesktop" && $7 != "xfce4-panel.Xfce4-panel" {print $1}')
         wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && $7 == "xfdesktop.Xfdesktop" {print $1}')
         if [ -n "$wids_desktop_in_other_ws" ]; then
@@ -419,7 +419,7 @@ case "$DESKTOP_SESSION" in
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
             if echo "$event" | jq -e '.container.window_properties.class == "Xfdesktop"' >/dev/null 2>&1; then
                 OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
-                close_unwanted_wins
+                # close_unwanted_wins
                 continue
             fi
             sleep 0.2

@@ -3,6 +3,7 @@
 SCRIPT_NAME="rofi-apps-provider.sh"
 FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+POWR_MNU_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"
 
 FAV_APPS=()
 if [ -f "$FAV_APPS_LIST_FILE_PATH" ]; then
@@ -10,11 +11,11 @@ if [ -f "$FAV_APPS_LIST_FILE_PATH" ]; then
 fi
 
 EXIT_APPS=(
-    "lock"
-    "logout"
-    "suspend"
-    "reboot"
-    "shutdown"
+    "Lock         system-lock-screen    lock"
+    "Logout       system-log-out        logout"
+    "Suspend      system-suspend        suspend"
+    "Reboot       system-reboot         reboot"
+    "Shutdown     system-shutdown       shutdown"
 )
 
 CACHE_DIR="$HOME/.cache/rofi"
@@ -90,17 +91,14 @@ find_desktop_file() {
 }
 
 generate_exit_list() {
-    for app in "${EXIT_APPS[@]}"; do
-        local desktop_path
-        desktop_path=$(find_desktop_file "$app")
-        if [ -n "$desktop_path" ]; then
-            local app_metadata
-            if app_metadata=$(validate_and_get_metadata "$desktop_path"); then
-                local display_name="${app_metadata%%|*}"
-                local icon_name="${app_metadata#*|}"
-                printf "%s\0icon\x1f%s\x1finfo\x1f%s\n" "$display_name" "$icon_name" "$app"
-            fi
-        fi
+    for app_data_ln in "${EXIT_APPS[@]}"; do
+        local display_name
+        local icon_name
+        local action_flag
+        display_name=$(echo "$app_data_ln" | awk '{print $1}')
+        icon_name=$(echo "$app_data_ln" | awk '{print $2}')
+        action_flag=$(echo "$app_data_ln" | awk '{print $3}')
+        printf "%s\0icon\x1f%s\x1finfo\x1f%s\n" "$display_name" "$icon_name" "$action_flag"
     done
 }
 
@@ -193,6 +191,13 @@ if [ -z "$1" ]; then
     fi
 else
     TARGET_APP="${ROFI_INFO:-$1}"
-    coproc (gtk-launch "$TARGET_APP" > /dev/null 2>&1 || "$TARGET_APP" > /dev/null 2>&1)
+    case "$TARGET_APP" in
+        lock|logout|suspend|reboot|shutdown)
+            coproc ("$POWR_MNU_SCRIPT" "--${TARGET_APP}" > /dev/null 2>&1)
+            ;;
+        *)
+            coproc (gtk-launch "$TARGET_APP" > /dev/null 2>&1 || "$TARGET_APP" > /dev/null 2>&1)
+            ;;
+    esac
     exit 0
 fi

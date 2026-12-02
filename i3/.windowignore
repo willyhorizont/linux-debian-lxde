@@ -1,7 +1,10 @@
-plank.Plank                 plank
-xfce4-panel.Xfce4-panel     xfce4-panel
-polybar.Polybar
-tint2.Tint2
-rofi.Rofi
-xpenguins.Xpenguins
-idle-window.XTerm
+plank.Plank                             plank
+xfce4-panel.Xfce4-panel                 xfce4-panel
+polybar.Polybar                         
+tint2.Tint2                             
+rofi.Rofi                               
+xfce4-appfinder.Xfce4-appfinder         Application Finder
+synapse.Synapse                         synapse
+kupfer.py.Kupfer.py                     Kupfer
+xpenguins.Xpenguins                     
+idle-window.XTerm                       

@@ -1,9 +1,25 @@
 <?xml version="1.1" encoding="UTF-8"?>
 
 <channel name="xfce4-appfinder" version="1.0">
-  <property name="last" type="empty">
-    <property name="window-height" type="int" value="422"/>
-    <property name="window-width" type="int" value="580"/>
-    <property name="pane-position" type="int" value="180"/>
-  </property>
+    <property name="actions" type="array">
+    </property>
+    <property name="close-on-focus-lost" type="bool" value="false" />
+    <property name="enable-service" type="bool" value="false" />
+    <property name="single-window" type="bool" value="true" />
+    <property name="sort-by-frecency" type="bool" value="false" />
+    <property name="single-click-execute" type="bool" value="false" />
+    <property name="icon-view" type="bool" value="true" />
+    <property name="text-beside-icons" type="bool" value="false" />
+    <property name="hide-category-pane" type="bool" value="true" />
+    <property name="category-icon-size" type="uint" value="1" />
+    <property name="hide-window-decorations" type="bool" value="true" />
+    <property name="generic-names" type="bool" value="false" />
+    <property name="always-center" type="bool" value="true" />
+    <property name="remember-category" type="bool" value="false" />
+    <property name="item-icon-size" type="uint" value="3" />
+    <property name="last" type="empty">
+        <property name="window-height" type="int" value="852" />
+        <property name="window-width" type="int" value="1600" />
+        <property name="pane-position" type="int" value="180" />
+    </property>
 </channel>

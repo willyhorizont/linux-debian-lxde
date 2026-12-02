@@ -1,6 +1,6 @@
 #!/bin/bash
 
-WALLPAPER="$HOME/willyhorizont.github.io/linux/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
+WALLPAPER="$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
 
 MONITORS=$(xrandr --query 2>/dev/null | awk '/ connected/ {print "monitor"$1}')
 MONITORS="$MONITORS monitor0"
