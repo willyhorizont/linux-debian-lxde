@@ -32,24 +32,6 @@ get_genmon_ids() {
     GENMON_IDS=$(ls "$XFCE4_PANEL_ITEMS_DIR"/genmon-*.rc 2>/dev/null | sed -E 's/.*genmon-([0-9]+)\.rc/\1/')
 }
 
-# close_unwanted_wins() {
-#     [ -z "$OPEN_WINS_DATA" ] && return 0
-#     local wids_xfce4_panel_error_dialog
-#     wids_xfce4_panel_error_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "" {print $1}')
-#     if [ -n "$wids_xfce4_panel_error_dialog" ]; then
-#         while read -r wid; do
-#             [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
-#         done <<< "$wids_xfce4_panel_error_dialog"
-#     fi
-#     local wids_xfce4_panel_plugin_restart_dialog
-#     wids_xfce4_panel_plugin_restart_dialog=$(echo "$OPEN_WINS_DATA" | awk '$2 != "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "Plugin" && $10 == "Restart" {print $1}')
-#     if [ -n "$wids_xfce4_panel_plugin_restart_dialog" ]; then
-#         while read -r wid; do
-#             [ -n "$wid" ] && xdotool windowclose "$wid" 2>/dev/null
-#         done <<< "$wids_xfce4_panel_plugin_restart_dialog"
-#     fi
-# }
-
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-screensavr.*"
@@ -92,7 +74,6 @@ done
 pkill -9 -f "tint2.*tint2-top-bar" 2>/dev/null
 while true; do
     OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    # close_unwanted_wins
     if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
         break
     fi
@@ -102,7 +83,6 @@ done
 pkill -9 -f "tint2.*tint2-bottom-panel" 2>/dev/null
 while true; do
     OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    # close_unwanted_wins
     if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
         break
     fi
@@ -113,7 +93,6 @@ done
 pkill -9 -x "xfce4-panel" 2>/dev/null
 while true; do
     OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    # close_unwanted_wins
     if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)" ]; then
         break
     fi
@@ -126,13 +105,19 @@ pkill -9 -x "synapse" 2>/dev/null
 pkill -9 -x "xfconfd" 2>/dev/null
 pkill -9 -x "xss-lock" 2>/dev/null
 
-case "$DESKTOP_SESSION" in
-    i3)
-        xfdesktop --quit >/dev/null 2>&1
-        ;;
-esac
+xfdesktop --quit >/dev/null 2>&1
+gsettings set org.nemo.desktop show-desktop-icons false
+nemo-desktop --quit >/dev/null 2>&1
+OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
+gsettings set org.mate.background show-desktop-icons false
+CAJA_DESKTOP_WID=$(echo "$OPEN_WINS_DATA" | awk '$2 == -1 && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
+[ -n "$CAJA_DESKTOP_WID" ] && xdotool windowclose "$CAJA_DESKTOP_WID" >/dev/null 2>&1
+pcmanfm --desktop-off >/dev/null 2>&1
 
 [ "$KILL_ONLY" = true ] && exit 0
+
+FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
+[ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
 
 APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/app-launcher.sh"
 APP_LAUNCHER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$APP_LAUNCHER_FILE" 2>/dev/null)
@@ -156,8 +141,6 @@ case "$APP_LAUNCHER" in
         xfconf-query -c xfce4-panel -p /plugins/plugin-1 -n -t string -s "whiskermenu"
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-width -n -t int -s 470
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-height -n -t int -s 370
-        FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
-        [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
         mapfile -t FAV_DESKTOPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {print $2 ".desktop"}' "$FAV_APPS_LIST_FILE_PATH")
         FAV_APPS=()
         for fav in "${FAV_DESKTOPS[@]}"; do
@@ -229,6 +212,16 @@ hsetroot -fill "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexel
 
 setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
 
+DOCKLIKE_FILE="$HOME/.config/xfce4/panel/docklike-2.rc"
+if [ -f "$DOCKLIKE_FILE" ]; then
+    PINNED_APPS=$(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {printf "%s;", $2}' "$FAV_APPS_LIST_FILE_PATH")
+    if grep -q "^pinned=" "$DOCKLIKE_FILE"; then
+        sed -i "s|^pinned=.*|pinned=$PINNED_APPS|" "$DOCKLIKE_FILE"
+    else
+        echo "pinned=$PINNED_APPS" >> "$DOCKLIKE_FILE"
+    fi
+fi
+
 BAR_PANEL_FILE="$HOME/willyhorizont.github.io/.config/bar-panel.sh"
 BAR_PANEL=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$BAR_PANEL_FILE" 2>/dev/null)
 [ -z "$BAR_PANEL" ] && BAR_PANEL="xfce4-panel"
@@ -240,7 +233,6 @@ case "$BAR_PANEL" in
             if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
                 break
             fi
-            # close_unwanted_wins
             sleep 0.2
         done
         tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-top-bar" &
@@ -249,7 +241,6 @@ case "$BAR_PANEL" in
             if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
                 break
             fi
-            # close_unwanted_wins
             sleep 0.2
         done
         ;;
@@ -290,7 +281,6 @@ case "$BAR_PANEL" in
         wc=0
         while [ "$wc" -lt "$MAX_WAIT" ]; do
             OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-            # close_unwanted_wins
             IS_PANEL_READY=$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)
             IS_START_MENU_READY=$(pgrep -f ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*")
             IS_DOCKLIKE_READY=$(pgrep -f ".*libdocklike.*so 2 .*docklike Docklike.*")

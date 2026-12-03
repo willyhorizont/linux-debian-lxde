@@ -89,8 +89,8 @@ LS_PKG=(
     "pluma"
     "gedit"
     "geany"
-    "mousepad"
-    "gnome-text-editor"
+    # "mousepad"
+    # "gnome-text-editor"
 )
 clean_install
 
@@ -159,6 +159,9 @@ clean_install
 LS_PKG=(
     "hsetroot"
     "xfdesktop4"
+    "caja"
+    "nemo"
+    "pcmanfm"
 )
 clean_install
 
@@ -362,14 +365,6 @@ LS_SVC=(
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Disable Modem Service"
 sudo systemctl disable --now ModemManager.service 2>/dev/null || true
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Disable Docker Service"
-LS_SVC=(
-    "docker.service"
-    "containerd.service"
-)
-(( ${#LS_SVC[@]} > 0 )) && sudo systemctl disable --now "${LS_SVC[@]}" 2>/dev/null || true
-sudo systemctl enable --now docker.socket 2>/dev/null || true
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Setup Locker"
 LS_PKG=(
@@ -616,9 +611,9 @@ LS_PKG=(
 )
 clean_purge
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused File Manager"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Text Editor"
 LS_PKG=(
-    "pcmanfm"
+    "mousepad"
 )
 clean_purge
 

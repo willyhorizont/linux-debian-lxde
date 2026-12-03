@@ -2,6 +2,9 @@ UNIT FILE                                    STATE    PRESET
 filter-chain.service                         enabled  enabled
 gcr-ssh-agent.service                        enabled  enabled
 gnome-keyring-daemon.service                 enabled  enabled
+localsearch-3.service                        masked   enabled
+localsearch-control-3.service                masked   enabled
+localsearch-writeback-3.service              masked   enabled
 mpris-proxy.service                          enabled  enabled
 obex.service                                 enabled  enabled
 pipewire-pulse.service                       enabled  enabled
@@ -9,6 +12,7 @@ pipewire.service                             enabled  enabled
 systemd-tmpfiles-setup.service               disabled enabled
 tinysparql-miner-fs-3.service                masked   enabled
 tinysparql-miner-fs-control-3.service        masked   enabled
+tinysparql-xdg-portal-3.service              masked   enabled
 tracker-extract-3.service                    masked   enabled
 tracker-miner-fs-3.service                   masked   enabled
 wireplumber.service                          enabled  enabled
@@ -28,4 +32,4 @@ speech-dispatcher.socket                     enabled  enabled
 ssh-agent.socket                             enabled  enabled
 systemd-tmpfiles-clean.timer                 disabled enabled
 
-28 unit files listed.
+32 unit files listed.

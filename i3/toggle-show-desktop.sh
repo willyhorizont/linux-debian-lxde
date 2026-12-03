@@ -7,7 +7,24 @@ flock -n 200 || exit 1
 STAT_FILE="/tmp/i3-lst-actv-ws-b4-togl-shw-dsktp.state"
 
 CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
-CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && $7 != "xfdesktop.Xfdesktop" {print $1}')
+
+DESKTOP_MANAGER_FILE="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
+DESKTOP_MANAGER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$DESKTOP_MANAGER_FILE" 2>/dev/null)
+[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER="xfdesktop"
+case "$DESKTOP_MANAGER" in
+    "nemo-desktop")
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
+        ;;
+    "caja --force-desktop --no-default-window"|"caja --force-desktop")
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
+        ;;
+    "pcmanfm --desktop")
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
+        ;;
+    *)
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
+        ;;
+esac
 
 if [ -z "$CUR_WS_WIDS" ]; then
     LST_WS=$(cat "$STAT_FILE" 2>/dev/null)

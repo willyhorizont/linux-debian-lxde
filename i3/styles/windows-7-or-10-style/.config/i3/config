@@ -379,9 +379,9 @@ client.focused          #FF1493 #FF1493 #000000 #FF1493   #FF1493
 client.focused_inactive #333333 #222222 #888888 #292d2e   #222222
 
 focus_follows_mouse no
-for_window [class="Xfdesktop"] floating disable, border none
-for_window [class="Caja"] floating disable, border none
-# for_window [class="Nemo"] floating disable, border none # TODO
-for_window [class="Pcmanfm"] floating disable, border none
+for_window [class="Xfdesktop" title="^Desktop$"] floating disable, border none
+for_window [class="Caja" title="^Desktop$"] floating disable, border none
+for_window [class="Nemo-desktop" title="^Desktop$"] floating disable, border none
+for_window [class="Pcmanfm" title="^pcmanfm$"] floating disable, border none
 for_window [class="Rofi"] floating enable, border none, move position center
 for_window [class="Xfce4-appfinder"] floating enable, border none, move position center

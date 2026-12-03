@@ -1372,8 +1372,6 @@
             <y>center</y>
         </position>
     </application>
-    <!-- TODO -->
-    <!--
     <application class="Nemo">
         <focus>yes</focus>
         <position force="yes">
@@ -1381,7 +1379,6 @@
             <y>center</y>
         </position>
     </application>
-    -->
     <application class="Pcmanfm">
         <focus>yes</focus>
         <position force="yes">

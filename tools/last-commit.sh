@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.2" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,20 +15,26 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
-update reset.sh, remove remove default login keyring;
-delete .bar-panel;
-delete .app-launcher;
-add bar-panel.sh, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line;
-add app-launcher.sh, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line;
-update start-desktop.sh, fix app-launcher.sh default;
-
-[working on]
+update .windowignore, add desktop_window.Caja desktop manager, add nemo-desktop.Nemo-desktop desktop manager, add pcmanfm.Pcmanfm desktop manager;
 add desktop-manager.sh, setup desktop manager, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line, add caja --force-desktop again, add nemo-desktop, add pcmanfm --desktop;
-update .windowignore, add caja desktop manager, add nemo desktop manager, add pcmanfm desktop manager;
-update i3 config, add nemo window rule;
-update lxde openbox rc xml config, add nemo window rule;
 -- add file-manager.sh, setup file manager, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line --;
 -- update i3 .windowignore, add caja desktop manager, add nemo desktop manager, add pcmanfm desktop manager --;
+big update in create-desktop-shortcuts.sh;
+big update in reset.sh;
+update setup-desktop.sh, use desktop-manager.sh;
+update unshow-desktop.sh, use desktop-manager.sh;
+update wrkspc-indctr.sh, use desktop-manager.sh;
+add pcmanfm desktop manager config;
+add pcmanfm file manager config;
+add cinnamon.ini;
+update mate.ini;
+add nemo.ini;
+update i3 toggle-show-desktop.sh, use desktop-manager.sh;
+update i3 config, add nemo desktop manager window rule, update other desktop manager window rule;
+update lxde openbox rc xml config, add nemo desktop manager window rule;
+update start-desktop.sh, fix docklike use fav-apps.txt, kill all desktop manager;
+
+[working on]
 add gen-config.sh;
 add generate-tint2-config.sh;
 add windows-control-panel.sh;
