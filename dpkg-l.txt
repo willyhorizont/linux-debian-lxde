@@ -104,6 +104,7 @@ ii  caja-common                           1.26.4-1                             a
 ii  calcurse                              4.8.1-1.3                            amd64        text-based calendar and todo manager
 ii  chromium                              156.0.8078.114-1~deb13u1             amd64        web browser
 ii  chromium-common                       156.0.8078.114-1~deb13u1             amd64        web browser - common resources used by the chromium packages
+ii  cinnamon-desktop-data                 6.4.1-1                              all          Common files for Cinnamon desktop apps
 ii  cmatrix                               2.0-6                                amd64        simulates the display from "The Matrix"
 ii  code                                  1.149.0-1796167719                   amd64        Code editing. Redefined.
 ii  coinor-libcbc3.1:amd64                2.10.12+ds-1                         amd64        Coin-or branch-and-cut mixed integer programming solver (shared libraries)
@@ -459,6 +460,7 @@ ii  gir1.2-peas-1.0:amd64                 1.36.0-3+b4                          a
 ii  gir1.2-pluma-1.0                      1.26.1-2.1                           amd64        GObject introspection data for Pluma
 ii  gir1.2-tepl-6:amd64                   6.13.0-2                             amd64        Text editor library for GTK - GObject introspection
 ii  gir1.2-wnck-3.0:amd64                 43.2-1                               amd64        GObject introspection data for the WNCK library
+ii  gir1.2-xmlb-2.0:amd64                 0.3.22-1                             amd64        GObject introspection data for libxmlb
 ii  git                                   1:2.47.3-0+deb13u1                   amd64        fast, scalable, distributed revision control system
 ii  git-delta                             0.18.2-4+b1                          amd64        syntax-highlighting pager for git, diff, and grep output
 ii  git-man                               1:2.47.3-0+deb13u1                   all          fast, scalable, distributed revision control system (manual pages)
@@ -746,6 +748,7 @@ ii  libcdparanoia0:amd64                  3.10.2+debian-14+b1                  a
 ii  libcdr-0.1-1:amd64                    0.1.7-1+b3                           amd64        library for reading and converting Corel DRAW files
 ii  libcfitsio10t64:amd64                 4.6.2-2                              amd64        shared library for I/O with FITS format data files
 ii  libchromaprint1:amd64                 1.5.1-7                              amd64        audio fingerprint library
+ii  libcinnamon-desktop4t64:amd64         6.4.1-1                              amd64        Cinnamon library for loading .desktop files
 ii  libcjson1:amd64                       1.7.18-3.1+deb13u1                   amd64        Ultralightweight JSON parser in ANSI C
 ii  libclone-perl:amd64                   0.47-1+b1                            amd64        module for recursively copying Perl datatypes
 ii  libcloudproviders0:amd64              0.3.6-2                              amd64        cloud provider library
@@ -927,6 +930,8 @@ ii  libglx0:amd64                         1.7.0-1+b2                           a
 ii  libgme0:amd64                         0.6.3-7+b2                           amd64        Playback library for video game music files - shared library
 ii  libgmp10:amd64                        2:6.3.0+dfsg-3                       amd64        Multiprecision arithmetic library
 ii  libgnome-menu-3-0:amd64               3.36.0-3                             amd64        GNOME implementation of the freedesktop menu specification
+ii  libgnomekbd-common                    3.28.1-2                             all          GNOME library to manage keyboard configuration - common files
+ii  libgnomekbd8:amd64                    3.28.1-2                             amd64        GNOME library to manage keyboard configuration - shared library
 ii  libgnutls30t64:amd64                  3.8.9-3+deb13u4                      amd64        GNU TLS library - main runtime library
 ii  libgoa-1.0-0b:amd64                   3.54.5-1~deb13u1                     amd64        library for GNOME Online Accounts
 ii  libgoa-1.0-common                     3.54.5-1~deb13u1                     all          library for GNOME Online Accounts - common files
@@ -947,6 +952,8 @@ ii  libgraphite2-3:amd64                  1.3.14-2+deb13u1                     a
 ii  libgs-common                          10.05.1~dfsg-1+deb13u3               all          interpreter for the PostScript language and for PDF - ICC profiles
 ii  libgs10:amd64                         10.05.1~dfsg-1+deb13u3               amd64        interpreter for the PostScript language and for PDF - Library
 ii  libgs10-common                        10.05.1~dfsg-1+deb13u3               all          interpreter for the PostScript language and for PDF - common files
+ii  libgsf-1-114:amd64                    1.14.53-1                            amd64        Structured File Library - runtime version
+ii  libgsf-1-common                       1.14.53-1                            all          Structured File Library - common files
 ii  libgsm1:amd64                         1.0.22-1+b2                          amd64        Shared libraries for GSM speech compressor
 ii  libgspell-1-3:amd64                   1.14.0-2+b1                          amd64        spell-checking library for GTK+ applications
 ii  libgspell-1-common                    1.14.0-2                             all          libgspell architecture-independent files
@@ -1056,7 +1063,6 @@ ii  libjs-underscore                      1.13.4~dfsg+~1.11.4-3                a
 ii  libjson-c5:amd64                      0.18+ds-1                            amd64        JSON manipulation library - shared library
 ii  libjson-glib-1.0-0:amd64              1.10.6+ds-2                          amd64        GLib JSON manipulation library
 ii  libjson-glib-1.0-common               1.10.6+ds-2                          all          GLib JSON manipulation library (common files)
-ii  libjsoncpp26:amd64                    1.9.6-3                              amd64        library for reading and writing JSON for C++
 ii  libjxl0.11:amd64                      0.11.2-0.1~deb13u3                   amd64        JPEG XL Image Coding System - "JXL" (shared libraries)
 ii  libk5crypto3:amd64                    1.21.3-5+deb13u2                     amd64        MIT Kerberos runtime libraries - Crypto Library
 ii  libkeybinder-3.0-0:amd64              0.3.2-1.1+b3                         amd64        registers global key bindings for applications - Gtk+3
@@ -1126,7 +1132,6 @@ ii  libmousepad0:amd64                    0.6.3-1                              a
 ii  libmp3lame0:amd64                     3.100-6+b3                           amd64        MP3 encoding library
 ii  libmpc3:amd64                         1.3.1-1+b3                           amd64        multiple precision complex floating-point library
 ii  libmpcdec6:amd64                      2:0.1~r495-3                         amd64        MusePack decoder - library
-ii  libmpdclient2t64:amd64                2.22-1.1+b1                          amd64        client library for the Music Player Daemon
 ii  libmpeg2-4:amd64                      0.5.1-9+b3                           amd64        MPEG1 and MPEG2 video decoder library
 ii  libmpeg2encpp-2.1-0t64:amd64          1:2.1.0+debian-8.1+b1                amd64        MJPEG capture/editing/replay and MPEG encoding toolset (library)
 ii  libmpfr6:amd64                        4.2.2-1                              amd64        multiple precision floating-point computation
@@ -1148,6 +1153,7 @@ ii  libnautilus-extension4:amd64          48.3-2                               a
 ii  libncurses6:amd64                     6.5+20250216-2                       amd64        shared libraries for terminal handling
 ii  libncursesw6:amd64                    6.5+20250216-2                       amd64        shared libraries for terminal handling (wide character support)
 ii  libndp0:amd64                         1.9-1+b1                             amd64        Library for Neighbor Discovery Protocol
+ii  libnemo-extension1:amd64              6.4.5-1                              amd64        Nemo component system facilities
 ii  libneon27t64:amd64                    0.34.2-1                             amd64        HTTP and WebDAV client library
 ii  libnet-dbus-perl                      1.2.0-2+b3                           amd64        Perl extension for the DBus bindings
 ii  libnet-http-perl                      6.23-1                               all          module providing low-level HTTP connection client
@@ -1577,6 +1583,7 @@ ii  libx11-xcb1:amd64                     2:1.8.12-1                           a
 ii  libx264-164:amd64                     2:0.164.3108+git31e19f9-2+b1         amd64        x264 video coding library
 ii  libx265-215:amd64                     4.1-2                                amd64        H.265/HEVC video stream encoder (shared library)
 ii  libx86-1:amd64                        1.1+ds1-13                           amd64        x86 real-mode library
+ii  libxapp1:amd64                        2.8.8-1                              amd64        XApp library
 ii  libxatracker2:amd64                   25.0.7-2+deb13u1                     amd64        X acceleration library -- runtime
 ii  libxau6:amd64                         1:1.0.11-1                           amd64        X11 authorisation library
 ii  libxaw7:amd64                         2:1.0.16-1                           amd64        X11 Athena Widget library
@@ -1765,6 +1772,8 @@ ii  nano                                  8.4-1+deb13u1                        a
 ii  ncurses-base                          6.5+20250216-2                       all          basic terminal type definitions
 ii  ncurses-bin                           6.5+20250216-2                       amd64        terminal-related programs and man pages
 ii  ncurses-term                          6.5+20250216-2                       all          additional terminal type definitions
+ii  nemo                                  6.4.5-1                              amd64        File manager and graphical shell for Cinnamon
+ii  nemo-data                             6.4.5-1                              all          File manager and graphical shell for Cinnamon (data files)
 ii  netbase                               6.5                                  all          Basic TCP/IP networking system
 ii  netselect                             0.3.ds1-31                           amd64        speed tester for choosing a fast network server
 ii  netselect-apt                         0.3.ds1-31                           all          speed tester for choosing a fast Debian mirror
@@ -1793,7 +1802,6 @@ ii  passwd                                1:4.17.4-2+deb13u1                   a
 ii  patch                                 2.8-2+deb13u1                        amd64        Apply a diff file to an original
 ii  pci.ids                               0.0~2025.06.09-1                     all          PCI ID Repository
 ii  pciutils                              1:3.13.0-2                           amd64        PCI utilities
-ii  pcmanfm                               1.4.0-1                              amd64        extremely fast and lightweight file manager
 ii  perl                                  5.40.1-6+deb13u1                     amd64        Larry Wall's Practical Extraction and Report Language
 ii  perl-base                             5.40.1-6+deb13u1                     amd64        minimal Perl system
 ii  perl-modules-5.40                     5.40.1-6+deb13u1                     all          Core Perl modules
@@ -1816,7 +1824,6 @@ ii  plymouth                              24.004.60-5                          a
 ii  plymouth-label                        24.004.60-5                          amd64        boot animation, logger and I/O multiplexer - label control
 ii  pocketsphinx-en-us                    0.8+5prealpha+1-15                   all          Speech recognition tool - US English language model
 ii  polkitd                               126-2                                amd64        framework for managing administrative policies and privileges
-ii  polybar                               3.7.2-1                              amd64        Fast and easy-to-use tool for creating status bars
 ii  poppler-data                          0.4.12-1                             all          encoding data for the poppler PDF rendering library
 ii  poppler-utils                         25.03.0-5+deb13u4                    amd64        PDF utilities (based on Poppler)
 ii  power-profiles-daemon                 0.30-1.1                             amd64        Makes power profiles handling available over D-Bus.
@@ -1974,7 +1981,6 @@ ii  tasksel                               3.81                                 a
 ii  tasksel-data                          3.81                                 all          official tasks used for installation of Debian systems
 ii  thunar                                4.20.2-1+deb13u1                     amd64        File Manager for Xfce
 ii  thunar-data                           4.20.2-1+deb13u1                     all          Provides thunar documentation, icons and translations
-ii  tilda                                 2.0.0-1+b1                           amd64        GTK+ based drop down terminal for Linux and Unix
 ii  tilix                                 1.9.6-3                              amd64        Tiling terminal emulator for GNOME
 ii  tilix-common                          1.9.6-3                              all          Tiling terminal emulator - data files
 ii  timgm6mb-soundfont                    1.3-5                                all          TimGM6mb SoundFont from MuseScore 1.3
@@ -2029,6 +2035,7 @@ ii  x11-session-utils                     7.7+6+b1                             a
 ii  x11-utils                             7.7+7                                amd64        X11 utilities
 ii  x11-xkb-utils                         7.7+9                                amd64        X11 XKB utilities
 ii  x11-xserver-utils                     7.7+11                               amd64        X server utilities
+ii  xapps-common                          2.8.8-1                              all          Files that are common across Xapp desktop applications
 ii  xarchiver                             1:0.5.4.25-2                         amd64        GTK+ frontend for most used compression formats
 ii  xauth                                 1:1.1.2-1.1                          amd64        X authentication utility
 ii  xbitmaps                              1.1.1-2.2                            all          Base X bitmaps

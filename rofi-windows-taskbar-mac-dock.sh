@@ -2,6 +2,7 @@
 
 SCRIPT_NAME="rofi-windows-taskbar-mac-dock.sh"
 FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
+[ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
 YOFFSET=32
 XOFFSET=$((YOFFSET + 1))
 
@@ -40,8 +41,6 @@ while [[ $# -gt 0 ]]; do
         *)  shift ;;
     esac
 done
-
-[ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
 
 if [ "$INVERT_MODE" = true ]; then
     FILE_NAME="rofi-windows-task-view-mac-mission-control.sh"

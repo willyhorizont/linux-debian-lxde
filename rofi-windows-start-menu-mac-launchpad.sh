@@ -32,12 +32,12 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/.app-launcher"
-APP_LAUNCHER=$(cat "$APP_LAUNCHER_FILE" 2>/dev/null | xargs)
+APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/app-launcher.sh"
+APP_LAUNCHER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$APP_LAUNCHER_FILE" 2>/dev/null)
 [ -z "$APP_LAUNCHER" ] && APP_LAUNCHER="xfce4-popup-whiskermenu"
 if [ "$INDICATOR_MODE" = false ] && [ "$SPOTLIGHT_MODE" = false ]; then
     case "$APP_LAUNCHER" in
-        xfce4-popup-whiskermenu)
+        xfce4-popup-whiskermenu|xfce4-whiskermenu-plugin)
             ! command -v xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 1
             xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 0
             ;;

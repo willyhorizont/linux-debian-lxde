@@ -1,0 +1,31 @@
+UNIT FILE                                    STATE    PRESET
+filter-chain.service                         enabled  enabled
+gcr-ssh-agent.service                        enabled  enabled
+gnome-keyring-daemon.service                 enabled  enabled
+mpris-proxy.service                          enabled  enabled
+obex.service                                 enabled  enabled
+pipewire-pulse.service                       enabled  enabled
+pipewire.service                             enabled  enabled
+systemd-tmpfiles-setup.service               disabled enabled
+tinysparql-miner-fs-3.service                masked   enabled
+tinysparql-miner-fs-control-3.service        masked   enabled
+tracker-extract-3.service                    masked   enabled
+tracker-miner-fs-3.service                   masked   enabled
+wireplumber.service                          enabled  enabled
+wireplumber@.service                         disabled enabled
+xdg-desktop-portal-rewrite-launchers.service enabled  enabled
+dirmngr.socket                               enabled  enabled
+gcr-ssh-agent.socket                         enabled  enabled
+gnome-keyring-daemon.socket                  enabled  enabled
+gpg-agent-browser.socket                     enabled  enabled
+gpg-agent-extra.socket                       enabled  enabled
+gpg-agent-ssh.socket                         enabled  enabled
+gpg-agent.socket                             enabled  enabled
+keyboxd.socket                               enabled  enabled
+pipewire-pulse.socket                        enabled  enabled
+pipewire.socket                              enabled  enabled
+speech-dispatcher.socket                     enabled  enabled
+ssh-agent.socket                             enabled  enabled
+systemd-tmpfiles-clean.timer                 disabled enabled
+
+28 unit files listed.

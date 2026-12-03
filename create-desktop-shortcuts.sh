@@ -16,6 +16,7 @@ LS_APP_NAME=(
     "vim"
     "micro"
     "tilda-dbus"
+    "guake-prefs"
     "nemo-desktop"
     "thunar-bulk-rename"
     "org.xfce.mousepad-settings"
@@ -77,7 +78,7 @@ LS_KV=(
     'Alacritty.desktop;                  s|^Name=.*|Name=Alacritty Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
     'kitty.desktop;                      s|^Name=.*|Name=Kitty Terminal Emulator|'
     'tilda.desktop;                      s|^Name=.*|Name=Tilda Terminal Emulator|'
-    # 'guake.desktop;                      s|^Name=.*|Name=Guake Terminal Emulator|' # TODO
+    'guake.desktop;                      s|^Name=.*|Name=Guake Terminal Emulator|'
     'thunar.desktop;                     s|^Name=.*|Name=Thunar Xfce File Manager|'
     'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'

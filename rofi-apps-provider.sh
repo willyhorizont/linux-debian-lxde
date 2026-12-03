@@ -6,9 +6,7 @@ FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 POWR_MNU_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"
 
 FAV_APPS=()
-if [ -f "$FAV_APPS_LIST_FILE_PATH" ]; then
-    mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ {print $2}' "$FAV_APPS_LIST_FILE_PATH")
-fi
+[ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ {print $2}' "$FAV_APPS_LIST_FILE_PATH")
 
 EXIT_APPS=(
     "Lock         system-lock-screen    lock"

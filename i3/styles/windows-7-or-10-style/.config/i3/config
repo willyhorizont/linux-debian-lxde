@@ -346,7 +346,6 @@ bindsym $super+$shift+e exec --no-startup-id ~/willyhorizont.github.io/linux-deb
 #        #status_command i3status
 #        status_command i3blocks
 #}
-# exec_always --no-startup-id pkill -x polybar; polybar workspace-switcher
 
 exec --no-startup-id picom --backend=xrender --daemon --no-fading-openclose --no-fading-destroyed-argb --shadow-opacity=0 --blur-method=none --active-opacity=1.0 --inactive-opacity=1.0 --inactive-dim=0 --corner-radius=0
 
@@ -380,7 +379,6 @@ client.focused          #FF1493 #FF1493 #000000 #FF1493   #FF1493
 client.focused_inactive #333333 #222222 #888888 #292d2e   #222222
 
 focus_follows_mouse no
-for_window [class="Tilda"] floating disable
 for_window [class="Xfdesktop"] floating disable, border none
 for_window [class="Caja"] floating disable, border none
 # for_window [class="Nemo"] floating disable, border none # TODO

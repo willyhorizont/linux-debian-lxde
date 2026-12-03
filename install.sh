@@ -102,8 +102,8 @@ LS_PKG=(
     "tilix"
     "alacritty"
     "kitty"
-    "tilda"
-    "guake"
+    # "tilda"
+    # "guake"
 )
 clean_install
 

@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,67 +15,20 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
--- merge willyhorizont.github.io/linux-debian-lxde to willyhorizont.github.io/linux --;
-merge willyhorizont.github.io/linux to willyhorizont.github.io/-debian-lxde;
-add powr-indctr.sh, moved from linux repo to this repo;
-add vol.sh, moved from linux repo to this repo;
-add mic.sh, moved from linux repo to this repo;
-add cam.sh, moved from linux repo to this repo;
-add net.sh, moved from linux repo to this repo;
-add bt.sh, moved from linux repo to this repo;
-add tux-indctr.sh, moved from linux repo to this repo;
-add SPRM-c, moved from linux repo to this repo;
-add uptime-c, moved from linux repo to this repo;
-add SuckMyClock-c, moved from linux repo to this repo;
-add top-bar-free-text.sh, moved from linux repo to this repo;
-add kill-until-die.sh, moved from linux repo to this repo;
-add wmctrl-lxcapg.sh, moved from linux repo to this repo;
-add blu-lght-fltr.sh, moved from linux repo to this repo;
-add append-log-msg.sh, moved from linux repo to this repo;
-add dmn-auto-tiling.sh, moved from linux repo to this repo;
-add dmn-screensavr.sh, moved from linux repo to this repo;
-add confirm-cmd.sh, moved from linux repo to this repo;
-add detect-tile.sh, moved from linux repo to this repo;
-add screensavr-mgr.sh, moved from linux repo to this repo;
-add powr-mgr.sh, moved from linux repo to this repo;
-add SPRM-cpp, moved from linux repo to this repo;
-add SPRM.awk, moved from linux repo to this repo;
-add SPRM.pl, moved from linux repo to this repo;
-add SPRM.py, moved from linux repo to this repo;
-add SPRM.sh, moved from linux repo to this repo;
-add uptime-cpp, moved from linux repo to this repo;
-add uptime.awk, moved from linux repo to this repo;
-add uptime.pl, moved from linux repo to this repo;
-add uptime.py, moved from linux repo to this repo;
-add uptime.sh, moved from linux repo to this repo;
-add SuckMyClock-cpp, moved from linux repo to this repo;
-add SuckMyClock.awk, moved from linux repo to this repo;
-add SuckMyClock.pl, moved from linux repo to this repo;
-add SuckMyClock.py, moved from linux repo to this repo;
-add SuckMyClock.sh, moved from linux repo to this repo;
-add numrz-wrkspc.py, moved from linux repo to this repo;
-add scrn-brghtnss-mgr.sh, moved from linux repo to this repo;
-add powr-pfl-mgr.sh, moved from linux repo to this repo;
-add blu-lght-fltr-mgr.sh, moved from linux repo to this repo;
-add bat-lenovo-thinkpad-mgr.sh, moved from linux repo to this repo;
-add log.sh;
-big update in install.sh, use new log.sh;
-big update in reset.sh, use new log.sh;
-update i3 config, add caja window rule, add pcmanfm window rule;
-update lxde openbox rc xml config, add caja window rule, add pcmanfm window rule;
-update start-desktop.sh, add xfce4-appfinder kill command, add kupfer kill command, add synapse kill command;
-
-[working on]
-add desktop-manager.sh, setup desktop manager, update parser, allow inline comment, ignore comment in line, ignore empty line, try caja --force-desktop again, try nemo-desktop;
-add file-manager.sh, setup file manager, update parser, allow inline comment, ignore comment in line, ignore empty line;
-update .windowignore, add caja desktop manager, add nemo desktop manager, add pcmanfm desktop manager;
-don not update i3 .windowignore, do not add caja desktop manager, do not add nemo desktop manager, do not add pcmanfm desktop manager;
-update i3 config, add nemo window rule;
-update lxde openbox rc xml config, add nemo window rule;
+update reset.sh, remove remove default login keyring;
 delete .bar-panel;
 delete .app-launcher;
-add bar-panel.sh, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented line;
-add app-launcher.sh, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented line;
+add bar-panel.sh, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line;
+add app-launcher.sh, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line;
+update start-desktop.sh, fix app-launcher.sh default;
+
+[working on]
+add desktop-manager.sh, setup desktop manager, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line, add caja --force-desktop again, add nemo-desktop, add pcmanfm --desktop;
+update .windowignore, add caja desktop manager, add nemo desktop manager, add pcmanfm desktop manager;
+update i3 config, add nemo window rule;
+update lxde openbox rc xml config, add nemo window rule;
+-- add file-manager.sh, setup file manager, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line --;
+-- update i3 .windowignore, add caja desktop manager, add nemo desktop manager, add pcmanfm desktop manager --;
 add gen-config.sh;
 add generate-tint2-config.sh;
 add windows-control-panel.sh;

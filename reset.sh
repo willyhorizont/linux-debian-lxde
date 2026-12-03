@@ -54,9 +54,6 @@ sudo systemctl enable --now cron
 EOF
 } | crontab -
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Remove Default Keyring"
-rm -f "$HOME/.local/share/keyrings/login.keyring"
-
 "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-apps-provider.sh" --clear-cache >/dev/null 2>&1
 
 # Notification Manager Config
@@ -120,9 +117,9 @@ setup_terminal_emulator_config() {
 
     # kitty Terminal Emulator Config
 
-    # tilda Terminal Emulator Config
+    # # tilda Terminal Emulator Config
 
-    # guake Terminal Emulator Config
+    # # guake Terminal Emulator Config
 }
 setup_terminal_emulator_config
 
@@ -182,6 +179,9 @@ setup_bar_panel_config() {
 setup_bar_panel_config
 
 setup_app_launcher_config() {
+    # xfce4-popup-whiskermenu xfce4-whiskermenu-plugin App Launcher Config
+    # already covered in xfce-panel Panel Or Bar Config
+
     # rofi App Launcher Config
     mkdir -p ~/.config/rofi/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/rofi/config.rasi ~/.config/rofi/config.rasi

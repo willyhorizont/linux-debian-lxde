@@ -134,8 +134,8 @@ esac
 
 [ "$KILL_ONLY" = true ] && exit 0
 
-APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/.app-launcher"
-APP_LAUNCHER=$(cat "$APP_LAUNCHER_FILE" 2>/dev/null | xargs)
+APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/app-launcher.sh"
+APP_LAUNCHER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$APP_LAUNCHER_FILE" 2>/dev/null)
 [ -z "$APP_LAUNCHER" ] && APP_LAUNCHER="xfce4-popup-whiskermenu"
 case "$APP_LAUNCHER" in
     xfce4-appfinder)
@@ -151,6 +151,66 @@ case "$APP_LAUNCHER" in
         xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
         ;;
     *)
+        xfconf-query -c xfce4-panel -p /plugins/plugin-30 -r -R
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -n -t string -s "whiskermenu"
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-width -n -t int -s 470
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-height -n -t int -s 370
+        FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
+        [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+        mapfile -t FAV_DESKTOPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {print $2 ".desktop"}' "$FAV_APPS_LIST_FILE_PATH")
+        FAV_APPS=()
+        for fav in "${FAV_DESKTOPS[@]}"; do
+            FAV_APPS+=(-t string -s "$fav")
+        done
+        if [ "${#FAV_APPS[@]}" -gt 0 ]; then
+            xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -r -R 2>/dev/null
+            xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -n -a "${FAV_APPS[@]}"
+        fi
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -n -t string -s "distributor-logo-debian"
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-title -n -t string -s "Windows Start Menu"
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/view-mode -n -t int -s 1
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-name -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-tooltip -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-description -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-icon-size -n -t int -s 1
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-categories-horizontal -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-categories-alternate -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-profile-alternate -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-search-alternate -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-commands-alternate -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-single-row -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/default-category -n -t int -s 0
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/hover-switch-category -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/stay-on-focus-out -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/sort-categories -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/recent-items-max -n -t int -s 0
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites-in-recent -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/confirm-session-command -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-settings -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-lockscreen -n -t string -s "xtrlock"
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-switchuser -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logoutuser -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logoutuser -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --logout"'
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-restart -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-restart -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --reboot"'
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-shutdown -n -t bool -s true
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-shutdown -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-suspend -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-suspend -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --suspend"'
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-hibernate -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-menueditor -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-profile -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logout -n -t bool -s false
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logout -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/search-actions -n -t int -s 0
+        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk '/^[0-9]+$/ {print ($1 == 30 ? 1 : $1)}')
+        ARGS=()
+        for id in "${PLUGIN_IDS[@]}"; do
+            ARGS+=(-t int -s "$id")
+        done
+        xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -r -R
+        xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
         ;;
 esac
 
@@ -169,8 +229,8 @@ hsetroot -fill "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexel
 
 setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
 
-BAR_PANEL_FILE="$HOME/willyhorizont.github.io/.config/.bar-panel"
-BAR_PANEL=$(cat "$BAR_PANEL_FILE" 2>/dev/null | xargs)
+BAR_PANEL_FILE="$HOME/willyhorizont.github.io/.config/bar-panel.sh"
+BAR_PANEL=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$BAR_PANEL_FILE" 2>/dev/null)
 [ -z "$BAR_PANEL" ] && BAR_PANEL="xfce4-panel"
 case "$BAR_PANEL" in
     tint2)
