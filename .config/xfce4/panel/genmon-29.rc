@@ -1,4 +1,4 @@
-Command=sh -c '$HOME/willyhorizont.github.io/linux/tux-indctr.sh --mode xfce4-panel --genmon-id genmon-29'
+Command=sh -c '$HOME/willyhorizont.github.io/linux-debian-lxde/tux-indctr.sh --mode xfce4-panel --genmon-id genmon-29'
 UseLabel=0
 Text=(genmon)
 UpdatePeriod=86400000

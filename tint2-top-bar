@@ -24,12 +24,12 @@ panel_window_name = tint2-top-bar
 
 # --- E: SPRM ---
 execp = new
-execp_command = $HOME/willyhorizont.github.io/linux/SPRM-c --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/SPRM-cpp --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/SPRM.awk --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/SPRM.pl --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/SPRM.py --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/SPRM.sh --pango --pref ' ' --suff ' |'
+execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SPRM-c --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SPRM-cpp --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SPRM.awk --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SPRM.pl --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SPRM.py --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SPRM.sh --pango --pref ' ' --suff ' |'
 execp_interval = 2
 execp_has_icon = 0
 execp_font = JetBrains Mono 6
@@ -40,12 +40,12 @@ execp_markup = 1
 
 # --- E: Uptime ---
 execp = new
-execp_command = $HOME/willyhorizont.github.io/linux/uptime-c --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/uptime-cpp --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/uptime.awk --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/uptime.pl --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/uptime.py --pango --pref ' ' --suff ' |'
-# execp_command = $HOME/willyhorizont.github.io/linux/uptime.sh --pango --pref ' ' --suff ' |'
+execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/uptime-c --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/uptime-cpp --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/uptime.awk --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/uptime.pl --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/uptime.py --pango --pref ' ' --suff ' |'
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/uptime.sh --pango --pref ' ' --suff ' |'
 execp_interval = 30
 execp_font = JetBrains Mono 6
 execp_font_color = #FF1493 100
@@ -55,7 +55,7 @@ execp_markup = 1
 
 # --- E: FreeText ---
 execp = new
-execp_command = $HOME/willyhorizont.github.io/linux/top-bar-free-text.sh --txt " SPACE " --pango
+execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/top-bar-free-text.sh --txt " SPACE " --pango
 execp_interval = 0
 execp_font = JetBrains Mono 6
 execp_font_color = #FF1493 100
@@ -75,7 +75,7 @@ execp_markup = 1
 
 # --- E: FreeText ---
 execp = new
-execp_command = $HOME/willyhorizont.github.io/linux/top-bar-free-text.sh --txt " AVAILABLE " --pango
+execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/top-bar-free-text.sh --txt " AVAILABLE " --pango
 execp_interval = 0
 execp_font = JetBrains Mono 6
 execp_font_color = #FF1493 100
@@ -105,12 +105,12 @@ execp_markup = 1
 
 # --- E: SuckMyClock ---
 execp = new
-execp_command = $HOME/willyhorizont.github.io/linux/SuckMyClock-c --pango --pref '| ' --suff ' '
-# execp_command = $HOME/willyhorizont.github.io/linux/SuckMyClock-cpp --pango --pref '| ' --suff ' '
-# execp_command = $HOME/willyhorizont.github.io/linux/SuckMyClock.awk --pango --pref '| ' --suff ' '
-# execp_command = $HOME/willyhorizont.github.io/linux/SuckMyClock.pl --pango --pref '| ' --suff ' '
-# execp_command = $HOME/willyhorizont.github.io/linux/SuckMyClock.py --pango --pref '| ' --suff ' '
-# execp_command = $HOME/willyhorizont.github.io/linux/SuckMyClock.sh --pango --pref '| ' --suff ' '
+execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock-c --pango --pref '| ' --suff ' '
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock-cpp --pango --pref '| ' --suff ' '
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock.awk --pango --pref '| ' --suff ' '
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock.pl --pango --pref '| ' --suff ' '
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock.py --pango --pref '| ' --suff ' '
+# execp_command = $HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock.sh --pango --pref '| ' --suff ' '
 execp_interval = 1
 execp_has_icon = 0
 execp_font = JetBrains Mono 6

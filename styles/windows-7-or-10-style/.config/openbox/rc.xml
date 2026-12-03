@@ -1372,6 +1372,23 @@
             <y>center</y>
         </position>
     </application>
+    <!-- TODO -->
+    <!--
+    <application class="Nemo">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    -->
+    <application class="Pcmanfm">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
     <application class="Mousepad">
         <focus>yes</focus>
         <position force="yes">

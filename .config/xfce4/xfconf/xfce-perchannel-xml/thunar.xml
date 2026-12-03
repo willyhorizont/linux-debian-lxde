@@ -12,7 +12,8 @@
     <property name="misc-directory-specific-settings" type="bool" value="true" />
     <property name="misc-folders-first" type="bool" value="true" />
     <property name="misc-file-size-binary" type="bool" value="false" />
-    <property name="misc-thumbnail-mode" type="string" value="THUNAR_THUMBNAIL_MODE_NEVER" />
+    <property name="misc-thumbnail-mode" type="string" value="THUNAR_THUMBNAIL_MODE_ONLY_LOCAL" />
+    <property name="misc-thumbnail-max-file-size" type="uint64" value="0" />
     <property name="misc-date-style" type="string" value="THUNAR_DATE_STYLE_CUSTOM" />
     <property name="misc-date-custom-style" type="string" value="%Y-%m-%d %I:%M:%S %p" />
     <property name="misc-text-beside-icons" type="bool" value="false" />

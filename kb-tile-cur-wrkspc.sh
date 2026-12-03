@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[kb-tile-cur-wrkspc.sh] Error: missing dependencies [wmctrl xdotool]"
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[kb-tile-cur-wrkspc.sh] Error: missing dependencies [wmctrl xdotool]"
     exit 1
 fi
 
@@ -75,7 +75,7 @@ tile_win() {
     local kb=$2
     
     local expected_tile_pos=${slot_dict["$kb"]}
-    local detected_tile_pos=$($HOME/willyhorizont.github.io/linux/detect-tile.sh --wid "$wid")
+    local detected_tile_pos=$($HOME/willyhorizont.github.io/linux-debian-lxde/detect-tile.sh --wid "$wid")
     if [ "$detected_tile_pos" == "$expected_tile_pos" ]; then
         return 0
     fi
@@ -87,7 +87,7 @@ tile_win() {
     xdotool key "$kb"
     sleep 0.2
 
-    retried_tile_pos=$($HOME/willyhorizont.github.io/linux/detect-tile.sh --wid "$wid")
+    retried_tile_pos=$($HOME/willyhorizont.github.io/linux-debian-lxde/detect-tile.sh --wid "$wid")
     local retry_count=0
     
     while [ "$retried_tile_pos" != "$expected_tile_pos" ] && [ $retry_count -lt 5 ]; do
@@ -95,7 +95,7 @@ tile_win() {
         sleep 0.2
         xdotool key "$kb"
         sleep 0.2
-        retried_tile_pos=$($HOME/willyhorizont.github.io/linux/detect-tile.sh --wid "$wid")
+        retried_tile_pos=$($HOME/willyhorizont.github.io/linux-debian-lxde/detect-tile.sh --wid "$wid")
         retry_count=$((retry_count + 1))
     done
 

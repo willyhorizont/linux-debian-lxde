@@ -16,6 +16,7 @@ LS_APP_NAME=(
     "vim"
     "micro"
     "tilda-dbus"
+    "nemo-desktop"
     "thunar-bulk-rename"
     "org.xfce.mousepad-settings"
     "xfce4-terminal-settings" # todo
@@ -42,12 +43,18 @@ LS_APP_NAME=(
 )
 
 for APP_NAME in "${LS_APP_NAME[@]}"; do
+    TGT_F="$HOME/.local/share/applications/$APP_NAME.desktop"
     if [ -f "/usr/share/applications/$APP_NAME.desktop" ]; then
-        cp "/usr/share/applications/$APP_NAME.desktop" "$HOME/.local/share/applications/" && {
-            if grep -q "^NoDisplay=" "$HOME/.local/share/applications/$APP_NAME.desktop"; then
-                sed -i 's/^NoDisplay=.*/NoDisplay=true/' "$HOME/.local/share/applications/$APP_NAME.desktop"
+        cp "/usr/share/applications/$APP_NAME.desktop" "$TGT_F" && {
+            if grep -q "^NoDisplay=" "$TGT_F"; then
+                sed -i 's/^NoDisplay=.*/NoDisplay=true/' "$TGT_F"
             else
-                sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$HOME/.local/share/applications/$APP_NAME.desktop"
+                sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$TGT_F"
+            fi
+            if grep -q "^Hidden=" "$TGT_F"; then
+                sed -i 's/^Hidden=.*/Hidden=true/' "$TGT_F"
+            else
+                sed -i '/^\[Desktop Entry\]/a Hidden=true' "$TGT_F"
             fi
         }
     fi
@@ -70,6 +77,7 @@ LS_KV=(
     'Alacritty.desktop;                  s|^Name=.*|Name=Alacritty Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
     'kitty.desktop;                      s|^Name=.*|Name=Kitty Terminal Emulator|'
     'tilda.desktop;                      s|^Name=.*|Name=Tilda Terminal Emulator|'
+    # 'guake.desktop;                      s|^Name=.*|Name=Guake Terminal Emulator|' # TODO
     'thunar.desktop;                     s|^Name=.*|Name=Thunar Xfce File Manager|'
     'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'

@@ -10,6 +10,7 @@ ii  acpi                                  1.8-1                                a
 ii  adb                                   1:34.0.5-12                          amd64        Android Debug Bridge
 ii  adduser                               3.152                                all          add and remove users and groups
 ii  adwaita-icon-theme                    48.1-1                               all          default icon theme of GNOME
+ii  afdko-bin                             4.0.1+dfsg1-2                        amd64        Adobe Font Development Kit for OpenType (Binaries)
 ii  alacritty                             0.15.1-3                             amd64        Fast, cross-platform, OpenGL terminal emulator
 ii  alsa-topology-conf                    1.2.5.1-3                            all          ALSA topology configuration files
 ii  alsa-ucm-conf                         1.2.14-1                             all          ALSA Use Case Manager configuration files
@@ -83,7 +84,7 @@ ii  bluez                                 5.82-1.1                             a
 ii  bluez-firmware                        1.2-13                               all          Firmware for Bluetooth devices
 ii  bluez-obexd                           5.82-1.1                             amd64        bluez obex daemon
 ii  bluez-tools                           2.0~20170911.0.7cb788c-4+b1          amd64        Set of tools to manage Bluetooth devices for linux
-ii  brave-browser                         1.100.59                             amd64        The web browser from Brave
+ii  brave-browser                         1.100.62                             amd64        The web browser from Brave
 ii  brave-keyring                         1.20                                 all          Brave Browser keyring and repository files
 ii  breeze-cursor-theme                   4:6.3.5-1                            all          Default Plasma cursor theme
 ii  breeze-icon-theme                     4:5.116.0-1                          all          Default Plasma icon theme - transitional dummy package
@@ -104,7 +105,7 @@ ii  calcurse                              4.8.1-1.3                            a
 ii  chromium                              156.0.8078.114-1~deb13u1             amd64        web browser
 ii  chromium-common                       156.0.8078.114-1~deb13u1             amd64        web browser - common resources used by the chromium packages
 ii  cmatrix                               2.0-6                                amd64        simulates the display from "The Matrix"
-ii  code                                  1.148.0-1795526052                   amd64        Code editing. Redefined.
+ii  code                                  1.149.0-1796167719                   amd64        Code editing. Redefined.
 ii  coinor-libcbc3.1:amd64                2.10.12+ds-1                         amd64        Coin-or branch-and-cut mixed integer programming solver (shared libraries)
 ii  coinor-libcgl1:amd64                  0.60.9+ds-1                          amd64        COIN-OR Cut Generation Library
 ii  coinor-libclp1:amd64                  1.17.10+ds-1                         amd64        Coin-or linear programming solver (shared libraries)
@@ -349,7 +350,7 @@ ii  fonts-noto-mono                       20201225-2                           a
 ii  fonts-noto-ui-core                    20201225-2                           all          "No Tofu" font families with large Unicode coverage (UI core)
 ii  fonts-noto-ui-extra                   20201225-2                           all          "No Tofu" font families with large Unicode coverage (UI extra)
 ii  fonts-noto-unhinted                   20201225-2                           all          "No Tofu" font families with large Unicode coverage (unhinted)
-ii  fonts-opensymbol                      4:102.12+LibO25.2.3-2+deb13u12       all          OpenSymbol TrueType font
+ii  fonts-opensymbol                      4:102.12+LibO26.8.3.1-0+deb13u1      all          OpenSymbol TrueType font
 ii  fonts-quicksand                       0.2016-2.1                           all          sans-serif font with round attributes
 ii  fonts-sahadeva                        1.0-5                                all          Free Unicode compliant Devanagari font
 ii  fonts-sahel-variable                  3.4.0-3                              all          Sahel font family (VF)
@@ -644,6 +645,7 @@ ii  libadwaita-1-0:amd64                  1.7.6-1~deb13u1                      a
 ii  libalgorithm-diff-perl                1.201-1                              all          module to find differences between files
 ii  libalgorithm-diff-xs-perl             0.04-9                               amd64        module to find differences between files (XS accelerated)
 ii  libalgorithm-merge-perl               0.08-5                               all          Perl module for three-way merge of textual data
+ii  libantlr4-runtime4.9:amd64            4.9+dfsg-3+b3                        amd64        ANTLR Parser Generator - C++ runtime support (shared library)
 ii  libao-common                          1.2.2+20180113-1.2                   all          Cross Platform Audio Output Library (Common files)
 ii  libao4:amd64                          1.2.2+20180113-1.2                   amd64        Cross Platform Audio Output Library
 ii  libaom3:amd64                         3.12.1-1+deb13u1                     amd64        AV1 Video Codec Library
@@ -1108,6 +1110,8 @@ ii  libmbedcrypto16:amd64                 3.6.6-0.1~deb13u1                    a
 ii  libmbedtls21:amd64                    3.6.6-0.1~deb13u1                    amd64        lightweight crypto and SSL/TLS library - tls library
 ii  libmbedx509-7:amd64                   3.6.6-0.1~deb13u1                    amd64        lightweight crypto and SSL/TLS library - x509 certificate library
 ii  libmd0:amd64                          1.1.0-2+b1                           amd64        message digest functions from BSD systems - shared library
+ii  libmd4c-html0:amd64                   0.5.2-2+b1                           amd64        Markdown for C HTML-renderer
+ii  libmd4c0:amd64                        0.5.2-2+b1                           amd64        Markdown for C
 ii  libmenu-cache-bin                     1.1.1-1                              amd64        LXDE implementation of the freedesktop Menu's cache (libexec)
 ii  libmenu-cache3:amd64                  1.1.1-1                              amd64        LXDE implementation of the freedesktop Menu's cache
 ii  libmhash2:amd64                       0.9.9.9-10                           amd64        Library for cryptographic hashing and message authentication
@@ -1201,8 +1205,6 @@ ii  libopenmpt0t64:amd64                  0.7.13-1+b1                          a
 ii  libopenni2-0:amd64                    2.2.0.33+dfsg-18+b2                  amd64        framework for sensor-based 'Natural Interaction'
 ii  libopus0:amd64                        1.5.2-2                              amd64        Opus codec runtime library
 ii  liborc-0.4-0t64:amd64                 1:0.4.41-1                           amd64        Library of Optimized Inner Loops Runtime Compiler
-ii  liborcus-0.18-0:amd64                 0.19.2-6+b1                          amd64        library for processing spreadsheet documents
-ii  liborcus-parser-0.18-0:amd64          0.19.2-6+b1                          amd64        library for processing spreadsheet documents - parser library
 ii  libp11-kit0:amd64                     0.25.5-3                             amd64        library for loading and coordinating access to PKCS#11 modules - runtime
 ii  libpagemaker-0.0-0:amd64              0.0.4-1+b2                           amd64        Library for importing and converting PageMaker Documents
 ii  libpam-gnome-keyring:amd64            48.0-1                               amd64        PAM module to unlock the GNOME keyring upon login
@@ -1279,119 +1281,119 @@ ii  librdf0t64:amd64                      1.0.17-4+b1                          a
 ii  libre2-11:amd64                       20240702-3+b1                        amd64        efficient, principled regular expression library
 ii  libreadline8t64:amd64                 8.2-6                                amd64        GNU readline and history libraries, run-time libraries
 ii  libreiserfscore0t64                   1:3.6.27-9                           amd64        ReiserFS core library
-ii  libreoffice-base-core                 4:25.2.3-2+deb13u12                  amd64        office productivity suite -- shared library
-ii  libreoffice-calc                      4:25.2.3-2+deb13u12                  amd64        office productivity suite -- spreadsheet
-ii  libreoffice-common                    4:25.2.3-2+deb13u12                  all          office productivity suite -- arch-independent files
-ii  libreoffice-core                      4:25.2.3-2+deb13u12                  amd64        office productivity suite -- arch-dependent files
-ii  libreoffice-draw                      4:25.2.3-2+deb13u12                  amd64        office productivity suite -- drawing
-ii  libreoffice-gtk3                      4:25.2.3-2+deb13u12                  amd64        office productivity suite -- GTK+ 3 integration
-ii  libreoffice-help-ca                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Catalan help
-ii  libreoffice-help-common               4:25.2.3-2+deb13u12                  all          office productivity suite -- common files for LibreOffice help
-ii  libreoffice-help-cs                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Czech help
-ii  libreoffice-help-da                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Danish help
-ii  libreoffice-help-de                   4:25.2.3-2+deb13u12                  all          office productivity suite -- German help
-ii  libreoffice-help-dz                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Dzongkha help
-ii  libreoffice-help-el                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Greek help
-ii  libreoffice-help-en-gb                4:25.2.3-2+deb13u12                  all          office productivity suite -- English_british help
-ii  libreoffice-help-en-us                4:25.2.3-2+deb13u12                  all          office productivity suite -- English_american help
-ii  libreoffice-help-es                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Spanish help
-ii  libreoffice-help-et                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Estonian help
-ii  libreoffice-help-eu                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Basque help
-ii  libreoffice-help-fi                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Finnish help
-ii  libreoffice-help-fr                   4:25.2.3-2+deb13u12                  all          office productivity suite -- French help
-ii  libreoffice-help-gl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Galician help
-ii  libreoffice-help-hi                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Hindi help
-ii  libreoffice-help-hu                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Hungarian help
-ii  libreoffice-help-it                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Italian help
-ii  libreoffice-help-ja                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Japanese help
-ii  libreoffice-help-km                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Khmer help
-ii  libreoffice-help-ko                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Korean help
-ii  libreoffice-help-nl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Dutch help
-ii  libreoffice-help-pl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Polish help
-ii  libreoffice-help-pt                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Portuguese help
-ii  libreoffice-help-ru                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Russian help
-ii  libreoffice-help-sk                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Slovak help
-ii  libreoffice-help-sl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Slovenian help
-ii  libreoffice-help-sv                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Swedish help
-ii  libreoffice-help-zh-cn                4:25.2.3-2+deb13u12                  all          office productivity suite -- Chinese_simplified help
-ii  libreoffice-help-zh-tw                4:25.2.3-2+deb13u12                  all          office productivity suite -- Chinese_traditional help
-ii  libreoffice-impress                   4:25.2.3-2+deb13u12                  amd64        office productivity suite -- presentation
-ii  libreoffice-l10n-ar                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Arabic language package
-ii  libreoffice-l10n-ast                  4:25.2.3-2+deb13u12                  all          office productivity suite -- Asturian language package
-ii  libreoffice-l10n-be                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Belarusian language package
-ii  libreoffice-l10n-bg                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Bulgarian language package
-ii  libreoffice-l10n-bn                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Bengali language package
-ii  libreoffice-l10n-bs                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Bosnian language package
-ii  libreoffice-l10n-ca                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Catalan language package
-ii  libreoffice-l10n-cs                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Czech language package
-ii  libreoffice-l10n-cy                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Welsh language package
-ii  libreoffice-l10n-da                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Danish language package
-ii  libreoffice-l10n-de                   4:25.2.3-2+deb13u12                  all          office productivity suite -- German language package
-ii  libreoffice-l10n-dz                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Dzongkha language package
-ii  libreoffice-l10n-el                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Greek language package
-ii  libreoffice-l10n-en-gb                4:25.2.3-2+deb13u12                  all          office productivity suite -- English_british language package
-ii  libreoffice-l10n-en-za                4:25.2.3-2+deb13u12                  all          office productivity suite -- English_southafrican language package
-ii  libreoffice-l10n-eo                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Esperanto language package
-ii  libreoffice-l10n-es                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Spanish language package
-ii  libreoffice-l10n-et                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Estonian language package
-ii  libreoffice-l10n-eu                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Basque language package
-ii  libreoffice-l10n-fa                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Farsi language package
-ii  libreoffice-l10n-fi                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Finnish language package
-ii  libreoffice-l10n-fr                   4:25.2.3-2+deb13u12                  all          office productivity suite -- French language package
-ii  libreoffice-l10n-ga                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Gaelic language package
-ii  libreoffice-l10n-gl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Galician language package
-ii  libreoffice-l10n-gu                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Gujarati language package
-ii  libreoffice-l10n-he                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Hebrew language package
-ii  libreoffice-l10n-hi                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Hindi language package
-ii  libreoffice-l10n-hr                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Croatian language package
-ii  libreoffice-l10n-hu                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Hungarian language package
-ii  libreoffice-l10n-id                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Indonesian language package
-ii  libreoffice-l10n-is                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Icelandic language package
-ii  libreoffice-l10n-it                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Italian language package
-ii  libreoffice-l10n-ja                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Japanese language package
-ii  libreoffice-l10n-ka                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Georgian language package
-ii  libreoffice-l10n-km                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Khmer language package
-ii  libreoffice-l10n-ko                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Korean language package
-ii  libreoffice-l10n-lt                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Lithuanian language package
-ii  libreoffice-l10n-lv                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Latvian language package
-ii  libreoffice-l10n-mk                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Macedonian language package
-ii  libreoffice-l10n-ml                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Malayalam language package
-ii  libreoffice-l10n-mr                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Marathi language package
-ii  libreoffice-l10n-nb                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Norwegian_bokmal language package
-ii  libreoffice-l10n-ne                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Nepalese language package
-ii  libreoffice-l10n-nl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Dutch language package
-ii  libreoffice-l10n-nn                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Norwegian_nynorsk language package
-ii  libreoffice-l10n-pa-in                4:25.2.3-2+deb13u12                  all          office productivity suite -- Punjabi language package
-ii  libreoffice-l10n-pl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Polish language package
-ii  libreoffice-l10n-pt                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Portuguese language package
-ii  libreoffice-l10n-pt-br                4:25.2.3-2+deb13u12                  all          office productivity suite -- Portuguese_brazilian language package
-ii  libreoffice-l10n-ro                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Romanian language package
-ii  libreoffice-l10n-ru                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Russian language package
-ii  libreoffice-l10n-si                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Sinhala language package
-ii  libreoffice-l10n-sk                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Slovak language package
-ii  libreoffice-l10n-sl                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Slovenian language package
-ii  libreoffice-l10n-sr                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Serbian language package
-ii  libreoffice-l10n-sv                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Swedish language package
-ii  libreoffice-l10n-ta                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Tamil language package
-ii  libreoffice-l10n-te                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Telugu language package
-ii  libreoffice-l10n-th                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Thai language package
-ii  libreoffice-l10n-tr                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Turkish language package
-ii  libreoffice-l10n-ug                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Uighur language package
-ii  libreoffice-l10n-uk                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Ukrainian language package
-ii  libreoffice-l10n-vi                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Vietnamese language package
-ii  libreoffice-l10n-xh                   4:25.2.3-2+deb13u12                  all          office productivity suite -- Xhosa language package
-ii  libreoffice-l10n-zh-cn                4:25.2.3-2+deb13u12                  all          office productivity suite -- Chinese_simplified language package
-ii  libreoffice-l10n-zh-tw                4:25.2.3-2+deb13u12                  all          office productivity suite -- Chinese_traditional language package
-ii  libreoffice-math                      4:25.2.3-2+deb13u12                  amd64        office productivity suite -- equation editor
-ii  libreoffice-style-colibre             4:25.2.3-2+deb13u12                  all          office productivity suite -- colibre symbol style
-ii  libreoffice-uiconfig-calc             4:25.2.3-2+deb13u12                  all          UI data ("config") for LibreOffice Calc
-ii  libreoffice-uiconfig-common           4:25.2.3-2+deb13u12                  all          UI data ("config") for LibreOffice ("common" set)
-ii  libreoffice-uiconfig-draw             4:25.2.3-2+deb13u12                  all          UI data ("config") for LibreOffice Draw
-ii  libreoffice-uiconfig-impress          4:25.2.3-2+deb13u12                  all          UI data ("config") for LibreOffice Impress
-ii  libreoffice-uiconfig-math             4:25.2.3-2+deb13u12                  all          UI data ("config") for LibreOffice Math
-ii  libreoffice-uiconfig-writer           4:25.2.3-2+deb13u12                  all          UI data ("config") for LibreOffice Writer
+ii  libreoffice-base-core                 4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- shared library
+ii  libreoffice-calc                      4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- spreadsheet
+ii  libreoffice-common                    4:26.8.3.1-0+deb13u1                 all          office productivity suite -- arch-independent files
+ii  libreoffice-core                      4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- arch-dependent files
+ii  libreoffice-draw                      4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- drawing
+ii  libreoffice-gtk3                      4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- GTK+ 3 integration
+ii  libreoffice-help-ca                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Catalan help
+ii  libreoffice-help-common               4:26.8.3.1-0+deb13u1                 all          office productivity suite -- common files for LibreOffice help
+ii  libreoffice-help-cs                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Czech help
+ii  libreoffice-help-da                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Danish help
+ii  libreoffice-help-de                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- German help
+ii  libreoffice-help-dz                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Dzongkha help
+ii  libreoffice-help-el                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Greek help
+ii  libreoffice-help-en-gb                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- English_british help
+ii  libreoffice-help-en-us                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- English_american help
+ii  libreoffice-help-es                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Spanish help
+ii  libreoffice-help-et                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Estonian help
+ii  libreoffice-help-eu                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Basque help
+ii  libreoffice-help-fi                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Finnish help
+ii  libreoffice-help-fr                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- French help
+ii  libreoffice-help-gl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Galician help
+ii  libreoffice-help-hi                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Hindi help
+ii  libreoffice-help-hu                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Hungarian help
+ii  libreoffice-help-it                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Italian help
+ii  libreoffice-help-ja                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Japanese help
+ii  libreoffice-help-km                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Khmer help
+ii  libreoffice-help-ko                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Korean help
+ii  libreoffice-help-nl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Dutch help
+ii  libreoffice-help-pl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Polish help
+ii  libreoffice-help-pt                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Portuguese help
+ii  libreoffice-help-ru                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Russian help
+ii  libreoffice-help-sk                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Slovak help
+ii  libreoffice-help-sl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Slovenian help
+ii  libreoffice-help-sv                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Swedish help
+ii  libreoffice-help-zh-cn                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Chinese_simplified help
+ii  libreoffice-help-zh-tw                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Chinese_traditional help
+ii  libreoffice-impress                   4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- presentation
+ii  libreoffice-l10n-ar                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Arabic language package
+ii  libreoffice-l10n-ast                  4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Asturian language package
+ii  libreoffice-l10n-be                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Belarusian language package
+ii  libreoffice-l10n-bg                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Bulgarian language package
+ii  libreoffice-l10n-bn                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Bengali language package
+ii  libreoffice-l10n-bs                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Bosnian language package
+ii  libreoffice-l10n-ca                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Catalan language package
+ii  libreoffice-l10n-cs                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Czech language package
+ii  libreoffice-l10n-cy                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Welsh language package
+ii  libreoffice-l10n-da                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Danish language package
+ii  libreoffice-l10n-de                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- German language package
+ii  libreoffice-l10n-dz                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Dzongkha language package
+ii  libreoffice-l10n-el                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Greek language package
+ii  libreoffice-l10n-en-gb                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- English_british language package
+ii  libreoffice-l10n-en-za                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- English_southafrican language package
+ii  libreoffice-l10n-eo                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Esperanto language package
+ii  libreoffice-l10n-es                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Spanish language package
+ii  libreoffice-l10n-et                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Estonian language package
+ii  libreoffice-l10n-eu                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Basque language package
+ii  libreoffice-l10n-fa                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Farsi language package
+ii  libreoffice-l10n-fi                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Finnish language package
+ii  libreoffice-l10n-fr                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- French language package
+ii  libreoffice-l10n-ga                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Gaelic language package
+ii  libreoffice-l10n-gl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Galician language package
+ii  libreoffice-l10n-gu                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Gujarati language package
+ii  libreoffice-l10n-he                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Hebrew language package
+ii  libreoffice-l10n-hi                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Hindi language package
+ii  libreoffice-l10n-hr                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Croatian language package
+ii  libreoffice-l10n-hu                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Hungarian language package
+ii  libreoffice-l10n-id                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Indonesian language package
+ii  libreoffice-l10n-is                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Icelandic language package
+ii  libreoffice-l10n-it                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Italian language package
+ii  libreoffice-l10n-ja                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Japanese language package
+ii  libreoffice-l10n-ka                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Georgian language package
+ii  libreoffice-l10n-km                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Khmer language package
+ii  libreoffice-l10n-ko                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Korean language package
+ii  libreoffice-l10n-lt                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Lithuanian language package
+ii  libreoffice-l10n-lv                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Latvian language package
+ii  libreoffice-l10n-mk                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Macedonian language package
+ii  libreoffice-l10n-ml                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Malayalam language package
+ii  libreoffice-l10n-mr                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Marathi language package
+ii  libreoffice-l10n-nb                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Norwegian_bokmal language package
+ii  libreoffice-l10n-ne                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Nepalese language package
+ii  libreoffice-l10n-nl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Dutch language package
+ii  libreoffice-l10n-nn                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Norwegian_nynorsk language package
+ii  libreoffice-l10n-pa-in                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Punjabi language package
+ii  libreoffice-l10n-pl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Polish language package
+ii  libreoffice-l10n-pt                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Portuguese language package
+ii  libreoffice-l10n-pt-br                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Portuguese_brazilian language package
+ii  libreoffice-l10n-ro                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Romanian language package
+ii  libreoffice-l10n-ru                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Russian language package
+ii  libreoffice-l10n-si                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Sinhala language package
+ii  libreoffice-l10n-sk                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Slovak language package
+ii  libreoffice-l10n-sl                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Slovenian language package
+ii  libreoffice-l10n-sr                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Serbian language package
+ii  libreoffice-l10n-sv                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Swedish language package
+ii  libreoffice-l10n-ta                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Tamil language package
+ii  libreoffice-l10n-te                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Telugu language package
+ii  libreoffice-l10n-th                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Thai language package
+ii  libreoffice-l10n-tr                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Turkish language package
+ii  libreoffice-l10n-ug                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Uighur language package
+ii  libreoffice-l10n-uk                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Ukrainian language package
+ii  libreoffice-l10n-vi                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Vietnamese language package
+ii  libreoffice-l10n-xh                   4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Xhosa language package
+ii  libreoffice-l10n-zh-cn                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Chinese_simplified language package
+ii  libreoffice-l10n-zh-tw                4:26.8.3.1-0+deb13u1                 all          office productivity suite -- Chinese_traditional language package
+ii  libreoffice-math                      4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- equation editor
+ii  libreoffice-style-colibre             4:26.8.3.1-0+deb13u1                 all          office productivity suite -- colibre symbol style
+ii  libreoffice-uiconfig-calc             4:26.8.3.1-0+deb13u1                 all          UI data ("config") for LibreOffice Calc
+ii  libreoffice-uiconfig-common           4:26.8.3.1-0+deb13u1                 all          UI data ("config") for LibreOffice ("common" set)
+ii  libreoffice-uiconfig-draw             4:26.8.3.1-0+deb13u1                 all          UI data ("config") for LibreOffice Draw
+ii  libreoffice-uiconfig-impress          4:26.8.3.1-0+deb13u1                 all          UI data ("config") for LibreOffice Impress
+ii  libreoffice-uiconfig-math             4:26.8.3.1-0+deb13u1                 all          UI data ("config") for LibreOffice Math
+ii  libreoffice-uiconfig-writer           4:26.8.3.1-0+deb13u1                 all          UI data ("config") for LibreOffice Writer
 ii  libreoffice-voikko                    5.0-4+b1                             amd64        Spellchecker, grammar checker and hyphenator for LibreOffice
-ii  libreoffice-writer                    4:25.2.3-2+deb13u12                  amd64        office productivity suite -- word processor
+ii  libreoffice-writer                    4:26.8.3.1-0+deb13u1                 amd64        office productivity suite -- word processor
 ii  librevenge-0.0-0:amd64                0.0.5-3+b2                           amd64        Base Library for writing document interface filters
 ii  librist4:amd64                        0.2.11+dfsg-1                        amd64        Reliable Internet Stream Transport -- shared library
 ii  libroc0.4:amd64                       0.4.0+dfsg-5                         amd64        real-time audio streaming over the network (shared library)
@@ -1505,11 +1507,11 @@ ii  libudfread0:amd64                     1.1.2-1+b2                           a
 ii  libudisks2-0:amd64                    2.10.1-12.1+deb13u2                  amd64        GObject based library to access udisks2
 ii  libunibreak6:amd64                    6.1-3                                amd64        line breaking library for Unicode (shared library)
 ii  libunistring5:amd64                   1.3-2                                amd64        Unicode string library for C
-ii  libuno-cppu3t64                       4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment -- CPPU public library
-ii  libuno-cppuhelpergcc3-3t64            4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment -- CPPU helper library
-ii  libuno-purpenvhelpergcc3-3t64         4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment -- "purpose environment" helper
-ii  libuno-sal3t64                        4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment -- SAL public library
-ii  libuno-salhelpergcc3-3t64             4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment -- SAL helpers for C++ library
+ii  libuno-cppu3t64                       4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- CPPU public library
+ii  libuno-cppuhelpergcc3-3t64            4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- CPPU helper library
+ii  libuno-purpenvhelpergcc3-3t64         4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- "purpose environment" helper
+ii  libuno-sal3t64                        4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- SAL public library
+ii  libuno-salhelpergcc3-3t64             4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- SAL helpers for C++ library
 ii  libunwind8:amd64                      1.8.1-0.1                            amd64        library to determine the call-chain of a program - runtime
 ii  libupower-glib3:amd64                 1.90.9-1                             amd64        abstraction for power management - shared library
 ii  liburcu8t64:amd64                     0.15.2-2                             amd64        userspace RCU (read-copy-update) library
@@ -1764,6 +1766,8 @@ ii  ncurses-base                          6.5+20250216-2                       a
 ii  ncurses-bin                           6.5+20250216-2                       amd64        terminal-related programs and man pages
 ii  ncurses-term                          6.5+20250216-2                       all          additional terminal type definitions
 ii  netbase                               6.5                                  all          Basic TCP/IP networking system
+ii  netselect                             0.3.ds1-31                           amd64        speed tester for choosing a fast network server
+ii  netselect-apt                         0.3.ds1-31                           all          speed tester for choosing a fast Debian mirror
 ii  network-manager                       1.52.1-1                             amd64        network management framework (daemon and userspace tools)
 ii  nftables                              1.1.3-1                              amd64        Program to control packet filtering rules by Netfilter project
 ii  node-clipboard                        2.0.11+ds+~cs9.6.11-1                all          Node.js module to copy to clipboard without flash
@@ -1789,6 +1793,7 @@ ii  passwd                                1:4.17.4-2+deb13u1                   a
 ii  patch                                 2.8-2+deb13u1                        amd64        Apply a diff file to an original
 ii  pci.ids                               0.0~2025.06.09-1                     all          PCI ID Repository
 ii  pciutils                              1:3.13.0-2                           amd64        PCI utilities
+ii  pcmanfm                               1.4.0-1                              amd64        extremely fast and lightweight file manager
 ii  perl                                  5.40.1-6+deb13u1                     amd64        Larry Wall's Practical Extraction and Report Language
 ii  perl-base                             5.40.1-6+deb13u1                     amd64        minimal Perl system
 ii  perl-modules-5.40                     5.40.1-6+deb13u1                     all          Core Perl modules
@@ -1849,7 +1854,7 @@ ii  python3-requests                      2.32.3+dfsg-5+deb13u1                a
 ii  python3-setproctitle:amd64            1.3.6-2                              amd64        Setproctitle implementation for Python 3
 ii  python3-speechd                       0.12.0-5                             all          Python interface to Speech Dispatcher
 ii  python3-typing-extensions             4.13.2-1                             all          Backported and Experimental Type Hints for Python
-ii  python3-uno                           4:25.2.3-2+deb13u12                  amd64        Python-UNO bridge
+ii  python3-uno                           4:26.8.3.1-0+deb13u1                 amd64        Python-UNO bridge
 ii  python3-urllib3                       2.3.0-3+deb13u2                      all          HTTP library with thread-safe connection pooling for Python3
 ii  python3-websockets                    15.0.1-1                             amd64        implementation of the WebSocket Protocol (RFC 6455)
 ii  python3-xdg                           0.28-2                               all          Python 3 library to access freedesktop.org standards
@@ -1982,10 +1987,10 @@ ii  tzdata-legacy                         2026f-0+deb13u1                      a
 ii  ucf                                   3.0052                               all          Update Configuration File(s): preserve user changes to config files
 ii  udev                                  257.13-1~deb13u1                     amd64        /dev/ and hotplug management daemon
 ii  udisks2                               2.10.1-12.1+deb13u2                  amd64        D-Bus service to access and manipulate storage devices
-ii  uno-libs-private                      4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment -- private libraries used by public ones
+ii  uno-libs-private                      4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- private libraries used by public ones
 ii  unzip                                 6.0-29+deb13u1                       amd64        De-archiver for .zip files
 ii  upower                                1.90.9-1                             amd64        abstraction for power management
-ii  ure                                   4:25.2.3-2+deb13u12                  amd64        LibreOffice UNO runtime environment
+ii  ure                                   4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment
 ii  usb.ids                               2025.07.26-1                         all          USB ID Repository
 ii  usbmuxd                               1.1.1-6+deb13u1                      amd64        USB multiplexor daemon for iPhone and iPod Touch devices
 ii  util-linux                            2.41.5-0+deb13u1                     amd64        miscellaneous system utilities
@@ -1995,7 +2000,7 @@ ii  va-driver-all:amd64                   2.22.0-3                             a
 ii  vdpau-driver-all:amd64                1.5-3+b1                             amd64        Video Decode and Presentation API for Unix (driver metapackage)
 ii  vim-common                            2:9.1.1230-2+deb13u2                 all          Vi IMproved - Common files
 ii  vim-tiny                              2:9.1.1230-2+deb13u2                 amd64        Vi IMproved - enhanced vi editor - compact version
-ii  vivaldi-stable                        8.3.4191.47-1                        amd64        Experience the web in a whole new way with Vivaldi.
+ii  vivaldi-stable                        8.3.4191.52-1                        amd64        Experience the web in a whole new way with Vivaldi.
 ii  voikko-fi                             2.5-2                                amd64        Description of Finnish morphology written for libvoikko
 ii  wamerican                             2020.12.07-4                         all          American English dictionary words for /usr/share/dict
 ii  wbrazilian                            3.0~beta4-25                         all          Brazilian Portuguese wordlist

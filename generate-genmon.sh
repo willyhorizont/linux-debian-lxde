@@ -5,13 +5,13 @@
 CMDS=(
     "echo \"<txt>| _ </txt><txtclick>xdotool key ctrl+super+d</txtclick><tool>Toggle Show Desktop</tool>\""
     "echo \"<txt>| 🔔 </txt><txtclick>dunstctl history-pop</txtclick><tool>Notification History</tool>\""
-    "\$HOME/willyhorizont.github.io/linux/powr-indctr.sh --pref '| ' --sep ' | '"
-    "\$HOME/willyhorizont.github.io/linux/vol.sh --indicator --pref '| '"
-    "\$HOME/willyhorizont.github.io/linux/mic.sh --indicator --pref '| '"
-    "\$HOME/willyhorizont.github.io/linux/cam.sh --indicator --pref '| '"
-    "\$HOME/willyhorizont.github.io/linux/net.sh --indicator --pref '| '"
-    "\$HOME/willyhorizont.github.io/linux/bt.sh --indicator --pref '| '"
-    "\$HOME/willyhorizont.github.io/linux/tux-indctr.sh"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/powr-indctr.sh --pref '| ' --sep ' | '"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/vol.sh --indicator --pref '| '"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/mic.sh --indicator --pref '| '"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/cam.sh --indicator --pref '| '"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/net.sh --indicator --pref '| '"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/bt.sh --indicator --pref '| '"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/tux-indctr.sh"
 )
 
 START_ID=7

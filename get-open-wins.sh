@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if ! command -v wmctrl >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[get-open-wins.sh] Error: missing dependencies [wmctrl]"
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[get-open-wins.sh] Error: missing dependencies [wmctrl]"
     exit 1
 fi
 
@@ -21,10 +21,10 @@ esac
 
 get_open_wins_data() {
     if [ ! -f "$WINDOW_IGNORE_FILE" ]; then
-        "$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh" | awk '{print $0}'
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '{print $0}'
         return 0
     fi
-    "$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh" | awk -v ignore_file="$WINDOW_IGNORE_FILE" '
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk -v ignore_file="$WINDOW_IGNORE_FILE" '
         BEGIN {
             while ((getline < ignore_file) > 0) {
                 gsub(/^[ \t]+|[ \t]+$/, "");

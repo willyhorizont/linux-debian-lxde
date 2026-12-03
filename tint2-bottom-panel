@@ -168,7 +168,7 @@ systray_icon_size = 20
 
 # --- E: Indicator Tux ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/tux-indctr.sh
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/tux-indctr.sh
 execp_interval = 0
 execp_continuous = 1
 execp_has_icon = 0
@@ -176,12 +176,12 @@ execp_font = JetBrains Mono 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/screensavr-mgr.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/screensavr-mgr.sh
 execp_markup = 1
 
 # --- E: Indicator Bluetooth ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/bt.sh --indicator --pref '| '
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/bt.sh --indicator --pref '| '
 execp_interval = 0
 execp_continuous = 1
 execp_has_icon = 0
@@ -189,12 +189,12 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/bt.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/bt.sh
 execp_markup = 1
 
 # --- E: Indicator Network ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/net.sh --indicator --pref '| '
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/net.sh --indicator --pref '| '
 execp_interval = 0
 execp_continuous = 1
 execp_has_icon = 0
@@ -202,12 +202,12 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/net.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/net.sh
 execp_markup = 1
 
 # --- E: Indicator Cam ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/cam.sh --indicator --pref '| '
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/cam.sh --indicator --pref '| '
 execp_interval = 0
 execp_continuous = 1
 execp_has_icon = 0
@@ -215,12 +215,12 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/cam.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/cam.sh
 execp_markup = 1
 
 # --- E: Indicator Mic ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/mic.sh --indicator --pref '| '
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/mic.sh --indicator --pref '| '
 execp_interval = 0
 execp_has_icon = 0
 execp_continuous = 1
@@ -228,12 +228,12 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/mic.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/mic.sh
 execp_markup = 1
 
 # --- E: Indicator Volume ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/vol.sh --indicator --pref '| '
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/vol.sh --indicator --pref '| '
 execp_interval = 0
 execp_has_icon = 0
 execp_continuous = 1
@@ -241,12 +241,12 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/vol.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/vol.sh
 execp_markup = 1
 
 # --- E: Indicator Power ---
 execp = new
-execp_command = ~/willyhorizont.github.io/linux/powr-indctr.sh --pref '| ' --sep ' | '
+execp_command = ~/willyhorizont.github.io/linux-debian-lxde/powr-indctr.sh --pref '| ' --sep ' | '
 execp_interval = 0
 execp_continuous = 1
 execp_has_icon = 0
@@ -254,7 +254,7 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux/powr-mgr.sh
+execp_lclick_command = xfce4-terminal -e ~/willyhorizont.github.io/linux-debian-lxde/powr-mgr.sh
 execp_markup = 1
 
 # --- E: Button to Show Notification History ---

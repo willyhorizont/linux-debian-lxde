@@ -1,4 +1,4 @@
-Command=sh -c '$HOME/willyhorizont.github.io/linux/SuckMyClock-c --pango --pref "| " --suff " " --mode xfce4-panel'
+Command=sh -c '$HOME/willyhorizont.github.io/linux-debian-lxde/SuckMyClock-c --pango --pref "| " --suff " " --mode xfce4-panel'
 UseLabel=0
 Text=(genmon)
 UpdatePeriod=1000

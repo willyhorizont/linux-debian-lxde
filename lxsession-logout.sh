@@ -37,7 +37,7 @@ ALL_LABELS=(
 if [ -n "$ACTION" ]; then
     if [ "$ACTION" = "shutdown" ] || [ "$ACTION" = "reboot" ] || [ "$ACTION" = "suspend" ] || [ "$ACTION" = "logout" ]; then
         if [ "$DESKTOP_SESSION" = "openbox" ]; then
-            $HOME/willyhorizont.github.io/linux/confirm-cmd.sh --msg "Confirm ${ALL_LABELS[$ACTION]}" || exit 1
+            $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm ${ALL_LABELS[$ACTION]}" || exit 1
         fi
     fi
     if [ "$ACTION" = "logout" ] && [ "$DESKTOP_SESSION" = "openbox" ]; then

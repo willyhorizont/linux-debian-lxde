@@ -5,18 +5,18 @@ SCRIPT_NAME="wrkspc-indctr.sh"
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
         if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
             exit 1
         fi
         ;;
     i3)
         if ! command -v i3-msg >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
             exit 1
         fi
         ;;
     *)
-        "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[$SCRIPT_NAME] Error: Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac
@@ -387,7 +387,7 @@ handle_change() {
     fetch_workspaces || return 0
     if [ "$IS_NMBRZ_MODE" = true ]; then
         WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
-        python3 "$HOME/willyhorizont.github.io/linux/numrz-wrkspc.py" "${WS_NMS_LEN:-1}"
+        python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/numrz-wrkspc.py" "${WS_NMS_LEN:-1}"
     fi
     [ "$IS_MGR_MODE" = true ] && return 0
     build_visible_items

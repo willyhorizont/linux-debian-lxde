@@ -106,7 +106,7 @@ if [ -z "${ALL_ACTIONS[$ACTION_KEY]}" ]; then
 fi
 
 if [[ "$ACTION_KEY" =~ ^(shutdown|reboot|suspend|logout)$ ]] && ! [[ "$CMD_LOGOUT" == *"lxsession-logout.sh --logout"* && "$ACTION_KEY" == "logout" ]]; then
-    $HOME/willyhorizont.github.io/linux/confirm-cmd.sh --msg "Confirm ${ALL_LABELS[$ACTION_KEY]}" || exit 1
+    $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm ${ALL_LABELS[$ACTION_KEY]}" || exit 1
 fi
 
 exec sh -c "${ALL_ACTIONS[$ACTION_KEY]}"

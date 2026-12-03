@@ -50,50 +50,60 @@ get_genmon_ids() {
 #     fi
 # }
 
-# "$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*xpenguins.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*dmn-screensavr.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*tux-indctr.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pidwait.*xpenguins.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*libdocklike.*so 2 .*docklike Docklike.*"
+# "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-screensavr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*tux-indctr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libdocklike.*so 2 .*docklike Docklike.*"
 get_genmon_ids
 for genmon_id in $GENMON_IDS; do
-    "$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*"
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*"
 done
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*libsystray.*so 4 .*systray Status Tray Plugin.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*xfce4.*wrapper.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*nmcli monitor.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*inotifywait.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pactl subscribe.*source.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pactl subscribe.*sink.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pactl subscribe.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pidwait.*xpenguins.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*dbus-monitor.*bluez.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*inotifywait.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pactl subscribe.*source.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pactl subscribe.*sink.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*pactl subscribe.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*wrkspc-indctr.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*bt.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*net.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*cam.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*mic.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*vol.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*powr-indctr.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*SuckMyClock.*"
-"$HOME/willyhorizont.github.io/linux/kill-until-die.sh" ".*willyhorizont.*SPRM.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libsystray.*so 4 .*systray Status Tray Plugin.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xfce4.*wrapper.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*wrkspc-indctr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*bt.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*net.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*cam.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*mic.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*vol.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*powr-indctr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM.*"
 
 pkill -9 -f "tint2.*tint2-top-bar" 2>/dev/null
 while true; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
     # close_unwanted_wins
     if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
+        break
+    fi
+    sleep 0.2
+done
+
+pkill -9 -f "tint2.*tint2-bottom-panel" 2>/dev/null
+while true; do
+    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
+    # close_unwanted_wins
+    if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
         break
     fi
     sleep 0.2
@@ -102,25 +112,19 @@ done
 # xfce4-panel --quit >/dev/null 2>&1 # already tried not working
 pkill -9 -x "xfce4-panel" 2>/dev/null
 while true; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
     # close_unwanted_wins
     if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)" ]; then
         break
     fi
     sleep 0.2
 done
+pkill -9 -x "xfce4-appfinder" 2>/dev/null
+pkill -9 -x "kupfer" 2>/dev/null
+pkill -9 -x "synapse" 2>/dev/null
+
 pkill -9 -x "xfconfd" 2>/dev/null
 pkill -9 -x "xss-lock" 2>/dev/null
-
-pkill -9 -f "tint2.*tint2-bottom-panel" 2>/dev/null
-while true; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
-    # close_unwanted_wins
-    if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
-        break
-    fi
-    sleep 0.2
-done
 
 case "$DESKTOP_SESSION" in
     i3)
@@ -159,7 +163,7 @@ xss-lock --transfer-sleep-lock -- xtrlock &
 
 (until pactl info >/dev/null 2>&1; do true; done && pactl set-source-mute @DEFAULT_SOURCE@ 1) >/dev/null 2>&1 &
 
-setsid -f "$HOME/willyhorizont.github.io/linux/blu-lght-fltr.sh" >/dev/null 2>&1
+setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/blu-lght-fltr.sh" >/dev/null 2>&1
 
 hsetroot -fill "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg" &
 
@@ -172,7 +176,7 @@ case "$BAR_PANEL" in
     tint2)
         tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-bottom-panel" &
         while true; do
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
             if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
                 break
             fi
@@ -181,7 +185,7 @@ case "$BAR_PANEL" in
         done
         tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-top-bar" &
         while true; do
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
             if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
                 break
             fi
@@ -214,9 +218,9 @@ case "$BAR_PANEL" in
             for genmon_id in $GENMON_IDS; do
                 local desc="${GENMON_MAP[$genmon_id]:-Unknown ($genmon_id)}"
                 if pgrep -f ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*" >/dev/null; then
-                    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[GENMON_READY_STATUS] [READY] $genmon_id - $desc"
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[GENMON_READY_STATUS] [READY] $genmon_id - $desc"
                 else
-                    "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[GENMON_READY_STATUS] [WAITING] $genmon_id - $desc"
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[GENMON_READY_STATUS] [WAITING] $genmon_id - $desc"
                     return 1
                 fi
             done
@@ -225,16 +229,16 @@ case "$BAR_PANEL" in
         MAX_WAIT=25 # 5 sec (25 x 0.2s)
         wc=0
         while [ "$wc" -lt "$MAX_WAIT" ]; do
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux/wmctrl-lxcapg.sh")
+            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
             # close_unwanted_wins
             IS_PANEL_READY=$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)
             IS_START_MENU_READY=$(pgrep -f ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*")
             IS_DOCKLIKE_READY=$(pgrep -f ".*libdocklike.*so 2 .*docklike Docklike.*")
             IS_SYSTRAY_READY=$(pgrep -f ".*libsystray.*so 4 .*systray Status Tray Plugin.*")
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[PANEL_READY_STATUS] ${IS_PANEL_READY:-WAITING}"
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[START_MENU_READY_STATUS] ${IS_START_MENU_READY:-WAITING}"
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[DOCKLIKE_READY_STATUS] ${IS_DOCKLIKE_READY:-WAITING}"
-            "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[SYSTRAY_READY_STATUS] ${IS_SYSTRAY_READY:-WAITING}"
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[PANEL_READY_STATUS] ${IS_PANEL_READY:-WAITING}"
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[START_MENU_READY_STATUS] ${IS_START_MENU_READY:-WAITING}"
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[DOCKLIKE_READY_STATUS] ${IS_DOCKLIKE_READY:-WAITING}"
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[SYSTRAY_READY_STATUS] ${IS_SYSTRAY_READY:-WAITING}"
             if true &&
                 [ -n "$IS_PANEL_READY" ] &&
                 [ -n "$IS_START_MENU_READY" ] &&
@@ -242,7 +246,7 @@ case "$BAR_PANEL" in
                 is_all_genmons_ready &&
                 [ -n "$IS_SYSTRAY_READY" ] &&
                 true; then
-                "$HOME/willyhorizont.github.io/linux/append-log-msg.sh" "[PANEL_INIT] All panel items ready!"
+                "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[PANEL_INIT] All panel items ready!"
                 break
             fi
             wc=$((wc + 1))
@@ -254,11 +258,11 @@ esac
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
-        # setsid bash -c "$HOME/willyhorizont.github.io/linux/dmn-auto-tiling.sh" >/dev/null 2>&1 &
+        # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-auto-tiling.sh" >/dev/null 2>&1 &
 
-        # setsid bash -c "$HOME/willyhorizont.github.io/linux/dmn-screensavr.sh" >/dev/null 2>&1 &
-        # setsid "$HOME/willyhorizont.github.io/linux/dmn-screensavr.sh" >/dev/null 2>&1 &
-        setsid -f "$HOME/willyhorizont.github.io/linux/dmn-screensavr.sh" >/dev/null 2>&1
+        # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1 &
+        # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1 &
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/wrkspc-indctr.sh" --mgr-mode --nmbrz-mode >/dev/null 2>&1
         ;;
     i3)
