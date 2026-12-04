@@ -1,6 +1,6 @@
-0 xfce4-terminal        xfce4-terminal.Xfce4-terminal    org.xfce.terminal            Xfce Terminal Emulator
-1 thunar                thunar.Thunar                    org.xfce.thunar              Thunar Xfce File Manager
-2 firefox-esr           Navigator.firefox-esr            firefox-esr                  Firefox Web Browser
-3 org.gnome.Epiphany    epiphany.epiphany                org.gnome.Epiphany           Epiphany GNOME Web Browser
-4 chromium              chromium.Chromium                chromium                     Chromium Web Browser
-5 pluma                 pluma.Pluma                      accessories-text-editor      Pluma MATE Text Editor
+0     xfce4-terminal        xfce4-terminal.Xfce4-terminal    org.xfce.terminal            Xfce Terminal Emulator
+1     caja-browser          caja.Caja                        system-file-manager          Caja MATE File Manager
+2     firefox-esr           Navigator.firefox-esr            firefox-esr                  Firefox Web Browser
+3     org.gnome.Epiphany    epiphany.epiphany                org.gnome.Epiphany           Epiphany GNOME Web Browser
+4     chromium              chromium.Chromium                chromium                     Chromium Web Browser
+5     pluma                 pluma.Pluma                      accessories-text-editor      Pluma MATE Text Editor

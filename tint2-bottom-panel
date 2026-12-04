@@ -23,7 +23,7 @@ border_width = 0
 background_color = #000000 100
 border_color = #000000 100
 
-panel_items = EEEEEEEEEFSEEEEEEEEE
+panel_items = EEEFSEEEEEEEEE
 panel_position = bottom center horizontal
 panel_layer = bottom
 panel_size = 100% 32
@@ -49,89 +49,8 @@ execp_padding = 2 0
 execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 execp_markup = 1
 
-# --- E: Windows 7 or 10 or 11 Taskbar behavior / Mac Dock behavior / Linux xfce4-docklike-plugin or plank behavior ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 0 --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 0
-execp_markup = 1
-
-# --- E: Windows 7 or 10 or 11 Taskbar behavior / Mac Dock behavior / Linux xfce4-docklike-plugin or plank behavior ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 1 --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 1
-execp_markup = 1
-
-# --- E: Windows 7 or 10 or 11 Taskbar behavior / Mac Dock behavior / Linux xfce4-docklike-plugin or plank behavior ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 2 --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 2
-execp_markup = 1
-
-# --- E: Windows 7 or 10 or 11 Taskbar behavior / Mac Dock behavior / Linux xfce4-docklike-plugin or plank behavior ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 3 --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 3
-execp_markup = 1
-
-# --- E: Windows 7 or 10 or 11 Taskbar behavior / Mac Dock behavior / Linux xfce4-docklike-plugin or plank behavior ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 4 --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 4
-execp_markup = 1
-
-# --- E: Windows 7 or 10 or 11 Taskbar behavior / Mac Dock behavior / Linux xfce4-docklike-plugin or plank behavior ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 5 --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index 5
-execp_markup = 1
+# --- fav-apps.txt start here ---
+# --- fav-apps.txt end here ---
 
 # --- E: Windows Task View / Mac Mission Control / Linux rofi ---
 execp = new

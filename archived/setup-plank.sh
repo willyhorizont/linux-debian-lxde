@@ -9,7 +9,7 @@ setup_manual() {
     gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ alignment 'center'
     gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ auto-pinning true
     gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ current-workspace-only false
-    gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'thunar.dockitem', 'firefox-esr.dockitem', 'org.gnome.Epiphany.dockitem', 'chromium.dockitem', 'pluma.dockitem']"
+    gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "['xfce4-terminal.dockitem', 'caja-browser.dockitem', 'firefox-esr.dockitem', 'org.gnome.Epiphany.dockitem', 'chromium.dockitem', 'pluma.dockitem']"
     gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-delay 0
     gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ hide-mode 'none'
     gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ icon-size 36

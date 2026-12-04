@@ -6,20 +6,13 @@ WALLPAPER="$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-ari
 
 DESKTOP_MANAGER_FILE="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
 DESKTOP_MANAGER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$DESKTOP_MANAGER_FILE" 2>/dev/null)
-[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER="xfdesktop"
+[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER="caja --force-desktop --no-default-window"
 case "$DESKTOP_MANAGER" in
     "nemo-desktop")
         gsettings set org.nemo.desktop show-desktop-icons true
         exec nemo-desktop
         ;;
-    "caja --force-desktop --no-default-window"|"caja --force-desktop")
-        gsettings set org.mate.background show-desktop-icons true
-        exec caja --force-desktop --no-default-window
-        ;;
-    "pcmanfm --desktop")
-        exec pcmanfm --desktop
-        ;;
-    *)
+    "xfdesktop")
         MONITORS=$(xrandr --query 2>/dev/null | awk '/ connected/ {print "monitor"$1}')
         MONITORS="$MONITORS monitor0"
         for mon in $MONITORS; do
@@ -31,5 +24,12 @@ case "$DESKTOP_MANAGER" in
             xfconf-query -c xfce4-desktop -p "/backdrop/screen0/${mon}/workspace0/color-style" -s 0
         done
         exec xfdesktop
+        ;;
+    "pcmanfm --desktop")
+        exec pcmanfm --desktop
+        ;;
+    *)
+        gsettings set org.mate.background show-desktop-icons true
+        exec caja --force-desktop --no-default-window
         ;;
 esac

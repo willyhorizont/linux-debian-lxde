@@ -2,6 +2,12 @@
 
 mkdir -p ~/.local/share/applications/
 
+for f in ~/.local/share/applications/*.desktop; do
+    [ -f "$f" ] || continue
+    cmd=$(awk -F= '/^Exec=/ {sub(/^[^=]*=/, ""); print $0; exit}' "$f" | awk '{for(i=1;i<=NF;i++) if($i!="env" && $i !~ /=/) {gsub(/^["'\'']|["'\'']$/, "", $i); print $i; exit}}')
+    [ -n "$cmd" ] && ! command -v "$cmd" >/dev/null 2>&1 && rm -f "$f"
+done
+
 LS_APP_NAME=(
     "display-im7.q16"
     "picom"
@@ -69,10 +75,10 @@ done
 
 modify_desktop_shorcuts() {
     local file_name="$1"
-    local sed_script="$2"
+    local sed_args="$2"
     if [ -f "/usr/share/applications/$file_name" ]; then
         cp "/usr/share/applications/$file_name" ~/.local/share/applications/ && {
-            sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g; ${sed_script}" "$HOME/.local/share/applications/$file_name"
+            sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g; ${sed_args}" "$HOME/.local/share/applications/$file_name"
         }
     fi
 }
@@ -86,24 +92,22 @@ LS_KV=(
     # 'tilda.desktop;                      s|^Name=.*|Name=Tilda Terminal Emulator|'
     # 'guake.desktop;                      s|^Name=.*|Name=Guake Terminal Emulator|'
     
-    'thunar.desktop;                     s|^Name=.*|Name=Thunar Xfce File Manager|'
     'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     'nemo.desktop;                       s|^Name=.*|Name=Nemo Cinnamon File Manager|'
+    'thunar.desktop;                     s|^Name=.*|Name=Thunar Xfce File Manager|'
     'org.gnome.Nautilus.desktop;         s|^Name=.*|Name=Nautilus GNOME File Manager|'
-    
-    'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
-    'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
-    'geany.desktop;                      s|^Name=.*|Name=Geany GNOME Text Editor|'
-    # 'org.xfce.mousepad.desktop;          s|^Name=.*|Name=Mousepad Xfce Text Editor|'
-    # 'org.gnome.TextEditor.desktop;       s|^Name=.*|Name=GNOME Text Editor|'
-    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|'
-    'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
     
     'firefox-esr.desktop;                s|^Name=.*|Name=Firefox Web Browser|'
     'org.gnome.Epiphany.desktop;         s|^Name=.*|Name=Epiphany GNOME Web Browser|'
     'chromium.desktop;                   s|^Name=.*|Name=Chromium Web Browser|'
     'brave-browser.desktop;              s|^Name=.*|Name=Brave Web Browser|'
     'vivaldi-stable.desktop;             s|^Name=.*|Name=Vivaldi Web Browser|'
+
+    'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
+    'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
+    'geany.desktop;                      s|^Name=.*|Name=Geany GNOME Text Editor|'
+    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|'
+    'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
     
     'gpicview.desktop;                   s|^Name=.*|Name=GPicView Image Viewer|'
     'lxmusic.desktop;                    s|^Name=.*|Name=LXMusic LXDE Audio Player|'
@@ -135,12 +139,6 @@ for KV in "${LS_KV[@]}"; do
     RAW_SED="${KV#*;}"
     SED_ARGS="${RAW_SED#"${RAW_SED%%[![:space:]]*}"}"
     modify_desktop_shorcuts "$FILE_NAME" "$SED_ARGS"
-done
-
-for f in ~/.local/share/applications/*.desktop; do
-    [ -f "$f" ] || continue
-    cmd=$(awk -F= '/^Exec=/ {sub(/^[^=]*=/, ""); print $0; exit}' "$f" | awk '{for(i=1;i<=NF;i++) if($i!="env" && $i !~ /=/) {gsub(/^["'\'']|["'\'']$/, "", $i); print $i; exit}}')
-    [ -n "$cmd" ] && ! command -v "$cmd" >/dev/null 2>&1 && rm -f "$f"
 done
 
 grep -rn "^Name=Preferences$" /usr/share/applications/ ~/.local/share/applications/ 2>/dev/null

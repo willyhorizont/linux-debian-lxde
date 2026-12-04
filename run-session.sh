@@ -86,8 +86,6 @@ done
 set_ws_nms_len 6
 
 goto_ws 3
-xfconf-query -c thunar -p /last-restore-tabs -n -t bool -s true 2>/dev/null || \
-xfconf-query -c thunar -p /last-restore-tabs -s true
 NEW_TABS=(
     "file://$HOME/Codes/linux-debian-lxde"
     "file://$HOME/Codes/linux"
@@ -96,19 +94,13 @@ NEW_TABS=(
     "file:///usr/share/applications"
     "file://$HOME/.config/xfce4"
 )
-EXISTING_TABS=$(xfconf-query -c thunar -p /last-tabs-left 2>/dev/null | tail -n +3)
-ALL_TABS=$(printf "%s\n" "$EXISTING_TABS" "${NEW_TABS[@]}" | awk '!seen[$0]++ && NF')
-ARGS=()
-while IFS= read -r uri; do
-    [ -n "$uri" ] && ARGS+=(-t string -s "$uri")
-done <<< "$ALL_TABS"
-xfconf-query -c thunar -p /last-tabs-left -r -R 2>/dev/null
-xfconf-query -c thunar -p /last-tabs-left -n "${ARGS[@]}" --force-array
-thunar -q 2>/dev/null
+for wid in $(wmctrl -l -x -G | awk '$7 == "caja.Caja" {print $1}' 2>/dev/null); do
+    xdotool windowclose "$wid" >/dev/null 2>&1
+done
 sleep 0.2
-setsid -f thunar >/dev/null 2>&1
+setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1
 while true; do
-    wid_fm=$(wmctrl -l -x -G | awk '$7 == "Thunar.Thunar" || $7 == "thunar.Thunar" {print $1}' 2>/dev/null)
+    wid_fm=$(wmctrl -l -x -G | awk '$7 == "caja.Caja" {print $1}' 2>/dev/null)
     if [ -n "$wid_fm" ]; then
         break
     fi

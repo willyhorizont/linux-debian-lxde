@@ -1,12 +1,11 @@
 #!/bin/bash
 
 SCRIPT_NAME="rofi-apps-provider.sh"
+POWR_MNU_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"
 FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
-POWR_MNU_SCRIPT="$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"
-
 FAV_APPS=()
-[ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ {print $2}' "$FAV_APPS_LIST_FILE_PATH")
+[ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
 
 EXIT_APPS=(
     "Lock         system-lock-screen    lock"

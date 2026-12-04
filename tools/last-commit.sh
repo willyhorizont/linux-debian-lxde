@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.2" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.3" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,28 +15,23 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
-update .windowignore, add desktop_window.Caja desktop manager, add nemo-desktop.Nemo-desktop desktop manager, add pcmanfm.Pcmanfm desktop manager;
-add desktop-manager.sh, setup desktop manager, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line, add caja --force-desktop again, add nemo-desktop, add pcmanfm --desktop;
--- add file-manager.sh, setup file manager, update parser, allow inline comment, ignore comment in line, ignore empty line, match first non commented in line --;
--- update i3 .windowignore, add caja desktop manager, add nemo desktop manager, add pcmanfm desktop manager --;
-big update in create-desktop-shortcuts.sh;
-big update in reset.sh;
-update setup-desktop.sh, use desktop-manager.sh;
-update unshow-desktop.sh, use desktop-manager.sh;
-update wrkspc-indctr.sh, use desktop-manager.sh;
-add pcmanfm desktop manager config;
-add pcmanfm file manager config;
-add cinnamon.ini;
-update mate.ini;
-add nemo.ini;
-update i3 toggle-show-desktop.sh, use desktop-manager.sh;
-update i3 config, add nemo desktop manager window rule, update other desktop manager window rule;
-update lxde openbox rc xml config, add nemo desktop manager window rule;
-update start-desktop.sh, fix docklike use fav-apps.txt, kill all desktop manager;
+replace xfdesktop with caja --force-desktop --no-default-window;
+replace thunar with caja;
+update wrkspc-indctr.sh, fix caja --force-desktop --no-default-window;
+update start-desktop.sh, fix caja --force-desktop --no-default-window;
+update i3 config, update window rules;
+update lxde openbox rc xml config, update window rules;
+update style-selector.sh, remove tint2 config;
+update tint2-bottom-panel, add fav-apps.txt placeholder, update panel_items;
+-- add generate-tint2-config.sh --;
+update reset.sh, fix plank setup config, add reset fav-apps.txt, add tint2-bottom-panel config generate command;
+update run-session.sh, replace thunar with caja;
+update create-desktop-shortcuts.sh, small fix;
 
 [working on]
+-- make lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
+delete style-selector.sh, cancel plan to make Mac Style because Mac dock is a waste of space, cancel make LXDE Openbox [windows always on top, windows can not be minimized, windows can not be resized, remove window decoration];
 add gen-config.sh;
-add generate-tint2-config.sh;
 add windows-control-panel.sh;
 add snap-win.sh;
 add lock.sh, open idle win on lock kb press in lxde openbox;
@@ -105,7 +100,6 @@ tinkering with i3gaps;
 
 [TODO lxde openbox #2]
 [TODO lxde openbox #3]
-make lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling;
 
 [TODO #2]
 make window font size smaller;

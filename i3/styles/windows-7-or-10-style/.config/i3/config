@@ -102,8 +102,8 @@ bindsym $super+$return exec xfce4-terminal
 bindsym $control+$meta+t exec xfce4-terminal
 bindsym $super+t exec xfce4-terminal
 
-# open Windows File Explorer / Mac Finder / Linux Thunar or PCManFM
-bindsym $super+e exec thunar
+# open Windows File Explorer / Mac Finder
+bindsym $super+e exec caja
 
 # screenshot
 bindsym $super+$prtsc exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
@@ -129,20 +129,20 @@ bindsym $super+$shift+q kill
 # bindsym $super+r exec --no-startup-id dmenu_run -b -fn 'JetBrains Mono-8' -nb '#000000' -nf '#CCFF00' -sb '#00ADD8' -sf '#000000'
 # bindsym $meta+$space exec --no-startup-id dmenu_run -b -fn 'JetBrains Mono-8' -nb '#000000' -nf '#CCFF00' -sb '#00ADD8' -sf '#000000'
 
-## open Windows Start Menu / Mac Launchpad / Linux xfce4-popup-whiskermenu or jgmenu or dmenu or rofi
+## open Windows Start Menu / Mac Launchpad
 bindsym F4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $super+a exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $meta+F1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $super+F1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $control+$escape exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 
-## open Windows Run or PowerToys Run / Mac Spotlight or Alfred / Linux dmenu or rofi
+## open Mac Spotlight
 bindsym $super+d exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
 bindsym $super+r exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
 bindsym $meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
 bindsym $super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
 
-# open Windows Task Manager / Mac Activity Monitor / Linux btop
+# open Windows Task Manager / Mac Activity Monitor
 bindsym $control+$shift+$escape exec --no-startup-id xfce4-terminal -e btop
 bindsym $super+$meta+$escape exec --no-startup-id xfce4-terminal -e btop
 
@@ -277,7 +277,7 @@ bindsym $control+$super+$left workspace prev
 bindsym $control+$meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh
 bindsym $control+$super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh
 
-# open Windows Task View / Mac Mission Control / Linux rofi
+# open Windows Task View / Mac Mission Control
 bindsym $control+$super+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 bindsym $control+$meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 bindsym $control+$super+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
@@ -379,9 +379,9 @@ client.focused          #FF1493 #FF1493 #000000 #FF1493   #FF1493
 client.focused_inactive #333333 #222222 #888888 #292d2e   #222222
 
 focus_follows_mouse no
-for_window [class="Xfdesktop" title="^Desktop$"] floating disable, border none
-for_window [class="Caja" title="^Desktop$"] floating disable, border none
-for_window [class="Nemo-desktop" title="^Desktop$"] floating disable, border none
-for_window [class="Pcmanfm" title="^pcmanfm$"] floating disable, border none
-for_window [class="Rofi"] floating enable, border none, move position center
-for_window [class="Xfce4-appfinder"] floating enable, border none, move position center
+for_window [instance="desktop_window"     class="Caja"             title="^Desktop$"] floating disable, border none
+for_window [instance="nemo-desktop"       class="Nemo-desktop"     title="^Desktop$"] floating disable, border none
+for_window [instance="xfdesktop"          class="Xfdesktop"        title="^Desktop$"] floating disable, border none
+for_window [instance="pcmanfm"            class="Pcmanfm"          title="^pcmanfm$"] floating disable, border none
+for_window [instance="rofi"               class="Rofi"                              ] floating enable, border none, move position center
+for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"                   ] floating enable, border none, move position center

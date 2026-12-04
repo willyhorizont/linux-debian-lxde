@@ -105,19 +105,26 @@ pkill -9 -x "synapse" 2>/dev/null
 pkill -9 -x "xfconfd" 2>/dev/null
 pkill -9 -x "xss-lock" 2>/dev/null
 
-xfdesktop --quit >/dev/null 2>&1
-gsettings set org.nemo.desktop show-desktop-icons false
-nemo-desktop --quit >/dev/null 2>&1
 OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
 gsettings set org.mate.background show-desktop-icons false
-CAJA_DESKTOP_WID=$(echo "$OPEN_WINS_DATA" | awk '$2 == -1 && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
-[ -n "$CAJA_DESKTOP_WID" ] && xdotool windowclose "$CAJA_DESKTOP_WID" >/dev/null 2>&1
+CAJA_DESKTOP_WIDS=$(echo "$OPEN_WINS_DATA" | awk '$7 == "desktop_window.Caja" && $9 == "Desktop" {print $1}')
+for CAJA_DESKTOP_WID in $CAJA_DESKTOP_WIDS; do
+    [ -n "$CAJA_DESKTOP_WID" ] && xdotool windowclose "$CAJA_DESKTOP_WID" >/dev/null 2>&1
+done
+
+gsettings set org.nemo.desktop show-desktop-icons false
+nemo-desktop --quit >/dev/null 2>&1
+
+xfdesktop --quit >/dev/null 2>&1
+
 pcmanfm --desktop-off >/dev/null 2>&1
 
 [ "$KILL_ONLY" = true ] && exit 0
 
 FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+FAV_APPS=()
+[ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
 
 APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/app-launcher.sh"
 APP_LAUNCHER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$APP_LAUNCHER_FILE" 2>/dev/null)
@@ -141,14 +148,13 @@ case "$APP_LAUNCHER" in
         xfconf-query -c xfce4-panel -p /plugins/plugin-1 -n -t string -s "whiskermenu"
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-width -n -t int -s 470
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-height -n -t int -s 370
-        mapfile -t FAV_DESKTOPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {print $2 ".desktop"}' "$FAV_APPS_LIST_FILE_PATH")
-        FAV_APPS=()
-        for fav in "${FAV_DESKTOPS[@]}"; do
-            FAV_APPS+=(-t string -s "$fav")
-        done
         if [ "${#FAV_APPS[@]}" -gt 0 ]; then
+            WHISKER_ARGS=()
+            for app_name in "${FAV_APPS[@]}"; do
+                WHISKER_ARGS+=(-t string -s "$app_name.desktop")
+            done
             xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -r -R 2>/dev/null
-            xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -n -a "${FAV_APPS[@]}"
+            xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -n -a "${WHISKER_ARGS[@]}"
         fi
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -n -t string -s "distributor-logo-debian"
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-title -n -t string -s "Windows Start Menu"
@@ -213,8 +219,8 @@ hsetroot -fill "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexel
 setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
 
 DOCKLIKE_FILE="$HOME/.config/xfce4/panel/docklike-2.rc"
-if [ -f "$DOCKLIKE_FILE" ]; then
-    PINNED_APPS=$(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {printf "%s;", $2}' "$FAV_APPS_LIST_FILE_PATH")
+if [ -f "$DOCKLIKE_FILE" ] && [ "${#FAV_APPS[@]}" -gt 0 ]; then
+    PINNED_APPS=$(printf "%s;" "${FAV_APPS[@]}")
     if grep -q "^pinned=" "$DOCKLIKE_FILE"; then
         sed -i "s|^pinned=.*|pinned=$PINNED_APPS|" "$DOCKLIKE_FILE"
     else

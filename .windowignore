@@ -4,10 +4,10 @@ idle-window.XTerm
 xfce4-panel.Xfce4-panel                 xfce4-panel
 tint2.Tint2                             
 rofi.Rofi                               
-xfce4-appfinder.Xfce4-appfinder         Application Finder
+xfce4-appfinder.Xfce4-appfinder         
 synapse.Synapse                         synapse
 kupfer.py.Kupfer.py                     Kupfer
-xfdesktop.Xfdesktop                     Desktop
 desktop_window.Caja                     Desktop
 nemo-desktop.Nemo-desktop               Desktop
+xfdesktop.Xfdesktop                     Desktop
 pcmanfm.Pcmanfm                         pcmanfm

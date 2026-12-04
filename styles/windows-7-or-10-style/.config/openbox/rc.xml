@@ -255,10 +255,10 @@
     <!-- Open File Manager -->
     <keybind key="W-e">
       <action name="Execute">
-        <command>thunar</command>
+        <command>caja</command>
       </action>
     </keybind>
-    <!-- open Windows Start Menu / Mac Launchpad / Linux xfce4-popup-whiskermenu or jgmenu or dmenu or rofi -->
+    <!-- open Windows Start Menu / Mac Launchpad -->
     <keybind key="W-a">
       <action name="Execute">
         <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command>
@@ -279,7 +279,7 @@
         <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command>
       </action>
     </keybind>
-    <!-- open Windows Run or PowerToys Run / Mac Spotlight or Alfred / Linux dmenu or rofi -->
+    <!-- open Mac Spotlight -->
     <keybind key="W-d">
       <action name="Execute">
         <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command>
@@ -300,7 +300,7 @@
         <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command>
       </action>
     </keybind>
-    <!-- open Windows Task Manager / Mac Activity Monitor / Linux btop -->
+    <!-- open Windows Task Manager / Mac Activity Monitor -->
     <keybind key="C-S-Escape">
       <action name="Execute">
         <command>xfce4-terminal -e btop</command>
@@ -739,7 +739,7 @@
         </action>
     </keybind>
 
-    <!-- open Windows Task View / Mac Mission Control / Linux rofi -->
+    <!-- open Windows Task View / Mac Mission Control -->
     <keybind key="C-W-Tab">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
@@ -786,10 +786,10 @@
         </action>
     </keybind>
     <!-- Keybindings for running applications -->
-    <!-- open Windows File Explorer / Mac Finder / Linux Thunar or PCManFM -->
+    <!-- open Windows File Explorer / Mac Finder -->
     <keybind key="W-e">
       <action name="Execute">
-        <command>thunar</command>
+        <command>caja</command>
       </action>
     </keybind>
     <!--keybindings for LXPanel -->
@@ -1337,6 +1337,13 @@
             <y>center</y>
         </position>
     </application>
+    <application class="Gnome-terminal">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
     <application class="Tilix">
         <focus>yes</focus>
         <position force="yes">
@@ -1358,7 +1365,21 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Thunar">
+    <application class="Pluma">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <application class="Gedit">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <application class="Geany">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
@@ -1379,21 +1400,21 @@
             <y>center</y>
         </position>
     </application>
+    <application class="Thunar">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <application class="org.gnome.Nautilus">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
     <application class="Pcmanfm">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Mousepad">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Pluma">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

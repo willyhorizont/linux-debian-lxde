@@ -89,8 +89,6 @@ LS_PKG=(
     "pluma"
     "gedit"
     "geany"
-    # "mousepad"
-    # "gnome-text-editor"
 )
 clean_install
 
@@ -158,9 +156,10 @@ clean_install
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Desktop"
 LS_PKG=(
     "hsetroot"
-    "xfdesktop4"
+
     "caja"
     "nemo"
+    "xfdesktop4"
     "pcmanfm"
 )
 clean_install
@@ -173,9 +172,11 @@ clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install File Manager"
 LS_PKG=(
-    "thunar"
     "caja"
     "nemo"
+    "thunar"
+    "tumbler" # thumbnail for thunar
+    "nautilus"
 )
 clean_install
 
