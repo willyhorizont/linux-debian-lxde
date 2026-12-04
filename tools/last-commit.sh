@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.3" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.4" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,18 +15,7 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
-replace xfdesktop with caja --force-desktop --no-default-window;
-replace thunar with caja;
-update wrkspc-indctr.sh, fix caja --force-desktop --no-default-window;
-update start-desktop.sh, fix caja --force-desktop --no-default-window;
-update i3 config, update window rules;
-update lxde openbox rc xml config, update window rules;
-update style-selector.sh, remove tint2 config;
-update tint2-bottom-panel, add fav-apps.txt placeholder, update panel_items;
--- add generate-tint2-config.sh --;
-update reset.sh, fix plank setup config, add reset fav-apps.txt, add tint2-bottom-panel config generate command;
-update run-session.sh, replace thunar with caja;
-update create-desktop-shortcuts.sh, small fix;
+update reset.sh, add adjust default terminal emulator command, add adjust default text editor command, add adjust default file manager command;
 
 [working on]
 -- make lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;

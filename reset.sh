@@ -146,6 +146,19 @@ setup_terminal_emulator_config() {
     # kitty Terminal Emulator Config
     # TODO
 
+    if command -v xfce4-terminal >/dev/null 2>&1; then
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal.wrapper
+    elif command -v gnome-terminal >/dev/null 2>&1; then
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/gnome-terminal.wrapper
+    elif command -v tilix >/dev/null 2>&1; then
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/tilix.wrapper 2>/dev/null || \
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/tilix
+    elif command -v alacritty >/dev/null 2>&1; then
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/alacritty
+    elif command -v kitty >/dev/null 2>&1; then
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/kitty
+    fi
+
     # # tilda Terminal Emulator Config
 
     # # guake Terminal Emulator Config
@@ -161,6 +174,14 @@ setup_text_editor_config() {
 
     # geany Text Editor Config
     # TODO
+
+    if command -v pluma >/dev/null 2>&1; then
+        xdg-mime default pluma.desktop text/plain
+    elif command -v gedit >/dev/null 2>&1; then
+        xdg-mime default org.gnome.gedit.desktop text/plain
+    elif command -v geany >/dev/null 2>&1; then
+        xdg-mime default geany.desktop text/plain
+    fi
 
     # fresh Text Editor Config
     mkdir -p ~/.config/fresh/
@@ -187,6 +208,16 @@ setup_file_manager_config() {
 
     # nautilus File Manager Config
     # TODO
+
+    if command -v caja >/dev/null 2>&1; then
+        xdg-mime default caja-browser.desktop inode/directory
+    elif command -v nemo >/dev/null 2>&1; then
+        xdg-mime default nemo.desktop inode/directory
+    elif command -v thunar >/dev/null 2>&1; then
+        xdg-mime default thunar.desktop inode/directory
+    elif command -v nautilus >/dev/null 2>&1; then
+        xdg-mime default org.gnome.Nautilus.desktop inode/directory
+    fi
 }
 setup_file_manager_config
 
