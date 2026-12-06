@@ -8,6 +8,7 @@ tooltip decoration {
     border-radius: 0;
     box-shadow: none;
 }
+tooltip image { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: #FF1493; color: #FFFFFF; }
 
 #whiskermenu-1,
 #whiskermenu-1 *,
@@ -62,6 +63,13 @@ tooltip decoration {
     border: 2px solid #FF1493;
 }
 
+#launcher-61, #launcher-61 * {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+#launcher-31 button { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: #FF1493; color: #FFFFFF; }
+
 #docklike-plugin .group .window_count,
 #docklike-2 .group .window_count {
     background-color: transparent;
@@ -82,7 +90,11 @@ tooltip decoration {
 #genmon-26, #genmon-26 *,
 #genmon-27, #genmon-27 *,
 #genmon-28, #genmon-28 *,
-#genmon-29, #genmon-29 *,
+#genmon-29, #genmon-29 * {
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
 #launcher-30, #launcher-30 * {
     background-color: #FFFFFF;
     color: #000000;

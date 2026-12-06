@@ -75,6 +75,27 @@
             // "format": "1TB SSD M.2 2280 PCIe NVMe",
         },
 
+        {
+            "key": "Swap Partition",
+            "type": "swap",
+            "format": "{2}"
+        },
+
+        "kernel",
+
+        "initsystem",
+
+        {
+            "type": "shell",
+            "format": "bash"
+        },
+
+        {
+            "key": "Boot Manager",
+            "type": "bootmgr",
+            "format": "{1}"
+        },
+
         // !!! customize here !!!
         {
             "key": "OS",
@@ -92,26 +113,6 @@
             "type": "de"
         },
 
-        "kernel",
-        {
-            "type": "shell",
-            "format": "bash"
-        },
-
-        {
-            "key": "Swap Partition",
-            "type": "swap",
-            "format": "{2}"
-        },
-
-        {
-            "key": "Boot Manager",
-            "type": "bootmgr",
-            "format": "{1}"
-        },
-
-        "initsystem",
-
         {
             "key": "Display Manager",
             "type": "lm"
@@ -123,30 +124,73 @@
         },
 
         {
+            "key": "Bar",
+            "type": "custom",
+            "format": "xfce4-panel",
+        },
+        {
+            "key": "Menu",
+            "type": "custom",
+            "format": "xfce4-whiskermenu",
+            // "format": "rofi",
+            // "format": "xfce4-appfinder",
+        },
+        {
+            "key": "Dock",
+            "type": "custom",
+            "format": "xfce4-docklike",
+        },
+        {
+            "key": "Widget",
+            "type": "custom",
+            "format": "xfce4-genmon",
+        },
+        {
+            "key": "Run Launcher",
+            "type": "custom",
+            "format": "rofi",
+            // "format": "synapse",
+            // "format": "kupfer",
+        },
+        {
             "key": "Terminal Emulator",
             "type": "terminal",
-            "format": "xfce4-terminal",
-            // "format": "tilix",
-            // "format": "alacritty",
-            // "format": "kitty",
-            // // "format": "tilda",
-            // // "format": "guake",
-        },
-
-        {
-            "type": "custom",
-            "key": " ",
-            "format": "{##F1E05A}███{#}{##3572A5}███{#}{##4F5D95}███{#}{##00ADD8}███{#}{##0298C3}███{#}{##A270BA}███{#}{##000080}███{#}{##701516}███{#}{##198CE7}███{#}{##A97BFF}███{#}{##F05138}███{#}{##00B4AB}███{#}{##945DB7}███{#}{##178600}███{#}{##E16737}███{#}{##DD1100}███{#}{##0000FB}███{#}{##C22D40}███{#}{##B07219}███{#}",
+            "format": "Xfce Terminal Emulator",
+            // "format": "Tilix Terminal Emulator",
+            // "format": "Alacritty Terminal Emulator",
+            // "format": "Kitty Terminal Emulator",
+            // "format": "Terminator Terminal Emulator",
         },
         {
+            "key": "Text Editor",
             "type": "custom",
-            "key": " ",
-            "format": "{##C9DF40}███{#}{##55BB55}███{#}{##199F4B}███{#}{##DEA584}███{#}{##7E7EFF}███{#}{##E4CC98}███{#}{##355570}███{#}{##239DAD}███{#}{##012456}███{#}{##6E4A7E}███{#}{##EF7A08}███{#}{##B83998}███{#}{##FFAFF3}███{#}{##EC915C}███{#}{##FFC200}███{#}{##60AFFE}███{#}{##F34B7D}███{#}{##438EFF}███{#}{##596706}███{#}",
+            "format": "Pluma MATE Text Editor",
+            // "format": "Geany Text Editor",
+            // "format": "Gedit GNOME Text Editor",
         },
         {
+            "key": "File Manager",
             "type": "custom",
-            "key": " ",
-            "format": "{##882B0F}███{#}{##4298B8}███{#}{##00868B}███{#}{##2563EB}███{#}{##555555}███{#}{##BA595E}███{#}{##4F87C4}███{#}{##A56DE2}███{#}{##000100}███{#}{##383838}███{#}{##005390}███{#}"
-        }
+            // "format": "Caja MATE File Manager",
+            // "format": "Nemo Cinnamon File Manager",
+            "format": "PCMan LXDE File Manager",
+            // "format": "Thunar Xfce File Manager",
+        },
+        {
+            "key": "Desktop Manager",
+            "type": "custom",
+            "format": "nemo-desktop (Cinnamon)",
+            // "format": "pcmanfm --desktop (LXDE)",
+            // "format": "xfdesktop4 (Xfce)",
+            // "format": "caja --force-desktop (MATE)",
+            // "format": "spacefm --desktop",
+        },
+        {
+            "key": "Web Browser",
+            "type": "custom",
+            // "format": "Firefox Web Browser",
+            "format": "Epiphany GNOME Web Browser",
+            // "format": "Chromium Web Browser",
+        },
     ]
 }

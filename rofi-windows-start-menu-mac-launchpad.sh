@@ -32,16 +32,16 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/app-launcher.sh"
-APP_LAUNCHER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$APP_LAUNCHER_FILE" 2>/dev/null)
-[ -z "$APP_LAUNCHER" ] && APP_LAUNCHER="xfce4-popup-whiskermenu"
+MENU_FILE="$HOME/willyhorizont.github.io/.config/menu.sh"
+MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$MENU_FILE" 2>/dev/null)
+[ -z "$MENU" ] && MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/menu.sh" 2>/dev/null)
 if [ "$INDICATOR_MODE" = false ] && [ "$SPOTLIGHT_MODE" = false ]; then
-    case "$APP_LAUNCHER" in
-        xfce4-popup-whiskermenu|xfce4-whiskermenu-plugin)
+    case "$MENU" in
+        "xfce4-popup-whiskermenu &")
             ! command -v xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 1
             xfce4-popup-whiskermenu >/dev/null 2>&1 && exit 0
             ;;
-        xfce4-appfinder)
+        "xfce4-appfinder &")
             ! command -v xfce4-appfinder >/dev/null 2>&1 && exit 1
             if pgrep -x "xfce4-appfinder" >/dev/null; then
                 xfce4-appfinder --quit >/dev/null 2>&1

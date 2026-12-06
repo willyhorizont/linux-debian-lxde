@@ -7,8 +7,17 @@ mkdir_xfce_config() {
     mkdir -p ~/.config/xfce4/terminal/
     mkdir -p ~/.config/xfce4/panel/
     mkdir -p ~/.config/xfce4/panel/launcher-30/
+    mkdir -p ~/.config/xfce4/panel/launcher-31/
+    mkdir -p ~/.config/xfce4/panel/launcher-61/
     mkdir -p ~/.config/xfce4/xfconf/
     mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml/
+}
+
+cp_and_replace_user_home() {
+    local src="$1"
+    local dst="$2"
+    cp "$src" "$dst"
+    sed -i "s|/home/willy|$HOME|g" "$dst"
 }
 
 "$HOME/.config/start-desktop.sh" --kill >/dev/null 2>&1
@@ -96,7 +105,7 @@ mkdir -p ~/.config/lazygit/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.config/lazygit/config.yml ~/.config/lazygit/config.yml
 
 # Reset Fav Apps Config
-cp "$HOME/Codes/linux-debian-lxde/fav-apps.txt" "$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt" "$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 
 # Reset Xfce Config
 rm -rf ~/.config/xfce4/* ~/.config/xfce4/.[!.]* 2>/dev/null
@@ -104,12 +113,12 @@ mkdir_xfce_config
 
 # Reset MATE Config
 [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate"
-for SCHM in $(gsettings list-schemas | grep "^org\.mate"); do gsettings reset-recursively "$SCHM"; done
+dconf reset -f /org/mate/
 dconf load /org/mate/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/mate.ini"
 
 # Reset Cinnamon Config
 [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.cinnamon\."
-for SCHM in $(gsettings list-schemas | grep "^org\.cinnamon"); do gsettings reset-recursively "$SCHM"; done
+dconf reset -f /org/cinnamon/
 dconf load /org/cinnamon/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/cinnamon/cinnamon.ini"
 
 # btop Task Manager / Activity Monitor Config
@@ -133,23 +142,27 @@ setup_terminal_emulator_config() {
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-terminal.xml
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/terminal/accels.scm ~/.config/xfce4/terminal/accels.scm
 
-    # gnome-terminal Terminal Emulator Config
-    # TODO
-
     # tilix Terminal Emulator Config
-    # TODO
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^com\.gexperts\.Tilix"
+    dconf reset -f /com/gexperts/Tilix/
+    dconf load /com/gexperts/Tilix/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/com/gexperts/Tilix/tilix.ini"
 
     # alacritty Terminal Emulator Config
     mkdir -p ~/.config/alacritty/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
 
     # kitty Terminal Emulator Config
-    # TODO
+    mkdir -p ~/.config/kitty/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf
 
-    if command -v xfce4-terminal >/dev/null 2>&1; then
+    # terminator Terminal Emulator Config
+    mkdir -p ~/.config/terminator/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/terminator/config ~/.config/terminator/config
+
+    if false; then
+        true
+    elif command -v xfce4-terminal >/dev/null 2>&1; then
         sudo update-alternatives --set x-terminal-emulator /usr/bin/xfce4-terminal.wrapper
-    elif command -v gnome-terminal >/dev/null 2>&1; then
-        sudo update-alternatives --set x-terminal-emulator /usr/bin/gnome-terminal.wrapper
     elif command -v tilix >/dev/null 2>&1; then
         sudo update-alternatives --set x-terminal-emulator /usr/bin/tilix.wrapper 2>/dev/null || \
         sudo update-alternatives --set x-terminal-emulator /usr/bin/tilix
@@ -157,30 +170,44 @@ setup_terminal_emulator_config() {
         sudo update-alternatives --set x-terminal-emulator /usr/bin/alacritty
     elif command -v kitty >/dev/null 2>&1; then
         sudo update-alternatives --set x-terminal-emulator /usr/bin/kitty
+    elif command -v terminator >/dev/null 2>&1; then
+        sudo update-alternatives --set x-terminal-emulator /usr/bin/terminator
     fi
-
-    # # tilda Terminal Emulator Config
-
-    # # guake Terminal Emulator Config
 }
 setup_terminal_emulator_config
 
 setup_text_editor_config() {
     # pluma Text Editor Config
-    # TODO
-
-    # gedit Text Editor Config
-    # TODO
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.pluma"
+    dconf reset -f /org/mate/pluma/
+    dconf load /org/mate/pluma/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/pluma/pluma.ini"
 
     # geany Text Editor Config
-    # TODO
+    mkdir -p ~/.config/geany/colorschemes/
+    if [ -z "$(ls -A ~/.config/geany/colorschemes/ 2>/dev/null)" ]; then
+        GIT_HOST="https://github.com"
+        REPO_PATH="geany/geany-themes.git"
+        TMP_DIR=$(mktemp -d)
+        git clone --depth 1 "${GIT_HOST}/${REPO_PATH}" "$TMP_DIR"
+        cp "$TMP_DIR"/colorschemes/*.conf ~/.config/geany/colorschemes/
+        rm -rf "$TMP_DIR"
+    fi
+    mkdir -p ~/.config/geany/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/geany/geany.conf ~/.config/geany/geany.conf
 
-    if command -v pluma >/dev/null 2>&1; then
+    # gedit Text Editor Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.gedit"
+    dconf reset -f /org/gnome/gedit/
+    dconf load /org/gnome/gedit/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/gedit/gedit.ini"
+
+    if false; then
+        true
+    elif command -v pluma >/dev/null 2>&1; then
         xdg-mime default pluma.desktop text/plain
-    elif command -v gedit >/dev/null 2>&1; then
-        xdg-mime default org.gnome.gedit.desktop text/plain
     elif command -v geany >/dev/null 2>&1; then
         xdg-mime default geany.desktop text/plain
+    elif command -v gedit >/dev/null 2>&1; then
+        xdg-mime default org.gnome.gedit.desktop text/plain
     fi
 
     # fresh Text Editor Config
@@ -194,167 +221,186 @@ setup_text_editor_config
 setup_file_manager_config() {
     # caja File Manager Config
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.caja"
-    for SCHM in $(gsettings list-schemas | grep "^org\.mate\.caja"); do gsettings reset-recursively "$SCHM"; done
+    dconf reset -f /org/mate/caja/
     dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/caja/caja.ini"
 
     # nemo File Manager Config
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.nemo"
-    for SCHM in $(gsettings list-schemas | grep "^org\.nemo"); do gsettings reset-recursively "$SCHM"; done
+    dconf reset -f /org/nemo/
     dconf load /org/nemo/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/nemo/nemo.ini"
+
+    # pcmanfm File Manager Config
+    mkdir -p ~/.config/pcmanfm/default/
+    cp_and_replace_user_home ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/desktop-items-0.conf ~/.config/pcmanfm/default/desktop-items-0.conf
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/pcmanfm.conf ~/.config/pcmanfm/default/pcmanfm.conf
+    cp_and_replace_user_home ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/dir-settings.conf ~/.config/libfm/dir-settings.conf
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/libfm.conf ~/.config/libfm/libfm.conf
 
     # thunar File Manager Config
     mkdir_xfce_config
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
 
-    # nautilus File Manager Config
-    # TODO
-
-    if command -v caja >/dev/null 2>&1; then
+    if false; then
+        true
+    elif command -v caja >/dev/null 2>&1; then
         xdg-mime default caja-browser.desktop inode/directory
     elif command -v nemo >/dev/null 2>&1; then
         xdg-mime default nemo.desktop inode/directory
+    elif command -v pcmanfm >/dev/null 2>&1; then
+        xdg-mime default pcmanfm.desktop inode/directory
     elif command -v thunar >/dev/null 2>&1; then
         xdg-mime default thunar.desktop inode/directory
-    elif command -v nautilus >/dev/null 2>&1; then
-        xdg-mime default org.gnome.Nautilus.desktop inode/directory
     fi
 }
 setup_file_manager_config
 
 setup_desktop_manager_config() {
-    cat << EOF > "$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
-caja --force-desktop --no-default-window      # double click on desktop icon open caja file manager, RAM usage DM Only ~60MB and DM+FM ~80MB total
-# nemo-desktop                                  # double click on desktop icon open default file manager, RAM usage DM+FM ~60MB+~60MB
-# xfdesktop                                     # double click on desktop icon open thunar file manager, RAM usage DM+FM+thumbnail ~70MB+~70MB+~30MB
-# pcmanfm --desktop                             # double click on desktop icon open pcmanfm file manager where pcmanfm can not remember pref per dir, RAM usage DM Only ~60MB and DM+FM ~60MB total
-EOF
+    DESKTOP_MANAGER_FILE="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" "$DESKTOP_MANAGER_FILE"
 
-    # caja Desktop Config
-    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.caja"
-    for SCHM in $(gsettings list-schemas | grep "^org\.mate\.caja"); do gsettings reset-recursively "$SCHM"; done
-    dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/caja/caja.ini"
-    gsettings set org.mate.background picture-filename "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
-    gsettings set org.mate.background picture-options "zoom"
-
-    # nemo Desktop Config
+    # nemo Desktop Manager Config
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.nemo"
-    for SCHM in $(gsettings list-schemas | grep "^org\.nemo"); do gsettings reset-recursively "$SCHM"; done
+    dconf reset -f /org/nemo/
     dconf load /org/nemo/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/nemo/nemo.ini"
     gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
     gsettings set org.cinnamon.desktop.background picture-options "zoom"
 
-    # xfdesktop4 Desktop Config
-    mkdir_xfce_config
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
-
-    # pcmanfm Desktop Config
+    # pcmanfm Desktop Manager Config
     mkdir -p ~/.config/pcmanfm/default/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/desktop-items-0.conf ~/.config/pcmanfm/default/desktop-items-0.conf
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/pcmanfm.conf ~/.config/pcmanfm/default/pcmanfm.conf
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/dir-settings.conf ~/.config/libfm/dir-settings.conf
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/libfm.conf ~/.config/libfm/libfm.conf
+
+    # xfdesktop4 Desktop Manager Config
+    mkdir_xfce_config
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+
+    # caja Desktop Manager Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.caja"
+    dconf reset -f /org/mate/caja/
+    dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/caja/caja.ini"
+    gsettings set org.mate.background picture-filename "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
+    gsettings set org.mate.background picture-options "zoom"
+
+    # spacefm Desktop Manager Config
+    rm -rf ~/.config/spacefm/
+    mkdir -p ~/.config/spacefm/
+    cp_and_replace_user_home ~/willyhorizont.github.io/linux-debian-lxde/.config/spacefm/session ~/.config/spacefm/session
 }
 setup_desktop_manager_config
 
-setup_bar_panel_config() {
-    cat << EOF > "$HOME/willyhorizont.github.io/.config/bar-panel.sh"
-xfce4-panel
-# tint2
-EOF
+setup_bar_and_dock_config() {
+    BAR_FILE="$HOME/willyhorizont.github.io/.config/bar.sh"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/bar.sh" "$BAR_FILE"
 
-    # xfce-panel Panel Or Bar Config
+    # xfce-panel Bar and Dock Config
     mkdir_xfce_config
     cp -rf ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/* ~/.config/xfce4/panel/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
 }
-setup_bar_panel_config
+setup_bar_and_dock_config
 
-setup_app_launcher_config() {
-    cat << EOF > "$HOME/willyhorizont.github.io/.config/app-launcher.sh"
-xfce4-whiskermenu-plugin # xfce4-popup-whiskermenu
-# rofi
-# xfce4-appfinder
-# synapse
-# kupfer
-EOF
+setup_menu_config() {
+    MENU_FILE="$HOME/willyhorizont.github.io/.config/menu.sh"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/menu.sh" "$MENU_FILE"
 
-    # xfce4-popup-whiskermenu xfce4-whiskermenu-plugin App Launcher Config
-    # already covered in xfce-panel Panel Or Bar Config
+    # xfce4-popup-whiskermenu xfce4-whiskermenu-plugin Menu Config
+    # handled in xfce-panel Bar and Dock Config
 
-    # rofi App Launcher Config
+    # rofi Menu Config
+    # handled in ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh
+
+    # xfce4-appfinder Menu Config
+    mkdir_xfce_config
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-30/rofi-windows-task-view-mac-mission-control.desktop ~/.config/xfce4/panel/launcher-30/rofi-windows-task-view-mac-mission-control.desktop
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-31/run-launcher.desktop ~/.config/xfce4/panel/launcher-31/run-launcher.desktop
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-61/xfce4-appfinder.desktop ~/.config/xfce4/panel/launcher-61/xfce4-appfinder.desktop
+}
+setup_menu_config
+
+setup_run_launcher_config() {
+    # rofi Run Launcher Config
     mkdir -p ~/.config/rofi/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/rofi/config.rasi ~/.config/rofi/config.rasi
 
-    # xfce4-appfinder App Launcher Config
-    mkdir_xfce_config
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-30/xfce4-appfinder.desktop ~/.config/xfce4/panel/launcher-30/xfce4-appfinder.desktop
-
-    # synapse App Launcher Config
+    # synapse Run Launcher Config
     mkdir -p ~/.config/synapse/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/synapse/config.json ~/.config/synapse/config.json
 
-    # kupfer App Launcher Config
+    # kupfer Run Launcher Config
     mkdir -p ~/.config/kupfer/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/kupfer/kupfer.cfg ~/.config/kupfer/kupfer.cfg
 }
-setup_app_launcher_config
+setup_run_launcher_config
 
 setup_web_browser_config() {
+    # brave Web Browser Config
+    # TODO
+
+    # vivaldi Web Browser Config
+    # TODO
+
     # firefox-esr Web Browser Config
     # TODO
 
     # epiphany-browser Web Browser Config
-    for SCHM in $(gsettings list-schemas | grep "^org\.gnome\.epiphany"); do gsettings reset-recursively "$SCHM"; done
+    dconf reset -f /org/gnome/epiphany/
     dconf load /org/gnome/epiphany/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
 
     # chromium Web Browser Config
     # TODO
 
-    # brave Web Browser Config
-
-    # vivaldi Web Browser Config
+    if false; then
+        true
+    elif command -v brave >/dev/null 2>&1 || command -v brave-browser >/dev/null 2>&1 || command -v brave-browser-stable >/dev/null 2>&1; then
+        xdg-settings set default-web-browser brave-browser.desktop
+        sudo update-alternatives --set x-www-browser /usr/bin/brave-browser-stable 2>/dev/null || \
+        sudo update-alternatives --set x-www-browser /usr/bin/brave-browser 2>/dev/null || \
+        sudo update-alternatives --set x-www-browser /usr/bin/brave 2>/dev/null
+        sudo update-alternatives --set gnome-www-browser /usr/bin/brave-browser-stable 2>/dev/null || \
+        sudo update-alternatives --set gnome-www-browser /usr/bin/brave-browser 2>/dev/null || \
+        sudo update-alternatives --set gnome-www-browser /usr/bin/brave 2>/dev/null
+    elif command -v vivaldi >/dev/null 2>&1 || command -v vivaldi-stable >/dev/null 2>&1; then
+        xdg-settings set default-web-browser vivaldi-stable.desktop
+        sudo update-alternatives --set x-www-browser /usr/bin/vivaldi-stable 2>/dev/null || \
+        sudo update-alternatives --set x-www-browser /usr/bin/vivaldi 2>/dev/null
+        sudo update-alternatives --set gnome-www-browser /usr/bin/vivaldi-stable 2>/dev/null || \
+        sudo update-alternatives --set gnome-www-browser /usr/bin/vivaldi 2>/dev/null
+    elif command -v firefox-esr >/dev/null 2>&1; then
+        xdg-settings set default-web-browser firefox-esr.desktop
+        sudo update-alternatives --set x-www-browser /usr/bin/firefox-esr
+        sudo update-alternatives --set gnome-www-browser /usr/bin/firefox-esr
+    elif command -v epiphany >/dev/null 2>&1 || command -v epiphany-browser >/dev/null 2>&1; then
+        xdg-settings set default-web-browser org.gnome.Epiphany.desktop
+        sudo update-alternatives --set x-www-browser /usr/bin/epiphany-browser 2>/dev/null || \
+        sudo update-alternatives --set x-www-browser /usr/bin/epiphany 2>/dev/null
+        sudo update-alternatives --set gnome-www-browser /usr/bin/epiphany-browser 2>/dev/null || \
+        sudo update-alternatives --set gnome-www-browser /usr/bin/epiphany 2>/dev/null
+    elif command -v chromium >/dev/null 2>&1; then
+        xdg-settings set default-web-browser chromium.desktop
+        sudo update-alternatives --set x-www-browser /usr/bin/chromium
+        sudo update-alternatives --set gnome-www-browser /usr/bin/chromium
+    fi
 }
 setup_web_browser_config
 
 setup_archived_config() {
-    # plank Bar Or Panel Config
-    mkdir -p ~/.local/share/plank/themes/windows-7-or-10-style/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.local/share/plank/themes/windows-7-or-10-style/dock.theme ~/.local/share/plank/themes/windows-7-or-10-style/dock.theme
-    dconf load /net/launchpad/plank/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/net/launchpad/plank/plank.ini"
-    local launchers_dir="$HOME/.config/plank/dock1/launchers"
-    mkdir -p "$launchers_dir"
-    rm -f "$launchers_dir"/*.dockitem
-    local fav_apps_list_file_path="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
-    [ ! -f "$fav_apps_list_file_path" ] && fav_apps_list_file_path="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
-    local fav_apps=()
-    [ -f "$fav_apps_list_file_path" ] && mapfile -t fav_apps < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$fav_apps_list_file_path")
-    local dock_items=()
-    for app_name in "${fav_apps[@]}"; do
-        local app_path=""
-        if [ -f "$HOME/.local/share/applications/$app_name.desktop" ]; then
-            app_path="$HOME/.local/share/applications/$app_name.desktop"
-        elif [ -f "/usr/share/applications/$app_name.desktop" ]; then
-            app_path="/usr/share/applications/$app_name.desktop"
-        fi
-        if [ -n "$app_path" ]; then
-            cat << EOF > "$launchers_dir/$app_name.dockitem"
-[PlankDockItemPreferences]
-Launcher=file://$app_path
-EOF
-            dock_items+=("'$app_name.dockitem'")
-        fi
-    done
-    if [ "${#dock_items[@]}" -gt 0 ]; then
-        local dock_items_str
-        dock_items_str=$(IFS=', '; echo "[${dock_items[*]}]")
-        gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "$dock_items_str"
-    fi
+    # lxterminal Terminal Emulator Config
+    mkdir -p ~/.config/lxterminal/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/lxterminal/lxterminal.conf ~/.config/lxterminal/lxterminal.conf
 
-    # tint2 Panel Or Bar Config
+    # gnome-terminal Terminal Emulator Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.Terminal"
+    dconf reset -f /org/gnome/terminal/
+    dconf load /org/gnome/terminal/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/terminal/gnome-terminal.ini"
+
+    # tint2 Bar Config
     mkdir -p "$HOME/willyhorizont.github.io/.config"
     rm -f "$HOME/willyhorizont.github.io/.config/tint2-top-bar"
     cp "$HOME/willyhorizont.github.io/linux-debian-lxde/tint2-top-bar" "$HOME/willyhorizont.github.io/.config/tint2-top-bar"
-    FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
-    [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+    FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
     FAV_APPS=()
     [ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
     local src_bottom="$HOME/willyhorizont.github.io/linux-debian-lxde/tint2-bottom-panel"
@@ -405,9 +451,37 @@ EOF
     ' "$src_bottom" > "$dst_bottom"
     rm -f "$fav_blocks_file"
 
-    # lxterminal Terminal Emulator Config
-    mkdir -p ~/.config/lxterminal/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/lxterminal/lxterminal.conf ~/.config/lxterminal/lxterminal.conf
+    # plank Dock Config
+    mkdir -p ~/.local/share/plank/themes/windows-7-or-10-style/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.local/share/plank/themes/windows-7-or-10-style/dock.theme ~/.local/share/plank/themes/windows-7-or-10-style/dock.theme
+    dconf load /net/launchpad/plank/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/net/launchpad/plank/plank.ini"
+    local launchers_dir="$HOME/.config/plank/dock1/launchers"
+    mkdir -p "$launchers_dir"
+    rm -f "$launchers_dir"/*.dockitem
+    local fav_apps_list_file_path="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+    local fav_apps=()
+    [ -f "$fav_apps_list_file_path" ] && mapfile -t fav_apps < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$fav_apps_list_file_path")
+    local dock_items=()
+    for app_name in "${fav_apps[@]}"; do
+        local app_path=""
+        if [ -f "$HOME/.local/share/applications/$app_name.desktop" ]; then
+            app_path="$HOME/.local/share/applications/$app_name.desktop"
+        elif [ -f "/usr/share/applications/$app_name.desktop" ]; then
+            app_path="/usr/share/applications/$app_name.desktop"
+        fi
+        if [ -n "$app_path" ]; then
+            cat << EOF > "$launchers_dir/$app_name.dockitem"
+[PlankDockItemPreferences]
+Launcher=file://$app_path
+EOF
+            dock_items+=("'$app_name.dockitem'")
+        fi
+    done
+    if [ "${#dock_items[@]}" -gt 0 ]; then
+        local dock_items_str
+        dock_items_str=$(IFS=', '; echo "[${dock_items[*]}]")
+        gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "$dock_items_str"
+    fi
 }
 setup_archived_config
 

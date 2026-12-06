@@ -344,74 +344,79 @@ handle_change() {
         local desktop_manager_file
         local desktop_manager
         desktop_manager_file="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
-        desktop_manager=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$desktop_manager_file" 2>/dev/null)
-        [ -z "$desktop_manager" ] && desktop_manager="caja --force-desktop --no-default-window"
+        desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$desktop_manager_file" 2>/dev/null)
+        [ -z "$desktop_manager" ] && desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
         case "$desktop_manager" in
-            "nemo-desktop")
+            "nemo-desktop &")
                 cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
                 wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
                 ;;
-            "xfdesktop")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-                ;;
-            "pcmanfm --desktop")
+            "pcmanfm --desktop &")
                 cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
                 wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
                 ;;
-            *)
+            "xfdesktop &")
+                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
+                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
+                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
+                ;;
+            "caja --force-desktop --no-default-window &")
                 cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
                 wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
                 ;;
+            "spacefm --desktop &")
+                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+                ;;
+            *)
+                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
+                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
+                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
+                ;;
         esac
-        if [ -n "$wids_desktop_in_other_ws" ]; then
+        close_desktop_mgr() {
+            [ -z "$desktop_manager" ] && desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
             case "$desktop_manager" in
-                "nemo-desktop")
+                "nemo-desktop &")
                     nemo-desktop --quit >/dev/null 2>&1
                     ;;
-                "xfdesktop")
-                    xfdesktop --quit >/dev/null 2>&1
-                    ;;
-                "pcmanfm --desktop")
+                "pcmanfm --desktop &")
                     pcmanfm --desktop-off >/dev/null 2>&1
                     ;;
-                *)
-                    for wid in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
-                        [ -n "$wid" ] && xdotool windowclose "$wid" >/dev/null 2>&1
+                "xfdesktop &")
+                    xfdesktop --quit >/dev/null 2>&1
+                    ;;
+                "caja --force-desktop --no-default-window &")
+                    for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
+                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
                     done
+                    # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
+                    ;;
+                "spacefm --desktop &")
+                    for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
+                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
+                    done
+                    # pkill -9 -f "spacefm --desktop" 2>/dev/null
+                    ;;
+                *)
+                    nemo-desktop --quit >/dev/null 2>&1
                     ;;
             esac
-        fi
-        if [ -n "$cur_ws_wins" ]; then
-            if [ -n "$wid_desktop_in_cur_ws" ]; then
-                case "$desktop_manager" in
-                    "nemo-desktop")
-                        nemo-desktop --quit >/dev/null 2>&1
-                        ;;
-                    "xfdesktop")
-                        xfdesktop --quit >/dev/null 2>&1
-                        ;;
-                    "pcmanfm --desktop")
-                        pcmanfm --desktop-off >/dev/null 2>&1
-                        ;;
-                    *)
-                        for wid in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
-                            [ -n "$wid" ] && xdotool windowclose "$wid" >/dev/null 2>&1
-                        done
-                        ;;
-                esac
-            fi
+        }
+        [ -n "$wids_desktop_in_other_ws" ] && close_desktop_mgr
+        if [ -n "$cur_ws_wins" ] && [ -n "$wid_desktop_in_cur_ws" ]; then
+            [ -n "$wid_desktop_in_cur_ws" ] && close_desktop_mgr
         elif [ -z "$wid_desktop_in_cur_ws" ]; then
             case "$DESKTOP_SESSION" in
                 i3)
-                    i3-msg "exec --no-startup-id ${desktop_manager}"
+                    i3-msg "exec --no-startup-id ${desktop_manager% &}"
                     ;;
                 *)
-                    setsid -f $desktop_manager >/dev/null 2>&1
+                    setsid -f ${desktop_manager% &} >/dev/null 2>&1
                     ;;
             esac
         fi
@@ -444,18 +449,26 @@ printf "%s" "$TOOLTIP_TXT" 1>&2
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
-        xprop -root -spy _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS | while read -r _; do
+        xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS | while read -r ln; do
             sleep 0.2
-            handle_change
+            case "$ln" in
+                _NET_ACTIVE_WINDOW*)
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change
+                    ;;
+                *)
+                    handle_change
+                    ;;
+            esac
         done
         ;;
     i3)
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
             if echo "$event" | jq -e '.container.window_properties | (false or
-                (.instance == "desktop_window"   and .class == "Caja"           and .title == "Desktop") or
                 (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
-                (.instance == "xfdesktop"        and .class == "Xfdesktop"      and .title == "Desktop") or
                 (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or
+                (.instance == "xfdesktop"        and .class == "Xfdesktop"      and .title == "Desktop") or
+                (.instance == "desktop_window"   and .class == "Caja"           and .title == "Desktop") or
+                (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
                 false)' >/dev/null 2>&1; then
                 continue
             fi

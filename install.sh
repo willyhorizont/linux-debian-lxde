@@ -87,21 +87,20 @@ LS_PKG=(
     "nano"
     "micro"
     "pluma"
-    "gedit"
     "geany"
+    "gedit"
 )
 clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Terminal Emulator"
 LS_PKG=(
     "fzf"
+
     "xfce4-terminal"
-    "gnome-terminal"
     "tilix"
     "alacritty"
     "kitty"
-    # "tilda"
-    # "guake"
+    "terminator"
 )
 clean_install
 
@@ -117,6 +116,21 @@ clean_install
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Font"
 LS_PKG=(
     "fonts-jetbrains-mono"
+)
+clean_install
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Cursor Theme"
+LS_PKG=(
+    "dmz-cursor-theme"
+)
+clean_install
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Icon Theme"
+LS_PKG=(
+    "hicolor-icon-theme"
+    "breeze-icon-theme"
+    "adwaita-icon-theme"
+    "papirus-icon-theme"
 )
 clean_install
 
@@ -159,8 +173,9 @@ LS_PKG=(
 
     "caja"
     "nemo"
-    "xfdesktop4"
     "pcmanfm"
+    "spacefm"
+    "xfdesktop4"
 )
 clean_install
 
@@ -174,9 +189,9 @@ clean_install
 LS_PKG=(
     "caja"
     "nemo"
+    "pcmanfm"
     "thunar"
-    "tumbler" # thumbnail for thunar
-    "nautilus"
+    "tumbler" # thumbnailer for thunar
 )
 clean_install
 
@@ -252,6 +267,7 @@ LS_PKG=(
     "breeze-cursor-theme"
 )
 clean_install
+sudo update-alternatives --set x-cursor-theme /usr/share/icons/DMZ-White/cursor.theme
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Icon Theme"
 LS_PKG=(

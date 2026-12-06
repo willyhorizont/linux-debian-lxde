@@ -121,10 +121,12 @@ echo "=================================="
 
 while true; do
     CUR_IDLE_MS=$(xprintidle 2>/dev/null)
-    CUR_ACTV_WIN_ID=$(xdotool getactivewindow 2>/dev/null)
+    CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
     IS_CUR_ACTV_WIN_MAXED=false
-    if [ -n "$CUR_ACTV_WIN_ID" ]; then
-        CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID" _NET_WM_STATE 2>/dev/null)
+    if [ -n "$CUR_ACTV_WIN_ID_DEC" ]; then
+        CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_DEC" _NET_WM_STATE 2>/dev/null)
+        CUR_ACTV_WIN_ID_HEX=$(printf "0x%08llx" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
+        [ -z "$CUR_ACTV_WIN_STATE" ] && CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_HEX" _NET_WM_STATE 2>/dev/null)
         if echo "$CUR_ACTV_WIN_STATE" | grep -qE "MAXIMIZED_HORZ|MAXIMIZED_VERT" && ! echo "$CUR_ACTV_WIN_STATE" | grep -q "HIDDEN"; then
             IS_CUR_ACTV_WIN_MAXED=true
         fi

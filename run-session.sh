@@ -29,14 +29,14 @@ set_ws_nms_len() {
 }
 
 mov_cur_win() {
-    local wid="$1"
+    local wid_dec="$1"
     local tgt_ws_nm="$2"
     case "$DESKTOP_SESSION" in
         LXDE|openbox)
-            xdotool set_desktop_for_window "$wid" "$((tgt_ws_nm - 1))"
+            xdotool set_desktop_for_window "$wid_dec" "$((tgt_ws_nm - 1))"
             ;;
         i3)
-            i3-msg "[id=$wid] move container to workspace $tgt_ws_nm"
+            i3-msg "[id=$wid_dec] move container to workspace $tgt_ws_nm"
             ;;
     esac
 }
@@ -53,9 +53,9 @@ goto_ws() {
     esac
 }
 
-CUR_ACTV_WIN_ID=$(xdotool getactivewindow 2>/dev/null)
+CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
 set_ws_nms_len 6
-mov_cur_win "$CUR_ACTV_WIN_ID" 3
+mov_cur_win "$CUR_ACTV_WIN_ID_DEC" 3
 
 goto_ws 6
 wid_vsc_lxde=$(wmctrl -l -x -G | awk '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux-debian-lxde") || index($0, "linux-debian-lxde | ~/Codes/linux-debian-lxde")) {print $1}' 2>/dev/null)
@@ -90,12 +90,9 @@ NEW_TABS=(
     "file://$HOME/Codes/linux-debian-lxde"
     "file://$HOME/Codes/linux"
     "file://$HOME/Pictures/Screenshots"
-    "file://$HOME/.local/share/applications"
-    "file:///usr/share/applications"
-    "file://$HOME/.config/xfce4"
 )
-for wid in $(wmctrl -l -x -G | awk '$7 == "caja.Caja" {print $1}' 2>/dev/null); do
-    xdotool windowclose "$wid" >/dev/null 2>&1
+for wid_hex in $(wmctrl -l -x -G | awk '$7 == "caja.Caja" {print $1}' 2>/dev/null); do
+    xdotool windowclose "$wid_hex" >/dev/null 2>&1
 done
 sleep 0.2
 setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1

@@ -9,26 +9,26 @@ WINDOW_LIST=""
 
 WINDOW_LIST=$(wmctrl -l -x -G 2>/dev/null)
 
-while read -r WID; do
-    [ -z "$WID" ] && continue
-    WID_HEX=$(printf "0x%08llx" "$WID" 2>/dev/null || printf "0x%08x" "$WID" 2>/dev/null)
+while read -r WID_DEC; do
+    [ -z "$WID_DEC" ] && continue
+    WID_HEX=$(printf "0x%08llx" "$WID_DEC" 2>/dev/null || printf "0x%08x" "$WID_DEC" 2>/dev/null)
     if [ -n "$WINDOW_LIST" ] && echo "$WINDOW_LIST" | grep -q "^$WID_HEX"; then
         continue
     fi
-    eval $(xdotool getwindowgeometry --shell "$WID" 2>/dev/null)
-    WS=$(xdotool get_desktop_for_window "$WID" 2>/dev/null)
+    eval $(xdotool getwindowgeometry --shell "$WID_DEC" 2>/dev/null)
+    WS=$(xdotool get_desktop_for_window "$WID_DEC" 2>/dev/null)
     if [ -z "$WS" ]; then
         WS=-1
     fi
-    WM_CLASS=$(xprop -id "$WID" WM_CLASS 2>/dev/null | awk -F'"' '{print $2"."$4}')
+    WM_CLASS=$(xprop -id "$WID_HEX" WM_CLASS 2>/dev/null | awk -F'"' '{print $2"."$4}')
     if [ "$WM_CLASS" = "." ] || [ -z "$WM_CLASS" ]; then
         WM_CLASS="N/A"
     fi
-    WM_CLIENT_MACHINE=$(xprop -id "$WID" WM_CLIENT_MACHINE 2>/dev/null | awk -F'"' '{print $2}')
+    WM_CLIENT_MACHINE=$(xprop -id "$WID_HEX" WM_CLIENT_MACHINE 2>/dev/null | awk -F'"' '{print $2}')
     if [ "$WM_CLIENT_MACHINE" = "." ] || [ -z "$WM_CLIENT_MACHINE" ]; then
         WM_CLIENT_MACHINE="N/A"
     fi
-    WM_NAME=$(xdotool getwindowname "$WID" 2>/dev/null)
+    WM_NAME=$(xdotool getwindowname "$WID_DEC" 2>/dev/null)
     NEW_ENTRY=$(echo "$WID_HEX $WS $X $Y $WIDTH $HEIGHT $WM_CLASS $WM_CLIENT_MACHINE $WM_NAME")
     if [ -z "$WINDOW_LIST" ]; then
         WINDOW_LIST="$NEW_ENTRY"

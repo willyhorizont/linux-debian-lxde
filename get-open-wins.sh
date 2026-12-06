@@ -14,9 +14,6 @@ case "$DESKTOP_SESSION" in
     i3)
         WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/i3/.windowignore"
         ;;
-    *)
-        WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/.windowignore"
-        ;;
 esac
 
 get_open_wins_data() {

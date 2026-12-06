@@ -1,0 +1,36 @@
+[global_config]
+  geometry_hinting = True
+  enabled_plugins = ,
+  disable_mouse_paste = True
+[keybindings]
+  zoom_in = <Primary>equal
+[profiles]
+  [[default]]
+    allow_bold = False
+    background_color = "#000000"
+    cursor_shape = ibeam
+    cursor_fg_color = "#000000"
+    cursor_bg_color = "#CCFF00"
+    cursor_color_default = False
+    font = JetBrains Mono 10
+    foreground_color = "#ccff00"
+    show_titlebar = False
+    scrollbar_position = hidden
+    scrollback_lines = 2000
+    palette = "#000000:#FF1493:#FF1493:#00ADD8:#CCFF00:#CCFF00:#FF1493:#00ADD8:#00ADD8:#FF1493:#FF1493:#FF1493:#00ADD8:#FF1493:#CCFF00:#FFFFFF"
+    use_system_font = False
+    title_transmit_bg_color = "#FF1493"
+    title_receive_bg_color = "#00ADD8"
+    title_inactive_bg_color = "#666666"
+    title_use_system_font = False
+    title_font = JetBrains Mono 8
+[layouts]
+  [[default]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+      profile = default
+[plugins]

@@ -102,39 +102,103 @@ pkill -9 -x "xfce4-appfinder" 2>/dev/null
 pkill -9 -x "kupfer" 2>/dev/null
 pkill -9 -x "synapse" 2>/dev/null
 
+pkill -9 -x "tumblerd" 2>/dev/null
 pkill -9 -x "xfconfd" 2>/dev/null
 pkill -9 -x "xss-lock" 2>/dev/null
 
 OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
-gsettings set org.mate.background show-desktop-icons false
-CAJA_DESKTOP_WIDS=$(echo "$OPEN_WINS_DATA" | awk '$7 == "desktop_window.Caja" && $9 == "Desktop" {print $1}')
-for CAJA_DESKTOP_WID in $CAJA_DESKTOP_WIDS; do
-    [ -n "$CAJA_DESKTOP_WID" ] && xdotool windowclose "$CAJA_DESKTOP_WID" >/dev/null 2>&1
-done
+
+# kill desktop manager start here
 
 gsettings set org.nemo.desktop show-desktop-icons false
 nemo-desktop --quit >/dev/null 2>&1
 
-xfdesktop --quit >/dev/null 2>&1
-
 pcmanfm --desktop-off >/dev/null 2>&1
 
+xfdesktop --quit >/dev/null 2>&1
+
+gsettings set org.mate.background show-desktop-icons false
+DESKTOP_MGR_WIDS=$(echo "$OPEN_WINS_DATA" | awk '$7 == "desktop_window.Caja" && $9 == "Desktop" {print $1}')
+for DESKTOP_MGR_WID_HEX in $DESKTOP_MGR_WIDS; do
+    [ -n "$DESKTOP_MGR_WID_HEX" ] && xdotool windowclose "$DESKTOP_MGR_WID_HEX" >/dev/null 2>&1
+done
+# pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
+
+DESKTOP_MGR_WIDS=$(echo "$OPEN_WINS_DATA" | awk '$7 == "spacefm.Spacefm" && $9 == "spacefm" {print $1}')
+for DESKTOP_MGR_WID_HEX in $DESKTOP_MGR_WIDS; do
+    [ -n "$DESKTOP_MGR_WID_HEX" ] && xdotool windowclose "$DESKTOP_MGR_WID_HEX" >/dev/null 2>&1
+done
+# pkill -9 -f "spacefm --desktop" 2>/dev/null
+
+# kill desktop manager end here
+
 [ "$KILL_ONLY" = true ] && exit 0
+
+mkdir -p ~/.config/xfce4/panel/launcher-31
+case "$DESKTOP_SESSION" in
+    awesome)
+        WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/awesome-logo.png"
+        WM_BG_COLOR="#FF1493"
+        WM_FG_COLOR="#FFFFFF"
+        ;;
+    i3)
+        WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/i3-logo.png"
+        WM_BG_COLOR="#FF1493"
+        WM_FG_COLOR="#FFFFFF"
+        ;;
+    LXDE)
+        WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/lxde-logo.png"
+        WM_BG_COLOR="#FF1493"
+        WM_FG_COLOR="#FFFFFF"
+        ;;
+    openbox)
+        WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/openbox-logo.png"
+        WM_BG_COLOR="#FF1493"
+        WM_FG_COLOR="#FFFFFF"
+        ;;
+    qtile)
+        WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/qtile-logo.png"
+        WM_BG_COLOR="#FF1493"
+        WM_FG_COLOR="#FFFFFF"
+        ;;
+    *)
+        WM_ICON="search"
+        WM_BG_COLOR="#FF1493"
+        WM_FG_COLOR="#FFFFFF"
+        ;;
+esac
+
+if [ -f "$HOME/.config/gtk-3.0/gtk.css" ]; then
+    sed -i "s|^#launcher-31 button.*|#launcher-31 button { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: ${WM_BG_COLOR}; color: ${WM_FG_COLOR}; }|" "$HOME/.config/gtk-3.0/gtk.css"
+    sed -i "s|^tooltip image.*|tooltip image { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: ${WM_BG_COLOR}; color: ${WM_FG_COLOR}; }|" "$HOME/.config/gtk-3.0/gtk.css"
+fi
+
+cat << EOF > ~/.config/xfce4/panel/launcher-31/run-launcher.desktop
+[Desktop Entry]
+Type=Application
+Name=Run Launcher
+Comment=Run Launcher
+Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight"
+Icon=$WM_ICON
+Terminal=false
+EOF
 
 FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
 FAV_APPS=()
 [ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
 
-APP_LAUNCHER_FILE="$HOME/willyhorizont.github.io/.config/app-launcher.sh"
-APP_LAUNCHER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$APP_LAUNCHER_FILE" 2>/dev/null)
-[ -z "$APP_LAUNCHER" ] && APP_LAUNCHER="xfce4-popup-whiskermenu"
-case "$APP_LAUNCHER" in
-    xfce4-appfinder)
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R
-        xfconf-query -c xfce4-panel -p /plugins/plugin-30 -n -t string -s "launcher"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-30/items -n -a -t string -s "xfce4-appfinder.desktop"
-        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk '/^[0-9]+$/ {print ($1 == 1 ? 30 : $1)}')
+MENU_FILE="$HOME/willyhorizont.github.io/.config/menu.sh"
+MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$MENU_FILE" 2>/dev/null)
+MENU_GENMON_ID=61
+[ -z "$MENU" ] && MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/menu.sh" 2>/dev/null)
+case "$MENU" in
+    "xfce4-appfinder &")
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R 2>/dev/null
+        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -r -R 2>/dev/null
+        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -n -t string -s "launcher"
+        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID/items -n -a -t string -s "xfce4-appfinder.desktop"
+        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk -v menu_genmon_id="$MENU_GENMON_ID" '/^[0-9]+$/ {print ($1 == 1 ? menu_genmon_id : $1)}')
         ARGS=()
         for id in "${PLUGIN_IDS[@]}"; do
             ARGS+=(-t int -s "$id")
@@ -143,8 +207,8 @@ case "$APP_LAUNCHER" in
         xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
         ;;
     *)
-        xfconf-query -c xfce4-panel -p /plugins/plugin-30 -r -R
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R
+        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -r -R 2>/dev/null
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R 2>/dev/null
         xfconf-query -c xfce4-panel -p /plugins/plugin-1 -n -t string -s "whiskermenu"
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-width -n -t int -s 470
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-height -n -t int -s 370
@@ -157,7 +221,7 @@ case "$APP_LAUNCHER" in
             xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -n -a "${WHISKER_ARGS[@]}"
         fi
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -n -t string -s "distributor-logo-debian"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-title -n -t string -s "Windows Start Menu"
+        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-title -n -t string -s "Menu"
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/view-mode -n -t int -s 1
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-name -n -t bool -s true
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-tooltip -n -t bool -s true
@@ -193,7 +257,7 @@ case "$APP_LAUNCHER" in
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logout -n -t bool -s false
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logout -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
         xfconf-query -c xfce4-panel -p /plugins/plugin-1/search-actions -n -t int -s 0
-        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk '/^[0-9]+$/ {print ($1 == 30 ? 1 : $1)}')
+        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk -v menu_genmon_id="$MENU_GENMON_ID" '/^[0-9]+$/ {print ($1 == menu_genmon_id ? 1 : $1)}')
         ARGS=()
         for id in "${PLUGIN_IDS[@]}"; do
             ARGS+=(-t int -s "$id")
@@ -202,6 +266,16 @@ case "$APP_LAUNCHER" in
         xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
         ;;
 esac
+
+DOCKLIKE_FILE="$HOME/.config/xfce4/panel/docklike-2.rc"
+if [ -f "$DOCKLIKE_FILE" ] && [ "${#FAV_APPS[@]}" -gt 0 ]; then
+    PINNED_APPS=$(printf "%s;" "${FAV_APPS[@]}")
+    if grep -q "^pinned=" "$DOCKLIKE_FILE"; then
+        sed -i "s|^pinned=.*|pinned=$PINNED_APPS|" "$DOCKLIKE_FILE"
+    else
+        echo "pinned=$PINNED_APPS" >> "$DOCKLIKE_FILE"
+    fi
+fi
 
 openbox --reconfigure
 
@@ -218,21 +292,11 @@ hsetroot -fill "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexel
 
 setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
 
-DOCKLIKE_FILE="$HOME/.config/xfce4/panel/docklike-2.rc"
-if [ -f "$DOCKLIKE_FILE" ] && [ "${#FAV_APPS[@]}" -gt 0 ]; then
-    PINNED_APPS=$(printf "%s;" "${FAV_APPS[@]}")
-    if grep -q "^pinned=" "$DOCKLIKE_FILE"; then
-        sed -i "s|^pinned=.*|pinned=$PINNED_APPS|" "$DOCKLIKE_FILE"
-    else
-        echo "pinned=$PINNED_APPS" >> "$DOCKLIKE_FILE"
-    fi
-fi
-
-BAR_PANEL_FILE="$HOME/willyhorizont.github.io/.config/bar-panel.sh"
-BAR_PANEL=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$BAR_PANEL_FILE" 2>/dev/null)
-[ -z "$BAR_PANEL" ] && BAR_PANEL="xfce4-panel"
-case "$BAR_PANEL" in
-    tint2)
+BAR_FILE="$HOME/willyhorizont.github.io/.config/bar.sh"
+BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$BAR_FILE" 2>/dev/null)
+[ -z "$BAR" ] && BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/bar.sh" 2>/dev/null)
+case "$BAR" in
+    "tint2 &")
         tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-bottom-panel" &
         while true; do
             OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")

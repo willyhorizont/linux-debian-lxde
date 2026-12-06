@@ -5,14 +5,17 @@ SCRIPT_NAME="setup-desktop.sh"
 WALLPAPER="$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
 
 DESKTOP_MANAGER_FILE="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
-DESKTOP_MANAGER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$DESKTOP_MANAGER_FILE" 2>/dev/null)
-[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER="caja --force-desktop --no-default-window"
+DESKTOP_MANAGER=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$DESKTOP_MANAGER_FILE" 2>/dev/null)
+[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
 case "$DESKTOP_MANAGER" in
-    "nemo-desktop")
+    "nemo-desktop &")
         gsettings set org.nemo.desktop show-desktop-icons true
         exec nemo-desktop
         ;;
-    "xfdesktop")
+    "pcmanfm --desktop &")
+        exec pcmanfm --desktop
+        ;;
+    "xfdesktop &")
         MONITORS=$(xrandr --query 2>/dev/null | awk '/ connected/ {print "monitor"$1}')
         MONITORS="$MONITORS monitor0"
         for mon in $MONITORS; do
@@ -25,11 +28,15 @@ case "$DESKTOP_MANAGER" in
         done
         exec xfdesktop
         ;;
-    "pcmanfm --desktop")
-        exec pcmanfm --desktop
-        ;;
-    *)
+    "caja --force-desktop --no-default-window &")
         gsettings set org.mate.background show-desktop-icons true
         exec caja --force-desktop --no-default-window
+        ;;
+    "spacefm --desktop &")
+        exec spacefm --desktop
+        ;;
+    *)
+        gsettings set org.nemo.desktop show-desktop-icons true
+        exec nemo-desktop
         ;;
 esac

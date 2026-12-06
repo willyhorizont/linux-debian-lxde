@@ -103,7 +103,7 @@ bindsym $control+$meta+t exec xfce4-terminal
 bindsym $super+t exec xfce4-terminal
 
 # open Windows File Explorer / Mac Finder
-bindsym $super+e exec caja
+bindsym $super+e exec xdg-open .
 
 # screenshot
 bindsym $super+$prtsc exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
@@ -303,6 +303,7 @@ bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/
 #bindsym $super+$shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $super+$shift+r restart
+bindsym $super+$shift+k ~/.config/start-desktop.sh --kill
 # exit i3 (logs you out of your X session)
 #bindsym $super+$shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 # open power menu
@@ -379,9 +380,10 @@ client.focused          #FF1493 #FF1493 #000000 #FF1493   #FF1493
 client.focused_inactive #333333 #222222 #888888 #292d2e   #222222
 
 focus_follows_mouse no
-for_window [instance="desktop_window"     class="Caja"             title="^Desktop$"] floating disable, border none
 for_window [instance="nemo-desktop"       class="Nemo-desktop"     title="^Desktop$"] floating disable, border none
-for_window [instance="xfdesktop"          class="Xfdesktop"        title="^Desktop$"] floating disable, border none
 for_window [instance="pcmanfm"            class="Pcmanfm"          title="^pcmanfm$"] floating disable, border none
+for_window [instance="xfdesktop"          class="Xfdesktop"        title="^Desktop$"] floating disable, border none
+for_window [instance="desktop_window"     class="Caja"             title="^Desktop$"] floating disable, border none
+for_window [instance="spacefm"            class="Spacefm"          title="^spacefm$"] floating disable, border none
 for_window [instance="rofi"               class="Rofi"                              ] floating enable, border none, move position center
 for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"                   ] floating enable, border none, move position center

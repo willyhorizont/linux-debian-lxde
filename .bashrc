@@ -12,12 +12,18 @@ PROMPT_COMMAND='PROMPT_TIME=$(date "+%a-%d-%b-%Y|%I:%M:%S%p")'
 PS1="\[\e[1;96m\]\u\[\e[1;94m\]@\[\e[1;95m\]\h\[\e[1;94m\]@\[\e[1;96m\][\$PROMPT_TIME]\[\e[1;94m\]:\[\e[1;95m\]\w/\[\e[0m\]\n\[\e[1;94m\]\$\[\e[0m\] "
 
 alias upgrayedd='sudo apt update && sudo apt upgrade -y && sudo apt autoremove --purge'
+minstall() {
+    if [ -z "$1" ]; then
+        echo "Format: minstall <package1> [package2 ...]"
+        return 1
+    fi
+    sudo apt install --no-install-recommends "$@"
+}
 purgex() {
     if [ -z "$1" ]; then
         echo "Format: purgex [-s|--simulate] <package1> [package2 ...]  or  purgex <package1> [package2 ...]"
         return 1
     fi
-
     case "$1" in
         -s|--simulate)
             if [ -z "$2" ]; then

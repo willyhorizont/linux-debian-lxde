@@ -1,7 +1,7 @@
   UNIT                              LOAD   ACTIVE SUB       DESCRIPTION
   proc-sys-fs-binfmt_misc.automount loaded active running   Arbitrary Executable File Formats File System Automount Point
   init.scope                        loaded active running   System and Service Manager
-  session-2.scope                   loaded active running   Session 2 of User willy
+  session-11.scope                  loaded active running   Session 11 of User willy
   accounts-daemon.service           loaded active running   Accounts Service
   cron.service                      loaded active running   Regular background program processing daemon
   dbus.service                      loaded active running   D-Bus System Message Bus

@@ -7,7 +7,8 @@ rofi.Rofi
 xfce4-appfinder.Xfce4-appfinder         
 synapse.Synapse                         synapse
 kupfer.py.Kupfer.py                     Kupfer
-desktop_window.Caja                     Desktop
 nemo-desktop.Nemo-desktop               Desktop
-xfdesktop.Xfdesktop                     Desktop
 pcmanfm.Pcmanfm                         pcmanfm
+xfdesktop.Xfdesktop                     Desktop
+desktop_window.Caja                     Desktop
+spacefm.Spacefm                         spacefm

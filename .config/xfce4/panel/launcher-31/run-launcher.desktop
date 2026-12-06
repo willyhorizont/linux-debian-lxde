@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Run Launcher
+Comment=Run Launcher
+Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight"
+Icon=search
+Terminal=false

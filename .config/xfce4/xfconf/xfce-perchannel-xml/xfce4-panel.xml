@@ -13,10 +13,21 @@
             <property name="position-locked" type="bool" value="true" />
             <property name="icon-size" type="uint" value="32" />
             <property name="size" type="uint" value="32" />
+            <property name="border-width" type="uint" value="0" />
+            <property name="background-style" type="int" value="1" />
+            <property name="background-rgba" type="array">
+                <value type="double" value="1" />
+                <value type="double" value="1" />
+                <value type="double" value="1" />
+                <value type="double" value="1" />
+            </property>
             <property name="plugin-ids" type="array">
                 <value type="int" value="1" />
-                <value type="int" value="103" />
+                <value type="int" value="31" />
+                <value type="int" value="104" />
                 <value type="int" value="2" />
+                <value type="int" value="103" />
+                <value type="int" value="30" />
                 <value type="int" value="102" />
                 <value type="int" value="3" />
                 <value type="int" value="101" />
@@ -30,14 +41,6 @@
                 <value type="int" value="23" />
                 <value type="int" value="22" />
                 <value type="int" value="21" />
-            </property>
-            <property name="border-width" type="uint" value="0" />
-            <property name="background-style" type="int" value="1" />
-            <property name="background-rgba" type="array">
-                <value type="double" value="1" />
-                <value type="double" value="1" />
-                <value type="double" value="1" />
-                <value type="double" value="1" />
             </property>
         </property>
         <property name="panel-2" type="empty">
@@ -79,7 +82,7 @@
                 <value type="string" value="pluma.desktop" />
             </property>
             <property name="button-icon" type="string" value="distributor-logo-debian" />
-            <property name="button-title" type="string" value="Windows Start Menu" />
+            <property name="button-title" type="string" value="Menu" />
             <property name="view-mode" type="int" value="1" />
             <property name="launcher-show-name" type="bool" value="true" />
             <property name="launcher-show-tooltip" type="bool" value="true" />
@@ -116,11 +119,25 @@
             <property name="command-logout" type="string" value="sh -c &quot;$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh&quot;" />
             <property name="search-actions" type="int" value="0" />
         </property>
-        <property name="plugin-103" type="string" value="separator">
+        <property name="plugin-31" type="string" value="launcher">
+            <property name="items" type="array">
+                <value type="string" value="run-launcher.desktop" />
+            </property>
+        </property>
+        <property name="plugin-104" type="string" value="separator">
             <property name="expand" type="bool" value="false" />
             <property name="style" type="uint" value="0" />
         </property>
         <property name="plugin-2" type="string" value="docklike" />
+        <property name="plugin-103" type="string" value="separator">
+            <property name="expand" type="bool" value="false" />
+            <property name="style" type="uint" value="0" />
+        </property>
+        <property name="plugin-30" type="string" value="launcher">
+            <property name="items" type="array">
+                <value type="string" value="rofi-windows-task-view-mac-mission-control.desktop" />
+            </property>
+        </property>
         <property name="plugin-102" type="string" value="separator">
             <property name="expand" type="bool" value="false" />
             <property name="style" type="uint" value="0" />

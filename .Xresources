@@ -3,7 +3,7 @@ XTerm*cursorUnderLine:          true
 XTerm*utf8:                     1
 XTerm*faceName:                 Monospace
 XTerm*faceSize:                 8
-XTerm*geometry:                 88x28
+XTerm*geometry:                 88x32
 XTerm*background:               #000000
 XTerm*foreground:               #CCFF00
 XTerm*color0:                   #000000
@@ -27,7 +27,7 @@ URxvt.scrollBar:                false
 URxvt.cursorBlink:              true
 URxvt.cursorUnderline:          true
 URxvt.preeditType:              Root
-URxvt.geometry:                 88x28
+URxvt.geometry:                 88x32
 URxvt.background:               #000000
 URxvt.foreground:               #CCFF00
 URxvt.color0:                   #000000

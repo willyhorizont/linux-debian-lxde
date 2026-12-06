@@ -37,17 +37,17 @@ switch_workspace() {
                 xdotool set_num_desktops $((trgt_ws_i + 1))
             fi
             if [ "$MOV_WIN_MODE" = true ]; then
-                xdotool set_desktop_for_window "$TRGT_WIN_ID" "$trgt_ws_i"
+                xdotool set_desktop_for_window "$TRGT_WIN_ID_DEC" "$trgt_ws_i"
             elif [ "$MOV_WS_MODE" = true ]; then
-                while read -r WID; do
-                    [ -n "$WID" ] && xdotool set_desktop_for_window "$WID" "$trgt_ws_i"
+                while read -r WID_DEC; do
+                    [ -n "$WID_DEC" ] && xdotool set_desktop_for_window "$WID_DEC" "$trgt_ws_i"
                 done <<< "$CUR_WS_WIDS"
             fi
             xdotool set_desktop "$trgt_ws_i"
             ;;
         i3)
             if [ "$MOV_WIN_MODE" = true ]; then
-                i3-msg "[id=\"$TRGT_WIN_ID\"] move container to workspace number $trgt_ws_nm" >/dev/null
+                i3-msg "[id=\"$TRGT_WIN_ID_DEC\"] move container to workspace number $trgt_ws_nm" >/dev/null
             elif [ "$MOV_WS_MODE" = true ]; then
                 i3-msg "[workspace=\"$CUR_WS_NM\"] move container to workspace number $trgt_ws_nm" >/dev/null
             fi
@@ -60,7 +60,7 @@ IS_I3_MODE=false
 MODE_SELECTED=false
 MOV_WIN_MODE=false
 MOV_WS_MODE=false
-TRGT_WIN_ID=""
+TRGT_WIN_ID_DEC=""
 WIN_DATA=""
 WIN_NM=""
 WIN_META=""
@@ -88,8 +88,8 @@ while [[ $# -gt 0 ]]; do
             if [ "$WIN_DATA" = "Back" ]; then
                 exec "$0"
             fi
-            TRGT_WIN_ID=$(echo "$WIN_DATA" | awk '{print $1}')
-            if [ -z "$TRGT_WIN_ID" ]; then
+            TRGT_WIN_ID_HEX=$(echo "$WIN_DATA" | awk '{print $1}')
+            if [ -z "$TRGT_WIN_ID_HEX" ]; then
                 exit 0
             fi
             WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $3}')
@@ -99,14 +99,14 @@ while [[ $# -gt 0 ]]; do
         --mov-cur-win)
             MODE_SELECTED=true
             MOV_WIN_MODE=true
-            TRGT_WIN_ID=$(xdotool getactivewindow 2>/dev/null)
-            if [ -z "$TRGT_WIN_ID" ]; then
+            TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
+            if [ -z "$TRGT_WIN_ID_DEC" ]; then
                 notify-send "[$SCRIPT_NAME]" "Error: active window not found!"
                 exit 1
             fi
             OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
-            TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID" 2>/dev/null)
-            WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v wid="$TRGT_WIN_ID" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(wid) || tolower($1) == tolower(widhex) {print $0}')
+            TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
+            WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v widdec="$TRGT_WIN_ID_DEC" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(widdec) || tolower($1) == tolower(widhex) {print $0}')
             WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
             FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=$4=$5=$6=$7=$8=""; sub(/^[ \t]+/, ""); print}')
             shift
@@ -229,13 +229,13 @@ WS_NMS=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF
 CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
 
 if [ -z "$WIN_META" ] && [ -z "$FULL_NM" ]; then
-    TRGT_WIN_ID=$(xdotool getactivewindow 2>/dev/null)
-    if [ -z "$TRGT_WIN_ID" ]; then
+    TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
+    if [ -z "$TRGT_WIN_ID_DEC" ]; then
         notify-send "[$SCRIPT_NAME]" "Error: active window not found!"
         exit 1
     fi
-    TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID" 2>/dev/null)
-    WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v wid="$TRGT_WIN_ID" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(wid) || tolower($1) == tolower(widhex) {print $0}')
+    TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
+    WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v widdec="$TRGT_WIN_ID_DEC" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(widdec) || tolower($1) == tolower(widhex) {print $0}')
     WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
     FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=$4=$5=$6=$7=$8=""; sub(/^[ \t]+/, ""); print}')
 fi
@@ -277,7 +277,7 @@ if [ -n "$OPEN_WINS_DATA" ]; then
     fi
     if [ -n "$CUR_WS_WIDS" ]; then
         MAIN_MENU_OPTIONS+=(
-            "Move Windows in Workspace $WS_NM to Other Workspace"
+            "Move All Window in Workspace $WS_NM to Other Workspace"
         )
     fi
 fi
@@ -300,7 +300,7 @@ if [ "$MODE_SELECTED" = false ]; then
         "Move $WIN_NM to Workspace")
             exec "$0" --mov-cur-win
             ;;
-        "Move Windows in Workspace $WS_NM to Other Workspace")
+        "Move All Window in Workspace $WS_NM to Other Workspace")
             exec "$0" --mov-cur-ws
             ;;
         "New Workspace")
@@ -324,7 +324,7 @@ if [ "$MOV_WIN_MODE" = true ]; then
     PROMPT_MSG="[$SCRIPT_NAME] Move $WIN_NM to Workspace"
     ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 elif [ "$MOV_WS_MODE" = true ]; then
-    PROMPT_MSG="[$SCRIPT_NAME] Move Windows in Workspace $WS_NM to Other Workspace"
+    PROMPT_MSG="[$SCRIPT_NAME] Move All Window in Workspace $WS_NM to Other Workspace"
     ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 else
     PROMPT_MSG="[$SCRIPT_NAME] Go to Workspace"

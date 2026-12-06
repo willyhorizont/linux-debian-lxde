@@ -9,20 +9,26 @@ STAT_FILE="/tmp/i3-lst-actv-ws-b4-togl-shw-dsktp.state"
 CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
 
 DESKTOP_MANAGER_FILE="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
-DESKTOP_MANAGER=$(awk '{sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") {print; exit}}' "$DESKTOP_MANAGER_FILE" 2>/dev/null)
-[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER="caja --force-desktop --no-default-window"
+DESKTOP_MANAGER=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$DESKTOP_MANAGER_FILE" 2>/dev/null)
+[ -z "$DESKTOP_MANAGER" ] && DESKTOP_MANAGER=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
 case "$DESKTOP_MANAGER" in
-    "nemo-desktop")
+    "nemo-desktop &")
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
         ;;
-    "xfdesktop")
-        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-        ;;
-    "pcmanfm --desktop")
+    "pcmanfm --desktop &")
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
         ;;
-    *)
+    "xfdesktop &")
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
+        ;;
+    "caja --force-desktop --no-default-window &")
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
+        ;;
+    "spacefm --desktop &")
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+        ;;
+    *)
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
         ;;
 esac
 

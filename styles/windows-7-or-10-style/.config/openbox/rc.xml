@@ -182,6 +182,12 @@
             <command>~/.config/start-desktop.sh</command>
         </action>
     </keybind>
+    <!-- Kill Desktop -->
+    <keybind key="W-S-k">
+        <action name="Execute">
+            <command>~/.config/start-desktop.sh --kill</command>
+        </action>
+    </keybind>
     <!-- open power menu -->
     <keybind key="C-A-Delete">
         <action name="Execute">
@@ -252,10 +258,10 @@
         <command>xfce4-terminal</command>
       </action>
     </keybind>
-    <!-- Open File Manager -->
+    <!-- open Windows File Explorer / Mac Finder -->
     <keybind key="W-e">
       <action name="Execute">
-        <command>caja</command>
+        <command>xdg-open .</command>
       </action>
     </keybind>
     <!-- open Windows Start Menu / Mac Launchpad -->
@@ -786,12 +792,6 @@
         </action>
     </keybind>
     <!-- Keybindings for running applications -->
-    <!-- open Windows File Explorer / Mac Finder -->
-    <keybind key="W-e">
-      <action name="Execute">
-        <command>caja</command>
-      </action>
-    </keybind>
     <!--keybindings for LXPanel -->
     <!-- <keybind key="W-r">
       <action name="Execute">
@@ -1337,13 +1337,6 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Gnome-terminal">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
     <application class="Tilix">
         <focus>yes</focus>
         <position force="yes">
@@ -1365,14 +1358,14 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Pluma">
+    <application class="Terminator">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
             <y>center</y>
         </position>
     </application>
-    <application class="Gedit">
+    <application class="Pluma">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
@@ -1386,7 +1379,7 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Caja">
+    <application class="Gedit">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
@@ -1400,6 +1393,13 @@
             <y>center</y>
         </position>
     </application>
+    <application class="Pcmanfm">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
     <application class="Thunar">
         <focus>yes</focus>
         <position force="yes">
@@ -1407,14 +1407,14 @@
             <y>center</y>
         </position>
     </application>
-    <application class="org.gnome.Nautilus">
+    <application class="Caja">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
             <y>center</y>
         </position>
     </application>
-    <application class="Pcmanfm">
+    <application class="Spacefm">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Task View / Mac Mission Control
+Comment=rofi-windows-task-view-mac-mission-control.sh
+Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh"
+Icon=workspace-switcher
+Terminal=false

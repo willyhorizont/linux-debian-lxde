@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.5" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.7" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,11 +15,64 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
-add missing files from linux repo;
+-- change caja .desktop icon --;
+-- kill pager --;
+-- kill launcher --;
+change terminal emulator order;
+change text editor order;
+change desktop manager order;
+change file manager order;
+add bar.sh;
+add menu.sh;
+add desktop-manager.sh;
+add get-cmd-line.sh;
+add get-desktop-icon-prop.sh;
+fix unshow-desktop.sh;
+fix wrkspc-indctr.sh;
+update fastfetch jsonc config;
+update gtk css;
+add geany.ini;
+add kitty.ini;
+update pcmanfm config, add dur-settings.conf, add libfm.conf, update pcmanfm.conf;
+add spacefm file manager;
+add spacefm file manager config;
+update xfce4-panel xml config, add launcher and rofi-windows-task-view-mac-mission-control.sh, update order to menu launcher dock rofi-windows-task-view-mac-mission-control.sh ws ...rest-widget;
+add tilix.ini;
+add gedit.ini;
+add mate.ini;
+add pluma.ini;
+update i3 config, update desktop manager window rule, add kill desktop kb, update open file manager kb cmd to open via xdg-open;
+update lxde openbox rc xml config, update file manager window rule, add kill desktop kb, update open file manager kb cmd to open via xdg-open;
+add wm icons;
+-- try spacefm as file manager to remember pref per dir --, it can not do that;
+update reset.sh, add and use cp_and_replace_user_home;
 
 [working on]
--- make lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
+move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;
+delete wrkspc-mgr.sh;
+
+delete tint2;
+
+-- update gtk3.css xfce4-panel pager, bg black if empty, bg cyan if active, bg pink if any --, require xfce4-panel --restart using this attempt;
+-- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;
+rename wrkspc-indctr.sh to ws.sh;
+update ws.sh, add --mode xfce4-panel;
+disable window decor in some gtk3 gtk4libadwaita app;
+
+-- create base i3 start-desktop.sh --;
+-- create base i3 config --;
+-- create base lxde openbox rc xml config --;
+-- create base lxde openbox start-desktop.sh --;
+-- create base lxde openbox autostart --;
+-- rename styles windows-7-or-10-style to tint2 --;
+-- rename i3 styles windows-7-or-10-style to tint2 --;
+-- add styles xfce4-panel --;
+-- add i3 styles xfce4-panel --;
+-- update lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
 delete style-selector.sh, cancel plan to make Mac Style because Mac dock is a waste of space, cancel make LXDE Openbox [windows always on top, windows can not be minimized, windows can not be resized, remove window decoration];
+
+rename indicator to widget;
+add align-csv.sh;
 add gen-config.sh;
 add windows-control-panel.sh;
 add snap-win.sh;
@@ -28,20 +81,9 @@ add panic.sh, cover screen with windows bsod or windows update;
 add lock-mgr.sh;
 add mac-control-center.sh;
 add fastfetch on click avatar whiskermenu;
-change caja .desktop icon;
 try running xpenguins on i3 container;
 try running xpenguins on caja;
 tinkering with lightdm, theming, session position;
-create base i3 start-desktop.sh;
-create base i3 config;
-create base lxde openbox rc xml config;
-create base lxde openbox start-desktop.sh;
-create base lxde openbox autostart;
-rename styles windows-7-or-10-style to tint2;
-rename i3 styles windows-7-or-10-style to tint2;
-add styles xfce4-panel;
-add i3 styles xfce4-panel;
-update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool>;
 create tiling wm autotiling program;
 
 [TODO #1 i3]

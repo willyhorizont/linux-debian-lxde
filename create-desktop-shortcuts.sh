@@ -13,7 +13,6 @@ LS_APP_NAME=(
     "picom"
     "vim"
     "micro"
-    # "tilda-dbus"
     "nemo-desktop"
     "org.gnome.DiskUtility"
     "gucharmap"
@@ -26,7 +25,8 @@ LS_APP_NAME=(
     "rxvt-unicode"
     "xpenguins"
     
-    "rofi-theme-selector"
+    # "pcmanfm"
+    "spacefm"
     "rofi"
     "xfce4-appfinder"
     "xfce4-run"
@@ -34,8 +34,9 @@ LS_APP_NAME=(
     "synapse"
     
     "thunar-bulk-rename"
+    "spacefm-find"
     
-    # "guake-prefs"
+    "rofi-theme-selector"
     "pcmanfm-desktop-pref"
     "xfce4-terminal-settings"
     "thunar-settings"
@@ -85,29 +86,27 @@ modify_desktop_shorcuts() {
 
 LS_KV=(
     'xfce4-terminal.desktop;             s|^Name=.*|Name=Xfce Terminal Emulator|'
-    'org.gnome.Terminal.desktop;         s|^Name=.*|Name=GNOME Terminal Emulator|'
     'com.gexperts.Tilix.desktop;         s|^Name=.*|Name=Tilix Terminal Emulator|'
     'Alacritty.desktop;                  s|^Name=.*|Name=Alacritty Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
     'kitty.desktop;                      s|^Name=.*|Name=Kitty Terminal Emulator|'
-    # 'tilda.desktop;                      s|^Name=.*|Name=Tilda Terminal Emulator|'
-    # 'guake.desktop;                      s|^Name=.*|Name=Guake Terminal Emulator|'
+    'terminator.desktop;                 s|^Name=.*|Name=Terminator Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
     
     'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     'nemo.desktop;                       s|^Name=.*|Name=Nemo Cinnamon File Manager|'
+    'pcmanfm.desktop;                    s|^Name=.*|Name=PCMan LXDE File Manager|'
     'thunar.desktop;                     s|^Name=.*|Name=Thunar Xfce File Manager|'
-    'org.gnome.Nautilus.desktop;         s|^Name=.*|Name=Nautilus GNOME File Manager|'
     
+    'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
+    'geany.desktop;                      s|^Name=.*|Name=Geany Text Editor|'
+    'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
+    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|'
+    'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
+
     'firefox-esr.desktop;                s|^Name=.*|Name=Firefox Web Browser|'
     'org.gnome.Epiphany.desktop;         s|^Name=.*|Name=Epiphany GNOME Web Browser|'
     'chromium.desktop;                   s|^Name=.*|Name=Chromium Web Browser|'
     'brave-browser.desktop;              s|^Name=.*|Name=Brave Web Browser|'
     'vivaldi-stable.desktop;             s|^Name=.*|Name=Vivaldi Web Browser|'
-
-    'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
-    'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
-    'geany.desktop;                      s|^Name=.*|Name=Geany GNOME Text Editor|'
-    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|'
-    'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
     
     'gpicview.desktop;                   s|^Name=.*|Name=GPicView Image Viewer|'
     'lxmusic.desktop;                    s|^Name=.*|Name=LXMusic LXDE Audio Player|'
@@ -140,8 +139,6 @@ for KV in "${LS_KV[@]}"; do
     SED_ARGS="${RAW_SED#"${RAW_SED%%[![:space:]]*}"}"
     modify_desktop_shorcuts "$FILE_NAME" "$SED_ARGS"
 done
-
-grep -rn "^Name=Preferences$" /usr/share/applications/ ~/.local/share/applications/ 2>/dev/null
 
 update-desktop-database ~/.local/share/applications && sudo update-desktop-database /usr/share/applications
 
