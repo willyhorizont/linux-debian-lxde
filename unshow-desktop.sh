@@ -66,7 +66,6 @@ restore_hidden_wins_in_cur_ws() {
             wmctrl -i -r "$wid_hex" -b remove,hidden >/dev/null 2>&1
         fi
     done < <("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$cur_ws_i" '$2 == ws {print $1}')
-    [ -n "$CUR_ACTV_WIN_ID_HEX" ] && [ "$IS_DESKTOP_ACTIVE" = false ] && wmctrl -i -a "$CUR_ACTV_WIN_ID_HEX" >/dev/null 2>&1
 }
 
 if [ "$1" != "--on-active-window-change" ]; then

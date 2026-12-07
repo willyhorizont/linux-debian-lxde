@@ -394,13 +394,11 @@ handle_change() {
                     for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
                         [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
                     done
-                    # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
                     ;;
                 "spacefm --desktop &")
                     for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
                         [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
                     done
-                    # pkill -9 -f "spacefm --desktop" 2>/dev/null
                     ;;
                 *)
                     nemo-desktop --quit >/dev/null 2>&1
@@ -408,12 +406,12 @@ handle_change() {
             esac
         }
         [ -n "$wids_desktop_in_other_ws" ] && close_desktop_mgr
-        if [ -n "$cur_ws_wins" ] && [ -n "$wid_desktop_in_cur_ws" ]; then
+        if [ -n "$cur_ws_wins" ]; then
             [ -n "$wid_desktop_in_cur_ws" ] && close_desktop_mgr
         elif [ -z "$wid_desktop_in_cur_ws" ]; then
             case "$DESKTOP_SESSION" in
                 i3)
-                    i3-msg "exec --no-startup-id ${desktop_manager% &}"
+                    i3-msg "exec --no-startup-id ${desktop_manager% &}" >/dev/null 2>&1
                     ;;
                 *)
                     setsid -f ${desktop_manager% &} >/dev/null 2>&1

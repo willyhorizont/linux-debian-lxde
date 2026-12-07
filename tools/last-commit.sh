@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.7" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,37 +15,9 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [new]
--- change caja .desktop icon --;
--- kill pager --;
--- kill launcher --;
-change terminal emulator order;
-change text editor order;
-change desktop manager order;
-change file manager order;
-add bar.sh;
-add menu.sh;
-add desktop-manager.sh;
-add get-cmd-line.sh;
-add get-desktop-icon-prop.sh;
-fix unshow-desktop.sh;
+small fix in unshow-desktop.sh;
 fix wrkspc-indctr.sh;
-update fastfetch jsonc config;
-update gtk css;
-add geany.ini;
-add kitty.ini;
-update pcmanfm config, add dur-settings.conf, add libfm.conf, update pcmanfm.conf;
-add spacefm file manager;
-add spacefm file manager config;
-update xfce4-panel xml config, add launcher and rofi-windows-task-view-mac-mission-control.sh, update order to menu launcher dock rofi-windows-task-view-mac-mission-control.sh ws ...rest-widget;
-add tilix.ini;
-add gedit.ini;
-add mate.ini;
-add pluma.ini;
-update i3 config, update desktop manager window rule, add kill desktop kb, update open file manager kb cmd to open via xdg-open;
-update lxde openbox rc xml config, update file manager window rule, add kill desktop kb, update open file manager kb cmd to open via xdg-open;
-add wm icons;
--- try spacefm as file manager to remember pref per dir --, it can not do that;
-update reset.sh, add and use cp_and_replace_user_home;
+update i3 config, small fix in kill desktop kb;
 
 [working on]
 move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;

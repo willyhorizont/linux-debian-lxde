@@ -303,7 +303,7 @@ bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/
 #bindsym $super+$shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $super+$shift+r restart
-bindsym $super+$shift+k ~/.config/start-desktop.sh --kill
+bindsym $super+$shift+k exec --no-startup-id ~/.config/start-desktop.sh --kill
 # exit i3 (logs you out of your X session)
 #bindsym $super+$shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 # open power menu
