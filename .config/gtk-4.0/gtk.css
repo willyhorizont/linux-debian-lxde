@@ -1,21 +1,11 @@
 /* CSD rule start here */
 
 window.csd,
-window.csd decoration,
 window.background.csd {
-    /* border: 2px solid #FF1493; */
     border-radius: 0px;
     box-shadow: none;
     margin: 0px;
 }
-
-/*
-window.csd:backdrop,
-window.csd:backdrop decoration,
-window.background.csd:backdrop {
-    border: 2px solid #666666;
-}
-*/
 
 headerbar,
 .titlebar {

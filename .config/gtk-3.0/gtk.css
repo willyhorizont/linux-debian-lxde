@@ -1,23 +1,13 @@
 /* CSD rule start here */
 
 window.csd,
-window.csd decoration,
-.csd decoration,
-decoration {
-    /* border: 2px solid #FF1493; */
+window.solid-csd,
+window.csd > decoration,
+window.solid-csd > decoration {
     border-radius: 0px;
     box-shadow: none;
     margin: 0px;
 }
-
-/*
-window.csd:backdrop,
-window.csd:backdrop decoration,
-.csd:backdrop decoration,
-decoration:backdrop {
-    border: 2px solid #666666;
-}
-*/
 
 headerbar,
 .titlebar {

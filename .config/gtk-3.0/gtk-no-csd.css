@@ -1,7 +1,7 @@
 window.csd,
-window.csd decoration,
-.csd decoration,
-decoration {
+window.solid-csd,
+window.csd > decoration,
+window.solid-csd > decoration {
     border-radius: 0px;
     box-shadow: none;
     margin: 0px;
