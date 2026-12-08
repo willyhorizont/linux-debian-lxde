@@ -111,11 +111,12 @@ bindsym $super+$prtsc exec --no-startup-id mkdir -p ~/Pictures/Screenshots && sc
 # screenshot area
 bindsym $super+$shift+s exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --freeze --select --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
 
-## kill focused window
+## kill active window
 bindsym $meta+F4 kill
 bindsym $super+q kill
 bindsym $meta+q kill
 bindsym $super+$shift+q kill
+bindsym Control+button1 kill
 
 # start dmenu (a program launcher)
 #bindsym $mod+d exec --no-startup-id dmenu_run
@@ -369,21 +370,38 @@ exec_always --no-startup-id ~/.config/start-desktop.sh
 ## class                 border  backgr. text    indicator child_border
 # client.focused          #4c7899 #285577 #ffffff #2e9ef4   #285577
 # client.focused_inactive #333333 #5f676a #ffffff #484e50   #5f676a
-client.unfocused        #333333 #222222 #888888 #292d2e   #222222
+# client.unfocused        #333333 #222222 #888888 #292d2e   #222222
 client.urgent           #2f343a #900000 #ffffff #900000   #900000
 client.placeholder      #000000 #0c0c0c #ffffff #000000   #0c0c0c
 
 client.background       #ffffff
 
 # class                 border  backgr. text    indicator child_border
-client.focused          #FF1493 #FF1493 #000000 #FF1493   #FF1493
-client.focused_inactive #333333 #222222 #888888 #292d2e   #222222
+client.focused          #ffffff #ffffff #000000 #00ADD8   #FF1493
+client.focused_inactive #404040 #404040 #cccccc #404040   #333333
+client.unfocused        #262626 #262626 #888888 #262626   #1f1f1f
 
 focus_follows_mouse no
+
+# ugly in xfce4-panel docklike when hover on opened app
+# for_window [class=".*"] title_format "  <span foreground='#CCFF00'>⬤</span>  <span foreground='#00ADD8'>⬤</span>  <span foreground='#FF1493'>⬤</span> | %title"
+
+# # disable title bar
+default_border pixel 2
+default_floating_border pixel 2
+for_window [class=".*"] border pixel 2
+
+# Desktop Manager rule
 for_window [instance="nemo-desktop"       class="Nemo-desktop"     title="^Desktop$"] floating disable, border none
 for_window [instance="pcmanfm"            class="Pcmanfm"          title="^pcmanfm$"] floating disable, border none
 for_window [instance="xfdesktop"          class="Xfdesktop"        title="^Desktop$"] floating disable, border none
 for_window [instance="desktop_window"     class="Caja"             title="^Desktop$"] floating disable, border none
 for_window [instance="spacefm"            class="Spacefm"          title="^spacefm$"] floating disable, border none
+
+# Run Launcher and Menu rule
 for_window [instance="rofi"               class="Rofi"                              ] floating enable, border none, move position center
 for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"                   ] floating enable, border none, move position center
+
+# GTK3/GTK4/Libadwaita window rule
+for_window [                              class="epiphany"                          ] border normal 2
+for_window [                              class="Gedit"                             ] border normal 2

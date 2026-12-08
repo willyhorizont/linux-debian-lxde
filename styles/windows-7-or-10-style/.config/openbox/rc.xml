@@ -52,7 +52,7 @@
     <keepBorder>yes</keepBorder>
     <animateIconify>no</animateIconify>
     <font place="ActiveWindow">
-      <name>sans</name>
+      <name>JetBrains Mono</name>
       <size>10</size>
       <!-- font size in points -->
       <weight>Bold</weight>
@@ -61,7 +61,7 @@
       <!-- 'italic' or 'normal' -->
     </font>
     <font place="InactiveWindow">
-      <name>sans</name>
+      <name>JetBrains Mono</name>
       <size>10</size>
       <!-- font size in points -->
       <weight>Bold</weight>
@@ -70,7 +70,7 @@
       <!-- 'italic' or 'normal' -->
     </font>
     <font place="MenuHeader">
-      <name>Sans</name>
+      <name>JetBrains Mono</name>
       <size>10</size>
       <!-- font size in points -->
       <weight>Normal</weight>
@@ -79,7 +79,7 @@
       <!-- 'italic' or 'normal' -->
     </font>
     <font place="MenuItem">
-      <name>Sans</name>
+      <name>JetBrains Mono</name>
       <size>10</size>
       <!-- font size in points -->
       <weight>Normal</weight>
@@ -88,7 +88,7 @@
       <!-- 'italic' or 'normal' -->
     </font>
     <font place="OnScreenDisplay">
-      <name>sans</name>
+      <name>JetBrains Mono</name>
       <size>10</size>
       <!-- font size in points -->
       <weight>bold</weight>
@@ -97,16 +97,16 @@
       <!-- 'italic' or 'normal' -->
     </font>
     <font place="ActiveOnScreenDisplay">
-      <name>Sans</name>
-      <size>8</size>
-      <weight/>
-      <slant/>
+      <name>JetBrains Mono</name>
+      <size>10</size>
+      <weight>Normal</weight>
+      <slant>Normal</slant>
     </font>
     <font place="InactiveOnScreenDisplay">
-      <name>Sans</name>
-      <size>8</size>
-      <weight/>
-      <slant/>
+      <name>JetBrains Mono</name>
+      <size>10</size>
+      <weight>Normal</weight>
+      <slant>Normal</slant>
     </font>
   </theme>
   <desktops>
@@ -619,7 +619,7 @@
         </action>
     </keybind>
     <!-- Keybindings for windows -->
-    <!-- kill focused window -->
+    <!-- kill active window -->
     <keybind key="A-F4">
         <action name="Close"/>
     </keybind>
@@ -683,9 +683,7 @@
         </action>
     </keybind>
     -->
-
     <!-- cycle through Windows Tasks / Mac applications / Linux windows -->
-
     <keybind key="A-Tab">
         <action name="NextWindow"/>
     </keybind>
@@ -710,7 +708,6 @@
     <keybind key="W-S-grave">
         <action name="PreviousWindow"/>
     </keybind>
-
     <!-- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces -->
     <keybind key="C-A-Right">
         <action name="Execute">
@@ -732,7 +729,6 @@
             <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev</command>
         </action>
     </keybind>
-
     <!-- open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager -->
     <keybind key="C-A-space">
         <action name="Execute">
@@ -744,7 +740,6 @@
             <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh</command>
         </action>
     </keybind>
-
     <!-- open Windows Task View / Mac Mission Control -->
     <keybind key="C-W-Tab">
         <action name="Execute">
@@ -766,7 +761,6 @@
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
         </action>
     </keybind>
-
     <!-- new Windows Virtual Desktop / Mac Space / Linux Workspace -->
     <keybind key="C-W-plus">
         <action name="Execute">
@@ -873,22 +867,18 @@
         <action name="Move"/>
         </mousebind>
         -->
-        
         <mousebind button="W-Left" action="Drag">
             <action name="Move"/>
         </mousebind>
-       
         <!-- resize window -->
         <!--
         <mousebind button="A-Right" action="Drag">
         <action name="Resize"/>
         </mousebind>
         -->
-        
         <mousebind button="W-Right" action="Drag">
             <action name="Resize"/>
         </mousebind>
-       
         <mousebind button="A-Middle" action="Press">
             <action name="Lower"/>
             <action name="FocusToBottom"/>
@@ -957,11 +947,9 @@
         <action name="Unshade"/>
       </mousebind>
       <mousebind button="Left" action="Drag">
-        
         <action name="Resize">
           <edge>top</edge>
         </action>
-       
         <!-- <action name="Focus"/> -->
       </mousebind>
     </context>
@@ -971,11 +959,9 @@
         <action name="Raise"/>
       </mousebind>
       <mousebind button="Left" action="Drag">
-        
         <action name="Resize">
           <edge>left</edge>
         </action>
-       
         <!-- <action name="Focus"/> -->
       </mousebind>
     </context>
@@ -985,11 +971,9 @@
         <action name="Raise"/>
       </mousebind>
       <mousebind button="Left" action="Drag">
-        
         <action name="Resize">
           <edge>right</edge>
         </action>
-       
         <!-- <action name="Focus"/> -->
       </mousebind>
     </context>
@@ -999,11 +983,9 @@
         <action name="Raise"/>
       </mousebind>
       <mousebind button="Left" action="Drag">
-        
         <action name="Resize">
           <edge>bottom</edge>
         </action>
-       
         <!-- <action name="Focus"/> -->
       </mousebind>
       <mousebind button="Middle" action="Press">
@@ -1379,13 +1361,10 @@
             <y>center</y>
         </position>
     </application>
+    <!--
     <application class="Gedit">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
     </application>
+    -->
     <application class="Nemo">
         <focus>yes</focus>
         <position force="yes">
@@ -1424,6 +1403,23 @@
     <application class="Rofi">
         <decor>no</decor>
         <layer>above</layer>
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <!-- GTK3/GTK4/Libadwaita window rule -->
+    <application class="epiphany">
+        <decor>yes</decor>
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <application class="Gedit">
+        <decor>yes</decor>
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

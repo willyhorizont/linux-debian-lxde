@@ -181,7 +181,6 @@ ii  dpkg                                  1.22.22                              a
 ii  dpkg-dev                              1.22.22                              all          Debian package development tools
 ii  dracut-install                        106-6                                amd64        dracut is an event driven initramfs infrastructure (dracut-install)
 ii  dunst                                 1.12.2-1                             amd64        dmenu-ish notification-daemon
-ii  dzen2                                 0.9.5+git20130923.488ab66-1          amd64        General-purpose messaging and notification program for X11
 ii  e2fsprogs                             1.47.2-3+b12                         amd64        ext2/ext3/ext4 file system utilities
 ii  efibootmgr                            18-2                                 amd64        Interact with the EFI Boot Manager
 ii  eject                                 2.41.5-0+deb13u1                     amd64        ejects CDs and operates CD-Changers under Linux
@@ -196,7 +195,7 @@ ii  exo-utils                             4.20.0-1                             a
 ii  fakeroot                              1.37.1.1-1                           amd64        tool for simulating superuser privileges
 ii  fastfetch                             2.70.0                               amd64        Fast neofetch-like system information tool
 ii  fdisk                                 2.41.5-0+deb13u1                     amd64        collection of partitioning utilities
-ii  ffmpeg                                7:7.1.5-0+deb13u1                    amd64        Tools for transcoding, streaming and playing of multimedia files
+ii  ffmpeg                                7:7.1.6-0+deb13u1                    amd64        Tools for transcoding, streaming and playing of multimedia files
 ii  file                                  1:5.46-5                             amd64        Recognize the type of data in a file using "magic" numbers
 ii  findutils                             4.10.0-3                             amd64        utilities for finding files--find, xargs
 ii  firefox-esr                           153.8.0esr-1~deb13u1                 amd64        Mozilla Firefox web browser - Extended Support Release (ESR)
@@ -597,6 +596,8 @@ ii  ifupdown                              0.8.44+deb13u1                       a
 ii  ihungarian                            1.8.1+git20240328.3aa21cc-1          amd64        Hungarian dictionary for ispell
 ii  iitalian                              1:2.3-3.2                            amd64        Italian dictionary for ispell
 ii  ilithuanian                           1.3.2-3                              all          ispell dictionary for Lithuanian (LT)
+ii  imagemagick-7-common                  8:7.1.1.43+dfsg1-1+deb13u14          all          image manipulation programs -- infrastructure
+ii  imagemagick-7.q16                     8:7.1.1.43+dfsg1-1+deb13u14          amd64        image manipulation programs -- quantum depth Q16
 ii  indi-dsi                              0.4+20221223123028-2                 amd64        INDI driver for Meade DSI Pro I/II/III
 ii  ingerman                              20161207-15                          all          New German orthography dictionary for ispell
 ii  init                                  1.69~deb13u1                         amd64        metapackage ensuring an init system is installed
@@ -679,13 +680,13 @@ ii  libavahi-common3:amd64                0.8-16                               a
 ii  libavahi-core7:amd64                  0.8-16                               amd64        Avahi's embeddable mDNS/DNS-SD library
 ii  libavahi-glib1:amd64                  0.8-16                               amd64        Avahi GLib integration library
 ii  libavc1394-0:amd64                    0.5.4-5+b2                           amd64        control IEEE 1394 audio/video devices
-ii  libavcodec61:amd64                    7:7.1.5-0+deb13u1                    amd64        FFmpeg library with de/encoders for audio/video codecs - runtime files
-ii  libavdevice61:amd64                   7:7.1.5-0+deb13u1                    amd64        FFmpeg library for handling input and output devices - runtime files
-ii  libavfilter10:amd64                   7:7.1.5-0+deb13u1                    amd64        FFmpeg library containing media filters - runtime files
-ii  libavformat61:amd64                   7:7.1.5-0+deb13u1                    amd64        FFmpeg library with (de)muxers for multimedia containers - runtime files
+ii  libavcodec61:amd64                    7:7.1.6-0+deb13u1                    amd64        FFmpeg library with de/encoders for audio/video codecs - runtime files
+ii  libavdevice61:amd64                   7:7.1.6-0+deb13u1                    amd64        FFmpeg library for handling input and output devices - runtime files
+ii  libavfilter10:amd64                   7:7.1.6-0+deb13u1                    amd64        FFmpeg library containing media filters - runtime files
+ii  libavformat61:amd64                   7:7.1.6-0+deb13u1                    amd64        FFmpeg library with (de)muxers for multimedia containers - runtime files
 ii  libavif16:amd64                       1.2.1-1.2                            amd64        Library for handling .avif files
 ii  libavtp0:amd64                        0.2.0-2                              amd64        Audio Video Transport Protocol (shared library)
-ii  libavutil59:amd64                     7:7.1.5-0+deb13u1                    amd64        FFmpeg library with functions for simplifying programming - runtime files
+ii  libavutil59:amd64                     7:7.1.6-0+deb13u1                    amd64        FFmpeg library with functions for simplifying programming - runtime files
 ii  libayatana-appindicator3-1            0.5.94-1                             amd64        Ayatana Application Indicators (GTK-3+ version)
 ii  libayatana-ido3-0.4-0:amd64           0.10.4-1                             amd64        Widgets and other objects used for Ayatana Indicators
 ii  libayatana-indicator3-7:amd64         0.9.4-1+b1                           amd64        panel indicator applet - shared library (GTK-3+ variant)
@@ -786,7 +787,7 @@ ii  libdbusmenu-gtk3-4:amd64              18.10.20180917~bzr492+repack1-4      a
 ii  libdc1394-25:amd64                    2.2.6-5                              amd64        high level programming interface for IEEE 1394 digital cameras
 ii  libdca0:amd64                         0.0.7-2+b2                           amd64        decoding library for DTS Coherent Acoustics streams
 ii  libdconf1:amd64                       0.40.0-5                             amd64        simple configuration storage system - runtime library
-ii  libde265-0:amd64                      1.0.15-1+deb13u2                     amd64        Open H.265 video codec implementation
+ii  libde265-0:amd64                      1.1.3-0+deb13u1                      amd64        Open H.265 video codec implementation
 ii  libdebconfclient0:amd64               0.280                                amd64        Debian Configuration Management System (C-implementation library)
 ii  libdecor-0-0:amd64                    0.2.2-2                              amd64        client-side window decoration library
 ii  libdecor-0-plugin-1-gtk:amd64         0.2.2-2                              amd64        libdecor decoration plugin using GTK
@@ -1091,6 +1092,7 @@ ii  liblouis20:amd64                      3.33.0-1                             a
 ii  liblouisutdml-bin                     2.12.0-7                             amd64        Braille UTDML translation utilities
 ii  liblouisutdml-data                    2.12.0-7                             all          Braille UTDML translation library - data
 ii  liblouisutdml9t64:amd64               2.12.0-7                             amd64        Braille UTDML translation library - shared libs
+ii  liblqr-1-0:amd64                      0.4.2-2.1+b2                         amd64        converts plain array images into multi-size representation
 ii  liblrdf0:amd64                        0.6.1-4+b2                           amd64        library to manipulate RDF files describing LADSPA plugins
 ii  liblsan0:amd64                        14.2.0-19                            amd64        LeakSanitizer -- a memory leak detector (runtime)
 ii  liblsof0                              4.99.4+dfsg-2                        amd64        utility to list open files (shared library)
@@ -1106,6 +1108,8 @@ ii  liblzo2-2:amd64                       2.10-3+b1                            a
 ii  libmad0:amd64                         0.15.1b-11+b1                        amd64        MPEG audio decoder library
 ii  libmagic-mgc                          1:5.46-5                             amd64        File type determination library using "magic" numbers (compiled magic file)
 ii  libmagic1t64:amd64                    1:5.46-5                             amd64        Recognize the type of data in a file using "magic" numbers - library
+ii  libmagickcore-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u14          amd64        low-level image manipulation library -- quantum depth Q16
+ii  libmagickwand-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u14          amd64        image manipulation library -- quantum depth Q16
 ii  libmailtools-perl                     2.22-1                               all          modules to manipulate email in perl programs
 ii  libmanette-0.2-0:amd64                0.2.12-1                             amd64        Simple GObject game controller library
 ii  libmate-desktop-2-17t64:amd64         1.26.2-1.2                           amd64        Library with common API for various MATE modules (library)
@@ -1255,7 +1259,7 @@ ii  libpoppler147:amd64                   25.03.0-5+deb13u4                    a
 ii  libpopt0:amd64                        1.19+dfsg-2                          amd64        lib for parsing cmdline parameters
 ii  libportal-gtk4-1:amd64                0.9.1-1                              amd64        Flatpak portal library for GTK 4 GUIs
 ii  libportal1:amd64                      0.9.1-1                              amd64        Flatpak portal library - non-GUI part
-ii  libpostproc58:amd64                   7:7.1.5-0+deb13u1                    amd64        FFmpeg library for post processing - runtime files
+ii  libpostproc58:amd64                   7:7.1.6-0+deb13u1                    amd64        FFmpeg library for post processing - runtime files
 ii  libproc2-0:amd64                      2:4.0.4-9                            amd64        library for accessing process information from /proc
 ii  libprotobuf32t64:amd64                3.21.12-11+deb13u1                   amd64        protocol buffers C++ library
 ii  libproxy1v5:amd64                     0.5.9-1                              amd64        automatic proxy configuration management library (shared)
@@ -1279,6 +1283,7 @@ ii  libraptor2-0:amd64                    2.0.16-6                             a
 ii  librasqal3t64:amd64                   0.9.33-2.1+b2                        amd64        Rasqal RDF query library
 ii  librav1e0.7:amd64                     0.7.1-9+b2                           amd64        Fastest and safest AV1 encoder - shared library
 ii  libraw1394-11:amd64                   2.1.2-2+b2                           amd64        library for direct access to IEEE 1394 bus (aka FireWire)
+ii  libraw23t64:amd64                     0.21.4-2+deb13u1                     amd64        raw image decoder library
 ii  librdf0t64:amd64                      1.0.17-4+b1                          amd64        Redland Resource Description Framework (RDF) library
 ii  libre2-11:amd64                       20240702-3+b1                        amd64        efficient, principled regular expression library
 ii  libreadline8t64:amd64                 8.2-6                                amd64        GNU readline and history libraries, run-time libraries
@@ -1472,8 +1477,8 @@ ii  libstdc++6:amd64                      14.2.0-19                            a
 ii  libstemmer0d:amd64                    2.2.0-4+b2                           amd64        Snowball stemming algorithms for use in Information Retrieval
 ii  libsuitesparseconfig7:amd64           1:7.10.1+dfsg-1                      amd64        configuration routines for all SuiteSparse modules
 ii  libsvtav1enc2:amd64                   2.3.0+dfsg-1                         amd64        Scalable Video Technology for AV1 (libsvtav1enc shared library)
-ii  libswresample5:amd64                  7:7.1.5-0+deb13u1                    amd64        FFmpeg library for audio resampling, rematrixing etc. - runtime files
-ii  libswscale8:amd64                     7:7.1.5-0+deb13u1                    amd64        FFmpeg library for image scaling and various conversions - runtime files
+ii  libswresample5:amd64                  7:7.1.6-0+deb13u1                    amd64        FFmpeg library for audio resampling, rematrixing etc. - runtime files
+ii  libswscale8:amd64                     7:7.1.6-0+deb13u1                    amd64        FFmpeg library for image scaling and various conversions - runtime files
 ii  libsystemd-shared:amd64               257.13-1~deb13u1                     amd64        systemd shared private library
 ii  libsystemd0:amd64                     257.13-1~deb13u1                     amd64        systemd utility library
 ii  libtag2:amd64                         2.0.2-2                              amd64        audio meta-data library

@@ -1,0 +1,30 @@
+/* GTK4 No-CSD start here */
+
+window.csd,
+window.csd decoration,
+window.background.csd {
+    border-radius: 0px;
+    box-shadow: none;
+    margin: 0px;
+}
+
+headerbar,
+.titlebar {
+    border-radius: 0px;
+    box-shadow: none;
+    min-height: 24px;
+}
+
+windowcontrols,
+windowcontrols > button,
+windowcontrols > button > image {
+    opacity: 0;
+    min-width: 0px;
+    min-height: 0px;
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    box-shadow: none;
+}
+
+/* GTK4 No-CSD end here */

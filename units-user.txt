@@ -1,43 +1,44 @@
-  UNIT                                   LOAD   ACTIVE SUB       DESCRIPTION
-  app-com.microsoft.VSCode-742441.scope  loaded active running   app-com.microsoft.VSCode-742441.scope
-  app-org.chromium.Chromium-453775.scope loaded active running   app-org.chromium.Chromium-453775.scope
-  init.scope                             loaded active running   System and Service Manager
-  dbus.service                           loaded active running   D-Bus User Message Bus
-  dconf.service                          loaded active running   User preferences database
-  filter-chain.service                   loaded active running   PipeWire filter chain daemon
-  gnome-keyring-daemon.service           loaded active running   GNOME Keyring daemon
-  gvfs-afc-volume-monitor.service        loaded active running   Virtual filesystem service - Apple File Conduit monitor
-  gvfs-daemon.service                    loaded active running   Virtual filesystem service
-  gvfs-goa-volume-monitor.service        loaded active running   Virtual filesystem service - GNOME Online Accounts monitor
-  gvfs-gphoto2-volume-monitor.service    loaded active running   Virtual filesystem service - digital camera monitor
-  gvfs-metadata.service                  loaded active running   Virtual filesystem metadata service
-  gvfs-mtp-volume-monitor.service        loaded active running   Virtual filesystem service - Media Transfer Protocol monitor
-  gvfs-udisks2-volume-monitor.service    loaded active running   Virtual filesystem service - disk device monitor
-  mpris-proxy.service                    loaded active running   Bluetooth mpris proxy
-  pipewire-pulse.service                 loaded active running   PipeWire PulseAudio
-  pipewire.service                       loaded active running   PipeWire Multimedia Service
-  wireplumber.service                    loaded active running   Multimedia Service Session Manager
-  xdg-desktop-portal-gtk.service         loaded active running   Portal service (GTK/GNOME implementation)
-  xdg-desktop-portal.service             loaded active running   Portal service
-  xdg-document-portal.service            loaded active running   flatpak document portal service
-  xdg-permission-store.service           loaded active running   sandboxed app permission store
-  xfconfd.service                        loaded active running   Xfce configuration service
-  dbus.socket                            loaded active running   D-Bus User Message Bus Socket
-  dirmngr.socket                         loaded active listening GnuPG network certificate management daemon
-  gcr-ssh-agent.socket                   loaded active listening GCR ssh-agent wrapper
-  gnome-keyring-daemon.socket            loaded active running   GNOME Keyring daemon
-  gpg-agent-browser.socket               loaded active listening GnuPG cryptographic agent and passphrase cache (access for web browsers)
-  gpg-agent-extra.socket                 loaded active listening GnuPG cryptographic agent and passphrase cache (restricted)
-  gpg-agent-ssh.socket                   loaded active listening GnuPG cryptographic agent (ssh-agent emulation)
-  gpg-agent.socket                       loaded active listening GnuPG cryptographic agent and passphrase cache
-  keyboxd.socket                         loaded active listening GnuPG public key management service
-  pipewire-pulse.socket                  loaded active running   PipeWire PulseAudio
-  pipewire.socket                        loaded active running   PipeWire Multimedia System Sockets
-  speech-dispatcher.socket               loaded active listening Speech Dispatcher Socket
-  ssh-agent.socket                       loaded active listening OpenSSH Agent socket
+  UNIT                                    LOAD   ACTIVE SUB       DESCRIPTION
+  app-com.microsoft.VSCode-1163242.scope  loaded active running   app-com.microsoft.VSCode-1163242.scope
+  app-org.chromium.Chromium-1040915.scope loaded active running   app-org.chromium.Chromium-1040915.scope
+  init.scope                              loaded active running   System and Service Manager
+  at-spi-dbus-bus.service                 loaded active running   Accessibility services bus
+  dbus.service                            loaded active running   D-Bus User Message Bus
+  dconf.service                           loaded active running   User preferences database
+  filter-chain.service                    loaded active running   PipeWire filter chain daemon
+  gnome-keyring-daemon.service            loaded active running   GNOME Keyring daemon
+  gvfs-afc-volume-monitor.service         loaded active running   Virtual filesystem service - Apple File Conduit monitor
+  gvfs-daemon.service                     loaded active running   Virtual filesystem service
+  gvfs-goa-volume-monitor.service         loaded active running   Virtual filesystem service - GNOME Online Accounts monitor
+  gvfs-gphoto2-volume-monitor.service     loaded active running   Virtual filesystem service - digital camera monitor
+  gvfs-metadata.service                   loaded active running   Virtual filesystem metadata service
+  gvfs-mtp-volume-monitor.service         loaded active running   Virtual filesystem service - Media Transfer Protocol monitor
+  gvfs-udisks2-volume-monitor.service     loaded active running   Virtual filesystem service - disk device monitor
+  mpris-proxy.service                     loaded active running   Bluetooth mpris proxy
+  pipewire-pulse.service                  loaded active running   PipeWire PulseAudio
+  pipewire.service                        loaded active running   PipeWire Multimedia Service
+  wireplumber.service                     loaded active running   Multimedia Service Session Manager
+  xdg-desktop-portal-gtk.service          loaded active running   Portal service (GTK/GNOME implementation)
+  xdg-desktop-portal.service              loaded active running   Portal service
+  xdg-document-portal.service             loaded active running   flatpak document portal service
+  xdg-permission-store.service            loaded active running   sandboxed app permission store
+  xfconfd.service                         loaded active running   Xfce configuration service
+  dbus.socket                             loaded active running   D-Bus User Message Bus Socket
+  dirmngr.socket                          loaded active listening GnuPG network certificate management daemon
+  gcr-ssh-agent.socket                    loaded active listening GCR ssh-agent wrapper
+  gnome-keyring-daemon.socket             loaded active running   GNOME Keyring daemon
+  gpg-agent-browser.socket                loaded active listening GnuPG cryptographic agent and passphrase cache (access for web browsers)
+  gpg-agent-extra.socket                  loaded active listening GnuPG cryptographic agent and passphrase cache (restricted)
+  gpg-agent-ssh.socket                    loaded active listening GnuPG cryptographic agent (ssh-agent emulation)
+  gpg-agent.socket                        loaded active listening GnuPG cryptographic agent and passphrase cache
+  keyboxd.socket                          loaded active listening GnuPG public key management service
+  pipewire-pulse.socket                   loaded active running   PipeWire PulseAudio
+  pipewire.socket                         loaded active running   PipeWire Multimedia System Sockets
+  speech-dispatcher.socket                loaded active listening Speech Dispatcher Socket
+  ssh-agent.socket                        loaded active listening OpenSSH Agent socket
 
 Legend: LOAD   → Reflects whether the unit definition was properly loaded.
         ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
         SUB    → The low-level unit activation state, values depend on unit type.
 
-36 loaded units listed.
+37 loaded units listed.

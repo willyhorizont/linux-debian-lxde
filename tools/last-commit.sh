@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.9" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -14,10 +14,17 @@ H="
 H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
+[old]
+-- add icon to rofi-fav-apps.sh --;
+
 [new]
-small fix in unshow-desktop.sh;
-fix wrkspc-indctr.sh;
-update i3 config, small fix in kill desktop kb;
+try minstall gtk3-nocsd, find /usr /lib -name *nocsd*.so* 2>/dev/null, LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk3-nocsd.so.0 gedit, not working;
+add GTK4 css, add GTK3/GTK4/Libadwaita CSD window rule;
+update GTK3 css, add GTK3/GTK4/Libadwaita CSD window rule;
+add no-decor GTK3 gtk.css;
+add no-decor GTK4 gtk.css;
+update i3 config, hide window title bar, add GTK3/GTK4/Libadwaita window rule;
+update lxde openbox rc xml config, update font, add GTK3/GTK4/Libadwaita window rule;
 
 [working on]
 move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;
@@ -29,7 +36,6 @@ delete tint2;
 -- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;
 rename wrkspc-indctr.sh to ws.sh;
 update ws.sh, add --mode xfce4-panel;
-disable window decor in some gtk3 gtk4libadwaita app;
 
 -- create base i3 start-desktop.sh --;
 -- create base i3 config --;
@@ -43,6 +49,7 @@ disable window decor in some gtk3 gtk4libadwaita app;
 -- update lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
 delete style-selector.sh, cancel plan to make Mac Style because Mac dock is a waste of space, cancel make LXDE Openbox [windows always on top, windows can not be minimized, windows can not be resized, remove window decoration];
 
+disable window decor in some gtk3 gtk4libadwaita app;
 rename indicator to widget;
 add align-csv.sh;
 add gen-config.sh;
@@ -54,7 +61,7 @@ add lock-mgr.sh;
 add mac-control-center.sh;
 add fastfetch on click avatar whiskermenu;
 try running xpenguins on i3 container;
-try running xpenguins on caja;
+try running xpenguins on all desktop manager in i3;
 tinkering with lightdm, theming, session position;
 create tiling wm autotiling program;
 
@@ -68,7 +75,7 @@ add refresh-desktop.sh to desktop RMB menu;
 [TODO #1]
 create rofi Windows Notification Area or System Tray / Mac Menu Bar Extras or Status Menus / Linux Status Notifier Area or System Tray;
 customize i3 title bar;
-add icon to rofi-fav-apps.sh;
+
 create xalendar.py holiday-calendar.py;
 try qtile (EWMH, default panel have my 3 req feature);
 try awesomewm (EWMH, default panel have my 3 req feature);
@@ -80,8 +87,8 @@ try dwm; (Not EWMH, need compile);
 --try xmonad--, reason: haskell;
 --try leftwm--, reason: no apt install;
 --try Eww (ElKowar's Wacky Widgets - X11 & Wayland) (defpoll/deflisten + :tooltip + :onclick)--, reason no apt install;
-try dzen2;
---try MATE Panel (mate-panel + Command Applet mate-applets)--, reason too much bloat;
+-- try dzen2 --, read bar.csv;
+try MATE Panel (mate-panel + Command Applet mate-applets);
 try LXPanel;
 try XFCE4 Panel (xfce4-genmon-plugin <txt> + <tool>content</tool> sed 's/&/&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' + <txtclick>cmd_click</txtclick> (or <click> for icon));
 try AwesomeWM (awful.widget.watch + awful.tooltip + widget:buttons(...));

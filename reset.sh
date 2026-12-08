@@ -93,8 +93,14 @@ cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.
 # Theme Config
 mkdir -p ~/.config/gtk-3.0/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
+mkdir -p ~/.config/gtk-4.0/
+cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
+rm -rf ~/.themes/XL/
 mkdir -p ~/.themes/XL/
 cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/* ~/.themes/XL/
+rm -rf ~/.themes/XL/icons/
+mkdir -p ~/.themes/XL/icons/
+cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/icons/* ~/.themes/XL/icons/
 
 # FastFetch Config
 mkdir -p ~/.config/fastfetch/

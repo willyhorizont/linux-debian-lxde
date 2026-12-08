@@ -33,10 +33,11 @@ get_genmon_ids() {
 }
 
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-screensavr.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*tux-indctr.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*win-decor.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libdocklike.*so 2 .*docklike Docklike.*"
 get_genmon_ids
@@ -134,6 +135,21 @@ done
 
 [ "$KILL_ONLY" = true ] && exit 0
 
+case "$DESKTOP_SESSION" in
+    i3|qtile|notion)
+        mkdir -p ~/.config/gtk-3.0/
+        cp ~/willyhorizont.github.io/linux-debian-lxde/no-decor/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
+        mkdir -p ~/.config/gtk-4.0/
+        cp ~/willyhorizont.github.io/linux-debian-lxde/no-decor/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
+        ;;
+    *)
+        mkdir -p ~/.config/gtk-3.0/
+        cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
+        mkdir -p ~/.config/gtk-4.0/
+        cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
+        ;;
+esac
+
 mkdir -p ~/.config/xfce4/panel/launcher-31
 case "$DESKTOP_SESSION" in
     awesome)
@@ -148,7 +164,7 @@ case "$DESKTOP_SESSION" in
         ;;
     LXDE)
         WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/lxde-logo.png"
-        WM_BG_COLOR="#FF1493"
+        WM_BG_COLOR="#000000"
         WM_FG_COLOR="#FFFFFF"
         ;;
     openbox)
@@ -387,6 +403,7 @@ case "$DESKTOP_SESSION" in
         ;;
     i3)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/wrkspc-indctr.sh" --desktop-mode >/dev/null 2>&1
+        # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/win-decor.sh" >/dev/null 2>&1
         ;;
     *)
         ;;
