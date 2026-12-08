@@ -1411,7 +1411,6 @@
     </application>
     <!-- GTK3/GTK4/Libadwaita window rule -->
     <application class="epiphany">
-        <decor>yes</decor>
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
@@ -1419,7 +1418,6 @@
         </position>
     </application>
     <application class="Gedit">
-        <decor>yes</decor>
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

@@ -1,14 +1,23 @@
-/* GTK3 CSD start here */
+/* CSD rule start here */
 
 window.csd,
 window.csd decoration,
 .csd decoration,
 decoration {
-    border: 2px solid #FF1493;
+    /* border: 2px solid #FF1493; */
     border-radius: 0px;
     box-shadow: none;
     margin: 0px;
 }
+
+/*
+window.csd:backdrop,
+window.csd:backdrop decoration,
+.csd:backdrop decoration,
+decoration:backdrop {
+    border: 2px solid #666666;
+}
+*/
 
 headerbar,
 .titlebar {
@@ -105,7 +114,7 @@ window.maximized .titlebar button.titlebutton.maximize:active {
     background-image: url("file:///home/willy/.themes/XL/icons/window-restore-symbolic-hover.svg");
 }
 
-/* GTK3 CSD end here */
+/* CSD rule end here */
 
 tooltip,
 tooltip.background {

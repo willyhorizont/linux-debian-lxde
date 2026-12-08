@@ -1,5 +1,3 @@
-/* GTK3 No-CSD start here */
-
 window.csd,
 window.csd decoration,
 .csd decoration,
@@ -31,5 +29,3 @@ windowcontrols > button > image {
     border: none;
     box-shadow: none;
 }
-
-/* GTK3 No-CSD end here */

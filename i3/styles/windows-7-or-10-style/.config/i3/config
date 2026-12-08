@@ -403,5 +403,5 @@ for_window [instance="rofi"               class="Rofi"                          
 for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"                   ] floating enable, border none, move position center
 
 # GTK3/GTK4/Libadwaita window rule
-for_window [                              class="epiphany"                          ] border normal 2
-for_window [                              class="Gedit"                             ] border normal 2
+# for_window [                              class="epiphany"                          ] border pixel 2
+# for_window [                              class="Gedit"                             ] border pixel 2

@@ -13,13 +13,6 @@ mkdir_xfce_config() {
     mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml/
 }
 
-cp_and_replace_user_home() {
-    local src="$1"
-    local dst="$2"
-    cp "$src" "$dst"
-    sed -i "s|/home/willy|$HOME|g" "$dst"
-}
-
 "$HOME/.config/start-desktop.sh" --kill >/dev/null 2>&1
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Setup Shell Prompt"
@@ -92,9 +85,9 @@ cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.
 
 # Theme Config
 mkdir -p ~/.config/gtk-3.0/
-cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
+"$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
 mkdir -p ~/.config/gtk-4.0/
-cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
+"$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
 rm -rf ~/.themes/XL/
 mkdir -p ~/.themes/XL/
 cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/* ~/.themes/XL/
@@ -237,9 +230,9 @@ setup_file_manager_config() {
 
     # pcmanfm File Manager Config
     mkdir -p ~/.config/pcmanfm/default/
-    cp_and_replace_user_home ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/desktop-items-0.conf ~/.config/pcmanfm/default/desktop-items-0.conf
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/desktop-items-0.conf ~/.config/pcmanfm/default/desktop-items-0.conf
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/pcmanfm/default/pcmanfm.conf ~/.config/pcmanfm/default/pcmanfm.conf
-    cp_and_replace_user_home ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/dir-settings.conf ~/.config/libfm/dir-settings.conf
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/dir-settings.conf ~/.config/libfm/dir-settings.conf
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/libfm.conf ~/.config/libfm/libfm.conf
 
     # thunar File Manager Config
@@ -292,7 +285,7 @@ setup_desktop_manager_config() {
     # spacefm Desktop Manager Config
     rm -rf ~/.config/spacefm/
     mkdir -p ~/.config/spacefm/
-    cp_and_replace_user_home ~/willyhorizont.github.io/linux-debian-lxde/.config/spacefm/session ~/.config/spacefm/session
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/spacefm/session ~/.config/spacefm/session
 }
 setup_desktop_manager_config
 

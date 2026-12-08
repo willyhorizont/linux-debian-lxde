@@ -137,16 +137,13 @@ done
 
 case "$DESKTOP_SESSION" in
     i3|qtile|notion)
-        mkdir -p ~/.config/gtk-3.0/
-        cp ~/willyhorizont.github.io/linux-debian-lxde/no-decor/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
-        mkdir -p ~/.config/gtk-4.0/
-        cp ~/willyhorizont.github.io/linux-debian-lxde/no-decor/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
+        python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-gtk-css.py"
         ;;
     *)
         mkdir -p ~/.config/gtk-3.0/
-        cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-3.0/gtk.css ~/.config/gtk-3.0/gtk.css
         mkdir -p ~/.config/gtk-4.0/
-        cp ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
         ;;
 esac
 

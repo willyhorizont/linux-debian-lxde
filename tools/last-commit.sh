@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.9" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.11" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -18,13 +18,11 @@ M="
 -- add icon to rofi-fav-apps.sh --;
 
 [new]
-try minstall gtk3-nocsd, find /usr /lib -name *nocsd*.so* 2>/dev/null, LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libgtk3-nocsd.so.0 gedit, not working;
-add GTK4 css, add GTK3/GTK4/Libadwaita CSD window rule;
-update GTK3 css, add GTK3/GTK4/Libadwaita CSD window rule;
-add no-decor GTK3 gtk.css;
-add no-decor GTK4 gtk.css;
-update i3 config, hide window title bar, add GTK3/GTK4/Libadwaita window rule;
-update lxde openbox rc xml config, update font, add GTK3/GTK4/Libadwaita window rule;
+add cp-and-replace-user-home.sh;
+update reset.sh, use cp-and-replace-user-home.sh;
+add setup-gtk-css.py;
+update fastfetch config.jsonc;
+update start-desktop.sh, fix gtk-no-csd.css;
 
 [working on]
 move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;
