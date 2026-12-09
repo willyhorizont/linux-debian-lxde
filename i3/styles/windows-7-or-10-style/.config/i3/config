@@ -387,9 +387,9 @@ focus_follows_mouse no
 # for_window [class=".*"] title_format "  <span foreground='#CCFF00'>⬤</span>  <span foreground='#00ADD8'>⬤</span>  <span foreground='#FF1493'>⬤</span> | %title"
 
 # # disable title bar
-default_border pixel 2
-default_floating_border pixel 2
-for_window [class=".*"] border pixel 2
+# default_border pixel 2
+# default_floating_border pixel 2
+# for_window [class=".*"] border pixel 2
 
 # Desktop Manager rule
 for_window [instance="nemo-desktop"       class="Nemo-desktop"     title="^Desktop$"] floating disable, border none
@@ -402,6 +402,6 @@ for_window [instance="spacefm"            class="Spacefm"          title="^space
 for_window [instance="rofi"               class="Rofi"                              ] floating enable, border none, move position center
 for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"                   ] floating enable, border none, move position center
 
-# GTK3/GTK4/Libadwaita window rule
+# # GTK3/GTK4/Libadwaita window rule
 # for_window [                              class="epiphany"                          ] border pixel 2
 # for_window [                              class="Gedit"                             ] border pixel 2
