@@ -64,9 +64,7 @@ if [ -z "$wid_vsc_lxde" ]; then
 fi
 while true; do
     wid_vsc_lxde=$(wmctrl -l -x -G | awk '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux-debian-lxde") || index($0, "linux-debian-lxde | ~/Codes/linux-debian-lxde")) {print $1}' 2>/dev/null)
-    if [ -n "$wid_vsc_lxde" ]; then
-        break
-    fi
+    [ -n "$wid_vsc_lxde" ] && break
     sleep 0.2
 done
 set_ws_nms_len 6
@@ -78,29 +76,46 @@ if [ -z "$wid_vsc_lnx" ]; then
 fi
 while true; do
     wid_vsc_lnx=$(wmctrl -l -x -G | awk -v wid_blckls="$wid_vsc_lxde" '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux") || index($0, "linux | ~/Codes/linux")) && $1 != wid_blckls {print $1}' 2>/dev/null)
-    if [ -n "$wid_vsc_lnx" ]; then
-        break
-    fi
+    [ -n "$wid_vsc_lnx" ] && break
     sleep 0.2
 done
 set_ws_nms_len 6
 
+FILE_MAN="thunar"
 goto_ws 3
 NEW_TABS=(
     "file://$HOME/Codes/linux-debian-lxde"
     "file://$HOME/Codes/linux"
     "file://$HOME/Pictures/Screenshots"
+    "file://$HOME/.local/share/applications"
+    "file:///usr/share/applications"
 )
-for wid_hex in $(wmctrl -l -x -G | awk '$7 == "caja.Caja" {print $1}' 2>/dev/null); do
-    xdotool windowclose "$wid_hex" >/dev/null 2>&1
-done
-sleep 0.2
-setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1
+if false; then
+    true
+elif [ "$FILE_MAN" = "thunar" ]; then
+    thunar -q 2>/dev/null
+    while pgrep -x "thunar" >/dev/null; do
+        sleep 0.2
+    done
+    EXISTING_TABS=$(xfconf-query -c thunar -p /last-tabs-left 2>/dev/null | grep '^file://')
+    ALL_TABS=$(printf "%s\n" "$EXISTING_TABS" "${NEW_TABS[@]}" | awk '!seen[$0]++ && NF')
+    ARGS=()
+    while IFS= read -r uri; do
+        [ -n "$uri" ] && ARGS+=(-t string -s "$uri")
+    done <<< "$ALL_TABS"
+    xfconf-query -c thunar -p /last-restore-tabs -n -t bool -s true 2>/dev/null || \
+    xfconf-query -c thunar -p /last-restore-tabs -s true
+    xfconf-query -c thunar -p /last-tabs-left -r -R 2>/dev/null
+    xfconf-query -c thunar -p /last-tabs-left -n "${ARGS[@]}" --force-array
+    setsid -f thunar >/dev/null 2>&1
+    awk_filter='$7 == "Thunar.Thunar" || $7 == "thunar.Thunar" {print $1}'
+elif [ "$FILE_MAN" = "caja" ]; then
+    setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1
+    awk_filter='$7 == "caja.Caja" {print $1}'
+fi
 while true; do
-    wid_fm=$(wmctrl -l -x -G | awk '$7 == "caja.Caja" {print $1}' 2>/dev/null)
-    if [ -n "$wid_fm" ]; then
-        break
-    fi
+    wid_fm=$(wmctrl -l -x -G | awk "$awk_filter" 2>/dev/null)
+    [ -n "$wid_fm" ] && break
     sleep 0.2
 done
 set_ws_nms_len 6
@@ -112,9 +127,7 @@ set_ws_nms_len 6
 # fi
 # while true; do
 #     wid_chrm=$(wmctrl -l -x -G | awk '$7 == "chromium.Chromium" {print $1}' 2>/dev/null)
-#     if [ -n "$wid_chrm" ]; then
-#         break
-#     fi
+#     [ -n "$wid_chrm" ] && break
 #     sleep 0.2
 # done
 # set_ws_nms_len 6
@@ -126,9 +139,7 @@ if [ -z "$wid_brv" ]; then
 fi
 while true; do
     wid_brv=$(wmctrl -l -x -G | awk '$7 == "brave-browser.Brave-browser" {print $1}' 2>/dev/null)
-    if [ -n "$wid_brv" ]; then
-        break
-    fi
+    [ -n "$wid_brv" ] && break
     sleep 0.2
 done
 set_ws_nms_len 6

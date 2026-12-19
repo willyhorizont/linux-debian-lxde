@@ -2,6 +2,8 @@
 
 mkdir -p ~/.local/share/applications/
 
+cp /var/lib/flatpak/exports/share/applications/*.desktop ~/.local/share/applications/
+
 for f in ~/.local/share/applications/*.desktop; do
     [ -f "$f" ] || continue
     cmd=$(awk -F= '/^Exec=/ {sub(/^[^=]*=/, ""); print $0; exit}' "$f" | awk '{for(i=1;i<=NF;i++) if($i!="env" && $i !~ /=/) {gsub(/^["'\'']|["'\'']$/, "", $i); print $i; exit}}')
@@ -76,8 +78,14 @@ done
 modify_desktop_shorcuts() {
     local file_name="$1"
     local sed_args="$2"
-    if [ -f "/usr/share/applications/$file_name" ]; then
+    if false; then
+        true
+    elif [ -f "/usr/share/applications/$file_name" ]; then
         cp "/usr/share/applications/$file_name" ~/.local/share/applications/ && {
+            sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g; ${sed_args}" "$HOME/.local/share/applications/$file_name"
+        }
+    elif [ -f "/var/lib/flatpak/exports/share/applications/$file_name" ]; then
+        cp "/var/lib/flatpak/exports/share/applications/$file_name" ~/.local/share/applications/ && {
             sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g; ${sed_args}" "$HOME/.local/share/applications/$file_name"
         }
     fi
@@ -138,6 +146,9 @@ LS_KV=(
     # 'obconf.desktop;                     s|^Name=.*|Name=obconf Openbox Control Panel|'
     # 'org.gnome.DiskUtility.desktop;      s|^Name=.*|Name=GNOME Disk Partition Manager|'
     # 'rxvt-unicode.desktop;               s|^Icon=.*|Icon=utilities-terminal|; s|^Name=.*|Name=URxvt|'
+    
+    # 'org.inkscape.Inkscape.desktop;      s|^Name=.*|Name=Inkscape|'
+    # 'com.obsproject.Studio.desktop;      s|^Name=.*|Name=OBS Studio|'
 )
 
 for KV in "${LS_KV[@]}"; do

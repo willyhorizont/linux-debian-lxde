@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.15" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.16" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -18,8 +18,13 @@ M="
 
 
 [new]
-readd mousepad gnome-text-editor;
-remove terminator;
+install flatpak;
+install obs via flatpak;
+add screen recorder, maybe obs screen recorder via flatpak;
+update terminal emulator geom;
+add download-web-browser-vivaldi.sh;
+add brave install;
+update run-session.sh, re-add thunar;
 
 [working on]
 move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;
@@ -90,12 +95,9 @@ try LXPanel;
 try XFCE4 Panel (xfce4-genmon-plugin <txt> + <tool>content</tool> sed 's/&/&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' + <txtclick>cmd_click</txtclick> (or <click> for icon));
 try AwesomeWM (awful.widget.watch + awful.tooltip + widget:buttons(...));
 try Qtile (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
-install flatpak;
 install flameshot;
-install obs via flatpak;
 try pavucontrol;
 fix screenshot, maybe try flameshot scrot i3-scrot;
-add screen recorder, maybe obs screen recorder via flatpak;
 add /bin/bash to shell prompt, maybe add distro and session also;
 add i3 openbox lxde logo to wallpaper;
 search xtrlock alternative;

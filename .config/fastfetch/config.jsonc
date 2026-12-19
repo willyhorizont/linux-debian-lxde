@@ -166,8 +166,8 @@
             "type": "custom",
             // "format": "Caja MATE File Manager",
             // "format": "Nemo Cinnamon File Manager",
-            "format": "PCMan LXDE File Manager",
-            // "format": "Thunar Xfce File Manager",
+            // "format": "PCMan LXDE File Manager",
+            "format": "Thunar Xfce File Manager",
         },
         {
             "key": "Terminal Emulator",
@@ -189,8 +189,10 @@
         {
             "key": "Web Browser",
             "type": "custom",
+            "format": "Brave Web Browser",
+            // "format": "Vivaldi Web Browser",
             // "format": "Firefox Web Browser",
-            "format": "Epiphany GNOME Web Browser",
+            // "format": "Epiphany GNOME Web Browser",
             // "format": "Chromium Web Browser",
         },
     ]

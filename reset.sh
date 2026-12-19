@@ -355,7 +355,12 @@ setup_web_browser_config() {
     # epiphany-browser Web Browser Config
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.Epiphany"
     dconf reset -f /org/gnome/epiphany/
-    dconf load /org/gnome/epiphany/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
+    local CONF_FILE="$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
+    dconf load /org/gnome/epiphany/ < "$CONF_FILE"
+    if command -v flatpak >/dev/null 2>&1 && flatpak info org.gnome.Epiphany >/dev/null 2>&1; then
+        mkdir -p "$HOME/.var/app/org.gnome.Epiphany/config/glib-2.0/settings"
+        cp "$CONF_FILE" "$HOME/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile"
+    fi
 
     # chromium Web Browser Config
     # TODO

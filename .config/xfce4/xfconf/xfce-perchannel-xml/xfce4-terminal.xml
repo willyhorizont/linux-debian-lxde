@@ -13,7 +13,7 @@
     <property name="misc-show-unsafe-paste-dialog" type="bool" value="false" />
     <property name="font-name" type="string" value="JetBrains Mono 8" />
     <property name="misc-menubar-default" type="bool" value="false" />
-    <property name="misc-default-geometry" type="string" value="88x32" />
+    <property name="misc-default-geometry" type="string" value="88x33" />
     <property name="tab-activity-color" type="string" value="#00ADD8" />
     <property name="misc-tab-close-middle-click" type="bool" value="false" />
     <property name="scrolling-on-output" type="bool" value="false" />

@@ -80,7 +80,9 @@ EOF
 
 find_desktop_file() {
     local file_name="$1"
-    if [ -f "$HOME/.local/share/applications/${file_name}.desktop" ]; then
+    if false; then
+        true
+    elif [ -f "$HOME/.local/share/applications/${file_name}.desktop" ]; then
         echo "$HOME/.local/share/applications/${file_name}.desktop"
     elif [ -f "/usr/share/applications/${file_name}.desktop" ]; then
         echo "/usr/share/applications/${file_name}.desktop"

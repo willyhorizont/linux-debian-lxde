@@ -73,6 +73,8 @@ clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Utility Tools"
 LS_PKG=(
+    "curl"
+    "ca-certificates"
     "wmctrl"
     "xdotool"
     "x11-utils" # xprop
@@ -131,6 +133,7 @@ LS_PKG=(
     "dmz-cursor-theme"
 )
 clean_install
+sudo update-alternatives --set x-cursor-theme /usr/share/icons/DMZ-White/cursor.theme
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Icon Theme"
 LS_PKG=(
@@ -206,9 +209,11 @@ clean_install
 LS_PKG=(
     "firefox-esr"
     "chromium"
-    "epiphany-browser"
+    # "epiphany-browser"
 )
 clean_install
+curl -fsSL https://dl.brave.com/install.sh | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Brave failed to install"
+bash "$HOME/willyhorizont.github.io/linux-debian-lxde/download-web-browser-vivaldi.sh" >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Vivaldi failed to install"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Task Manager / Activity Monitor"
 LS_PKG=(
@@ -265,23 +270,6 @@ LS_PKG=(
     "dunst"
     "libnotify-bin"
     "inotify-tools"
-)
-clean_install
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Cursor Theme"
-LS_PKG=(
-    "dmz-cursor-theme"
-    "breeze-cursor-theme"
-)
-clean_install
-sudo update-alternatives --set x-cursor-theme /usr/share/icons/DMZ-White/cursor.theme
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Icon Theme"
-LS_PKG=(
-    "hicolor-icon-theme"
-    "breeze-icon-theme"
-    "adwaita-icon-theme"
-    "papirus-icon-theme"
 )
 clean_install
 
