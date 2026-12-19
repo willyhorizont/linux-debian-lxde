@@ -16,8 +16,8 @@ mkdir_xfce_config() {
 "$HOME/.config/start-desktop.sh" --kill >/dev/null 2>&1
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Setup Shell Prompt"
-python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-shell-prompt.py" # ~/.bashrc
-sudo python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-shell-prompt.py" # /root/.bashrc
+python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-shell-prompt.py"       # ~/.bashrc
+sudo python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-shell-prompt.py"  # /root/.bashrc
 source "$HOME/.bashrc"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Disable Unused Heavy Service"
@@ -154,10 +154,6 @@ setup_terminal_emulator_config() {
     mkdir -p ~/.config/kitty/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf
 
-    # terminator Terminal Emulator Config
-    mkdir -p ~/.config/terminator/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/terminator/config ~/.config/terminator/config
-
     if false; then
         true
     elif command -v xfce4-terminal >/dev/null 2>&1; then
@@ -169,8 +165,6 @@ setup_terminal_emulator_config() {
         sudo update-alternatives --set x-terminal-emulator /usr/bin/alacritty
     elif command -v kitty >/dev/null 2>&1; then
         sudo update-alternatives --set x-terminal-emulator /usr/bin/kitty
-    elif command -v terminator >/dev/null 2>&1; then
-        sudo update-alternatives --set x-terminal-emulator /usr/bin/terminator
     fi
 }
 setup_terminal_emulator_config
@@ -199,6 +193,16 @@ setup_text_editor_config() {
     dconf reset -f /org/gnome/gedit/
     dconf load /org/gnome/gedit/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/gedit/gedit.ini"
 
+    # mousepad Text Editor Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.xfce\.mousepad"
+    dconf reset -f /org/xfce/mousepad/
+    dconf load /org/xfce/mousepad/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/xfce/mousepad/mousepad.ini"
+
+    # gnome-text-editor Text Editor Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.TextEditor"
+    dconf reset -f /org/gnome/TextEditor/
+    dconf load /org/gnome/TextEditor/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/TextEditor/gnome-text-editor.ini"
+
     if false; then
         true
     elif command -v pluma >/dev/null 2>&1; then
@@ -207,6 +211,10 @@ setup_text_editor_config() {
         xdg-mime default geany.desktop text/plain
     elif command -v gedit >/dev/null 2>&1; then
         xdg-mime default org.gnome.gedit.desktop text/plain
+    elif command -v mousepad >/dev/null 2>&1; then
+        xdg-mime default org.xfce.mousepad.desktop text/plain
+    elif command -v gnome-text-editor >/dev/null 2>&1; then
+        xdg-mime default org.gnome.TextEditor.desktop text/plain
     fi
 
     # fresh Text Editor Config
@@ -345,6 +353,7 @@ setup_web_browser_config() {
     # TODO
 
     # epiphany-browser Web Browser Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.Epiphany"
     dconf reset -f /org/gnome/epiphany/
     dconf load /org/gnome/epiphany/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
 
@@ -386,6 +395,20 @@ setup_web_browser_config() {
 setup_web_browser_config
 
 setup_archived_config() {
+    # blackbox-terminal Terminal Emulator Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^com\.raggesilver\.BlackBox"
+    dconf reset -f /com/raggesilver/BlackBox/
+    dconf load /com/raggesilver/BlackBox/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/com/raggesilver/BlackBox/blackbox.ini"
+
+    # terminator Terminal Emulator Config
+    mkdir -p ~/.config/terminator/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/terminator/config ~/.config/terminator/config
+
+    # gnome-console Terminal Emulator Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.Console"
+    dconf reset -f /org/gnome/Console/
+    dconf load /org/gnome/Console/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/Console/console.ini"
+
     # lxterminal Terminal Emulator Config
     mkdir -p ~/.config/lxterminal/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/lxterminal/lxterminal.conf ~/.config/lxterminal/lxterminal.conf
@@ -394,6 +417,9 @@ setup_archived_config() {
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.Terminal"
     dconf reset -f /org/gnome/terminal/
     dconf load /org/gnome/terminal/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/terminal/gnome-terminal.ini"
+
+    # scite Text Editor Config
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.SciTEUser.properties" "$HOME/.SciTEUser.properties"
 
     # tint2 Bar Config
     mkdir -p "$HOME/willyhorizont.github.io/.config"

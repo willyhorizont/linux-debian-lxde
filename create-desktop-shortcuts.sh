@@ -12,7 +12,6 @@ LS_APP_NAME=(
     "display-im7.q16"
     "picom"
     "vim"
-    "micro"
     "nemo-desktop"
     "org.gnome.DiskUtility"
     "gucharmap"
@@ -38,6 +37,7 @@ LS_APP_NAME=(
     
     "rofi-theme-selector"
     "pcmanfm-desktop-pref"
+    "org.xfce.mousepad-settings"
     "xfce4-terminal-settings"
     "thunar-settings"
     "panel-preferences" # xfce4-panel
@@ -53,7 +53,6 @@ LS_APP_NAME=(
     "tint2conf"
     "tint2"
     "plank"
-    # "org.xfce.mousepad-settings"
 )
 
 for APP_NAME in "${LS_APP_NAME[@]}"; do
@@ -89,7 +88,10 @@ LS_KV=(
     'com.gexperts.Tilix.desktop;         s|^Name=.*|Name=Tilix Terminal Emulator|'
     'Alacritty.desktop;                  s|^Name=.*|Name=Alacritty Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
     'kitty.desktop;                      s|^Name=.*|Name=Kitty Terminal Emulator|'
+    
+    'com.raggesilver.BlackBox.desktop;   s|^Name=.*|Name=Black Box Terminal Emulator|'
     'terminator.desktop;                 s|^Name=.*|Name=Terminator Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
+    'org.gnome.Console.desktop;          s|^Name=.*|Name=GNOME Console Terminal Emulator|'
     
     'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     'nemo.desktop;                       s|^Name=.*|Name=Nemo Cinnamon File Manager|'
@@ -99,9 +101,14 @@ LS_KV=(
     'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
     'geany.desktop;                      s|^Name=.*|Name=Geany Text Editor|'
     'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
+    'org.xfce.mousepad.desktop;          s|^Name=.*|Name=Mousepad Xfce Text Editor|'
+    'org.gnome.TextEditor.desktop;       s|^Name=.*|Name=GNOME Text Editor|'
+    'micro.desktop;                      s|^Name=.*|Name=Micro TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e micro %F|'
     'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|'
     'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
-
+    'SciTE.desktop;                      s|^Name=.*|Name=SciTE Text Editor|'
+    'gobby-0.5.desktop;                  s|^Name=.*|Name=Gobby Text Editor|'
+    
     'firefox-esr.desktop;                s|^Name=.*|Name=Firefox Web Browser|'
     'org.gnome.Epiphany.desktop;         s|^Name=.*|Name=Epiphany GNOME Web Browser|'
     'chromium.desktop;                   s|^Name=.*|Name=Chromium Web Browser|'

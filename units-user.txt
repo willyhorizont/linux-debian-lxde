@@ -1,6 +1,6 @@
   UNIT                                    LOAD   ACTIVE SUB       DESCRIPTION
-  app-com.microsoft.VSCode-1163242.scope  loaded active running   app-com.microsoft.VSCode-1163242.scope
-  app-org.chromium.Chromium-1040915.scope loaded active running   app-org.chromium.Chromium-1040915.scope
+  app-com.microsoft.VSCode-10809.scope    loaded active running   app-com.microsoft.VSCode-10809.scope
+  app-org.chromium.Chromium-13045.scope   loaded active running   app-org.chromium.Chromium-13045.scope
   init.scope                              loaded active running   System and Service Manager
   at-spi-dbus-bus.service                 loaded active running   Accessibility services bus
   dbus.service                            loaded active running   D-Bus User Message Bus
@@ -17,6 +17,7 @@
   mpris-proxy.service                     loaded active running   Bluetooth mpris proxy
   pipewire-pulse.service                  loaded active running   PipeWire PulseAudio
   pipewire.service                        loaded active running   PipeWire Multimedia Service
+  tumblerd.service                        loaded active running   Thumbnailing service
   wireplumber.service                     loaded active running   Multimedia Service Session Manager
   xdg-desktop-portal-gtk.service          loaded active running   Portal service (GTK/GNOME implementation)
   xdg-desktop-portal.service              loaded active running   Portal service
@@ -41,4 +42,4 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
         ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
         SUB    → The low-level unit activation state, values depend on unit type.
 
-37 loaded units listed.
+38 loaded units listed.

@@ -1340,13 +1340,6 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Terminator">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
     <application class="Pluma">
         <focus>yes</focus>
         <position force="yes">
@@ -1355,6 +1348,13 @@
         </position>
     </application>
     <application class="Geany">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <application class="Mousepad">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
@@ -1418,6 +1418,13 @@
         </position>
     </application>
     <application class="Gedit">
+        <focus>yes</focus>
+        <position force="yes">
+            <x>center</x>
+            <y>center</y>
+        </position>
+    </application>
+    <application class="gnome-text-editor">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

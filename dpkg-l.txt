@@ -84,7 +84,7 @@ ii  bluez                                 5.82-1.1                             a
 ii  bluez-firmware                        1.2-13                               all          Firmware for Bluetooth devices
 ii  bluez-obexd                           5.82-1.1                             amd64        bluez obex daemon
 ii  bluez-tools                           2.0~20170911.0.7cb788c-4+b1          amd64        Set of tools to manage Bluetooth devices for linux
-ii  brave-browser                         1.100.62                             amd64        The web browser from Brave
+ii  brave-browser                         1.101.67                             amd64        The web browser from Brave
 ii  brave-keyring                         1.20                                 all          Brave Browser keyring and repository files
 ii  breeze-cursor-theme                   4:6.3.5-1                            all          Default Plasma cursor theme
 ii  breeze-icon-theme                     4:5.116.0-1                          all          Default Plasma icon theme - transitional dummy package
@@ -102,11 +102,11 @@ ii  ca-certificates                       20250419+deb13u1                     a
 ii  caja                                  1.26.4-1                             amd64        file manager for the MATE desktop
 ii  caja-common                           1.26.4-1                             all          file manager for the MATE desktop (common files)
 ii  calcurse                              4.8.1-1.3                            amd64        text-based calendar and todo manager
-ii  chromium                              156.0.8078.129-1~deb13u1             amd64        web browser
-ii  chromium-common                       156.0.8078.129-1~deb13u1             amd64        web browser - common resources used by the chromium packages
+ii  chromium                              156.0.8078.149-1~deb13u1             amd64        web browser
+ii  chromium-common                       156.0.8078.149-1~deb13u1             amd64        web browser - common resources used by the chromium packages
 ii  cinnamon-desktop-data                 6.4.1-1                              all          Common files for Cinnamon desktop apps
 ii  cmatrix                               2.0-6                                amd64        simulates the display from "The Matrix"
-ii  code                                  1.149.0-1796167719                   amd64        Code editing. Redefined.
+ii  code                                  1.151.1-1797643246                   amd64        Code editing. Redefined.
 ii  coinor-libcbc3.1:amd64                2.10.12+ds-1                         amd64        Coin-or branch-and-cut mixed integer programming solver (shared libraries)
 ii  coinor-libcgl1:amd64                  0.60.9+ds-1                          amd64        COIN-OR Cut Generation Library
 ii  coinor-libclp1:amd64                  1.17.10+ds-1                         amd64        Coin-or linear programming solver (shared libraries)
@@ -117,7 +117,7 @@ ii  colord                                1.4.7-3                              a
 ii  colord-data                           1.4.7-3                              all          system service to manage device colour profiles -- data files
 ii  console-setup                         1.242~deb13u1                        all          console font and keymap setup program
 ii  console-setup-linux                   1.242~deb13u1                        all          Linux specific part of console-setup
-ii  containerd.io                         2.4.2-4~debian.13~trixie             amd64        An open and reliable container runtime
+ii  containerd.io                         2.4.3-1~debian.13~trixie             amd64        An open and reliable container runtime
 ii  coreutils                             9.7-3                                amd64        GNU core utilities
 ii  cpio                                  2.15+dfsg-2                          amd64        GNU cpio -- a program to manage archives of files
 ii  cpp                                   4:14.2.0-1                           amd64        GNU C preprocessor (cpp)
@@ -144,13 +144,13 @@ ii  cups-server-common                    2.4.10-3+deb13u2                     a
 ii  curl                                  8.14.1-2+deb13u7                     amd64        command line tool for transferring data with URL syntax
 ii  dahdi-firmware-nonfree                2.11.1.0.20170917-3                  all          DAHDI non-free firmware
 ii  dash                                  0.5.12-12                            amd64        POSIX-compliant shell
-ii  dbus                                  1.16.2-2                             amd64        simple interprocess messaging system (system message bus)
-ii  dbus-bin                              1.16.2-2                             amd64        simple interprocess messaging system (command line utilities)
-ii  dbus-daemon                           1.16.2-2                             amd64        simple interprocess messaging system (reference message bus)
-ii  dbus-session-bus-common               1.16.2-2                             all          simple interprocess messaging system (session bus configuration)
-ii  dbus-system-bus-common                1.16.2-2                             all          simple interprocess messaging system (system bus configuration)
-ii  dbus-user-session                     1.16.2-2                             amd64        simple interprocess messaging system (systemd --user integration)
-ii  dbus-x11                              1.16.2-2                             amd64        simple interprocess messaging system (X11 deps)
+ii  dbus                                  1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (system message bus)
+ii  dbus-bin                              1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (command line utilities)
+ii  dbus-daemon                           1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (reference message bus)
+ii  dbus-session-bus-common               1.16.6-0+deb13u1                     all          simple interprocess messaging system (session bus configuration)
+ii  dbus-system-bus-common                1.16.6-0+deb13u1                     all          simple interprocess messaging system (system bus configuration)
+ii  dbus-user-session                     1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (systemd --user integration)
+ii  dbus-x11                              1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (X11 deps)
 ii  dconf-cli                             0.40.0-5                             amd64        simple configuration storage system - utilities
 ii  dconf-gsettings-backend:amd64         0.40.0-5                             amd64        simple configuration storage system - GSettings back-end
 ii  dconf-service                         0.40.0-5                             amd64        simple configuration storage system - D-Bus service
@@ -172,9 +172,9 @@ ii  dns-root-data                         2025080400~deb13u1                   a
 ii  dnsmasq-base                          2.91-1+deb13u2                       amd64        Small caching DNS proxy and DHCP/TFTP server - executable
 ii  docbook-xml                           4.5-13                               all          standard XML documentation system for software and systems
 ii  docker-buildx-plugin                  0.39.1-1~debian.13~trixie            amd64        Docker Buildx plugin extends build capabilities with BuildKit.
-ii  docker-ce                             5:29.10.1-1~debian.13~trixie         amd64        Docker: the open-source application container engine
-ii  docker-ce-cli                         5:29.10.1-1~debian.13~trixie         amd64        Docker CLI: the open-source application container engine
-ii  docker-ce-rootless-extras             5:29.10.1-1~debian.13~trixie         amd64        Rootless support for Docker.
+ii  docker-ce                             5:29.10.2-1~debian.13~trixie         amd64        Docker: the open-source application container engine
+ii  docker-ce-cli                         5:29.10.2-1~debian.13~trixie         amd64        Docker CLI: the open-source application container engine
+ii  docker-ce-rootless-extras             5:29.10.2-1~debian.13~trixie         amd64        Rootless support for Docker.
 ii  docker-compose-plugin                 5.8.1-1~debian.13~trixie             amd64        Docker Compose (V2) plugin for the Docker CLI.
 ii  dosfstools                            4.2-1.2                              amd64        utilities for making and checking MS-DOS FAT filesystems
 ii  dpkg                                  1.22.22                              amd64        Debian package management system
@@ -198,73 +198,73 @@ ii  fdisk                                 2.41.5-0+deb13u1                     a
 ii  ffmpeg                                7:7.1.6-0+deb13u1                    amd64        Tools for transcoding, streaming and playing of multimedia files
 ii  file                                  1:5.46-5                             amd64        Recognize the type of data in a file using "magic" numbers
 ii  findutils                             4.10.0-3                             amd64        utilities for finding files--find, xargs
-ii  firefox-esr                           153.8.0esr-1~deb13u1                 amd64        Mozilla Firefox web browser - Extended Support Release (ESR)
-ii  firefox-esr-l10n-ar                   153.8.0esr-1~deb13u1                 all          Arabic language package for Firefox ESR
-ii  firefox-esr-l10n-ast                  153.8.0esr-1~deb13u1                 all          Asturian language package for Firefox ESR
-ii  firefox-esr-l10n-be                   153.8.0esr-1~deb13u1                 all          Belarusian language package for Firefox ESR
-ii  firefox-esr-l10n-bg                   153.8.0esr-1~deb13u1                 all          Bulgarian language package for Firefox ESR
-ii  firefox-esr-l10n-bn                   153.8.0esr-1~deb13u1                 all          Bengali language package for Firefox ESR
-ii  firefox-esr-l10n-bs                   153.8.0esr-1~deb13u1                 all          Bosnian language package for Firefox ESR
-ii  firefox-esr-l10n-ca                   153.8.0esr-1~deb13u1                 all          Catalan language package for Firefox ESR
-ii  firefox-esr-l10n-cs                   153.8.0esr-1~deb13u1                 all          Czech language package for Firefox ESR
-ii  firefox-esr-l10n-cy                   153.8.0esr-1~deb13u1                 all          Welsh language package for Firefox ESR
-ii  firefox-esr-l10n-da                   153.8.0esr-1~deb13u1                 all          Danish language package for Firefox ESR
-ii  firefox-esr-l10n-de                   153.8.0esr-1~deb13u1                 all          German language package for Firefox ESR
-ii  firefox-esr-l10n-el                   153.8.0esr-1~deb13u1                 all          Modern Greek language package for Firefox ESR
-ii  firefox-esr-l10n-en-gb                153.8.0esr-1~deb13u1                 all          English (United Kingdom) language package for Firefox ESR
-ii  firefox-esr-l10n-eo                   153.8.0esr-1~deb13u1                 all          Esperanto language package for Firefox ESR
-ii  firefox-esr-l10n-es-ar                153.8.0esr-1~deb13u1                 all          Spanish (Argentina) language package for Firefox ESR
-ii  firefox-esr-l10n-es-cl                153.8.0esr-1~deb13u1                 all          Spanish (Chile) language package for Firefox ESR
-ii  firefox-esr-l10n-es-es                153.8.0esr-1~deb13u1                 all          Spanish (Spain) language package for Firefox ESR
-ii  firefox-esr-l10n-es-mx                153.8.0esr-1~deb13u1                 all          Spanish (Mexico) language package for Firefox ESR
-ii  firefox-esr-l10n-et                   153.8.0esr-1~deb13u1                 all          Estonian language package for Firefox ESR
-ii  firefox-esr-l10n-eu                   153.8.0esr-1~deb13u1                 all          Basque language package for Firefox ESR
-ii  firefox-esr-l10n-fa                   153.8.0esr-1~deb13u1                 all          Persian language package for Firefox ESR
-ii  firefox-esr-l10n-fi                   153.8.0esr-1~deb13u1                 all          Finnish language package for Firefox ESR
-ii  firefox-esr-l10n-fr                   153.8.0esr-1~deb13u1                 all          French language package for Firefox ESR
-ii  firefox-esr-l10n-ga-ie                153.8.0esr-1~deb13u1                 all          Irish (Ireland) language package for Firefox ESR
-ii  firefox-esr-l10n-gl                   153.8.0esr-1~deb13u1                 all          Galician language package for Firefox ESR
-ii  firefox-esr-l10n-gu-in                153.8.0esr-1~deb13u1                 all          Gujarati (India) language package for Firefox ESR
-ii  firefox-esr-l10n-he                   153.8.0esr-1~deb13u1                 all          Hebrew language package for Firefox ESR
-ii  firefox-esr-l10n-hi-in                153.8.0esr-1~deb13u1                 all          Hindi (India) language package for Firefox ESR
-ii  firefox-esr-l10n-hr                   153.8.0esr-1~deb13u1                 all          Croatian language package for Firefox ESR
-ii  firefox-esr-l10n-hu                   153.8.0esr-1~deb13u1                 all          Hungarian language package for Firefox ESR
-ii  firefox-esr-l10n-id                   153.8.0esr-1~deb13u1                 all          Indonesian language package for Firefox ESR
-ii  firefox-esr-l10n-is                   153.8.0esr-1~deb13u1                 all          Icelandic language package for Firefox ESR
-ii  firefox-esr-l10n-it                   153.8.0esr-1~deb13u1                 all          Italian language package for Firefox ESR
-ii  firefox-esr-l10n-ja                   153.8.0esr-1~deb13u1                 all          Japanese language package for Firefox ESR
-ii  firefox-esr-l10n-kk                   153.8.0esr-1~deb13u1                 all          Kazakh language package for Firefox ESR
-ii  firefox-esr-l10n-km                   153.8.0esr-1~deb13u1                 all          Khmer language package for Firefox ESR
-ii  firefox-esr-l10n-kn                   153.8.0esr-1~deb13u1                 all          Kannada language package for Firefox ESR
-ii  firefox-esr-l10n-ko                   153.8.0esr-1~deb13u1                 all          Korean language package for Firefox ESR
-ii  firefox-esr-l10n-lt                   153.8.0esr-1~deb13u1                 all          Lithuanian language package for Firefox ESR
-ii  firefox-esr-l10n-lv                   153.8.0esr-1~deb13u1                 all          Latvian language package for Firefox ESR
-ii  firefox-esr-l10n-mk                   153.8.0esr-1~deb13u1                 all          Macedonian language package for Firefox ESR
-ii  firefox-esr-l10n-mr                   153.8.0esr-1~deb13u1                 all          Marathi language package for Firefox ESR
-ii  firefox-esr-l10n-nb-no                153.8.0esr-1~deb13u1                 all          Norwegian Bokmål (Norway) language package for Firefox ESR
-ii  firefox-esr-l10n-ne-np                153.8.0esr-1~deb13u1                 all          Nepali (Nepal) language package for Firefox ESR
-ii  firefox-esr-l10n-nl                   153.8.0esr-1~deb13u1                 all          Dutch language package for Firefox ESR
-ii  firefox-esr-l10n-nn-no                153.8.0esr-1~deb13u1                 all          Norwegian Nynorsk (Norway) language package for Firefox ESR
-ii  firefox-esr-l10n-pa-in                153.8.0esr-1~deb13u1                 all          Panjabi (India) language package for Firefox ESR
-ii  firefox-esr-l10n-pl                   153.8.0esr-1~deb13u1                 all          Polish language package for Firefox ESR
-ii  firefox-esr-l10n-pt-br                153.8.0esr-1~deb13u1                 all          Portuguese (Brazil) language package for Firefox ESR
-ii  firefox-esr-l10n-pt-pt                153.8.0esr-1~deb13u1                 all          Portuguese (Portugal) language package for Firefox ESR
-ii  firefox-esr-l10n-ro                   153.8.0esr-1~deb13u1                 all          Romanian language package for Firefox ESR
-ii  firefox-esr-l10n-ru                   153.8.0esr-1~deb13u1                 all          Russian language package for Firefox ESR
-ii  firefox-esr-l10n-si                   153.8.0esr-1~deb13u1                 all          Sinhala language package for Firefox ESR
-ii  firefox-esr-l10n-sk                   153.8.0esr-1~deb13u1                 all          Slovak language package for Firefox ESR
-ii  firefox-esr-l10n-sl                   153.8.0esr-1~deb13u1                 all          Slovenian language package for Firefox ESR
-ii  firefox-esr-l10n-sq                   153.8.0esr-1~deb13u1                 all          Albanian language package for Firefox ESR
-ii  firefox-esr-l10n-sr                   153.8.0esr-1~deb13u1                 all          Serbian language package for Firefox ESR
-ii  firefox-esr-l10n-sv-se                153.8.0esr-1~deb13u1                 all          Swedish (Sweden) language package for Firefox ESR
-ii  firefox-esr-l10n-ta                   153.8.0esr-1~deb13u1                 all          Tamil language package for Firefox ESR
-ii  firefox-esr-l10n-te                   153.8.0esr-1~deb13u1                 all          Telugu language package for Firefox ESR
-ii  firefox-esr-l10n-th                   153.8.0esr-1~deb13u1                 all          Thai language package for Firefox ESR
-ii  firefox-esr-l10n-tr                   153.8.0esr-1~deb13u1                 all          Turkish language package for Firefox ESR
-ii  firefox-esr-l10n-uk                   153.8.0esr-1~deb13u1                 all          Ukrainian language package for Firefox ESR
-ii  firefox-esr-l10n-vi                   153.8.0esr-1~deb13u1                 all          Vietnamese language package for Firefox ESR
-ii  firefox-esr-l10n-zh-cn                153.8.0esr-1~deb13u1                 all          Chinese (China) language package for Firefox ESR
-ii  firefox-esr-l10n-zh-tw                153.8.0esr-1~deb13u1                 all          Chinese (Taiwan) language package for Firefox ESR
+ii  firefox-esr                           153.9.0esr-1~deb13u1                 amd64        Mozilla Firefox web browser - Extended Support Release (ESR)
+ii  firefox-esr-l10n-ar                   153.9.0esr-1~deb13u1                 all          Arabic language package for Firefox ESR
+ii  firefox-esr-l10n-ast                  153.9.0esr-1~deb13u1                 all          Asturian language package for Firefox ESR
+ii  firefox-esr-l10n-be                   153.9.0esr-1~deb13u1                 all          Belarusian language package for Firefox ESR
+ii  firefox-esr-l10n-bg                   153.9.0esr-1~deb13u1                 all          Bulgarian language package for Firefox ESR
+ii  firefox-esr-l10n-bn                   153.9.0esr-1~deb13u1                 all          Bengali language package for Firefox ESR
+ii  firefox-esr-l10n-bs                   153.9.0esr-1~deb13u1                 all          Bosnian language package for Firefox ESR
+ii  firefox-esr-l10n-ca                   153.9.0esr-1~deb13u1                 all          Catalan language package for Firefox ESR
+ii  firefox-esr-l10n-cs                   153.9.0esr-1~deb13u1                 all          Czech language package for Firefox ESR
+ii  firefox-esr-l10n-cy                   153.9.0esr-1~deb13u1                 all          Welsh language package for Firefox ESR
+ii  firefox-esr-l10n-da                   153.9.0esr-1~deb13u1                 all          Danish language package for Firefox ESR
+ii  firefox-esr-l10n-de                   153.9.0esr-1~deb13u1                 all          German language package for Firefox ESR
+ii  firefox-esr-l10n-el                   153.9.0esr-1~deb13u1                 all          Modern Greek language package for Firefox ESR
+ii  firefox-esr-l10n-en-gb                153.9.0esr-1~deb13u1                 all          English (United Kingdom) language package for Firefox ESR
+ii  firefox-esr-l10n-eo                   153.9.0esr-1~deb13u1                 all          Esperanto language package for Firefox ESR
+ii  firefox-esr-l10n-es-ar                153.9.0esr-1~deb13u1                 all          Spanish (Argentina) language package for Firefox ESR
+ii  firefox-esr-l10n-es-cl                153.9.0esr-1~deb13u1                 all          Spanish (Chile) language package for Firefox ESR
+ii  firefox-esr-l10n-es-es                153.9.0esr-1~deb13u1                 all          Spanish (Spain) language package for Firefox ESR
+ii  firefox-esr-l10n-es-mx                153.9.0esr-1~deb13u1                 all          Spanish (Mexico) language package for Firefox ESR
+ii  firefox-esr-l10n-et                   153.9.0esr-1~deb13u1                 all          Estonian language package for Firefox ESR
+ii  firefox-esr-l10n-eu                   153.9.0esr-1~deb13u1                 all          Basque language package for Firefox ESR
+ii  firefox-esr-l10n-fa                   153.9.0esr-1~deb13u1                 all          Persian language package for Firefox ESR
+ii  firefox-esr-l10n-fi                   153.9.0esr-1~deb13u1                 all          Finnish language package for Firefox ESR
+ii  firefox-esr-l10n-fr                   153.9.0esr-1~deb13u1                 all          French language package for Firefox ESR
+ii  firefox-esr-l10n-ga-ie                153.9.0esr-1~deb13u1                 all          Irish (Ireland) language package for Firefox ESR
+ii  firefox-esr-l10n-gl                   153.9.0esr-1~deb13u1                 all          Galician language package for Firefox ESR
+ii  firefox-esr-l10n-gu-in                153.9.0esr-1~deb13u1                 all          Gujarati (India) language package for Firefox ESR
+ii  firefox-esr-l10n-he                   153.9.0esr-1~deb13u1                 all          Hebrew language package for Firefox ESR
+ii  firefox-esr-l10n-hi-in                153.9.0esr-1~deb13u1                 all          Hindi (India) language package for Firefox ESR
+ii  firefox-esr-l10n-hr                   153.9.0esr-1~deb13u1                 all          Croatian language package for Firefox ESR
+ii  firefox-esr-l10n-hu                   153.9.0esr-1~deb13u1                 all          Hungarian language package for Firefox ESR
+ii  firefox-esr-l10n-id                   153.9.0esr-1~deb13u1                 all          Indonesian language package for Firefox ESR
+ii  firefox-esr-l10n-is                   153.9.0esr-1~deb13u1                 all          Icelandic language package for Firefox ESR
+ii  firefox-esr-l10n-it                   153.9.0esr-1~deb13u1                 all          Italian language package for Firefox ESR
+ii  firefox-esr-l10n-ja                   153.9.0esr-1~deb13u1                 all          Japanese language package for Firefox ESR
+ii  firefox-esr-l10n-kk                   153.9.0esr-1~deb13u1                 all          Kazakh language package for Firefox ESR
+ii  firefox-esr-l10n-km                   153.9.0esr-1~deb13u1                 all          Khmer language package for Firefox ESR
+ii  firefox-esr-l10n-kn                   153.9.0esr-1~deb13u1                 all          Kannada language package for Firefox ESR
+ii  firefox-esr-l10n-ko                   153.9.0esr-1~deb13u1                 all          Korean language package for Firefox ESR
+ii  firefox-esr-l10n-lt                   153.9.0esr-1~deb13u1                 all          Lithuanian language package for Firefox ESR
+ii  firefox-esr-l10n-lv                   153.9.0esr-1~deb13u1                 all          Latvian language package for Firefox ESR
+ii  firefox-esr-l10n-mk                   153.9.0esr-1~deb13u1                 all          Macedonian language package for Firefox ESR
+ii  firefox-esr-l10n-mr                   153.9.0esr-1~deb13u1                 all          Marathi language package for Firefox ESR
+ii  firefox-esr-l10n-nb-no                153.9.0esr-1~deb13u1                 all          Norwegian Bokmål (Norway) language package for Firefox ESR
+ii  firefox-esr-l10n-ne-np                153.9.0esr-1~deb13u1                 all          Nepali (Nepal) language package for Firefox ESR
+ii  firefox-esr-l10n-nl                   153.9.0esr-1~deb13u1                 all          Dutch language package for Firefox ESR
+ii  firefox-esr-l10n-nn-no                153.9.0esr-1~deb13u1                 all          Norwegian Nynorsk (Norway) language package for Firefox ESR
+ii  firefox-esr-l10n-pa-in                153.9.0esr-1~deb13u1                 all          Panjabi (India) language package for Firefox ESR
+ii  firefox-esr-l10n-pl                   153.9.0esr-1~deb13u1                 all          Polish language package for Firefox ESR
+ii  firefox-esr-l10n-pt-br                153.9.0esr-1~deb13u1                 all          Portuguese (Brazil) language package for Firefox ESR
+ii  firefox-esr-l10n-pt-pt                153.9.0esr-1~deb13u1                 all          Portuguese (Portugal) language package for Firefox ESR
+ii  firefox-esr-l10n-ro                   153.9.0esr-1~deb13u1                 all          Romanian language package for Firefox ESR
+ii  firefox-esr-l10n-ru                   153.9.0esr-1~deb13u1                 all          Russian language package for Firefox ESR
+ii  firefox-esr-l10n-si                   153.9.0esr-1~deb13u1                 all          Sinhala language package for Firefox ESR
+ii  firefox-esr-l10n-sk                   153.9.0esr-1~deb13u1                 all          Slovak language package for Firefox ESR
+ii  firefox-esr-l10n-sl                   153.9.0esr-1~deb13u1                 all          Slovenian language package for Firefox ESR
+ii  firefox-esr-l10n-sq                   153.9.0esr-1~deb13u1                 all          Albanian language package for Firefox ESR
+ii  firefox-esr-l10n-sr                   153.9.0esr-1~deb13u1                 all          Serbian language package for Firefox ESR
+ii  firefox-esr-l10n-sv-se                153.9.0esr-1~deb13u1                 all          Swedish (Sweden) language package for Firefox ESR
+ii  firefox-esr-l10n-ta                   153.9.0esr-1~deb13u1                 all          Tamil language package for Firefox ESR
+ii  firefox-esr-l10n-te                   153.9.0esr-1~deb13u1                 all          Telugu language package for Firefox ESR
+ii  firefox-esr-l10n-th                   153.9.0esr-1~deb13u1                 all          Thai language package for Firefox ESR
+ii  firefox-esr-l10n-tr                   153.9.0esr-1~deb13u1                 all          Turkish language package for Firefox ESR
+ii  firefox-esr-l10n-uk                   153.9.0esr-1~deb13u1                 all          Ukrainian language package for Firefox ESR
+ii  firefox-esr-l10n-vi                   153.9.0esr-1~deb13u1                 all          Vietnamese language package for Firefox ESR
+ii  firefox-esr-l10n-zh-cn                153.9.0esr-1~deb13u1                 all          Chinese (China) language package for Firefox ESR
+ii  firefox-esr-l10n-zh-tw                153.9.0esr-1~deb13u1                 all          Chinese (Taiwan) language package for Firefox ESR
 ii  firmware-amd-graphics                 20250410-2                           all          Binary firmware for AMD/ATI graphics and NPU chips
 ii  firmware-ast                          20140808-10                          all          Binary firmware for ASpeed Technologies graphics chips
 ii  firmware-ath9k-htc                    1.4.0-110-ge888634+dfsg1-0.1         all          firmware for AR7010 and AR9271 USB wireless adapters
@@ -454,12 +454,10 @@ ii  gir1.2-gtksource-4:amd64              4.8.4-6                              a
 ii  gir1.2-harfbuzz-0.0:amd64             10.2.0-1+deb13u1                     amd64        OpenType text shaping engine (GObject introspection data)
 ii  gir1.2-keybinder-3.0                  0.3.2-1.1+b3                         amd64        registers global key bindings for applications - Gtk+3 - typelib
 ii  gir1.2-nautilus-4.0:amd64             48.3-2                               amd64        libraries for nautilus components - gir bindings
-ii  gir1.2-notify-0.7:amd64               0.8.6-1                              amd64        sends desktop notifications to a notification daemon (Introspection files)
 ii  gir1.2-pango-1.0:amd64                1.56.3-1                             amd64        Layout and rendering of internationalized text - gir bindings
 ii  gir1.2-peas-1.0:amd64                 1.36.0-3+b4                          amd64        Application plugin library (introspection files)
 ii  gir1.2-pluma-1.0                      1.26.1-2.1                           amd64        GObject introspection data for Pluma
 ii  gir1.2-tepl-6:amd64                   6.13.0-2                             amd64        Text editor library for GTK - GObject introspection
-ii  gir1.2-vte-2.91:amd64                 0.80.1-1                             amd64        GObject introspection data for the VTE library (GTK 3 version)
 ii  gir1.2-wnck-3.0:amd64                 43.2-1                               amd64        GObject introspection data for the WNCK library
 ii  gir1.2-xmlb-2.0:amd64                 0.3.22-1                             amd64        GObject introspection data for libxmlb
 ii  git                                   1:2.47.3-0+deb13u1                   amd64        fast, scalable, distributed revision control system
@@ -480,6 +478,7 @@ ii  gnome-illustrious-icon-theme          5.5.1-2.1                            a
 ii  gnome-keyring                         48.0-1                               amd64        GNOME keyring services (daemon and tools)
 ii  gnome-keyring-pkcs11:amd64            48.0-1                               amd64        GNOME keyring module for the PKCS#11 module loading library
 ii  gnome-noble-icon-theme                5.5.1-2.1                            all          purple variation of the GNOME-Colors icon theme
+ii  gnome-text-editor                     48.3-3                               amd64        simple text editor for GNOME
 ii  gnome-themes-extra:amd64              3.28-4                               amd64        Adwaita GTK 2 theme — engine
 ii  gnome-themes-extra-data               3.28-4                               all          Adwaita GTK 2 theme and Adwaita-dark GTK 3 theme — common files
 ii  gnome-wine-icon-theme                 5.5.1-2.1                            all          red variation of the GNOME-Colors icon theme
@@ -504,14 +503,14 @@ ii  grub-efi-amd64-signed                 1+2.12+9+deb13u4                     a
 ii  grub-efi-amd64-unsigned               2.12-9+deb13u4                       amd64        GRand Unified Bootloader, version 2 (EFI-AMD64 images)
 ii  grub2-common                          2.12-9+deb13u4                       amd64        GRand Unified Bootloader (common files for version 2)
 ii  gsettings-desktop-schemas             48.0-1                               all          GSettings desktop-wide schemas
-ii  gstreamer1.0-gl:amd64                 1.26.2-1+deb13u2                     amd64        GStreamer plugins for GL
-ii  gstreamer1.0-gtk3:amd64               1.26.2-1+deb13u2                     amd64        GStreamer plugin for GTK+3
+ii  gstreamer1.0-gl:amd64                 1.26.2-1+deb13u3                     amd64        GStreamer plugins for GL
+ii  gstreamer1.0-gtk3:amd64               1.26.2-1+deb13u3                     amd64        GStreamer plugin for GTK+3
 ii  gstreamer1.0-libav:amd64              1.26.2-1+deb13u1                     amd64        ffmpeg plugin for GStreamer
-ii  gstreamer1.0-plugins-bad:amd64        1.26.2-3+deb13u3                     amd64        GStreamer plugins from the "bad" set
-ii  gstreamer1.0-plugins-base:amd64       1.26.2-1+deb13u2                     amd64        GStreamer plugins from the "base" set
-ii  gstreamer1.0-plugins-good:amd64       1.26.2-1+deb13u2                     amd64        GStreamer plugins from the "good" set
+ii  gstreamer1.0-plugins-bad:amd64        1.26.2-3+deb13u4                     amd64        GStreamer plugins from the "bad" set
+ii  gstreamer1.0-plugins-base:amd64       1.26.2-1+deb13u3                     amd64        GStreamer plugins from the "base" set
+ii  gstreamer1.0-plugins-good:amd64       1.26.2-1+deb13u3                     amd64        GStreamer plugins from the "good" set
 ii  gstreamer1.0-plugins-ugly:amd64       1.26.3-4+deb13u1                     amd64        GStreamer plugins from the "ugly" set
-ii  gstreamer1.0-x:amd64                  1.26.2-1+deb13u2                     amd64        GStreamer plugins for X11 and Pango
+ii  gstreamer1.0-x:amd64                  1.26.2-1+deb13u3                     amd64        GStreamer plugins for X11 and Pango
 ii  gtk-update-icon-cache                 4.18.6+ds-2                          amd64        icon theme caching utility
 ii  gtk2-engines-pixbuf:amd64             2.24.33-7                            amd64        pixbuf-based theme for GTK 2
 ii  gucharmap                             1:15.1.5-1+b1                        amd64        Unicode character picker and font browser
@@ -596,8 +595,9 @@ ii  ifupdown                              0.8.44+deb13u1                       a
 ii  ihungarian                            1.8.1+git20240328.3aa21cc-1          amd64        Hungarian dictionary for ispell
 ii  iitalian                              1:2.3-3.2                            amd64        Italian dictionary for ispell
 ii  ilithuanian                           1.3.2-3                              all          ispell dictionary for Lithuanian (LT)
-ii  imagemagick-7-common                  8:7.1.1.43+dfsg1-1+deb13u14          all          image manipulation programs -- infrastructure
-ii  imagemagick-7.q16                     8:7.1.1.43+dfsg1-1+deb13u14          amd64        image manipulation programs -- quantum depth Q16
+ii  imagemagick                           8:7.1.1.43+dfsg1-1+deb13u15          amd64        image manipulation programs -- binaries
+ii  imagemagick-7-common                  8:7.1.1.43+dfsg1-1+deb13u15          all          image manipulation programs -- infrastructure
+ii  imagemagick-7.q16                     8:7.1.1.43+dfsg1-1+deb13u15          amd64        image manipulation programs -- quantum depth Q16
 ii  indi-dsi                              0.4+20221223123028-2                 amd64        INDI driver for Meade DSI Pro I/II/III
 ii  ingerman                              20161207-15                          all          New German orthography dictionary for ispell
 ii  init                                  1.69~deb13u1                         amd64        metapackage ensuring an init system is installed
@@ -719,11 +719,11 @@ ii  libbsd0:amd64                         0.12.2-2                             a
 ii  libbytesize-common                    2.11-2                               all          library for common operations with sizes in bytes - translations
 ii  libbytesize1:amd64                    2.11-2                               amd64        library for common operations with sizes in bytes
 ii  libbz2-1.0:amd64                      1.0.8-6                              amd64        high-quality block-sorting file compressor library - runtime
-ii  libc-bin                              2.41-12+deb13u5                      amd64        GNU C Library: Binaries
-ii  libc-dev-bin                          2.41-12+deb13u5                      amd64        GNU C Library: Development binaries
-ii  libc-l10n                             2.41-12+deb13u5                      all          GNU C Library: localization files
-ii  libc6:amd64                           2.41-12+deb13u5                      amd64        GNU C Library: Shared libraries
-ii  libc6-dev:amd64                       2.41-12+deb13u5                      amd64        GNU C Library: Development Libraries and Header Files
+ii  libc-bin                              2.41-12+deb13u6                      amd64        GNU C Library: Binaries
+ii  libc-dev-bin                          2.41-12+deb13u6                      amd64        GNU C Library: Development binaries
+ii  libc-l10n                             2.41-12+deb13u6                      all          GNU C Library: localization files
+ii  libc6:amd64                           2.41-12+deb13u6                      amd64        GNU C Library: Shared libraries
+ii  libc6-dev:amd64                       2.41-12+deb13u6                      amd64        GNU C Library: Development Libraries and Header Files
 ii  libcaca0:amd64                        0.99.beta20-5+deb13u1                amd64        colour ASCII art library
 ii  libcairo-gobject-perl                 1.005-4+b4                           amd64        integrate Cairo into the Glib type system in Perl
 ii  libcairo-gobject2:amd64               1.18.4-1+b1                          amd64        Cairo 2D vector graphics library (GObject library)
@@ -780,7 +780,7 @@ ii  libdata-dump-perl                     1.25-1                               a
 ii  libdatrie1:amd64                      0.2.13-3+b1                          amd64        Double-array trie library
 ii  libdav1d7:amd64                       1.5.1-1                              amd64        fast and small AV1 video stream decoder (shared library)
 ii  libdb5.3t64:amd64                     5.3.28+dfsg2-9                       amd64        Berkeley v5.3 Database Libraries [runtime]
-ii  libdbus-1-3:amd64                     1.16.2-2                             amd64        simple interprocess messaging system (library)
+ii  libdbus-1-3:amd64                     1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (library)
 ii  libdbus-glib-1-2:amd64                0.114-1                              amd64        deprecated library for D-Bus IPC
 ii  libdbusmenu-glib4:amd64               18.10.20180917~bzr492+repack1-4      amd64        library for passing menus over DBus
 ii  libdbusmenu-gtk3-4:amd64              18.10.20180917~bzr492+repack1-4      amd64        library for passing menus over DBus - GTK-3+ version
@@ -817,6 +817,7 @@ ii  libebur128-1:amd64                    1.2.6-1+b2                           a
 ii  libedata-book-1.2-27t64:amd64         3.56.2-0+deb13u1                     amd64        Backend library for evolution address books
 ii  libedataserver-1.2-27t64:amd64        3.56.2-0+deb13u1                     amd64        Utility library for evolution data servers
 ii  libedit2:amd64                        3.1-20250104-1                       amd64        BSD editline and history libraries
+ii  libeditorconfig0:amd64                0.12.9+~0.17.1-1                     amd64        coding style indenter across editors - library
 ii  libefiboot1t64:amd64                  38-3.1+deb13u1                       amd64        Library to manage UEFI variables
 ii  libefivar1t64:amd64                   38-3.1+deb13u1                       amd64        Library to manage UEFI variables
 ii  libegl-mesa0:amd64                    25.0.7-2+deb13u1                     amd64        free implementation of the EGL API -- Mesa vendor library
@@ -959,9 +960,9 @@ ii  libgspell-1-3:amd64                   1.14.0-2+b1                          a
 ii  libgspell-1-common                    1.14.0-2                             all          libgspell architecture-independent files
 ii  libgssapi-krb5-2:amd64                1.21.3-5+deb13u2                     amd64        MIT Kerberos runtime libraries - krb5 GSS-API Mechanism
 ii  libgssdp-1.6-0:amd64                  1.6.4-1~deb13u1                      amd64        GObject-based library for SSDP
-ii  libgstreamer-gl1.0-0:amd64            1.26.2-1+deb13u2                     amd64        GStreamer GL libraries
-ii  libgstreamer-plugins-bad1.0-0:amd64   1.26.2-3+deb13u3                     amd64        GStreamer libraries from the "bad" set
-ii  libgstreamer-plugins-base1.0-0:amd64  1.26.2-1+deb13u2                     amd64        GStreamer libraries from the "base" set
+ii  libgstreamer-gl1.0-0:amd64            1.26.2-1+deb13u3                     amd64        GStreamer GL libraries
+ii  libgstreamer-plugins-bad1.0-0:amd64   1.26.2-3+deb13u4                     amd64        GStreamer libraries from the "bad" set
+ii  libgstreamer-plugins-base1.0-0:amd64  1.26.2-1+deb13u3                     amd64        GStreamer libraries from the "base" set
 ii  libgstreamer1.0-0:amd64               1.26.2-2                             amd64        Core GStreamer libraries and elements
 ii  libgtk-3-0t64:amd64                   3.24.49-3                            amd64        GTK graphical user interface library
 ii  libgtk-3-bin                          3.24.49-3                            amd64        programs for the GTK graphical user interface library
@@ -979,6 +980,8 @@ ii  libgtkd-3-0:amd64                     3.10.0-4                             a
 ii  libgtkmm-4.0-0:amd64                  4.18.0-1                             amd64        C++ wrappers for GTK4 (shared libraries)
 ii  libgtksourceview-4-0:amd64            4.8.4-6                              amd64        shared libraries for the GTK+ syntax highlighting widget
 ii  libgtksourceview-4-common             4.8.4-6                              all          common files for the GTK+ syntax highlighting widget
+ii  libgtksourceview-5-0:amd64            5.16.0-1                             amd64        shared libraries for the GTK 4 syntax highlighting widget
+ii  libgtksourceview-5-common             5.16.0-1                             all          common files for the GTK 4 syntax highlighting widget
 ii  libgtop-2.0-11:amd64                  2.41.3-1+b2                          amd64        gtop system monitoring library (shared)
 ii  libgtop2-common                       2.41.3-1                             all          gtop system monitoring library (common)
 ii  libgucharmap-2-90-7:amd64             1:15.1.5-1+b1                        amd64        Unicode browser widget library (shared library)
@@ -992,11 +995,11 @@ ii  libharfbuzz-gobject0:amd64            10.2.0-1+deb13u1                     a
 ii  libharfbuzz-icu0:amd64                10.2.0-1+deb13u1                     amd64        OpenType text shaping engine ICU backend
 ii  libharfbuzz-subset0:amd64             10.2.0-1+deb13u1                     amd64        OpenType text shaping engine (subset library)
 ii  libharfbuzz0b:amd64                   10.2.0-1+deb13u1                     amd64        OpenType text shaping engine (shared library)
-ii  libheif-plugin-aomenc:amd64           1.23.6-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - aomenc plugin
-ii  libheif-plugin-dav1d:amd64            1.23.6-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - dav1d plugin
-ii  libheif-plugin-libde265:amd64         1.23.6-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - libde265 plugin
-ii  libheif-plugin-x265:amd64             1.23.6-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - x265 plugin
-ii  libheif1:amd64                        1.23.6-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - shared library
+ii  libheif-plugin-aomenc:amd64           1.23.7-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - aomenc plugin
+ii  libheif-plugin-dav1d:amd64            1.23.7-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - dav1d plugin
+ii  libheif-plugin-libde265:amd64         1.23.7-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - libde265 plugin
+ii  libheif-plugin-x265:amd64             1.23.7-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - x265 plugin
+ii  libheif1:amd64                        1.23.7-2~deb13u1                     amd64        HEIF and AVIF file format decoder and encoder - shared library
 ii  libhfstospell11:amd64                 0.5.4-1+b3                           amd64        HFST spell checker runtime libraries
 ii  libhidapi-hidraw0:amd64               0.14.0-1+b2                          amd64        Multi-Platform library for communication with HID devices (hidraw backend)
 ii  libhogweed6t64:amd64                  3.10.1-1                             amd64        low level cryptographic library (public-key cryptos)
@@ -1080,7 +1083,7 @@ ii  libldacbt-abr2:amd64                  2.0.2.3+git20200429+ed310a0-5        a
 ii  libldacbt-enc2:amd64                  2.0.2.3+git20200429+ed310a0-5        amd64        LDAC Bluetooth encoder library (shared library)
 ii  libldap-common                        2.6.10+dfsg-1                        all          OpenLDAP common files for libraries
 ii  libldap2:amd64                        2.6.10+dfsg-1                        amd64        OpenLDAP libraries
-ii  libldb2:amd64                         2:2.11.0+samba4.22.11+dfsg-0+deb13u1 amd64        LDAP-like embedded database - shared library
+ii  libldb2:amd64                         2:2.11.0+samba4.22.11+dfsg-0+deb13u3 amd64        LDAP-like embedded database - shared library
 ii  liblerc4:amd64                        4.0.0+ds-5                           amd64        Limited Error Raster Compression library
 ii  liblightdm-gobject-1-0:amd64          1.32.0-6+deb13u1                     amd64        simple display manager (GObject library)
 ii  liblilv-0-0:amd64                     0.24.26-1                            amd64        library for simple use of LV2 plugins
@@ -1108,8 +1111,8 @@ ii  liblzo2-2:amd64                       2.10-3+b1                            a
 ii  libmad0:amd64                         0.15.1b-11+b1                        amd64        MPEG audio decoder library
 ii  libmagic-mgc                          1:5.46-5                             amd64        File type determination library using "magic" numbers (compiled magic file)
 ii  libmagic1t64:amd64                    1:5.46-5                             amd64        Recognize the type of data in a file using "magic" numbers - library
-ii  libmagickcore-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u14          amd64        low-level image manipulation library -- quantum depth Q16
-ii  libmagickwand-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u14          amd64        image manipulation library -- quantum depth Q16
+ii  libmagickcore-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u15          amd64        low-level image manipulation library -- quantum depth Q16
+ii  libmagickwand-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u15          amd64        image manipulation library -- quantum depth Q16
 ii  libmailtools-perl                     2.22-1                               all          modules to manipulate email in perl programs
 ii  libmanette-0.2-0:amd64                0.2.12-1                             amd64        Simple GObject game controller library
 ii  libmate-desktop-2-17t64:amd64         1.26.2-1.2                           amd64        Library with common API for various MATE modules (library)
@@ -1129,6 +1132,7 @@ ii  libmm-glib0:amd64                     1.24.0-1+deb13u1                     a
 ii  libmnl0:amd64                         1.0.5-3                              amd64        minimalistic Netlink communication library
 ii  libmodplug1:amd64                     1:0.8.9.0-3+b2                       amd64        shared libraries for mod music based on ModPlug
 ii  libmount1:amd64                       2.41.5-0+deb13u1                     amd64        device mounting library
+ii  libmousepad0:amd64                    0.6.3-1                              amd64        mousepad plugins library
 ii  libmp3lame0:amd64                     3.100-6+b3                           amd64        MP3 encoding library
 ii  libmpc3:amd64                         1.3.1-1+b3                           amd64        multiple precision complex floating-point library
 ii  libmpcdec6:amd64                      2:0.1~r495-3                         amd64        MusePack decoder - library
@@ -1438,7 +1442,7 @@ ii  libsixel1:amd64                       1.10.5-1                             a
 ii  libslang2:amd64                       2.3.3-5+b2                           amd64        S-Lang programming library - runtime version
 ii  libsm6:amd64                          2:1.2.6-1                            amd64        X11 Session Management library
 ii  libsmartcols1:amd64                   2.41.5-0+deb13u1                     amd64        smart column output alignment library
-ii  libsmbclient0:amd64                   2:4.22.11+dfsg-0+deb13u1             amd64        shared library for communication with SMB/CIFS servers
+ii  libsmbclient0:amd64                   2:4.22.11+dfsg-0+deb13u3             amd64        shared library for communication with SMB/CIFS servers
 ii  libsnappy1v5:amd64                    1.2.2-1                              amd64        fast compression/decompression library
 ii  libsndfile1:amd64                     1.2.2-2+deb13u1                      amd64        Library for reading/writing audio files
 ii  libsndio7.0:amd64                     1.10.0-0.1                           amd64        Small audio and MIDI framework from OpenBSD, runtime libraries
@@ -1461,6 +1465,8 @@ ii  libspeechd-module0:amd64              0.12.0-5                             a
 ii  libspeechd2:amd64                     0.12.0-5                             amd64        Speech Dispatcher: Shared libraries
 ii  libspeex1:amd64                       1.2.1-3                              amd64        Speex codec library (runtime library)
 ii  libspeexdsp1:amd64                    1.2.1-3                              amd64        DSP library derived from speex
+ii  libspelling-1-2:amd64                 0.4.8-1                              amd64        Spellcheck library for GTK 4
+ii  libspelling-common                    0.4.8-1                              all          Spellcheck library for GTK 4 (common files)
 ii  libsphinxbase3t64:amd64               0.8+5prealpha+1-21+b1                amd64        Speech recognition tool - shared library
 ii  libsqlite3-0:amd64                    3.46.1-7+deb13u2                     amd64        SQLite 3 shared library
 ii  libsratom-0-0:amd64                   0.6.18-1                             amd64        library for serialising LV2 atoms to/from Turtle
@@ -1482,11 +1488,11 @@ ii  libswscale8:amd64                     7:7.1.6-0+deb13u1                    a
 ii  libsystemd-shared:amd64               257.13-1~deb13u1                     amd64        systemd shared private library
 ii  libsystemd0:amd64                     257.13-1~deb13u1                     amd64        systemd utility library
 ii  libtag2:amd64                         2.0.2-2                              amd64        audio meta-data library
-ii  libtalloc2:amd64                      2:2.4.3+samba4.22.11+dfsg-0+deb13u1  amd64        hierarchical pool based memory allocator
+ii  libtalloc2:amd64                      2:2.6.0+samba4.22.11+dfsg-0+deb13u3  amd64        hierarchical pool based memory allocator
 ii  libtasn1-6:amd64                      4.20.0-2+deb13u1                     amd64        Manage ASN.1 structures (runtime)
-ii  libtdb1:amd64                         2:1.4.13+samba4.22.11+dfsg-0+deb13u1 amd64        Trivial Database - shared library
+ii  libtdb1:amd64                         2:1.4.13+samba4.22.11+dfsg-0+deb13u3 amd64        Trivial Database - shared library
 ii  libteamdctl0:amd64                    1.31-1+b2                            amd64        library for communication with `teamd` process
-ii  libtevent0t64:amd64                   2:0.16.2+samba4.22.11+dfsg-0+deb13u1 amd64        talloc-based event loop library - shared library
+ii  libtevent0t64:amd64                   2:0.16.2+samba4.22.11+dfsg-0+deb13u3 amd64        talloc-based event loop library - shared library
 ii  libtext-charwidth-perl:amd64          0.04-11+b4                           amd64        get display widths of characters on the terminal
 ii  libtext-iconv-perl:amd64              1.7-8+b4                             amd64        module to convert between character sets in Perl
 ii  libtext-wrapi18n-perl                 0.06-10                              all          internationalized substitute of Text::Wrap
@@ -1559,7 +1565,7 @@ ii  libwayland-client0:amd64              1.23.1-3                             a
 ii  libwayland-cursor0:amd64              1.23.1-3                             amd64        wayland compositor infrastructure - cursor library
 ii  libwayland-egl1:amd64                 1.23.1-3                             amd64        wayland compositor infrastructure - EGL library
 ii  libwayland-server0:amd64              1.23.1-3                             amd64        wayland compositor infrastructure - server library
-ii  libwbclient0:amd64                    2:4.22.11+dfsg-0+deb13u1             amd64        Samba winbind client library
+ii  libwbclient0:amd64                    2:4.22.11+dfsg-0+deb13u3             amd64        Samba winbind client library
 ii  libwebkit2gtk-4.1-0:amd64             2.54.3-1~deb13u1                     amd64        Web content engine library for GTK
 ii  libwebkitgtk-6.0-4:amd64              2.54.3-1~deb13u1                     amd64        Web content engine library for GTK
 ii  libwebp7:amd64                        1.5.0-0.1                            amd64        Lossy compression of digital photographic images (shared library)
@@ -1686,16 +1692,16 @@ ii  libzxing3:amd64                       2.3.0-4                              a
 ii  lightdm                               1.32.0-6+deb13u1                     amd64        simple display manager
 ii  lightdm-gtk-greeter                   2.0.9-1                              amd64        simple display manager (GTK+ greeter)
 ii  linux-base                            4.12.1                               all          Linux image base package
-ii  linux-image-6.12.117+deb13-amd64      6.12.117-1                           amd64        Linux 6.12 for 64-bit PCs (signed)
-ii  linux-image-6.12.118+deb13-amd64      6.12.118-1                           amd64        Linux 6.12 for 64-bit PCs (signed)
-ii  linux-image-amd64                     6.12.118-1                           amd64        Linux for 64-bit PCs (meta-package)
-ii  linux-libc-dev                        6.12.118-1                           all          Linux support headers for userspace development
+ii  linux-image-6.12.121+deb13-amd64      6.12.121-1                           amd64        Linux 6.12 for 64-bit PCs (signed)
+ii  linux-image-6.12.122+deb13-amd64      6.12.122-1                           amd64        Linux 6.12 for 64-bit PCs (signed)
+ii  linux-image-amd64                     6.12.122-1                           amd64        Linux for 64-bit PCs (meta-package)
+ii  linux-libc-dev                        6.12.122-1                           all          Linux support headers for userspace development
 ii  linux-sysctl-defaults                 4.12.1                               all          default sysctl configuration for Linux
 ii  lm-sensors                            1:3.6.2-2                            amd64        utilities to read temperature/voltage/fan sensors
-ii  locales                               2.41-12+deb13u5                      all          GNU C Library: National Language (locale) data [support]
+ii  locales                               2.41-12+deb13u6                      all          GNU C Library: National Language (locale) data [support]
 ii  localsend                             1.18.2+64                            amd64        An open source cross-platform alternative to AirDrop
 ii  login                                 1:4.16.0-2+really2.41.5-0+deb13u1    amd64        system login tools
-ii  login.defs                            1:4.17.4-2+deb13u1                   all          system user management configuration
+ii  login.defs                            1:4.17.5-0+deb13u1                   all          system user management configuration
 ii  logrotate                             3.22.0-1                             amd64        Log rotation utility
 ii  logsave                               1.47.2-3+b12                         amd64        save the output of a command in a log file
 ii  lsb-release                           12.1-1                               all          Linux Standard Base version reporting utility (minimal implementation)
@@ -1742,6 +1748,7 @@ ii  mesa-vulkan-drivers:amd64             25.0.7-2+deb13u1                     a
 ii  micro                                 2.0.14-1+b6                          amd64        modern and intuitive terminal-based text editor
 ii  mokutil                               0.7.2-1                              amd64        tools for manipulating machine owner keys
 ii  mount                                 2.41.5-0+deb13u1                     amd64        tools for mounting and manipulating filesystems
+ii  mousepad                              0.6.3-1                              amd64        simple Xfce oriented text editor
 ii  mpv                                   0.40.0-3+deb13u1                     amd64        video player based on MPlayer/mplayer2
 ii  mupdf                                 1.25.1+ds1-6+deb13u1                 amd64        lightweight PDF viewer
 ii  myspell-eo                            3.7-2                                all          transitional dummy package
@@ -1795,7 +1802,7 @@ ii  p11-kit                               0.25.5-3                             a
 ii  p11-kit-modules:amd64                 0.25.5-3                             amd64        p11-glue proxy and trust modules
 ii  papirus-icon-theme                    20250501-1                           all          Papirus open source icon theme for Linux
 ii  parted                                3.6-5+deb13u1                        amd64        disk partition manipulator
-ii  passwd                                1:4.17.4-2+deb13u1                   amd64        change and administer password and group data
+ii  passwd                                1:4.17.5-0+deb13u1                   amd64        change and administer password and group data
 ii  patch                                 2.8-2+deb13u1                        amd64        Apply a diff file to an original
 ii  pci.ids                               0.0~2025.06.09-1                     all          PCI ID Repository
 ii  pciutils                              1:3.13.0-2                           amd64        PCI utilities
@@ -1840,7 +1847,6 @@ ii  python3-certifi                       2025.1.31+ds-1                       a
 ii  python3-cffi-backend:amd64            1.17.1-3                             amd64        Foreign Function Interface for Python 3 calling C code - runtime
 ii  python3-chardet                       5.2.0+dfsg-2                         all          Universal Character Encoding Detector (Python3)
 ii  python3-charset-normalizer            3.4.2-1                              amd64        charset, encoding and language detection (Python 3)
-ii  python3-configobj                     5.0.9-1                              all          simple but powerful config file reader and writer for Python 3
 ii  python3-cryptography                  43.0.0-3+deb13u1                     amd64        Python library exposing cryptographic recipes and primitives
 rc  python3-cupshelpers                   1.5.18-4                             all          Python utility modules around the CUPS printing system
 ii  python3-dbus                          1.4.0-1                              amd64        simple interprocess messaging system (Python 3 interface)
@@ -1872,7 +1878,7 @@ ii  rofi                                  1.7.5-0.1+b2                         a
 ii  rpcsvc-proto                          1.4.3-1                              amd64        RPC protocol compiler and definitions
 ii  rtkit                                 0.13-5.1                             amd64        Realtime Policy and Watchdog Daemon
 ii  rxvt-unicode                          9.31-3+b2                            amd64        RXVT-like terminal emulator with Unicode and 256-color support
-ii  samba-libs:amd64                      2:4.22.11+dfsg-0+deb13u1             amd64        Samba core libraries
+ii  samba-libs:amd64                      2:4.22.11+dfsg-0+deb13u3             amd64        Samba core libraries
 ii  sane-airscan                          0.99.35-1                            amd64        SANE backend for AirScan (eSCL) and WSD document scanner
 ii  scrot                                 1.12.1-1                             amd64        command line screen capture utility
 ii  sed                                   4.9-2+deb13u1                        amd64        GNU stream editor for filtering/transforming text
@@ -1978,7 +1984,6 @@ ii  task-welsh-desktop                    3.81                                 a
 ii  task-xhosa-desktop                    3.81                                 all          Xhosa desktop
 ii  tasksel                               3.81                                 all          tool for selecting tasks for installation on Debian systems
 ii  tasksel-data                          3.81                                 all          official tasks used for installation of Debian systems
-ii  terminator                            2.1.4-4                              all          multiple GNOME terminals in one window
 ii  thunar                                4.20.2-1+deb13u1                     amd64        File Manager for Xfce
 ii  thunar-data                           4.20.2-1+deb13u1                     all          Provides thunar documentation, icons and translations
 ii  tilix                                 1.9.6-3                              amd64        Tiling terminal emulator for GNOME
@@ -2008,7 +2013,7 @@ ii  va-driver-all:amd64                   2.22.0-3                             a
 ii  vdpau-driver-all:amd64                1.5-3+b1                             amd64        Video Decode and Presentation API for Unix (driver metapackage)
 ii  vim-common                            2:9.1.1230-2+deb13u2                 all          Vi IMproved - Common files
 ii  vim-tiny                              2:9.1.1230-2+deb13u2                 amd64        Vi IMproved - enhanced vi editor - compact version
-ii  vivaldi-stable                        8.3.4191.52-1                        amd64        Experience the web in a whole new way with Vivaldi.
+ii  vivaldi-stable                        8.3.4191.64-1                        amd64        Experience the web in a whole new way with Vivaldi.
 ii  voikko-fi                             2.5-2                                amd64        Description of Finnish morphology written for libvoikko
 ii  wamerican                             2020.12.07-4                         all          American English dictionary words for /usr/share/dict
 ii  wbrazilian                            3.0~beta4-25                         all          Brazilian Portuguese wordlist
@@ -2026,7 +2031,7 @@ ii  witalian                              1.10+nmu1                            a
 ii  wmctrl                                1.07+git20240228.1105759-1           amd64        control an EWMH/NetWM compatible X Window Manager
 ii  wngerman                              20161207-15                          all          New German orthography wordlist
 ii  wnorwegian                            2.2-4                                all          Norwegian word list
-ii  wpasupplicant                         2:2.10-24                            amd64        client support for WPA and WPA2 (IEEE 802.11i)
+ii  wpasupplicant                         2:2.10-24+deb13u2                    amd64        client support for WPA and WPA2 (IEEE 802.11i)
 ii  wpolish                               20240901-1                           all          Polish dictionary words for /usr/share/dict
 ii  wportuguese                           20220621-1                           all          European Portuguese wordlist
 ii  wspanish                              1.0.30                               all          Spanish dictionary words for /usr/share/dict

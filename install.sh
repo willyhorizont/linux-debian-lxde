@@ -78,6 +78,8 @@ LS_PKG=(
     "x11-utils" # xprop
     "bc"
     "jq"
+    "ffmpeg"
+    "imagemagick"
     # "xcape"
 )
 clean_install
@@ -89,6 +91,8 @@ LS_PKG=(
     "pluma"
     "geany"
     "gedit"
+    "mousepad"
+    "gnome-text-editor"
 )
 clean_install
 
@@ -100,7 +104,10 @@ LS_PKG=(
     "tilix"
     "alacritty"
     "kitty"
-    "terminator"
+
+    # "blackbox-terminal"
+    # "terminator"
+    # "gnome-console"
 )
 clean_install
 
@@ -625,12 +632,6 @@ clean_purge
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Terminal Emulator"
 LS_PKG=(
     "lxterminal"
-)
-clean_purge
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Text Editor"
-LS_PKG=(
-    "mousepad"
 )
 clean_purge
 

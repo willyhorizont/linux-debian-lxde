@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.14.14" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.14.15" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -18,13 +18,16 @@ M="
 
 
 [new]
-update i3 config, re enable title bar;
+readd mousepad gnome-text-editor;
+remove terminator;
 
 [working on]
 move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;
 delete wrkspc-mgr.sh;
 
 delete tint2;
+
+try mate-panel;
 
 -- update gtk3.css xfce4-panel pager, bg black if empty, bg cyan if active, bg pink if any --, require xfce4-panel --restart using this attempt;
 -- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;

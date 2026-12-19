@@ -1,0 +1,29 @@
+{
+    "name": "willyhorizont",
+    "comment": "willyhorizont color scheme",
+    "foreground-color": "#ffffff",
+    "background-color": "#1E1E1E",
+    "cursor-background-color": "#FFFFFF",
+    "cursor-foreground-color": "#000000",
+    "use-theme-colors": false,
+    "use-highlight-color": false,
+    "use-cursor-color": false,
+    "palette": [
+        "#000000",
+        "#FF1493",
+        "#FF1493",
+        "#00ADD8",
+        "#CCFF00",
+        "#CCFF00",
+        "#FF1493",
+        "#00ADD8",
+        "#00ADD8",
+        "#FF1493",
+        "#FF1493",
+        "#FF1493",
+        "#00ADD8",
+        "#FF1493",
+        "#CCFF00",
+        "#FFFFFF"
+    ]
+}
