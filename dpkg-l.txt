@@ -186,8 +186,6 @@ ii  efibootmgr                            18-2                                 a
 ii  eject                                 2.41.5-0+deb13u1                     amd64        ejects CDs and operates CD-Changers under Linux
 ii  emacsen-common                        3.0.8                                all          Common facilities for all emacsen
 ii  enchant-2                             2.8.2+dfsg1-3                        amd64        Wrapper for various spell checker engines (binary programs)
-ii  epiphany-browser                      48.5-0+deb13u1                       amd64        Intuitive GNOME web browser
-ii  epiphany-browser-data                 48.5-0+deb13u1                       all          Data files for the GNOME web browser
 ii  espeak-ng-data:amd64                  1.52.0+dfsg-5                        amd64        Multi-lingual software speech synthesizer: speech data files
 ii  evolution-data-server-common          3.56.2-0+deb13u1                     all          architecture independent files for Evolution Data Server
 ii  exfatprogs                            1.2.9-1+deb13u1                      amd64        exFAT file system utilities
@@ -297,6 +295,7 @@ ii  firmware-realtek                      20250410-2                           a
 ii  firmware-siano                        20250410-2                           all          Binary firmware for Siano MDTV receivers
 ii  firmware-sof-signed                   2025.01-1                            all          Intel SOF firmware - signed
 ii  firmware-zd1211                       1:1.5-13                             all          binary firmware for the zd1211rw wireless driver
+ii  flatpak                               1.16.6-1~deb13u4                     amd64        Application deployment framework for desktop apps
 ii  fontconfig                            2.15.0-2.3                           amd64        generic font configuration library - support binaries
 ii  fontconfig-config                     2.15.0-2.3                           amd64        generic font configuration library - configuration
 ii  fonts-beng                            2:1.3                                all          Metapackage to install Bengali and Assamese fonts
@@ -946,8 +945,6 @@ ii  libgphoto2-l10n                       2.5.31-4                             a
 ii  libgphoto2-port12t64:amd64            2.5.31-4                             amd64        gphoto2 digital camera port library
 ii  libgpm2:amd64                         1.20.7-11+b2                         amd64        General Purpose Mouse - shared library
 ii  libgprofng0:amd64                     2.44-3                               amd64        GNU Next Generation profiler (runtime library)
-ii  libgranite-7-7:amd64                  7.6.0-1                              amd64        extension of GTK4 libraries
-ii  libgranite-7-common                   7.6.0-1                              all          extension of GTK4 libraries (common files)
 ii  libgraphene-1.0-0:amd64               1.10.8-5                             amd64        library of graphic data types
 ii  libgraphite2-3:amd64                  1.3.14-2+deb13u1                     amd64        Font rendering engine for Complex Scripts -- library
 ii  libgs-common                          10.05.1~dfsg-1+deb13u3               all          interpreter for the PostScript language and for PDF - ICC profiles
@@ -1053,7 +1050,6 @@ ii  libiw30t64:amd64                      30~pre9-18+b1                        a
 ii  libjack-jackd2-0:amd64                1.9.22~dfsg-4                        amd64        JACK Audio Connection Kit (libraries)
 ii  libjansson4:amd64                     2.14-2+b3                            amd64        C library for encoding, decoding and manipulating JSON data
 ii  libjavascriptcoregtk-4.1-0:amd64      2.54.3-1~deb13u1                     amd64        JavaScript engine library from WebKitGTK
-ii  libjavascriptcoregtk-6.0-1:amd64      2.54.3-1~deb13u1                     amd64        JavaScript engine library from WebKitGTK
 ii  libjbig0:amd64                        2.1-6.1+b2                           amd64        JBIGkit libraries
 ii  libjbig2dec0:amd64                    0.20-1+deb13u1                       amd64        JBIG2 decoder library - shared libraries
 ii  libjpeg62-turbo:amd64                 1:2.1.5-4                            amd64        libjpeg-turbo JPEG runtime library
@@ -1114,6 +1110,7 @@ ii  libmagic1t64:amd64                    1:5.46-5                             a
 ii  libmagickcore-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u15          amd64        low-level image manipulation library -- quantum depth Q16
 ii  libmagickwand-7.q16-10:amd64          8:7.1.1.43+dfsg1-1+deb13u15          amd64        image manipulation library -- quantum depth Q16
 ii  libmailtools-perl                     2.22-1                               all          modules to manipulate email in perl programs
+ii  libmalcontent-0-0:amd64               0.13.0-2+deb13u1                     amd64        library for parental control of applications
 ii  libmanette-0.2-0:amd64                0.2.12-1                             amd64        Simple GObject game controller library
 ii  libmate-desktop-2-17t64:amd64         1.26.2-1.2                           amd64        Library with common API for various MATE modules (library)
 ii  libmbedcrypto16:amd64                 3.6.6-0.1~deb13u1                    amd64        lightweight crypto and SSL/TLS library - crypto library
@@ -1215,6 +1212,7 @@ ii  libopenmpt0t64:amd64                  0.7.13-1+b1                          a
 ii  libopenni2-0:amd64                    2.2.0.33+dfsg-18+b2                  amd64        framework for sensor-based 'Natural Interaction'
 ii  libopus0:amd64                        1.5.2-2                              amd64        Opus codec runtime library
 ii  liborc-0.4-0t64:amd64                 1:0.4.41-1                           amd64        Library of Optimized Inner Loops Runtime Compiler
+ii  libostree-1-1:amd64                   2025.2-1                             amd64        content-addressed filesystem for operating system binaries (library)
 ii  libp11-kit0:amd64                     0.25.5-3                             amd64        library for loading and coordinating access to PKCS#11 modules - runtime
 ii  libpagemaker-0.0-0:amd64              0.0.4-1+b2                           amd64        Library for importing and converting PageMaker Documents
 ii  libpam-gnome-keyring:amd64            48.0-1                               amd64        PAM module to unlock the GNOME keyring upon login
@@ -1261,8 +1259,6 @@ ii  libpoppler-cpp2:amd64                 25.03.0-5+deb13u4                    a
 ii  libpoppler-glib8t64:amd64             25.03.0-5+deb13u4                    amd64        PDF rendering library (GLib-based shared library)
 ii  libpoppler147:amd64                   25.03.0-5+deb13u4                    amd64        PDF rendering library
 ii  libpopt0:amd64                        1.19+dfsg-2                          amd64        lib for parsing cmdline parameters
-ii  libportal-gtk4-1:amd64                0.9.1-1                              amd64        Flatpak portal library for GTK 4 GUIs
-ii  libportal1:amd64                      0.9.1-1                              amd64        Flatpak portal library - non-GUI part
 ii  libpostproc58:amd64                   7:7.1.6-0+deb13u1                    amd64        FFmpeg library for post processing - runtime files
 ii  libproc2-0:amd64                      2:4.0.4-9                            amd64        library for accessing process information from /proc
 ii  libprotobuf32t64:amd64                3.21.12-11+deb13u1                   amd64        protocol buffers C++ library
@@ -1567,7 +1563,6 @@ ii  libwayland-egl1:amd64                 1.23.1-3                             a
 ii  libwayland-server0:amd64              1.23.1-3                             amd64        wayland compositor infrastructure - server library
 ii  libwbclient0:amd64                    2:4.22.11+dfsg-0+deb13u3             amd64        Samba winbind client library
 ii  libwebkit2gtk-4.1-0:amd64             2.54.3-1~deb13u1                     amd64        Web content engine library for GTK
-ii  libwebkitgtk-6.0-4:amd64              2.54.3-1~deb13u1                     amd64        Web content engine library for GTK
 ii  libwebp7:amd64                        1.5.0-0.1                            amd64        Lossy compression of digital photographic images (shared library)
 ii  libwebpdemux2:amd64                   1.5.0-0.1                            amd64        Lossy compression of digital photographic images (libwebpdemux library)
 ii  libwebpmux3:amd64                     1.5.0-0.1                            amd64        Lossy compression of digital photographic images (libwebpmux library)
