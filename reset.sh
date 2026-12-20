@@ -2,6 +2,16 @@
 
 VIEW_ALL_POSSIBLE_VALUE=false
 
+safe_set_gsettings() {
+    local SCHEMA="$1"
+    local KEY="$2"
+    local VALUE="$3"
+    local GS_CMD="${GS:-gsettings}"
+    if $GS_CMD list-keys "$SCHEMA" 2>/dev/null | grep -qx -- "$KEY"; then
+        $GS_CMD set "$SCHEMA" "$KEY" "$VALUE"
+    fi
+}
+
 mkdir_xfce_config() {
     mkdir -p ~/.config/xfce4/
     mkdir -p ~/.config/xfce4/terminal/
@@ -373,50 +383,50 @@ setup_web_browser_config() {
         $GS reset-recursively "$EPI_WEB"
         $GS reset-recursively "$EPI_UI"
 
-        $GS list-keys "$EPI" | grep -qx 'use-google-search-suggestions' && $GS set "$EPI" use-google-search-suggestions true
+        safe_set_gsettings "$EPI" use-google-search-suggestions true
 
-        $GS set "$EPI" ask-for-default false
-        $GS set "$EPI" content-filters "['https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part1.json', 'https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part2.json']"
-        $GS set "$EPI" default-search-engine 'Google'
-        $GS set "$EPI" enable-caret-browsing false
-        $GS set "$EPI" homepage-url 'about:newtab'
-        $GS set "$EPI" incognito-search-engine 'Google'
-        $GS set "$EPI" new-windows-in-tabs true
-        $GS set "$EPI" restore-session-delaying-loads true
-        $GS set "$EPI" restore-session-policy 'always'
-        $GS set "$EPI" search-engine-providers "[{'url': <'https://duckduckgo.com/?q=%s&t=epiphany&kd=-1'>, 'bang': <'!ddg'>, 'name': <'DuckDuckGo'>}, {'url': <'https://www.google.com/search?q=%s'>, 'bang': <'!g'>, 'name': <'Google'>}]"
-        $GS set "$EPI" start-in-incognito-mode false
-        $GS set "$EPI" use-search-suggestions true
-        $GS set "$EPI" warn-on-close-unsubmitted-data true
+        safe_set_gsettings "$EPI" ask-for-default false
+        safe_set_gsettings "$EPI" content-filters "['https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part1.json', 'https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part2.json']"
+        safe_set_gsettings "$EPI" default-search-engine 'Google'
+        safe_set_gsettings "$EPI" enable-caret-browsing false
+        safe_set_gsettings "$EPI" homepage-url 'about:newtab'
+        safe_set_gsettings "$EPI" incognito-search-engine 'Google'
+        safe_set_gsettings "$EPI" new-windows-in-tabs true
+        safe_set_gsettings "$EPI" restore-session-delaying-loads true
+        safe_set_gsettings "$EPI" restore-session-policy 'always'
+        safe_set_gsettings "$EPI" search-engine-providers "[{'url': <'https://duckduckgo.com/?q=%s&t=epiphany&kd=-1'>, 'bang': <'!ddg'>, 'name': <'DuckDuckGo'>}, {'url': <'https://www.google.com/search?q=%s'>, 'bang': <'!g'>, 'name': <'Google'>}]"
+        safe_set_gsettings "$EPI" start-in-incognito-mode false
+        safe_set_gsettings "$EPI" use-search-suggestions true
+        safe_set_gsettings "$EPI" warn-on-close-unsubmitted-data true
 
-        $GS set "$EPI_UI" bottom-url-bar false
-        $GS set "$EPI_UI" expand-tabs-bar false
-        $GS set "$EPI_UI" keep-window-open false
-        $GS set "$EPI_UI" tabs-bar-visibility-policy 'always'
-        $GS set "$EPI_UI" webkit-features-page false
-        $GS set "$EPI_UI" webkit-features-page-show-internal false
+        safe_set_gsettings "$EPI_UI" bottom-url-bar false
+        safe_set_gsettings "$EPI_UI" expand-tabs-bar false
+        safe_set_gsettings "$EPI_UI" keep-window-open false
+        safe_set_gsettings "$EPI_UI" tabs-bar-visibility-policy 'always'
+        safe_set_gsettings "$EPI_UI" webkit-features-page false
+        safe_set_gsettings "$EPI_UI" webkit-features-page-show-internal false
 
-        $GS set "$EPI_WEB" always-show-full-url true
-        $GS set "$EPI_WEB" ask-on-download true
-        $GS set "$EPI_WEB" autofill-data false
-        $GS set "$EPI_WEB" default-zoom-level 1.0
-        $GS set "$EPI_WEB" enable-adblock true
-        $GS set "$EPI_WEB" enable-autosearch true
-        $GS set "$EPI_WEB" enable-cookie-banner false
-        $GS set "$EPI_WEB" enable-itp true
-        $GS set "$EPI_WEB" enable-mouse-gestures false
-        $GS set "$EPI_WEB" enable-navigation-gestures false
-        $GS set "$EPI_WEB" enable-popups false
-        $GS set "$EPI_WEB" enable-site-specific-quirks true
-        $GS set "$EPI_WEB" enable-spell-checking false
-        $GS set "$EPI_WEB" enable-user-css false
-        $GS set "$EPI_WEB" enable-user-js false
-        $GS set "$EPI_WEB" enable-webextensions false
-        $GS set "$EPI_WEB" enable-website-data-storage true
-        $GS set "$EPI_WEB" hardware-acceleration-policy 'always'
-        $GS set "$EPI_WEB" show-developer-actions true
-        $GS set "$EPI_WEB" switch-to-new-tab false
-        $GS set "$EPI_WEB" use-gnome-fonts true
+        safe_set_gsettings "$EPI_WEB" always-show-full-url true
+        safe_set_gsettings "$EPI_WEB" ask-on-download true
+        safe_set_gsettings "$EPI_WEB" autofill-data false
+        safe_set_gsettings "$EPI_WEB" default-zoom-level 1.0
+        safe_set_gsettings "$EPI_WEB" enable-adblock true
+        safe_set_gsettings "$EPI_WEB" enable-autosearch true
+        safe_set_gsettings "$EPI_WEB" enable-cookie-banner false
+        safe_set_gsettings "$EPI_WEB" enable-itp true
+        safe_set_gsettings "$EPI_WEB" enable-mouse-gestures false
+        safe_set_gsettings "$EPI_WEB" enable-navigation-gestures false
+        safe_set_gsettings "$EPI_WEB" enable-popups false
+        safe_set_gsettings "$EPI_WEB" enable-site-specific-quirks true
+        safe_set_gsettings "$EPI_WEB" enable-spell-checking false
+        safe_set_gsettings "$EPI_WEB" enable-user-css false
+        safe_set_gsettings "$EPI_WEB" enable-user-js false
+        safe_set_gsettings "$EPI_WEB" enable-webextensions false
+        safe_set_gsettings "$EPI_WEB" enable-website-data-storage true
+        safe_set_gsettings "$EPI_WEB" hardware-acceleration-policy 'always'
+        safe_set_gsettings "$EPI_WEB" show-developer-actions true
+        safe_set_gsettings "$EPI_WEB" switch-to-new-tab false
+        safe_set_gsettings "$EPI_WEB" use-gnome-fonts true
     fi
 
     # chromium Web Browser Config
