@@ -189,7 +189,7 @@ box.menu > widget.menu_item > grid > label {
     color: #000000;
 }
 
-#launcher-31 button { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: #FF1493; color: #FFFFFF; }
+#launcher-32 button { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: #FF1493; color: #FFFFFF; }
 
 #docklike-plugin .group .window_count,
 #docklike-2 .group .window_count {
@@ -211,12 +211,13 @@ box.menu > widget.menu_item > grid > label {
 #genmon-26, #genmon-26 *,
 #genmon-27, #genmon-27 *,
 #genmon-28, #genmon-28 *,
-#genmon-29, #genmon-29 * {
+#genmon-29, #genmon-29 *,
+#genmon-30, #genmon-30 * {
     background-color: #FFFFFF;
     color: #000000;
 }
 
-#launcher-30, #launcher-30 * {
+#launcher-31, #launcher-31 * {
     background-color: #FFFFFF;
     color: #000000;
 }

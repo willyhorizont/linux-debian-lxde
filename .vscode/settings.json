@@ -172,6 +172,7 @@
         "terminal.ansiBrightCyan": "#CCFF00",    // color 14
         "terminal.ansiBrightWhite": "#FFFFFF",   // color 15
     },
+    "workbench.hover.delay": 2147483647,
     "terminal.integrated.fontSize": 10,
     "terminal.integrated.cursorStyle": "line",
     "terminal.integrated.cursorBlinking": true,

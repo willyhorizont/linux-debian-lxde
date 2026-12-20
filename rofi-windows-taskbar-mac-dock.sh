@@ -192,7 +192,7 @@ WID_COUNT=$(get_wids | grep -c .)
 print_indicator_and_tooltip "$WID_COUNT"
 LAST_WID_COUNT="$WID_COUNT"
 
-xprop -root -spy _NET_CLIENT_LIST | while read -r line; do
+xprop -root -spy _NET_CLIENT_LIST 2>/dev/null | while read -r line; do
     WID_COUNT=$(get_wids | grep -c .)
     if [ "$WID_COUNT" != "$LAST_WID_COUNT" ]; then
         print_indicator_and_tooltip "$WID_COUNT"

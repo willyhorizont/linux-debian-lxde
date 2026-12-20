@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.16.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.17.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,20 +15,7 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
-
-
-[new]
--- update lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
-delete style-selector.sh, cancel plan to make Mac Style because Mac dock is a waste of space, cancel make LXDE Openbox [windows always on top, windows can not be minimized, windows can not be resized, remove window decoration];
-
-[working on]
--- update gtk3.css xfce4-panel pager, bg black if empty, bg cyan if active, bg pink if any --, require xfce4-panel --restart using this attempt;
--- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;
-rename wrkspc-indctr.sh to ws.sh;
-update ws.sh, add --mode xfce4-panel;
-
-try mate-panel;
-
+-- disable window decor in some gtk3 gtk4libadwaita app --;
 -- create base i3 start-desktop.sh --;
 -- create base i3 config --;
 -- create base lxde openbox rc xml config --;
@@ -38,8 +25,24 @@ try mate-panel;
 -- rename i3 styles windows-7-or-10-style to tint2 --;
 -- add styles xfce4-panel --;
 -- add i3 styles xfce4-panel --;
+make window font size smaller;
+try more bottom panel combo;
+try panels again to see features;
+find panel that have can communicate via some signal;
+find panel that have can communicate via some signal, maybe try dwmblocks xsetroot dwmblocks-async i3blocks;
+try vertical panel only for open wins in cur ws;
+try create vertical panel only for open wins in cur ws using ElKowar's Wacky Widgets;
+try tint2 taskbar_mode multi_desktop pager;
 
-disable window decor in some gtk3 gtk4libadwaita app;
+[new]
+-- update gtk3.css xfce4-panel pager, bg black if empty, bg cyan if active, bg pink if any --, require xfce4-panel --restart using this attempt;
+-- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;
+rename wrkspc-indctr.sh to ws.sh;
+update ws.sh, add --mode xfce4-panel --genmon-id;
+
+[working on]
+try mate-panel;
+
 rename indicator to widget;
 add align-csv.sh;
 add gen-config.sh;
@@ -99,14 +102,6 @@ tinkering with i3gaps;
 [TODO lxde openbox #3]
 
 [TODO #2]
-make window font size smaller;
-try more bottom panel combo;
-try panels again to see features;
-find panel that have can communicate via some signal;
-find panel that have can communicate via some signal, maybe try dwmblocks xsetroot dwmblocks-async i3blocks;
-try vertical panel only for open wins in cur ws;
-try create vertical panel only for open winds in cur ws using ElKowar's Wacky Widgets;
-try tint2 taskbar_mode multi_desktop pager;
 try sxhkd sxhkdrc;
 [TODO #3]
 backup ~/.profile after another setup;

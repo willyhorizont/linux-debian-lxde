@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SCRIPT_NAME="wrkspc-indctr.sh"
+SCRIPT_NAME="ws.sh"
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
@@ -31,6 +31,15 @@ MAX_WIDTH=0
 MOCK_DATA=""
 PREF=""
 SUFF=""
+
+declare -A ALL_MODES
+ALL_MODES=(
+    ["tint2"]="tint2"
+    ["xfce4-panel"]="xfce4-panel"
+)
+
+MODE="${ALL_MODES["tint2"]}"
+GENMON_ID=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -64,6 +73,16 @@ while [[ $# -gt 0 ]]; do
             ;;
         --data)
             MOCK_DATA="$2"
+            shift 2
+            ;;
+        --mode)
+            if [[ -n "$2" && -n "${ALL_MODES["$2"]}" ]]; then
+                MODE="${ALL_MODES["$2"]}"
+            fi
+            shift 2
+            ;;
+        --genmon-id)
+            GENMON_ID="$2"
             shift 2
             ;;
         --pref)
@@ -314,18 +333,39 @@ format_element() {
 render_output() {
     local indic_output=""
     local sep_styled="|"
-    [ "$USE_PANGO" = true ] && sep_styled="<span background='#000000' foreground='#FF1493'>|</span>"
+    if [ "$USE_PANGO" = true ] || [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
+        sep_styled="<span background='#000000' foreground='#FF1493'>|</span>"
+    fi
     local i
     for ((i = 0; i < ${#FINAL_TEXTS[@]}; i++)); do
         local el_styled
-        el_styled=$(format_element "${FINAL_TEXTS[$i]}" "${FINAL_FOCUS[$i]}")
+        if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
+            local safe_el
+            safe_el=$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "${FINAL_TEXTS[$i]}")
+            if [ "${FINAL_FOCUS[$i]}" = "true" ]; then
+                el_styled="<span background='#00ADD8' foreground='#000000'> ${safe_el} </span>"
+            else
+                el_styled="<span background='#000000' foreground='#CCFF00'> ${safe_el} </span>"
+            fi
+        else
+            el_styled=$(format_element "${FINAL_TEXTS[$i]}" "${FINAL_FOCUS[$i]}")
+        fi
         if [ -z "$indic_output" ]; then
             indic_output="$el_styled"
         else
             indic_output="${indic_output}${sep_styled}${el_styled}"
         fi
     done
-    if [ "$USE_PANGO" = true ]; then
+    if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
+        local safe_pref
+        local safe_suff
+        safe_pref=$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$PREF")
+        safe_suff=$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$SUFF")
+        local click_cmd="$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh"
+        printf "<txt>%s%s%s</txt>\n" "$safe_pref" "$indic_output" "$safe_suff"
+        printf "<txtclick>%s</txtclick>\n" "$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$click_cmd")"
+        printf "<tool>%s\nclick to open rofi-windows-task-view-mac-mission-control.sh</tool>\n" "$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$SCRIPT_NAME")"
+    elif [ "$USE_PANGO" = true ]; then
         echo "${PREF}${indic_output}${SUFF}"
     else
         echo "${PREF}${indic_output}${SUFF} "
@@ -438,6 +478,25 @@ fi
 
 handle_change
 
+if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
+    [ -z "$GENMON_ID" ] && exit 0
+    case "$DESKTOP_SESSION" in
+        LXDE|openbox)
+            pgrep -f ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
+            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
+            ;;
+        i3)
+            pgrep -f ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
+            setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e '\''.container.window_properties | (false or (.instance == "nemo-desktop" and .class == "Nemo-desktop" and .title == "Desktop") or (.instance == "spacefm" and .class == "Spacefm" and .title == "spacefm") or (.instance == "pcmanfm" and .class == "Pcmanfm" and .title == "pcmanfm") or (.instance == "xfdesktop" and .class == "Xfdesktop" and .title == "Desktop") or (.instance == "desktop_window" and .class == "Caja" and .title == "Desktop") or false)'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
+            ;;
+        *)
+            notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
+            exit 1
+            ;;
+    esac
+    exit 0
+fi
+
 TOOLTIP_TXT=$(cat << EOF
 $SCRIPT_NAME
 click to open rofi-windows-task-view-mac-mission-control.sh
@@ -447,7 +506,7 @@ printf "%s" "$TOOLTIP_TXT" 1>&2
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
-        xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS | while read -r ln; do
+        xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do
             sleep 0.2
             case "$ln" in
                 _NET_ACTIVE_WINDOW*)

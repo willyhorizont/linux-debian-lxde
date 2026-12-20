@@ -33,36 +33,44 @@ get_genmon_ids() {
 }
 
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-screensavr.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*tux-indctr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*win-decor.*"
+
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libdocklike.*so 2 .*docklike Docklike.*"
-get_genmon_ids
-for genmon_id in $GENMON_IDS; do
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*"
-done
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libsystray.*so 4 .*systray Status Tray Plugin.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xfce4.*wrapper.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
+
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*wrkspc-indctr.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
+
+get_genmon_ids
+for genmon_id in $GENMON_IDS; do
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*"
+done
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xfce4.*wrapper.*"
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*ws.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*bt.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*net.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*cam.*"
@@ -129,7 +137,7 @@ case "$DESKTOP_SESSION" in
         ;;
 esac
 
-mkdir -p ~/.config/xfce4/panel/launcher-31
+mkdir -p ~/.config/xfce4/panel/launcher-32
 case "$DESKTOP_SESSION" in
     awesome)
         WM_ICON="$HOME/willyhorizont.github.io/linux-debian-lxde/icons/awesome-logo.png"
@@ -164,11 +172,11 @@ case "$DESKTOP_SESSION" in
 esac
 
 if [ -f "$HOME/.config/gtk-3.0/gtk.css" ]; then
-    sed -i "s|^#launcher-31 button.*|#launcher-31 button { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: ${WM_BG_COLOR}; color: ${WM_FG_COLOR}; }|" "$HOME/.config/gtk-3.0/gtk.css"
+    sed -i "s|^#launcher-32 button.*|#launcher-32 button { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: ${WM_BG_COLOR}; color: ${WM_FG_COLOR}; }|" "$HOME/.config/gtk-3.0/gtk.css"
     sed -i "s|^tooltip image.*|tooltip image { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: ${WM_BG_COLOR}; color: ${WM_FG_COLOR}; }|" "$HOME/.config/gtk-3.0/gtk.css"
 fi
 
-cat << EOF > ~/.config/xfce4/panel/launcher-31/run-launcher.desktop
+cat << EOF > ~/.config/xfce4/panel/launcher-32/run-launcher.desktop
 [Desktop Entry]
 Type=Application
 Name=Run Launcher
@@ -303,6 +311,7 @@ case "$BAR" in
             [27]="net.sh"
             [28]="bt.sh"
             [29]="tux-indctr.sh"
+            [30]="ws.sh"
             [41]="SPRM"
             [42]="uptime"
             [43]="SuckMyClock"
@@ -360,10 +369,10 @@ case "$DESKTOP_SESSION" in
         # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1 &
         # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1 &
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/wrkspc-indctr.sh" --mgr-mode --nmbrz-mode >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --mgr-mode --nmbrz-mode >/dev/null 2>&1
         ;;
     i3)
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/wrkspc-indctr.sh" --desktop-mode >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --desktop-mode >/dev/null 2>&1
         # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/win-decor.sh" >/dev/null 2>&1
         ;;
     *)

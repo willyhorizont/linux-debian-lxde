@@ -6,8 +6,8 @@ mkdir_xfce_config() {
     mkdir -p ~/.config/xfce4/
     mkdir -p ~/.config/xfce4/terminal/
     mkdir -p ~/.config/xfce4/panel/
-    mkdir -p ~/.config/xfce4/panel/launcher-30/
     mkdir -p ~/.config/xfce4/panel/launcher-31/
+    mkdir -p ~/.config/xfce4/panel/launcher-32/
     mkdir -p ~/.config/xfce4/panel/launcher-61/
     mkdir -p ~/.config/xfce4/xfconf/
     mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml/
@@ -327,8 +327,8 @@ setup_menu_config() {
     # xfce4-appfinder Menu Config
     mkdir_xfce_config
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-appfinder.xml
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-30/rofi-windows-task-view-mac-mission-control.desktop ~/.config/xfce4/panel/launcher-30/rofi-windows-task-view-mac-mission-control.desktop
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-31/run-launcher.desktop ~/.config/xfce4/panel/launcher-31/run-launcher.desktop
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-31/rofi-windows-task-view-mac-mission-control.desktop ~/.config/xfce4/panel/launcher-31/rofi-windows-task-view-mac-mission-control.desktop
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-32/run-launcher.desktop ~/.config/xfce4/panel/launcher-32/run-launcher.desktop
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/launcher-61/xfce4-appfinder.desktop ~/.config/xfce4/panel/launcher-61/xfce4-appfinder.desktop
 }
 setup_menu_config

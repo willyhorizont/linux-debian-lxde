@@ -308,6 +308,10 @@ case "$ACTION" in
         exit 0
         ;;
     --number)
+        if ! echo "$TRGT_WS_NM" | grep -qE '^[1-9][0-9]*$'; then
+            notify-send "[$SCRIPT_NAME]" "Error: invalid input!"
+            exit 1
+        fi
         switch_workspace "$TRGT_WS_NM"
         exit 0
         ;;
