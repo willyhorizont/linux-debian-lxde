@@ -55,7 +55,7 @@ goto_ws() {
 
 CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
 set_ws_nms_len 6
-mov_cur_win "$CUR_ACTV_WIN_ID_DEC" 3
+mov_cur_win "$CUR_ACTV_WIN_ID_DEC" 4
 
 goto_ws 6
 wid_vsc_lxde=$(wmctrl -l -x -G | awk '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux-debian-lxde") || index($0, "linux-debian-lxde | ~/Codes/linux-debian-lxde")) {print $1}' 2>/dev/null)
@@ -81,43 +81,15 @@ while true; do
 done
 set_ws_nms_len 6
 
-FILE_MGR="thunar"
 goto_ws 3
 NEW_TABS=(
-    "file://$HOME/Codes/linux-debian-lxde"
-    "file://$HOME/Codes/linux"
-    "file://$HOME/Pictures/Screenshots"
-    "file://$HOME/.local/share/applications"
-    "file:///usr/share/applications"
+    "$HOME/Codes/linux-debian-lxde"
+    "$HOME/Codes/linux"
+    "$HOME/Pictures/Screenshots"
+    "$HOME/.local/share/applications"
+    "/usr/share/applications"
 )
-if false; then
-    true
-elif [ "$FILE_MGR" = "thunar" ]; then
-    thunar -q 2>/dev/null
-    while pgrep -x "thunar" >/dev/null; do
-        sleep 0.2
-    done
-    EXISTING_TABS=$(xfconf-query -c thunar -p /last-tabs-left 2>/dev/null | grep '^file://')
-    ALL_TABS=$(printf "%s\n" "$EXISTING_TABS" "${NEW_TABS[@]}" | awk '!seen[$0]++ && NF')
-    ARGS=()
-    while IFS= read -r uri; do
-        [ -n "$uri" ] && ARGS+=(-t string -s "$uri")
-    done <<< "$ALL_TABS"
-    xfconf-query -c thunar -p /last-restore-tabs -n -t bool -s true 2>/dev/null || \
-    xfconf-query -c thunar -p /last-restore-tabs -s true
-    xfconf-query -c thunar -p /last-tabs-left -r -R 2>/dev/null
-    xfconf-query -c thunar -p /last-tabs-left -n "${ARGS[@]}" --force-array
-    setsid -f thunar >/dev/null 2>&1
-    awk_filter='$7 == "thunar.Thunar" {print $1}'
-elif [ "$FILE_MGR" = "caja" ]; then
-    setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1
-    awk_filter='$7 == "caja.Caja" {print $1}'
-fi
-while true; do
-    wid_fm=$(wmctrl -l -x -G | awk "$awk_filter" 2>/dev/null)
-    [ -n "$wid_fm" ] && break
-    sleep 0.2
-done
+"$HOME/willyhorizont.github.io/linux-debian-lxde/open-dir.sh" thunar "${NEW_TABS[@]}"
 set_ws_nms_len 6
 
 # goto_ws 2
