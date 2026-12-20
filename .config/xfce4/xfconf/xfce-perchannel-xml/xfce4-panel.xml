@@ -75,10 +75,10 @@
             <property name="menu-height" type="int" value="370" />
             <property name="favorites" type="array">
                 <value type="string" value="xfce4-terminal.desktop" />
-                <value type="string" value="caja-browser.desktop" />
-                <value type="string" value="firefox-esr.desktop" />
-                <value type="string" value="org.gnome.Epiphany.desktop" />
-                <value type="string" value="chromium.desktop" />
+                <value type="string" value="thunar.desktop" />
+                <value type="string" value="brave-browser.desktop" />
+                <value type="string" value="vivaldi-stable.desktop" />
+                <value type="string" value="firefox.desktop" />
                 <value type="string" value="pluma.desktop" />
             </property>
             <property name="button-icon" type="string" value="distributor-logo-debian" />

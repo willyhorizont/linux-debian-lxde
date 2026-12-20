@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.17.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.17.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,30 +15,9 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
--- disable window decor in some gtk3 gtk4libadwaita app --;
--- create base i3 start-desktop.sh --;
--- create base i3 config --;
--- create base lxde openbox rc xml config --;
--- create base lxde openbox start-desktop.sh --;
--- create base lxde openbox autostart --;
--- rename styles windows-7-or-10-style to tint2 --;
--- rename i3 styles windows-7-or-10-style to tint2 --;
--- add styles xfce4-panel --;
--- add i3 styles xfce4-panel --;
-make window font size smaller;
-try more bottom panel combo;
-try panels again to see features;
-find panel that have can communicate via some signal;
-find panel that have can communicate via some signal, maybe try dwmblocks xsetroot dwmblocks-async i3blocks;
-try vertical panel only for open wins in cur ws;
-try create vertical panel only for open wins in cur ws using ElKowar's Wacky Widgets;
-try tint2 taskbar_mode multi_desktop pager;
 
 [new]
--- update gtk3.css xfce4-panel pager, bg black if empty, bg cyan if active, bg pink if any --, require xfce4-panel --restart using this attempt;
--- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;
-rename wrkspc-indctr.sh to ws.sh;
-update ws.sh, add --mode xfce4-panel --genmon-id;
+update fav apps;
 
 [working on]
 try mate-panel;

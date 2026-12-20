@@ -90,9 +90,11 @@ clean_install
 LS_PKG=(
     "nano"
     "micro"
+
     "pluma"
     "geany"
     "gedit"
+
     "mousepad"
     "gnome-text-editor"
 )
@@ -213,8 +215,9 @@ LS_PKG=(
     # "epiphany-browser"
 )
 clean_install
-curl -fsSL https://dl.brave.com/install.sh | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Brave failed to install"
-bash "$HOME/willyhorizont.github.io/linux-debian-lxde/download-web-browser-vivaldi.sh" >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Vivaldi failed to install"
+curl -fsSL https://dl.brave.com/install.sh | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Brave Web Browser failed to install"
+bash "$HOME/willyhorizont.github.io/linux-debian-lxde/download-web-browser-vivaldi.sh" >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Vivaldi Web Browser failed to install"
+curl -fsSL https://linux.firefox.com | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Firefox Web Browser failed to install"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Task Manager / Activity Monitor"
 LS_PKG=(

@@ -55,6 +55,8 @@ LS_APP_NAME=(
     "tint2conf"
     "tint2"
     "plank"
+
+    "firefox-esr"
 )
 
 for APP_NAME in "${LS_APP_NAME[@]}"; do
@@ -117,11 +119,12 @@ LS_KV=(
     'SciTE.desktop;                      s|^Name=.*|Name=SciTE Text Editor|'
     'gobby-0.5.desktop;                  s|^Name=.*|Name=Gobby Text Editor|'
     
-    'firefox-esr.desktop;                s|^Name=.*|Name=Firefox Web Browser|'
-    'org.gnome.Epiphany.desktop;         s|^Name=.*|Name=Epiphany GNOME Web Browser|'
-    'chromium.desktop;                   s|^Name=.*|Name=Chromium Web Browser|'
     'brave-browser.desktop;              s|^Name=.*|Name=Brave Web Browser|'
     'vivaldi-stable.desktop;             s|^Name=.*|Name=Vivaldi Web Browser|'
+    # 'firefox-esr.desktop;                s|^Name=.*|Name=Firefox Web Browser|'
+    'firefox.desktop;                    s|^Name=.*|Name=Firefox Web Browser|'
+    'org.gnome.Epiphany.desktop;         s|^Name=.*|Name=Epiphany GNOME Web Browser|'
+    'chromium.desktop;                   s|^Name=.*|Name=Chromium Web Browser|'
     
     'gpicview.desktop;                   s|^Name=.*|Name=GPicView Image Viewer|'
     'lxmusic.desktop;                    s|^Name=.*|Name=LXMusic LXDE Audio Player|'

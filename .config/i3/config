@@ -405,3 +405,4 @@ for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"               
 # # GTK3/GTK4/Libadwaita window rule
 # for_window [                              class="epiphany"                          ] border pixel 2
 # for_window [                              class="Gedit"                             ] border pixel 2
+# for_window [                              class="gnome-text-editor"                 ] border pixel 2

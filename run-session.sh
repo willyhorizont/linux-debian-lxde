@@ -108,7 +108,7 @@ elif [ "$FILE_MGR" = "thunar" ]; then
     xfconf-query -c thunar -p /last-tabs-left -r -R 2>/dev/null
     xfconf-query -c thunar -p /last-tabs-left -n "${ARGS[@]}" --force-array
     setsid -f thunar >/dev/null 2>&1
-    awk_filter='$7 == "Thunar.Thunar" || $7 == "thunar.Thunar" {print $1}'
+    awk_filter='$7 == "thunar.Thunar" {print $1}'
 elif [ "$FILE_MGR" = "caja" ]; then
     setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1
     awk_filter='$7 == "caja.Caja" {print $1}'
