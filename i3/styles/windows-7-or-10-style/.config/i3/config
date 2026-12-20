@@ -223,16 +223,16 @@ bindsym $super+7 workspace number 7
 bindsym $super+8 workspace number 8
 bindsym $super+9 workspace number 9
 bindsym $super+0 workspace number 10
-# bindsym $super+1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 1
-# bindsym $super+2 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 2
-# bindsym $super+3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 3
-# bindsym $super+4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 4
-# bindsym $super+5 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 5
-# bindsym $super+6 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 6
-# bindsym $super+7 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 7
-# bindsym $super+8 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 8
-# bindsym $super+9 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 9
-# bindsym $super+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 10
+# bindsym $super+1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 1
+# bindsym $super+2 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 2
+# bindsym $super+3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 3
+# bindsym $super+4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 4
+# bindsym $super+5 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 5
+# bindsym $super+6 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 6
+# bindsym $super+7 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 7
+# bindsym $super+8 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 8
+# bindsym $super+9 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 9
+# bindsym $super+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 10
 
 # move focused container to workspace
 # bindsym $super+$shift+1 move container to workspace number 1
@@ -255,28 +255,28 @@ bindsym $meta+$shift+$tab workspace prev
 bindsym $super+$shift+$tab workspace prev
 bindsym $meta+$shift+$grave workspace prev
 bindsym $super+$shift+$grave workspace prev
-# bindsym $meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next --i3-mode
-# bindsym $super+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next --i3-mode
-# bindsym $meta+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next --i3-mode
-# bindsym $super+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next --i3-mode
-# bindsym $meta+$shift+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev --i3-mode
-# bindsym $super+$shift+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev --i3-mode
-# bindsym $meta+$shift+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev --i3-mode
-# bindsym $super+$shift+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev --i3-mode
+# bindsym $meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $super+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $meta+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $super+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $meta+$shift+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $super+$shift+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $meta+$shift+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $super+$shift+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
 
 # cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
 bindsym $control+$meta+$right workspace next
 bindsym $control+$super+$right workspace next
 bindsym $control+$meta+$left workspace prev
 bindsym $control+$super+$left workspace prev
-# bindsym $control+$meta+$right exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next --i3-mode
-# bindsym $control+$super+$right exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next --i3-mode
-# bindsym $control+$meta+$left exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev --i3-mode
-# bindsym $control+$super+$left exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev --i3-mode
+# bindsym $control+$meta+$right exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $control+$super+$right exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $control+$meta+$left exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $control+$super+$left exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
 
 # open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager
-bindsym $control+$meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh
-bindsym $control+$super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh
+bindsym $control+$meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 
 # open Windows Task View / Mac Mission Control
 bindsym $control+$super+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
@@ -287,18 +287,18 @@ bindsym $control+$meta+$up exec --no-startup-id ~/willyhorizont.github.io/linux-
 # new Windows Virtual Desktop / Mac Space / Linux Workspace
 # bindsym $control+$super+plus exec --no-startup-id sh -c "i3-msg workspace \$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')"
 # bindsym $control+$super+plus exec --no-startup-id i3-msg workspace $(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
-bindsym $control+$super+plus exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --plus --i3-mode
+bindsym $control+$super+plus exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode
 
 # go to Windows Virtual Desktop / Mac Space / Linux Workspace
 # bindsym $control+$super+$return exec --no-startup-id i3-input -P 'Go to workspace: ' -F 'workspace %s'
-bindsym $control+$super+$return exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --goto
+bindsym $control+$super+$return exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws
 
 # move window to Windows Virtual Desktop / Mac Space / Linux Workspace
 # bindsym $control+$super+x exec --no-startup-id i3-input -P 'Move window to workspace: ' -F 'move container to workspace %s'
-bindsym $control+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --mov-cur-win
+bindsym $control+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win
 
 # move windows in current Windows Virtual Desktop / Mac Space / Linux Workspace to other
-bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --mov-cur-ws
+bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws
 
 # reload the configuration file
 #bindsym $super+$shift+c reload

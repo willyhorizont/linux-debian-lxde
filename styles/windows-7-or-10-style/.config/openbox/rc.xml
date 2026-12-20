@@ -570,52 +570,52 @@
     </keybind>
     <keybind key="W-1">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 1</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 1</command>
         </action>
     </keybind>
     <keybind key="W-2">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 2</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 2</command>
         </action>
     </keybind>
     <keybind key="W-3">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 3</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 3</command>
         </action>
     </keybind>
     <keybind key="W-4">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 4</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 4</command>
         </action>
     </keybind>
     <keybind key="W-5">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 5</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 5</command>
         </action>
     </keybind>
     <keybind key="W-6">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 6</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 6</command>
         </action>
     </keybind>
     <keybind key="W-7">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 7</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 7</command>
         </action>
     </keybind>
     <keybind key="W-8">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 8</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 8</command>
         </action>
     </keybind>
     <keybind key="W-9">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 9</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 9</command>
         </action>
     </keybind>
     <keybind key="W-0">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --number 10</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 10</command>
         </action>
     </keybind>
     <!-- Keybindings for windows -->
@@ -711,33 +711,33 @@
     <!-- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces -->
     <keybind key="C-A-Right">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next</command>
         </action>
     </keybind>
     <keybind key="C-W-Right">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --next</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next</command>
         </action>
     </keybind>
     <keybind key="C-A-Left">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev</command>
         </action>
     </keybind>
     <keybind key="C-W-Left">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --prev</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev</command>
         </action>
     </keybind>
     <!-- open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager -->
     <keybind key="C-A-space">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
         </action>
     </keybind>
     <keybind key="C-W-space">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
         </action>
     </keybind>
     <!-- open Windows Task View / Mac Mission Control -->
@@ -764,25 +764,25 @@
     <!-- new Windows Virtual Desktop / Mac Space / Linux Workspace -->
     <keybind key="C-W-plus">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --plus</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus</command>
         </action>
     </keybind>
     <!-- go to Windows Virtual Desktop / Mac Space / Linux Workspace -->
     <keybind key="C-W-Return">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --goto</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws</command>
         </action>
     </keybind>
     <!-- move window to Windows Virtual Desktop / Mac Space / Linux Workspace -->
     <keybind key="C-W-x">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --mov-cur-win</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win</command>
         </action>
     </keybind>
     <!-- move windows in current Windows Virtual Desktop / Mac Space / Linux Workspace to other -->
     <keybind key="C-W-S-x">
         <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh --mov-cur-ws</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws</command>
         </action>
     </keybind>
     <!-- Keybindings for running applications -->

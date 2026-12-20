@@ -38,7 +38,7 @@ if [ -z "$CUR_WS_WIDS" ]; then
     if [ -n "$LST_WS" ] && i3-msg -t get_workspaces | jq -e --arg ws "$LST_WS" 'any(.[]; .name == $ws)' >/dev/null 2>&1; then
         i3-msg workspace "$LST_WS"
     else
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh" --prev --i3-mode
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh" --prev --i3-mode
     fi
 else
     CUR_WS_NM=$(i3-msg -t get_workspaces | jq -r '.[] | select(.focused==true).name')

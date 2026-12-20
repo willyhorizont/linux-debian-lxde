@@ -76,7 +76,7 @@ execp_font = JetBrains Mono Bold 8
 execp_font_color = #000000 100
 execp_background_id = 2
 execp_padding = 0 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/wrkspc-mgr.sh
+execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 execp_markup = 1
 
 # --- S: Systray ---

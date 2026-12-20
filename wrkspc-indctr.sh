@@ -440,7 +440,7 @@ handle_change
 
 TOOLTIP_TXT=$(cat << EOF
 $SCRIPT_NAME
-click to open wrkspc-mgr.sh
+click to open rofi-windows-task-view-mac-mission-control.sh
 EOF
 )
 printf "%s" "$TOOLTIP_TXT" 1>&2
