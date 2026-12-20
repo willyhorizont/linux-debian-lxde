@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.17.4" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.17.5" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -19,20 +19,20 @@ M="
 try XFCE4 Panel (xfce4-genmon-plugin <txt> + <tool>content</tool> sed 's/&/&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' + <txtclick>cmd_click</txtclick> (or <click> for icon));
 
 [new]
--- try MATE Panel (mate-panel + Command Applet mate-applets) --;
-try mate-panel, builtin menu have no search, can not use custom script to get Windows Start Menu or Mac Launchpad, builtin window-list / dock applet have no icon only option, builtin window-list / dock applet can not pin fav apps;
+install awesome;
+init awesome config;
 
 [working on]
-try LXPanel;
-
-try Eww (ElKowar's Wacky Widgets - X11 & Wayland) (defpoll/deflisten + :tooltip + :onclick);
-
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
 try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
 
 try qtile (EWMH, default panel have my 3 req feature);
 try awesomewm (EWMH, default panel have my 3 req feature);
 try notionwm, sudo apt install notion;
+
+try LXPanel;
+
+try Eww (ElKowar's Wacky Widgets - X11 & Wayland) (defpoll/deflisten + :tooltip + :onclick);
 
 rename indicator to widget;
 add align-csv.sh;
