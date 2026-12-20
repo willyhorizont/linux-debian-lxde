@@ -13,7 +13,7 @@ mkdir_xfce_config() {
     mkdir -p ~/.config/xfce4/xfconf/xfce-perchannel-xml/
 }
 
-"$HOME/.config/start-desktop.sh" --kill >/dev/null 2>&1
+"$HOME/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh" --kill >/dev/null 2>&1
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Setup Shell Prompt"
 python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-shell-prompt.py"       # ~/.bashrc
@@ -482,96 +482,20 @@ setup_archived_config() {
 
     # scite Text Editor Config
     cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.SciTEUser.properties" "$HOME/.SciTEUser.properties"
-
-    # tint2 Bar Config
-    mkdir -p "$HOME/willyhorizont.github.io/.config"
-    rm -f "$HOME/willyhorizont.github.io/.config/tint2-top-bar"
-    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/tint2-top-bar" "$HOME/willyhorizont.github.io/.config/tint2-top-bar"
-    FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
-    FAV_APPS=()
-    [ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
-    local src_bottom="$HOME/willyhorizont.github.io/linux-debian-lxde/tint2-bottom-panel"
-    local dst_bottom="$HOME/willyhorizont.github.io/.config/tint2-bottom-panel"
-    local extra_e=""
-    local fav_blocks_file
-    fav_blocks_file=$(mktemp)
-    for idx in "${!FAV_APPS[@]}"; do
-        extra_e+="E"
-        cat << EOF >> "$fav_blocks_file"
-
-# --- E: fav-apps.txt item ---
-execp = new
-execp_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index $idx --indicator
-execp_interval = 0
-execp_continuous = 2
-execp_has_icon = 1
-execp_icon_w = 30
-execp_font = JetBrains Mono Bold 8
-execp_font_color = #000000 100
-execp_background_id = 2
-execp_padding = 2 0
-execp_lclick_command = ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-taskbar-mac-dock.sh --yoffset 32 --index $idx
-execp_markup = 1
-EOF
-    done
-    rm -f "$dst_bottom"
-    awk -v extra_e="$extra_e" -v blocks_file="$fav_blocks_file" '
-        /^panel_items = / {
-            sub(/^panel_items = /, "")
-            print "panel_items = " substr($0, 1, 2) extra_e substr($0, 3)
-            next
-        }
-        /^# --- fav-apps\.txt start here ---/ {
-            print "# --- fav-apps.txt start here ---"
-            in_block = 1
-            while ((getline line < blocks_file) > 0) print line
-            close(blocks_file)
-            print ""
-            next
-        }
-        /^# --- fav-apps\.txt end here ---/ {
-            in_block = 0
-            print "# --- fav-apps.txt end here ---"
-            next
-        }
-        !in_block { print }
-    ' "$src_bottom" > "$dst_bottom"
-    rm -f "$fav_blocks_file"
-
-    # plank Dock Config
-    mkdir -p ~/.local/share/plank/themes/windows-7-or-10-style/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.local/share/plank/themes/windows-7-or-10-style/dock.theme ~/.local/share/plank/themes/windows-7-or-10-style/dock.theme
-    dconf load /net/launchpad/plank/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/net/launchpad/plank/plank.ini"
-    local launchers_dir="$HOME/.config/plank/dock1/launchers"
-    mkdir -p "$launchers_dir"
-    rm -f "$launchers_dir"/*.dockitem
-    local fav_apps_list_file_path="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
-    local fav_apps=()
-    [ -f "$fav_apps_list_file_path" ] && mapfile -t fav_apps < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$fav_apps_list_file_path")
-    local dock_items=()
-    for app_name in "${fav_apps[@]}"; do
-        local app_path=""
-        if [ -f "$HOME/.local/share/applications/$app_name.desktop" ]; then
-            app_path="$HOME/.local/share/applications/$app_name.desktop"
-        elif [ -f "/usr/share/applications/$app_name.desktop" ]; then
-            app_path="/usr/share/applications/$app_name.desktop"
-        fi
-        if [ -n "$app_path" ]; then
-            cat << EOF > "$launchers_dir/$app_name.dockitem"
-[PlankDockItemPreferences]
-Launcher=file://$app_path
-EOF
-            dock_items+=("'$app_name.dockitem'")
-        fi
-    done
-    if [ "${#dock_items[@]}" -gt 0 ]; then
-        local dock_items_str
-        dock_items_str=$(IFS=', '; echo "[${dock_items[*]}]")
-        gsettings set net.launchpad.plank.dock.settings:/net/launchpad/plank/docks/dock1/ dock-items "$dock_items_str"
-    fi
 }
 setup_archived_config
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/style-selector.sh" --default >/dev/null 2>&1
+# LXDE Openbox Config
+mkdir -p "$HOME/.config/lxsession/LXDE/"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/lxsession/LXDE/desktop.conf" "$HOME/.config/lxsession/LXDE/desktop.conf"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/lxsession/LXDE/autostart" "$HOME/.config/lxsession/LXDE/autostart"
+mkdir -p "$HOME/.config/openbox/"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/autostart" "$HOME/.config/openbox/autostart"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/rc.xml" "$HOME/.config/openbox/lxde-rc.xml"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/rc.xml" "$HOME/.config/openbox/rc.xml"
+
+# i3 Config
+mkdir -p "$HOME/.config/i3/"
+cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/i3/config" "$HOME/.config/i3/config"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" >/dev/null 2>&1

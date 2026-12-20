@@ -71,7 +71,6 @@ ii  at-spi2-common                        2.56.2-1+deb13u2                     a
 ii  at-spi2-core                          2.56.2-1+deb13u2                     amd64        Assistive Technology Service Provider Interface (D-Bus core)
 ii  atmel-firmware                        1.3-7.1                              all          Firmware for Atmel at76c50x wireless networking chips.
 ii  avahi-daemon                          0.8-16                               amd64        Avahi mDNS/DNS-SD daemon
-ii  bamfdaemon                            0.5.6+repack-1.1+b2                  amd64        Window matching library - daemon
 ii  base-files                            13.8+deb13u8                         amd64        Debian base system miscellaneous files
 ii  base-passwd                           3.6.7                                amd64        Debian base system master password and group files
 ii  bash                                  5.2.37-2+b10                         amd64        GNU Bourne Again SHell
@@ -690,7 +689,6 @@ ii  libayatana-appindicator3-1            0.5.94-1                             a
 ii  libayatana-ido3-0.4-0:amd64           0.10.4-1                             amd64        Widgets and other objects used for Ayatana Indicators
 ii  libayatana-indicator3-7:amd64         0.9.4-1+b1                           amd64        panel indicator applet - shared library (GTK-3+ variant)
 ii  libb64-0d:amd64                       1.2-5+b3                             amd64        base64 encoding/decoding library - runtime library
-ii  libbamf3-2t64:amd64                   0.5.6+repack-1.1+b2                  amd64        Window matching library - shared library
 ii  libbdplus0:amd64                      0.2.0-4+b1                           amd64        implementation of BD+ for reading Blu-ray Discs
 ii  libbinutils:amd64                     2.44-3                               amd64        GNU binary utilities (private shared library)
 ii  libblas3:amd64                        3.12.1-6                             amd64        Basic Linear Algebra Reference implementations, shared library
@@ -929,7 +927,6 @@ ii  libglx-mesa0:amd64                    25.0.7-2+deb13u1                     a
 ii  libglx0:amd64                         1.7.0-1+b2                           amd64        Vendor neutral GL dispatch library -- GLX support
 ii  libgme0:amd64                         0.6.3-7+b2                           amd64        Playback library for video game music files - shared library
 ii  libgmp10:amd64                        2:6.3.0+dfsg-3                       amd64        Multiprecision arithmetic library
-ii  libgnome-menu-3-0:amd64               3.36.0-3                             amd64        GNOME implementation of the freedesktop menu specification
 ii  libgnomekbd-common                    3.28.1-2                             all          GNOME library to manage keyboard configuration - common files
 ii  libgnomekbd8:amd64                    3.28.1-2                             amd64        GNOME library to manage keyboard configuration - shared library
 ii  libgnutls30t64:amd64                  3.8.9-3+deb13u4                      amd64        GNU TLS library - main runtime library
@@ -979,8 +976,6 @@ ii  libgtksourceview-4-0:amd64            4.8.4-6                              a
 ii  libgtksourceview-4-common             4.8.4-6                              all          common files for the GTK+ syntax highlighting widget
 ii  libgtksourceview-5-0:amd64            5.16.0-1                             amd64        shared libraries for the GTK 4 syntax highlighting widget
 ii  libgtksourceview-5-common             5.16.0-1                             all          common files for the GTK 4 syntax highlighting widget
-ii  libgtop-2.0-11:amd64                  2.41.3-1+b2                          amd64        gtop system monitoring library (shared)
-ii  libgtop2-common                       2.41.3-1                             all          gtop system monitoring library (common)
 ii  libgucharmap-2-90-7:amd64             1:15.1.5-1+b1                        amd64        Unicode browser widget library (shared library)
 ii  libgudev-1.0-0:amd64                  238-6                                amd64        GObject-based wrapper library for libudev
 ii  libgumbo3:amd64                       0.13.0+dfsg-2                        amd64        pure-C HTML5 parser
@@ -1247,8 +1242,6 @@ ii  libpipewire-0.3-common                1.4.2-1                              a
 ii  libpipewire-0.3-modules:amd64         1.4.2-1                              amd64        libraries for the PipeWire multimedia server - modules
 ii  libpixman-1-0:amd64                   0.44.0-3                             amd64        pixel-manipulation library for X and cairo
 ii  libplacebo349:amd64                   7.349.0-3                            amd64        GPU-accelerated video/image rendering primitives (shared library)
-ii  libplank-common                       0.11.89-6                            all          Library to build an elegant, simple, clean dock (shared files)
-ii  libplank1:amd64                       0.11.89-6+b1                         amd64        Library to build an elegant, simple, clean dock
 ii  libplist-2.0-4:amd64                  2.6.0-2+b1                           amd64        Library for handling Apple binary and XML property lists
 ii  libplymouth5:amd64                    24.004.60-5                          amd64        graphical boot animation and logger - shared libraries
 ii  libpng16-16t64:amd64                  1.6.48-1+deb13u6                     amd64        PNG library - runtime (version 1.6)
@@ -1817,7 +1810,6 @@ ii  pipewire-audio                        1.4.2-1                              a
 ii  pipewire-bin                          1.4.2-1                              amd64        PipeWire multimedia server - programs
 ii  pipewire-pulse                        1.4.2-1                              amd64        PipeWire PulseAudio daemon
 ii  pkexec                                126-2                                amd64        run commands as another user with polkit authorization
-ii  plank                                 0.11.89-6+b1                         amd64        Elegant, simple, clean dock
 ii  pluma                                 1.26.1-2.1                           amd64        official text editor of the MATE desktop environment
 ii  pluma-common                          1.26.1-2.1                           all          official text editor of the MATE desktop environment (common files)
 ii  plymouth                              24.004.60-5                          amd64        boot animation, logger and I/O multiplexer
@@ -1984,7 +1976,6 @@ ii  thunar-data                           4.20.2-1+deb13u1                     a
 ii  tilix                                 1.9.6-3                              amd64        Tiling terminal emulator for GNOME
 ii  tilix-common                          1.9.6-3                              all          Tiling terminal emulator - data files
 ii  timgm6mb-soundfont                    1.3-5                                all          TimGM6mb SoundFont from MuseScore 1.3
-ii  tint2                                 17.0.1-1.2                           amd64        lightweight taskbar
 ii  tmatrix                               1.4+dfsg-3                           amd64        program that simulates the digital rain from The Matrix
 ii  transmission-common                   4.1.0~beta2+dfsg-3+deb13u2           amd64        lightweight BitTorrent client (common files)
 ii  transmission-gtk                      4.1.0~beta2+dfsg-3+deb13u2           amd64        lightweight BitTorrent client (GTK+ interface)

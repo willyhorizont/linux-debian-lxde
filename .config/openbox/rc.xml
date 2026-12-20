@@ -179,13 +179,13 @@
     <!-- Restart Desktop -->
     <keybind key="W-S-r">
         <action name="Execute">
-            <command>~/.config/start-desktop.sh</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh</command>
         </action>
     </keybind>
     <!-- Kill Desktop -->
     <keybind key="W-S-k">
         <action name="Execute">
-            <command>~/.config/start-desktop.sh --kill</command>
+            <command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill</command>
         </action>
     </keybind>
     <!-- open power menu -->
