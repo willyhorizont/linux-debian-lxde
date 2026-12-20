@@ -237,8 +237,6 @@ clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Panel or Bar"
 LS_PKG=(
-    "plank"
-    "tint2"
     "xfce4-panel"
     "xfce4-whiskermenu-plugin"
     "xfce4-docklike-plugin"

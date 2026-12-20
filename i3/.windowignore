@@ -1,8 +1,6 @@
-plank.Plank                             plank
 xpenguins.Xpenguins                     
 idle-window.XTerm                       
 xfce4-panel.Xfce4-panel                 xfce4-panel
-tint2.Tint2                             
 rofi.Rofi                               
 xfce4-appfinder.Xfce4-appfinder         
 synapse.Synapse                         synapse

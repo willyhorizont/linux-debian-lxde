@@ -72,24 +72,6 @@ done
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM.*"
 
-pkill -9 -f "tint2.*tint2-top-bar" 2>/dev/null
-while true; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
-        break
-    fi
-    sleep 0.2
-done
-
-pkill -9 -f "tint2.*tint2-bottom-panel" 2>/dev/null
-while true; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
-        break
-    fi
-    sleep 0.2
-done
-
 # xfce4-panel --quit >/dev/null 2>&1 # already tried not working
 pkill -9 -x "xfce4-panel" 2>/dev/null
 while true; do
@@ -309,24 +291,6 @@ BAR_FILE="$HOME/willyhorizont.github.io/.config/bar.sh"
 BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$BAR_FILE" 2>/dev/null)
 [ -z "$BAR" ] && BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/bar.sh" 2>/dev/null)
 case "$BAR" in
-    "tint2 &")
-        tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-bottom-panel" &
-        while true; do
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-            if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-bottom-panel" {print $0}' 2>/dev/null)" ]; then
-                break
-            fi
-            sleep 0.2
-        done
-        tint2 -c "$HOME/willyhorizont.github.io/.config/tint2-top-bar" &
-        while true; do
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-            if [ -n "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "tint2.Tint2" && $9 == "tint2-top-bar" {print $0}' 2>/dev/null)" ]; then
-                break
-            fi
-            sleep 0.2
-        done
-        ;;
     *)
         setsid -f xfce4-panel >/dev/null 2>&1
         declare -A GENMON_MAP=(

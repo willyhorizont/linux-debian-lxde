@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.15.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.15.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -18,18 +18,19 @@ M="
 
 
 [new]
-move wrkspc-mgr.sh content to rofi-windows-task-view-mac-mission-control.sh, add --goto-win --goto-ws;
-delete wrkspc-mgr.sh;
+delete tint2;
+delete plank;
 
 [working on]
-delete tint2;
-
-try mate-panel;
+-- update lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
+delete style-selector.sh, cancel plan to make Mac Style because Mac dock is a waste of space, cancel make LXDE Openbox [windows always on top, windows can not be minimized, windows can not be resized, remove window decoration];
 
 -- update gtk3.css xfce4-panel pager, bg black if empty, bg cyan if active, bg pink if any --, require xfce4-panel --restart using this attempt;
 -- update wrkspc-indctr.sh, add --mode xfce4-panel <txt></txt>\n<txtclick></txtclick>\n<tool></tool> --;
 rename wrkspc-indctr.sh to ws.sh;
 update ws.sh, add --mode xfce4-panel;
+
+try mate-panel;
 
 -- create base i3 start-desktop.sh --;
 -- create base i3 config --;
@@ -40,8 +41,6 @@ update ws.sh, add --mode xfce4-panel;
 -- rename i3 styles windows-7-or-10-style to tint2 --;
 -- add styles xfce4-panel --;
 -- add i3 styles xfce4-panel --;
--- update lxde openbox, make all windows always on top, make all windows can not be minimized, make all windows can not be resized, make it extremely auto tiling --;
-delete style-selector.sh, cancel plan to make Mac Style because Mac dock is a waste of space, cancel make LXDE Openbox [windows always on top, windows can not be minimized, windows can not be resized, remove window decoration];
 
 disable window decor in some gtk3 gtk4libadwaita app;
 rename indicator to widget;
