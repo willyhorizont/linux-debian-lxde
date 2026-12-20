@@ -33,6 +33,9 @@ case "$DESKTOP_MANAGER" in
     "nemo-desktop &")
         DESKTOP_WID_HEX=$(wmctrl -l -x -G 2>/dev/null | awk '$7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop" {print $1}')
         ;;
+    "spacefm --desktop &")
+        DESKTOP_WID_HEX=$(wmctrl -l -x -G 2>/dev/null | awk '$7 == "spacefm.Spacefm" && $9 == "spacefm" {print $1}')
+        ;;
     "pcmanfm --desktop &")
         DESKTOP_WID_HEX=$(wmctrl -l -x -G 2>/dev/null | awk '$7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm" {print $1}')
         ;;
@@ -41,9 +44,6 @@ case "$DESKTOP_MANAGER" in
         ;;
     "caja --force-desktop --no-default-window &")
         DESKTOP_WID_HEX=$(wmctrl -l -x -G 2>/dev/null | awk '$7 == "desktop_window.Caja" && $9 == "Desktop" {print $1}')
-        ;;
-    "spacefm --desktop &")
-        DESKTOP_WID_HEX=$(wmctrl -l -x -G 2>/dev/null | awk '$7 == "spacefm.Spacefm" && $9 == "spacefm" {print $1}')
         ;;
     *)
         DESKTOP_WID_HEX=$(wmctrl -l -x -G 2>/dev/null | awk '$7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop" {print $1}')

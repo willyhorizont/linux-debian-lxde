@@ -177,15 +177,15 @@ LS_PKG=(
 )
 clean_install
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Desktop"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Desktop Manager"
 LS_PKG=(
     "hsetroot"
 
-    "caja"
     "nemo"
-    "pcmanfm"
     "spacefm"
+    "pcmanfm"
     "xfdesktop4"
+    "caja"
 )
 clean_install
 
@@ -197,10 +197,11 @@ clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install File Manager"
 LS_PKG=(
-    "caja"
     "nemo"
-    "pcmanfm"
     "thunar"
+    "pcmanfm"
+    "caja"
+
     "tumbler" # thumbnailer for thunar
 )
 clean_install

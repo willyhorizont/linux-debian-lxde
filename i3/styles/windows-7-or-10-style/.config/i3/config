@@ -393,10 +393,10 @@ focus_follows_mouse no
 
 # Desktop Manager rule
 for_window [instance="nemo-desktop"       class="Nemo-desktop"     title="^Desktop$"] floating disable, border none
+for_window [instance="spacefm"            class="Spacefm"          title="^spacefm$"] floating disable, border none
 for_window [instance="pcmanfm"            class="Pcmanfm"          title="^pcmanfm$"] floating disable, border none
 for_window [instance="xfdesktop"          class="Xfdesktop"        title="^Desktop$"] floating disable, border none
 for_window [instance="desktop_window"     class="Caja"             title="^Desktop$"] floating disable, border none
-for_window [instance="spacefm"            class="Spacefm"          title="^spacefm$"] floating disable, border none
 
 # Run Launcher and Menu rule
 for_window [instance="rofi"               class="Rofi"                              ] floating enable, border none, move position center

@@ -12,6 +12,9 @@ case "$DESKTOP_MANAGER" in
         gsettings set org.nemo.desktop show-desktop-icons true
         exec nemo-desktop
         ;;
+    "spacefm --desktop &")
+        exec spacefm --desktop
+        ;;
     "pcmanfm --desktop &")
         exec pcmanfm --desktop
         ;;
@@ -31,9 +34,6 @@ case "$DESKTOP_MANAGER" in
     "caja --force-desktop --no-default-window &")
         gsettings set org.mate.background show-desktop-icons true
         exec caja --force-desktop --no-default-window
-        ;;
-    "spacefm --desktop &")
-        exec spacefm --desktop
         ;;
     *)
         gsettings set org.nemo.desktop show-desktop-icons true

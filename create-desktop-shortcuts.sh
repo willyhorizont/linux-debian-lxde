@@ -101,10 +101,10 @@ LS_KV=(
     'terminator.desktop;                 s|^Name=.*|Name=Terminator Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
     'org.gnome.Console.desktop;          s|^Name=.*|Name=GNOME Console Terminal Emulator|'
     
-    'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     'nemo.desktop;                       s|^Name=.*|Name=Nemo Cinnamon File Manager|'
-    'pcmanfm.desktop;                    s|^Name=.*|Name=PCMan LXDE File Manager|'
     'thunar.desktop;                     s|^Name=.*|Name=Thunar Xfce File Manager|'
+    'pcmanfm.desktop;                    s|^Name=.*|Name=PCMan LXDE File Manager|'
+    'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     
     'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
     'geany.desktop;                      s|^Name=.*|Name=Geany Text Editor|'

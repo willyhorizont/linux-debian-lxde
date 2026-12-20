@@ -352,6 +352,11 @@ handle_change() {
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
                 wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
                 ;;
+            "spacefm --desktop &")
+                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+                ;;
             "pcmanfm --desktop &")
                 cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
@@ -367,11 +372,6 @@ handle_change() {
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
                 wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
                 ;;
-            "spacefm --desktop &")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
-                ;;
             *)
                 cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
                 wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
@@ -384,6 +384,11 @@ handle_change() {
                 "nemo-desktop &")
                     nemo-desktop --quit >/dev/null 2>&1
                     ;;
+                "spacefm --desktop &")
+                    for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
+                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
+                    done
+                    ;;
                 "pcmanfm --desktop &")
                     pcmanfm --desktop-off >/dev/null 2>&1
                     ;;
@@ -391,11 +396,6 @@ handle_change() {
                     xfdesktop --quit >/dev/null 2>&1
                     ;;
                 "caja --force-desktop --no-default-window &")
-                    for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
-                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
-                    done
-                    ;;
-                "spacefm --desktop &")
                     for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
                         [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
                     done
@@ -463,10 +463,10 @@ case "$DESKTOP_SESSION" in
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
             if echo "$event" | jq -e '.container.window_properties | (false or
                 (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
+                (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
                 (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or
                 (.instance == "xfdesktop"        and .class == "Xfdesktop"      and .title == "Desktop") or
                 (.instance == "desktop_window"   and .class == "Caja"           and .title == "Desktop") or
-                (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
                 false)' >/dev/null 2>&1; then
                 continue
             fi

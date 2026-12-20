@@ -1372,13 +1372,6 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Pcmanfm">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
     <application class="Thunar">
         <focus>yes</focus>
         <position force="yes">
@@ -1386,14 +1379,14 @@
             <y>center</y>
         </position>
     </application>
-    <application class="Caja">
+    <application class="Pcmanfm">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
             <y>center</y>
         </position>
     </application>
-    <application class="Spacefm">
+    <application class="Caja">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

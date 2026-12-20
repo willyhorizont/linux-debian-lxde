@@ -15,6 +15,9 @@ case "$DESKTOP_MANAGER" in
     "nemo-desktop &")
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
         ;;
+    "spacefm --desktop &")
+        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
+        ;;
     "pcmanfm --desktop &")
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
         ;;
@@ -23,9 +26,6 @@ case "$DESKTOP_MANAGER" in
         ;;
     "caja --force-desktop --no-default-window &")
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
-        ;;
-    "spacefm --desktop &")
-        CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
         ;;
     *)
         CUR_WS_WIDS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')

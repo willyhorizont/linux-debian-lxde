@@ -114,6 +114,12 @@ OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.
 gsettings set org.nemo.desktop show-desktop-icons false
 nemo-desktop --quit >/dev/null 2>&1
 
+DESKTOP_MGR_WIDS=$(echo "$OPEN_WINS_DATA" | awk '$7 == "spacefm.Spacefm" && $9 == "spacefm" {print $1}')
+for DESKTOP_MGR_WID_HEX in $DESKTOP_MGR_WIDS; do
+    [ -n "$DESKTOP_MGR_WID_HEX" ] && xdotool windowclose "$DESKTOP_MGR_WID_HEX" >/dev/null 2>&1
+done
+# pkill -9 -f "spacefm --desktop" 2>/dev/null
+
 pcmanfm --desktop-off >/dev/null 2>&1
 
 xfdesktop --quit >/dev/null 2>&1
@@ -124,12 +130,6 @@ for DESKTOP_MGR_WID_HEX in $DESKTOP_MGR_WIDS; do
     [ -n "$DESKTOP_MGR_WID_HEX" ] && xdotool windowclose "$DESKTOP_MGR_WID_HEX" >/dev/null 2>&1
 done
 # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
-
-DESKTOP_MGR_WIDS=$(echo "$OPEN_WINS_DATA" | awk '$7 == "spacefm.Spacefm" && $9 == "spacefm" {print $1}')
-for DESKTOP_MGR_WID_HEX in $DESKTOP_MGR_WIDS; do
-    [ -n "$DESKTOP_MGR_WID_HEX" ] && xdotool windowclose "$DESKTOP_MGR_WID_HEX" >/dev/null 2>&1
-done
-# pkill -9 -f "spacefm --desktop" 2>/dev/null
 
 # kill desktop manager end here
 

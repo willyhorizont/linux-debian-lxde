@@ -94,6 +94,12 @@ cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/* ~/.themes/XL/
 rm -rf ~/.themes/XL/icons/
 mkdir -p ~/.themes/XL/icons/
 cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/icons/* ~/.themes/XL/icons/
+if command -v flatpak >/dev/null 2>&1; then
+    flatpak override --user \
+        --filesystem=xdg-config/gtk-4.0:ro \
+        --filesystem=xdg-config/gtk-3.0:ro \
+        --filesystem=~/.themes:ro
+fi
 
 # FastFetch Config
 mkdir -p ~/.config/fastfetch/
@@ -226,15 +232,14 @@ setup_text_editor_config() {
 setup_text_editor_config
 
 setup_file_manager_config() {
-    # caja File Manager Config
-    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.caja"
-    dconf reset -f /org/mate/caja/
-    dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/caja/caja.ini"
-
     # nemo File Manager Config
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.nemo"
     dconf reset -f /org/nemo/
     dconf load /org/nemo/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/nemo/nemo.ini"
+
+    # thunar File Manager Config
+    mkdir_xfce_config
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
 
     # pcmanfm File Manager Config
     mkdir -p ~/.config/pcmanfm/default/
@@ -243,20 +248,21 @@ setup_file_manager_config() {
     "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/dir-settings.conf ~/.config/libfm/dir-settings.conf
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/libfm/libfm.conf ~/.config/libfm/libfm.conf
 
-    # thunar File Manager Config
-    mkdir_xfce_config
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
+    # caja File Manager Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.caja"
+    dconf reset -f /org/mate/caja/
+    dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/caja/caja.ini"
 
     if false; then
         true
-    elif command -v caja >/dev/null 2>&1; then
-        xdg-mime default caja-browser.desktop inode/directory
     elif command -v nemo >/dev/null 2>&1; then
         xdg-mime default nemo.desktop inode/directory
-    elif command -v pcmanfm >/dev/null 2>&1; then
-        xdg-mime default pcmanfm.desktop inode/directory
     elif command -v thunar >/dev/null 2>&1; then
         xdg-mime default thunar.desktop inode/directory
+    elif command -v pcmanfm >/dev/null 2>&1; then
+        xdg-mime default pcmanfm.desktop inode/directory
+    elif command -v caja >/dev/null 2>&1; then
+        xdg-mime default caja-browser.desktop inode/directory
     fi
 }
 setup_file_manager_config
@@ -271,6 +277,11 @@ setup_desktop_manager_config() {
     dconf load /org/nemo/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/nemo/nemo.ini"
     gsettings set org.cinnamon.desktop.background picture-uri "file://$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
     gsettings set org.cinnamon.desktop.background picture-options "zoom"
+
+    # spacefm Desktop Manager Config
+    rm -rf ~/.config/spacefm/
+    mkdir -p ~/.config/spacefm/
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/spacefm/session ~/.config/spacefm/session
 
     # pcmanfm Desktop Manager Config
     mkdir -p ~/.config/pcmanfm/default/
@@ -289,11 +300,6 @@ setup_desktop_manager_config() {
     dconf load /org/mate/caja/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/caja/caja.ini"
     gsettings set org.mate.background picture-filename "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
     gsettings set org.mate.background picture-options "zoom"
-
-    # spacefm Desktop Manager Config
-    rm -rf ~/.config/spacefm/
-    mkdir -p ~/.config/spacefm/
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/spacefm/session ~/.config/spacefm/session
 }
 setup_desktop_manager_config
 
@@ -358,8 +364,59 @@ setup_web_browser_config() {
     local CONF_FILE="$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/epiphany/epiphany.ini"
     dconf load /org/gnome/epiphany/ < "$CONF_FILE"
     if command -v flatpak >/dev/null 2>&1 && flatpak info org.gnome.Epiphany >/dev/null 2>&1; then
-        mkdir -p "$HOME/.var/app/org.gnome.Epiphany/config/glib-2.0/settings"
-        cp "$CONF_FILE" "$HOME/.var/app/org.gnome.Epiphany/config/glib-2.0/settings/keyfile"
+        local GS="flatpak run --command=gsettings org.gnome.Epiphany"
+        local EPI="org.gnome.Epiphany"
+        local EPI_WEB="org.gnome.Epiphany.web:/org/gnome/epiphany/web/"
+        local EPI_UI="org.gnome.Epiphany.ui"
+
+        $GS reset-recursively "$EPI"
+        $GS reset-recursively "$EPI_WEB"
+        $GS reset-recursively "$EPI_UI"
+
+        $GS list-keys "$EPI" | grep -qx 'use-google-search-suggestions' && $GS set "$EPI" use-google-search-suggestions true
+
+        $GS set "$EPI" ask-for-default false
+        $GS set "$EPI" content-filters "['https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part1.json', 'https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part2.json']"
+        $GS set "$EPI" default-search-engine 'Google'
+        $GS set "$EPI" enable-caret-browsing false
+        $GS set "$EPI" homepage-url 'about:newtab'
+        $GS set "$EPI" incognito-search-engine 'Google'
+        $GS set "$EPI" new-windows-in-tabs true
+        $GS set "$EPI" restore-session-delaying-loads true
+        $GS set "$EPI" restore-session-policy 'always'
+        $GS set "$EPI" search-engine-providers "[{'url': <'https://duckduckgo.com/?q=%s&t=epiphany&kd=-1'>, 'bang': <'!ddg'>, 'name': <'DuckDuckGo'>}, {'url': <'https://www.google.com/search?q=%s'>, 'bang': <'!g'>, 'name': <'Google'>}]"
+        $GS set "$EPI" start-in-incognito-mode false
+        $GS set "$EPI" use-search-suggestions true
+        $GS set "$EPI" warn-on-close-unsubmitted-data true
+
+        $GS set "$EPI_UI" bottom-url-bar false
+        $GS set "$EPI_UI" expand-tabs-bar false
+        $GS set "$EPI_UI" keep-window-open false
+        $GS set "$EPI_UI" tabs-bar-visibility-policy 'always'
+        $GS set "$EPI_UI" webkit-features-page false
+        $GS set "$EPI_UI" webkit-features-page-show-internal false
+
+        $GS set "$EPI_WEB" always-show-full-url true
+        $GS set "$EPI_WEB" ask-on-download true
+        $GS set "$EPI_WEB" autofill-data false
+        $GS set "$EPI_WEB" default-zoom-level 1.0
+        $GS set "$EPI_WEB" enable-adblock true
+        $GS set "$EPI_WEB" enable-autosearch true
+        $GS set "$EPI_WEB" enable-cookie-banner false
+        $GS set "$EPI_WEB" enable-itp true
+        $GS set "$EPI_WEB" enable-mouse-gestures false
+        $GS set "$EPI_WEB" enable-navigation-gestures false
+        $GS set "$EPI_WEB" enable-popups false
+        $GS set "$EPI_WEB" enable-site-specific-quirks true
+        $GS set "$EPI_WEB" enable-spell-checking false
+        $GS set "$EPI_WEB" enable-user-css false
+        $GS set "$EPI_WEB" enable-user-js false
+        $GS set "$EPI_WEB" enable-webextensions false
+        $GS set "$EPI_WEB" enable-website-data-storage true
+        $GS set "$EPI_WEB" hardware-acceleration-policy 'always'
+        $GS set "$EPI_WEB" show-developer-actions true
+        $GS set "$EPI_WEB" switch-to-new-tab false
+        $GS set "$EPI_WEB" use-gnome-fonts true
     fi
 
     # chromium Web Browser Config
