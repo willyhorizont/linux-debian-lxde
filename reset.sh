@@ -232,14 +232,14 @@ setup_text_editor_config() {
 setup_text_editor_config
 
 setup_file_manager_config() {
+    # thunar File Manager Config
+    mkdir_xfce_config
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
+
     # nemo File Manager Config
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.nemo"
     dconf reset -f /org/nemo/
     dconf load /org/nemo/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/nemo/nemo.ini"
-
-    # thunar File Manager Config
-    mkdir_xfce_config
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml
 
     # pcmanfm File Manager Config
     mkdir -p ~/.config/pcmanfm/default/
@@ -255,10 +255,10 @@ setup_file_manager_config() {
 
     if false; then
         true
-    elif command -v nemo >/dev/null 2>&1; then
-        xdg-mime default nemo.desktop inode/directory
     elif command -v thunar >/dev/null 2>&1; then
         xdg-mime default thunar.desktop inode/directory
+    elif command -v nemo >/dev/null 2>&1; then
+        xdg-mime default nemo.desktop inode/directory
     elif command -v pcmanfm >/dev/null 2>&1; then
         xdg-mime default pcmanfm.desktop inode/directory
     elif command -v caja >/dev/null 2>&1; then

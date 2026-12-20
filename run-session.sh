@@ -81,7 +81,7 @@ while true; do
 done
 set_ws_nms_len 6
 
-FILE_MAN="thunar"
+FILE_MGR="thunar"
 goto_ws 3
 NEW_TABS=(
     "file://$HOME/Codes/linux-debian-lxde"
@@ -92,7 +92,7 @@ NEW_TABS=(
 )
 if false; then
     true
-elif [ "$FILE_MAN" = "thunar" ]; then
+elif [ "$FILE_MGR" = "thunar" ]; then
     thunar -q 2>/dev/null
     while pgrep -x "thunar" >/dev/null; do
         sleep 0.2
@@ -109,7 +109,7 @@ elif [ "$FILE_MAN" = "thunar" ]; then
     xfconf-query -c thunar -p /last-tabs-left -n "${ARGS[@]}" --force-array
     setsid -f thunar >/dev/null 2>&1
     awk_filter='$7 == "Thunar.Thunar" || $7 == "thunar.Thunar" {print $1}'
-elif [ "$FILE_MAN" = "caja" ]; then
+elif [ "$FILE_MGR" = "caja" ]; then
     setsid -f caja --tabs "${NEW_TABS[@]}" >/dev/null 2>&1
     awk_filter='$7 == "caja.Caja" {print $1}'
 fi

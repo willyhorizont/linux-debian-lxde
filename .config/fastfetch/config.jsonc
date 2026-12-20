@@ -164,8 +164,8 @@
         {
             "key": "File Manager",
             "type": "custom",
-            // "format": "Nemo Cinnamon File Manager",
             "format": "Thunar Xfce File Manager",
+            // "format": "Nemo Cinnamon File Manager",
             // "format": "PCMan LXDE File Manager",
             // "format": "Caja MATE File Manager",
         },

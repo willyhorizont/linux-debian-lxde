@@ -1365,14 +1365,14 @@
     <application class="Gedit">
     </application>
     -->
-    <application class="Nemo">
+    <application class="Thunar">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>
             <y>center</y>
         </position>
     </application>
-    <application class="Thunar">
+    <application class="Nemo">
         <focus>yes</focus>
         <position force="yes">
             <x>center</x>

@@ -197,8 +197,8 @@ clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install File Manager"
 LS_PKG=(
-    "nemo"
     "thunar"
+    "nemo"
     "pcmanfm"
     "caja"
 
