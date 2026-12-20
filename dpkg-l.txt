@@ -101,8 +101,8 @@ ii  ca-certificates                       20250419+deb13u1                     a
 ii  caja                                  1.26.4-1                             amd64        file manager for the MATE desktop
 ii  caja-common                           1.26.4-1                             all          file manager for the MATE desktop (common files)
 ii  calcurse                              4.8.1-1.3                            amd64        text-based calendar and todo manager
-ii  chromium                              156.0.8078.149-1~deb13u1             amd64        web browser
-ii  chromium-common                       156.0.8078.149-1~deb13u1             amd64        web browser - common resources used by the chromium packages
+ii  chromium                              156.0.8078.159-1~deb13u1             amd64        web browser
+ii  chromium-common                       156.0.8078.159-1~deb13u1             amd64        web browser - common resources used by the chromium packages
 ii  cinnamon-desktop-data                 6.4.1-1                              all          Common files for Cinnamon desktop apps
 ii  cmatrix                               2.0-6                                amd64        simulates the display from "The Matrix"
 ii  code                                  1.151.1-1797643246                   amd64        Code editing. Redefined.
@@ -195,6 +195,7 @@ ii  fdisk                                 2.41.5-0+deb13u1                     a
 ii  ffmpeg                                7:7.1.6-0+deb13u1                    amd64        Tools for transcoding, streaming and playing of multimedia files
 ii  file                                  1:5.46-5                             amd64        Recognize the type of data in a file using "magic" numbers
 ii  findutils                             4.10.0-3                             amd64        utilities for finding files--find, xargs
+ii  firefox                               162.0.1~build1                       amd64        Mozilla Firefox
 ii  firefox-esr                           153.9.0esr-1~deb13u1                 amd64        Mozilla Firefox web browser - Extended Support Release (ESR)
 ii  firefox-esr-l10n-ar                   153.9.0esr-1~deb13u1                 all          Arabic language package for Firefox ESR
 ii  firefox-esr-l10n-ast                  153.9.0esr-1~deb13u1                 all          Asturian language package for Firefox ESR

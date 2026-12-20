@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.17.3" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.17.4" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -15,13 +15,24 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
+-- try dzen2 --, read bar.csv;
+try XFCE4 Panel (xfce4-genmon-plugin <txt> + <tool>content</tool> sed 's/&/&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' + <txtclick>cmd_click</txtclick> (or <click> for icon));
 
 [new]
-add open-dir.sh;
-update run-session.sh, use open-dir.sh;
+-- try MATE Panel (mate-panel + Command Applet mate-applets) --;
+try mate-panel, builtin menu have no search, can not use custom script to get Windows Start Menu or Mac Launchpad, builtin window-list / dock applet have no icon only option, builtin window-list / dock applet can not pin fav apps;
 
 [working on]
-try mate-panel;
+try LXPanel;
+
+try Eww (ElKowar's Wacky Widgets - X11 & Wayland) (defpoll/deflisten + :tooltip + :onclick);
+
+try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
+try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
+
+try qtile (EWMH, default panel have my 3 req feature);
+try awesomewm (EWMH, default panel have my 3 req feature);
+try notionwm, sudo apt install notion;
 
 rename indicator to widget;
 add align-csv.sh;
@@ -50,22 +61,15 @@ create rofi Windows Notification Area or System Tray / Mac Menu Bar Extras or St
 customize i3 title bar;
 
 create xalendar.py holiday-calendar.py;
-try qtile (EWMH, default panel have my 3 req feature);
-try awesomewm (EWMH, default panel have my 3 req feature);
-try notionwm, sudo apt install notion;
+
 try herbstluftwm (EWMH);
 try spectrwm (Not EWMH);
 try bspwm (Not EWMH, need sxhkd);
 try dwm; (Not EWMH, need compile);
+
 --try xmonad--, reason: haskell;
 --try leftwm--, reason: no apt install;
---try Eww (ElKowar's Wacky Widgets - X11 & Wayland) (defpoll/deflisten + :tooltip + :onclick)--, reason no apt install;
--- try dzen2 --, read bar.csv;
-try MATE Panel (mate-panel + Command Applet mate-applets);
-try LXPanel;
-try XFCE4 Panel (xfce4-genmon-plugin <txt> + <tool>content</tool> sed 's/&/&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' + <txtclick>cmd_click</txtclick> (or <click> for icon));
-try AwesomeWM (awful.widget.watch + awful.tooltip + widget:buttons(...));
-try Qtile (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
+
 install flameshot;
 try pavucontrol;
 fix screenshot, maybe try flameshot scrot i3-scrot;
