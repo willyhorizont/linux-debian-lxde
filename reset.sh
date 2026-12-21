@@ -1,5 +1,43 @@
 #!/bin/bash
 
+SYNC_WM_CONF_ONLY=false
+
+for arg in "$@"; do
+    if [ "$arg" = "--sync-wm-config-only" ]; then
+        SYNC_WM_CONF_ONLY=true
+        break
+    fi
+done
+
+setup_window_manager_config() {
+    # LXDE Config
+    mkdir -p "$HOME/.config/lxsession/LXDE/"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/lxsession/LXDE/desktop.conf" "$HOME/.config/lxsession/LXDE/desktop.conf"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/lxsession/LXDE/autostart" "$HOME/.config/lxsession/LXDE/autostart"
+
+    # openbox Window Manager Config
+    mkdir -p "$HOME/.config/openbox/"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/autostart" "$HOME/.config/openbox/autostart"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/rc.xml" "$HOME/.config/openbox/lxde-rc.xml"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/rc.xml" "$HOME/.config/openbox/rc.xml"
+
+    # i3 Window Manager Config
+    mkdir -p "$HOME/.config/i3/"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/i3/config" "$HOME/.config/i3/config"
+
+    # awesome Window Manager Config
+    mkdir -p "$HOME/.config/awesome/"
+    cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/awesome/rc.lua" "$HOME/.config/awesome/rc.lua"
+    command -v awesome >/dev/null 2>&1 && awesome -k
+}
+
+if [ "$SYNC_WM_CONF_ONLY" = true ]; then
+    setup_window_manager_config
+    exit 0
+fi
+
+setup_window_manager_config
+
 VIEW_ALL_POSSIBLE_VALUE=false
 
 safe_set_gsettings() {
@@ -498,22 +536,5 @@ setup_archived_config() {
     cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.SciTEUser.properties" "$HOME/.SciTEUser.properties"
 }
 setup_archived_config
-
-# LXDE Openbox Window Manager Config
-mkdir -p "$HOME/.config/lxsession/LXDE/"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/lxsession/LXDE/desktop.conf" "$HOME/.config/lxsession/LXDE/desktop.conf"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/lxsession/LXDE/autostart" "$HOME/.config/lxsession/LXDE/autostart"
-mkdir -p "$HOME/.config/openbox/"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/autostart" "$HOME/.config/openbox/autostart"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/rc.xml" "$HOME/.config/openbox/lxde-rc.xml"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/openbox/rc.xml" "$HOME/.config/openbox/rc.xml"
-
-# i3 Window Manager Config
-mkdir -p "$HOME/.config/i3/"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/i3/config" "$HOME/.config/i3/config"
-
-# awesome Window Manager Config
-mkdir -p "$HOME/.config/awesome/"
-cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/awesome/rc.lua" "$HOME/.config/awesome/rc.lua"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" >/dev/null 2>&1

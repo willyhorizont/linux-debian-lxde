@@ -176,13 +176,13 @@
   </dock>
   <keyboard>
     <chainQuitKey>C-g</chainQuitKey>
-    <!-- Restart Desktop -->
+    <!-- Desktop Restart -->
     <keybind key="W-S-r">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh</command>
         </action>
     </keybind>
-    <!-- Kill Desktop -->
+    <!-- Desktop Kill -->
     <keybind key="W-S-k">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill</command>
@@ -242,23 +242,23 @@
         <command>brightnessctl set 10%-</command>
       </action>
     </keybind>
-    <!-- open terminal -->
+    <!-- open Terminal Emulator -->
     <keybind key="W-Return">
       <action name="Execute">
-        <command>xfce4-terminal</command>
+        <command>x-terminal-emulator</command>
       </action>
     </keybind>
     <keybind key="C-A-t">
       <action name="Execute">
-        <command>xfce4-terminal</command>
+        <command>x-terminal-emulator</command>
       </action>
     </keybind>
     <keybind key="W-t">
       <action name="Execute">
-        <command>xfce4-terminal</command>
+        <command>x-terminal-emulator</command>
       </action>
     </keybind>
-    <!-- open Windows File Explorer / Mac Finder -->
+    <!-- open Windows File Explorer / Mac Finder / Linux File Manager -->
     <keybind key="W-e">
       <action name="Execute">
         <command>xdg-open .</command>
@@ -619,7 +619,7 @@
         </action>
     </keybind>
     <!-- Keybindings for windows -->
-    <!-- kill active window -->
+    <!-- kill focused win -->
     <keybind key="A-F4">
         <action name="Close"/>
     </keybind>

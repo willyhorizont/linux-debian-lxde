@@ -16,7 +16,7 @@ local menubar = require("menubar")
 local hotkeys_popup = require("awful.hotkeys_popup")
 -- Enable hotkeys help widget for VIM and other apps
 -- when client with a matching name is opened:
-require("awful.hotkeys_popup.keys")
+-- require("awful.hotkeys_popup.keys")
 
 -- Load Debian menu entries
 local debian = require("debian.menu")
@@ -50,6 +50,72 @@ end
 -- {{{ Variable definitions
 -- Themes define colours, icons, font and wallpapers.
 beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
+-- beautiful.init(gears.filesystem.get_themes_dir() .. "gtk/theme.lua")
+-- beautiful.init(gears.filesystem.get_themes_dir() .. "sky/theme.lua")
+-- beautiful.init(gears.filesystem.get_themes_dir() .. "xresources/theme.lua")
+-- beautiful.init(gears.filesystem.get_themes_dir() .. "zenburn/theme.lua")
+local widget_path = "/usr/share/awesome/lib/awful/hotkeys_popup/widget.lua"
+local f = io.open(widget_path, "r")
+if f then
+    local src = f:read("*all")
+    f:close()
+    src = src:gsub(
+        "function%(a,b%) return %(a%.mod or ''%)%.%.a%.key<%(b%.mod or ''%)%.%.b%.key end",
+        'function(a,b) return (a.description or ""):gsub("<[^>]+>",""):lower() < (b.description or ""):gsub("<[^>]+>",""):lower() end'
+    )
+    src = src:gsub(
+        'markup%.font%(self%.font,%s*modifiers %.%. %(key%.key or ""%) %.%. " "%s*%) %.%. markup%.font%(self%.description_font,%s*key%.description or ""%s*%)',
+        'markup.font(self.description_font, (key.description or "") .. " ") .. markup.font(self.font, modifiers .. (key.key or ""))'
+    )
+    local patched_widget = load(src, widget_path)()
+    hotkeys_popup.widget = patched_widget
+    hotkeys_popup.show_help = patched_widget.show_help
+    hotkeys_popup.add_hotkeys = patched_widget.add_hotkeys
+    hotkeys_popup.add_group_rules = patched_widget.add_group_rules
+    awful.key.hotkeys_widget = patched_widget.new()
+end
+local all_groups = {
+    "App",
+    "Menu",
+    "Run Launcher",
+    "Window Manager",
+    "client",
+    "screen",
+    "layout",
+    "tag",
+}
+for _, g in ipairs(all_groups) do
+    hotkeys_popup.widget.add_group_rules(g, { color = "#00ADD8" })
+end
+local orig_awful_key = awful.key
+awful.key = setmetatable({
+    new = function(mod, key, press, release, data)
+        local d = type(release) == "table" and release or data
+        if d and d.description then
+            d.description = '<span foreground="#CCFF00">' .. gears.string.xml_escape(d.description) .. '</span>'
+        end
+        return orig_awful_key.new(mod, key, press, release, data)
+    end
+}, {
+    __index = orig_awful_key,
+    __call  = function(_, mod, key, press, release, data)
+        local d = type(release) == "table" and release or data
+        if d and d.description then
+            d.description = '<span foreground="#CCFF00">' .. gears.string.xml_escape(d.description) .. '</span>'
+        end
+        return orig_awful_key(mod, key, press, release, data)
+    end
+})
+beautiful.hotkeys_bg                      = "#000000"
+beautiful.hotkeys_fg                      = "#FF1493"
+beautiful.hotkeys_modifiers_fg            = "#FF1493"
+beautiful.hotkeys_border_color            = "#FF1493"
+beautiful.hotkeys_border_width            = 2
+beautiful.hotkeys_label_bg                = "#00ADD8"
+beautiful.hotkeys_label_fg                = "#000000"
+beautiful.hotkeys_font                    = "JetBrains Mono 8"
+beautiful.hotkeys_description_font        = "JetBrains Mono 8"
+beautiful.hotkeys_group_margin            = 8
 
 -- This is used later as the default terminal and editor to run.
 terminal = "x-terminal-emulator"
@@ -63,24 +129,43 @@ editor_cmd = terminal .. " -e " .. editor
 -- However, you can use another modifier like Mod1, but it may interact with others.
 modkey = "Mod4"
 
+key_meta        = "Mod1"
+key_super       = "Mod4"
+key_control     = "Control"
+key_shift       = "Shift"
+key_return      = "Return"
+key_space       = "space"
+key_escape      = "Escape"
+key_prtsc       = "Print"
+key_tab         = "Tab"
+key_grave       = "grave"
+key_delete      = "Delete"
+key_left        = "Left"
+key_down        = "Down"
+key_up          = "Up"
+key_right       = "Right"
+key_slash       = "slash"
+key_pgup        = "Prior" or "Page_Up"
+key_pgdn        = "Next" or "Page_Down"
+
 -- Table of layouts to cover with awful.layout.inc, order matters.
 awful.layout.layouts = {
-    awful.layout.suit.floating,
+    awful.layout.suit.spiral,
+    awful.layout.suit.spiral.dwindle,
     awful.layout.suit.tile,
     awful.layout.suit.tile.left,
     awful.layout.suit.tile.bottom,
     awful.layout.suit.tile.top,
     awful.layout.suit.fair,
     awful.layout.suit.fair.horizontal,
-    awful.layout.suit.spiral,
-    awful.layout.suit.spiral.dwindle,
-    awful.layout.suit.max,
-    awful.layout.suit.max.fullscreen,
-    awful.layout.suit.magnifier,
     awful.layout.suit.corner.nw,
-    -- awful.layout.suit.corner.ne,
-    -- awful.layout.suit.corner.sw,
-    -- awful.layout.suit.corner.se,
+    awful.layout.suit.corner.ne,
+    awful.layout.suit.corner.sw,
+    awful.layout.suit.corner.se,
+    awful.layout.suit.floating,
+    -- awful.layout.suit.max,
+    -- awful.layout.suit.max.fullscreen,
+    -- awful.layout.suit.magnifier,
 }
 -- }}}
 
@@ -247,42 +332,53 @@ root.buttons(gears.table.join(
 
 -- {{{ Key bindings
 globalkeys = gears.table.join(
-    awful.key({ modkey,           }, "s",      hotkeys_popup.show_help,
-              {description="show help", group="awesome"}),
-    awful.key({ modkey,           }, "Left",   awful.tag.viewprev,
-              {description = "view previous", group = "tag"}),
-    awful.key({ modkey,           }, "Right",  awful.tag.viewnext,
-              {description = "view next", group = "tag"}),
-    awful.key({ modkey,           }, "Escape", awful.tag.history.restore,
-              {description = "go back", group = "tag"}),
-
-    awful.key({ modkey,           }, "j",
-        function ()
-            awful.client.focus.byidx( 1)
-        end,
-        {description = "focus next by index", group = "client"}
-    ),
-    awful.key({ modkey,           }, "k",
-        function ()
-            awful.client.focus.byidx(-1)
-        end,
-        {description = "focus previous by index", group = "client"}
-    ),
-    awful.key({ modkey,           }, "w", function () mymainmenu:show() end,
-              {description = "show main menu", group = "awesome"}),
-
+    awful.key({ key_super, key_shift }, key_slash, hotkeys_popup.show_help,
+              {description = "show KB", group = "Window Manager"}),
+    -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
+    awful.key({ key_control, key_meta }, key_left,   awful.tag.viewprev,
+              {description = "go to next ws", group = "Window Manager"}), -- TODO
+    awful.key({ key_control, key_super }, key_left,   awful.tag.viewprev,
+              {description = "go to next ws", group = "Window Manager"}), -- TODO
+    awful.key({ key_control, key_meta }, key_right,  awful.tag.viewnext,
+              {description = "go to prev ws", group = "Window Manager"}), -- TODO
+    awful.key({ key_control, key_super }, key_right,  awful.tag.viewnext,
+              {description = "go to prev ws", group = "Window Manager"}), -- TODO
+    -- awful.key({ modkey }, "Escape", awful.tag.history.restore,
+    --           {description = "go back", group = "tag"}),
+    -- awful.key({ modkey }, "j",
+    --     function ()
+    --         awful.client.focus.byidx( 1)
+    --     end,
+    --     {description = "focus next by index", group = "client"}
+    -- ),
+    -- awful.key({ modkey }, "k",
+    --     function ()
+    --         awful.client.focus.byidx(-1)
+    --     end,
+    --     {description = "focus previous by index", group = "client"}
+    -- ),
+    -- awful.key({ modkey }, "w", function () mymainmenu:show() end,
+    --           {description = "show main menu", group = "awesome"}),
+    awful.key({ key_super }, "a", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32") end,
+              {description = "open Windows Start Menu / Mac Launchpad", group = "Menu"}),
+    awful.key({ key_meta }, "F1", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32") end,
+              {description = "open Windows Start Menu / Mac Launchpad", group = "Menu"}),
+    awful.key({ key_super }, "F1", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32") end,
+              {description = "open Windows Start Menu / Mac Launchpad", group = "Menu"}),
+    awful.key({ key_control }, key_escape, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32") end,
+              {description = "open Windows Start Menu / Mac Launchpad", group = "Menu"}),
     -- Layout manipulation
-    awful.key({ modkey, "Shift"   }, "j", function () awful.client.swap.byidx(  1)    end,
-              {description = "swap with next client by index", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "k", function () awful.client.swap.byidx( -1)    end,
-              {description = "swap with previous client by index", group = "client"}),
-    awful.key({ modkey, "Control" }, "j", function () awful.screen.focus_relative( 1) end,
-              {description = "focus the next screen", group = "screen"}),
-    awful.key({ modkey, "Control" }, "k", function () awful.screen.focus_relative(-1) end,
-              {description = "focus the previous screen", group = "screen"}),
-    awful.key({ modkey,           }, "u", awful.client.urgent.jumpto,
-              {description = "jump to urgent client", group = "client"}),
-    awful.key({ modkey,           }, "Tab",
+    -- awful.key({ modkey, "Shift"   }, "j", function () awful.client.swap.byidx(  1)    end,
+    --           {description = "swap with next client by index", group = "client"}),
+    -- awful.key({ modkey, "Shift"   }, "k", function () awful.client.swap.byidx( -1)    end,
+    --           {description = "swap with previous client by index", group = "client"}),
+    -- awful.key({ modkey, "Control" }, "j", function () awful.screen.focus_relative( 1) end,
+    --           {description = "focus the next screen", group = "screen"}),
+    -- awful.key({ modkey, "Control" }, "k", function () awful.screen.focus_relative(-1) end,
+    --           {description = "focus the previous screen", group = "screen"}),
+    -- awful.key({ modkey }, "u", awful.client.urgent.jumpto,
+    --           {description = "jump to urgent client", group = "client"}),
+    awful.key({ modkey }, "Tab",
         function ()
             awful.client.focus.history.previous()
             if client.focus then
@@ -290,105 +386,127 @@ globalkeys = gears.table.join(
             end
         end,
         {description = "go back", group = "client"}),
-
     -- Standard program
-    awful.key({ modkey,           }, "Return", function () awful.spawn(terminal) end,
-              {description = "open a terminal", group = "launcher"}),
-    awful.key({ modkey, "Control" }, "r", awesome.restart,
-              {description = "reload awesome", group = "awesome"}),
-    awful.key({ modkey, "Shift"   }, "q", awesome.quit,
-              {description = "quit awesome", group = "awesome"}),
-
-    awful.key({ modkey,           }, "l",     function () awful.tag.incmwfact( 0.05)          end,
-              {description = "increase master width factor", group = "layout"}),
-    awful.key({ modkey,           }, "h",     function () awful.tag.incmwfact(-0.05)          end,
-              {description = "decrease master width factor", group = "layout"}),
-    awful.key({ modkey, "Shift"   }, "h",     function () awful.tag.incnmaster( 1, nil, true) end,
-              {description = "increase the number of master clients", group = "layout"}),
-    awful.key({ modkey, "Shift"   }, "l",     function () awful.tag.incnmaster(-1, nil, true) end,
-              {description = "decrease the number of master clients", group = "layout"}),
-    awful.key({ modkey, "Control" }, "h",     function () awful.tag.incncol( 1, nil, true)    end,
-              {description = "increase the number of columns", group = "layout"}),
-    awful.key({ modkey, "Control" }, "l",     function () awful.tag.incncol(-1, nil, true)    end,
-              {description = "decrease the number of columns", group = "layout"}),
-    awful.key({ modkey,           }, "space", function () awful.layout.inc( 1)                end,
-              {description = "select next", group = "layout"}),
-    awful.key({ modkey, "Shift"   }, "space", function () awful.layout.inc(-1)                end,
-              {description = "select previous", group = "layout"}),
-
-    awful.key({ modkey, "Control" }, "n",
-              function ()
-                  local c = awful.client.restore()
-                  -- Focus restored client
-                  if c then
-                    c:emit_signal(
-                        "request::activate", "key.unminimize", {raise = true}
-                    )
-                  end
-              end,
-              {description = "restore minimized", group = "client"}),
-
+    awful.key({ key_super }, key_return, function () awful.spawn("x-terminal-emulator") end,
+              {description = "open Terminal Emulator", group = "App"}),
+    awful.key({ key_control, key_meta }, "t", function () awful.spawn("x-terminal-emulator") end,
+              {description = "open Terminal Emulator", group = "App"}),
+    awful.key({ key_super }, "t", function () awful.spawn("x-terminal-emulator") end,
+              {description = "open Terminal Emulator", group = "App"}),
+    awful.key({ key_super }, "e", function () awful.spawn.with_shell("xdg-open .") end,
+              {description = "open Windows File Explorer / Mac Finder / Linux File Manager", group = "App"}),
+    awful.key({ key_super, key_shift }, "r", awesome.restart,
+              {description = "Desktop Restart", group = "Window Manager"}), -- TODO also add awesome -k befire running start-desktop.sh
+    awful.key({ key_super, key_shift }, "k", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill") end,
+              {description = "Desktop Kill", group = "Window Manager"}),
+    -- awful.key({ key_super, key_shift }, "e", awesome.quit,
+    --           {description = "quit awesome", group = "Window Manager"}), -- TODO
+    -- WM control
+    -- awful.key({ modkey }, "l",     function () awful.tag.incmwfact( 0.05)          end,
+    --           {description = "increase master width factor", group = "layout"}),
+    -- awful.key({ modkey }, "h",     function () awful.tag.incmwfact(-0.05)          end,
+    --           {description = "decrease master width factor", group = "layout"}),
+    -- awful.key({ modkey, "Shift"   }, "h",     function () awful.tag.incnmaster( 1, nil, true) end,
+    --           {description = "increase the number of master clients", group = "layout"}),
+    -- awful.key({ modkey, "Shift"   }, "l",     function () awful.tag.incnmaster(-1, nil, true) end,
+    --           {description = "decrease the number of master clients", group = "layout"}),
+    -- awful.key({ modkey, "Control" }, "h",     function () awful.tag.incncol( 1, nil, true)    end,
+    --           {description = "increase the number of columns", group = "layout"}),
+    -- awful.key({ modkey, "Control" }, "l",     function () awful.tag.incncol(-1, nil, true)    end,
+    --           {description = "decrease the number of columns", group = "layout"}),
+    awful.key({ key_super, key_shift }, key_pgdn, function () awful.layout.inc( 1)            end,
+              {description = "Window Layout Next", group = "Window Manager"}),
+    awful.key({ key_super, key_shift }, key_pgup, function () awful.layout.inc(-1)            end,
+              {description = "Window Layout Previous", group = "Window Manager"}),
+    -- awful.key({ modkey, "Control" }, "n",
+    --           function ()
+    --               local c = awful.client.restore()
+    --               -- Focus restored client
+    --               if c then
+    --                 c:emit_signal(
+    --                     "request::activate", "key.unminimize", {raise = true}
+    --                 )
+    --               end
+    --           end,
+    --           {description = "restore minimized", group = "client"}),
     -- Prompt
-    awful.key({ modkey },            "r",     function () awful.screen.focused().mypromptbox:run() end,
-              {description = "run prompt", group = "launcher"}),
-
-    awful.key({ modkey }, "x",
-              function ()
-                  awful.prompt.run {
-                    prompt       = "Run Lua code: ",
-                    textbox      = awful.screen.focused().mypromptbox.widget,
-                    exe_callback = awful.util.eval,
-                    history_path = awful.util.get_cache_dir() .. "/history_eval"
-                  }
-              end,
-              {description = "lua execute prompt", group = "awesome"}),
+    -- awful.key({ modkey },            "r",     function () awful.screen.focused().mypromptbox:run() end,
+    --           {description = "run prompt", group = "launcher"}),
+    -- awful.key({ modkey }, "x",
+    --           function ()
+    --               awful.prompt.run {
+    --                 prompt       = "Run Lua code: ",
+    --                 textbox      = awful.screen.focused().mypromptbox.widget,
+    --                 exe_callback = awful.util.eval,
+    --                 history_path = awful.util.get_cache_dir() .. "/history_eval"
+    --               }
+    --           end,
+    --           {description = "lua execute prompt", group = "awesome"}),
     -- Menubar
-    awful.key({ modkey }, "p", function() menubar.show() end,
-              {description = "show the menubar", group = "launcher"})
+    -- awful.key({ modkey }, "p", function() menubar.show() end,
+    --           {description = "show the menubar", group = "launcher"})
+    awful.key({ key_super }, "d", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight") end,
+              {description = "open Mac Spotlight", group = "Run Launcher"}),
+    awful.key({ key_super }, "r", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight") end,
+              {description = "open Mac Spotlight", group = "Run Launcher"}),
+    awful.key({ key_meta }, key_space, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight") end,
+              {description = "open Mac Spotlight", group = "Run Launcher"}),
+    awful.key({ key_super }, key_space, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight") end,
+              {description = "open Mac Spotlight", group = "Run Launcher"}),
+    {}
 )
 
 clientkeys = gears.table.join(
-    awful.key({ modkey,           }, "f",
-        function (c)
-            c.fullscreen = not c.fullscreen
-            c:raise()
-        end,
-        {description = "toggle fullscreen", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "c",      function (c) c:kill()                         end,
-              {description = "close", group = "client"}),
-    awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
-              {description = "toggle floating", group = "client"}),
-    awful.key({ modkey, "Control" }, "Return", function (c) c:swap(awful.client.getmaster()) end,
-              {description = "move to master", group = "client"}),
-    awful.key({ modkey,           }, "o",      function (c) c:move_to_screen()               end,
-              {description = "move to screen", group = "client"}),
-    awful.key({ modkey,           }, "t",      function (c) c.ontop = not c.ontop            end,
-              {description = "toggle keep on top", group = "client"}),
-    awful.key({ modkey,           }, "n",
-        function (c)
-            -- The client currently has the input focus, so it cannot be
-            -- minimized, since minimized clients can't have the focus.
-            c.minimized = true
-        end ,
-        {description = "minimize", group = "client"}),
-    awful.key({ modkey,           }, "m",
-        function (c)
-            c.maximized = not c.maximized
-            c:raise()
-        end ,
-        {description = "(un)maximize", group = "client"}),
-    awful.key({ modkey, "Control" }, "m",
-        function (c)
-            c.maximized_vertical = not c.maximized_vertical
-            c:raise()
-        end ,
-        {description = "(un)maximize vertically", group = "client"}),
-    awful.key({ modkey, "Shift"   }, "m",
-        function (c)
-            c.maximized_horizontal = not c.maximized_horizontal
-            c:raise()
-        end ,
-        {description = "(un)maximize horizontally", group = "client"})
+    -- awful.key({ modkey }, "f",
+    --     function (c)
+    --         c.fullscreen = not c.fullscreen
+    --         c:raise()
+    --     end,
+    --     {description = "toggle fullscreen", group = "client"}),
+    -- awful.key({ modkey, "Shift"   }, "c",      function (c) c:kill()                         end,
+    --           {description = "close", group = "client"}),
+    awful.key({ key_meta }, "F4",      function (c) c:kill()                         end,
+              {description = "kill focused win", group = "Window Manager"}),
+    awful.key({ key_super }, "q",      function (c) c:kill()                         end,
+              {description = "kill focused win", group = "Window Manager"}),
+    awful.key({ key_meta }, "q",      function (c) c:kill()                         end,
+              {description = "kill focused win", group = "Window Manager"}),
+    awful.key({ key_super, key_shift }, "q",   function (c) c:kill()                         end,
+              {description = "kill focused win", group = "Window Manager"}),
+    -- awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
+    --           {description = "toggle floating", group = "client"}),
+    -- awful.key({ modkey, "Control" }, "Return", function (c) c:swap(awful.client.getmaster()) end,
+    --           {description = "move to master", group = "client"}),
+    -- awful.key({ modkey }, "o",      function (c) c:move_to_screen()               end,
+    --           {description = "move to screen", group = "client"}),
+    -- awful.key({ modkey }, "t",      function (c) c.ontop = not c.ontop            end,
+    --           {description = "toggle keep on top", group = "client"}),
+    -- awful.key({ modkey }, "n",
+    --     function (c)
+    --         -- The client currently has the input focus, so it cannot be
+    --         -- minimized, since minimized clients can't have the focus.
+    --         c.minimized = true
+    --     end ,
+    --     {description = "minimize", group = "client"}),
+    -- awful.key({ modkey }, "m",
+    --     function (c)
+    --         c.maximized = not c.maximized
+    --         c:raise()
+    --     end ,
+    --     {description = "(un)maximize", group = "client"}),
+    -- awful.key({ modkey, "Control" }, "m",
+    --     function (c)
+    --         c.maximized_vertical = not c.maximized_vertical
+    --         c:raise()
+    --     end ,
+    --     {description = "(un)maximize vertically", group = "client"}),
+    -- awful.key({ modkey, "Shift"   }, "m",
+    --     function (c)
+    --         c.maximized_horizontal = not c.maximized_horizontal
+    --         c:raise()
+    --     end ,
+    --     {description = "(un)maximize horizontally", group = "client"}),
+    {}
 )
 
 -- Bind all key numbers to tags.
@@ -405,19 +523,19 @@ for i = 1, 9 do
                            tag:view_only()
                         end
                   end,
-                  {description = "view tag #"..i, group = "tag"}),
+                  {description = "go to ws ["..i.."]", group = "Window Manager"}),
         -- Toggle tag display.
-        awful.key({ modkey, "Control" }, "#" .. i + 9,
-                  function ()
-                      local screen = awful.screen.focused()
-                      local tag = screen.tags[i]
-                      if tag then
-                         awful.tag.viewtoggle(tag)
-                      end
-                  end,
-                  {description = "toggle tag #" .. i, group = "tag"}),
+        -- awful.key({ modkey, "Control" }, "#" .. i + 9,
+        --           function ()
+        --               local screen = awful.screen.focused()
+        --               local tag = screen.tags[i]
+        --               if tag then
+        --                  awful.tag.viewtoggle(tag)
+        --               end
+        --           end,
+        --           {description = "toggle tag #" .. i, group = "tag"}),
         -- Move client to tag.
-        awful.key({ modkey, "Shift" }, "#" .. i + 9,
+        awful.key({ key_super, "Shift" }, "#" .. i + 9,
                   function ()
                       if client.focus then
                           local tag = client.focus.screen.tags[i]
@@ -426,18 +544,19 @@ for i = 1, 9 do
                           end
                      end
                   end,
-                  {description = "move focused client to tag #"..i, group = "tag"}),
+                  {description = "mov focused win to ws #"..i, group = "Window Manager"}),
         -- Toggle tag on focused client.
-        awful.key({ modkey, "Control", "Shift" }, "#" .. i + 9,
-                  function ()
-                      if client.focus then
-                          local tag = client.focus.screen.tags[i]
-                          if tag then
-                              client.focus:toggle_tag(tag)
-                          end
-                      end
-                  end,
-                  {description = "toggle focused client on tag #" .. i, group = "tag"})
+        -- awful.key({ modkey, "Control", "Shift" }, "#" .. i + 9,
+        --           function ()
+        --               if client.focus then
+        --                   local tag = client.focus.screen.tags[i]
+        --                   if tag then
+        --                       client.focus:toggle_tag(tag)
+        --                   end
+        --               end
+        --           end,
+        --           {description = "toggle focused client on tag #" .. i, group = "tag"}),
+        {}
     )
 end
 

@@ -41,6 +41,9 @@ set $left Left
 set $down Down
 set $up Up
 set $right Right
+set $slash slash
+set $pgup Prior # or Page_Up
+set $pgdn Next # or Page_Down
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -96,13 +99,13 @@ floating_modifier $super
 # or left-clicking anywhere into the window while holding the floating modifier.
 tiling_drag modifier titlebar
 
-## open terminal
+## open Terminal Emulator
 #bindsym $mod+$return exec i3-sensible-terminal
-bindsym $super+$return exec xfce4-terminal
-bindsym $control+$meta+t exec xfce4-terminal
-bindsym $super+t exec xfce4-terminal
+bindsym $super+$return exec x-terminal-emulator
+bindsym $control+$meta+t exec x-terminal-emulator
+bindsym $super+t exec x-terminal-emulator
 
-# open Windows File Explorer / Mac Finder
+# open Windows File Explorer / Mac Finder / Linux File Manager
 bindsym $super+e exec xdg-open .
 
 # screenshot
@@ -111,7 +114,7 @@ bindsym $super+$prtsc exec --no-startup-id mkdir -p ~/Pictures/Screenshots && sc
 # screenshot area
 bindsym $super+$shift+s exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --freeze --select --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
 
-## kill active window
+## kill focused win
 bindsym $meta+F4 kill
 bindsym $super+q kill
 bindsym $meta+q kill
@@ -131,7 +134,6 @@ bindsym Control+button1 kill
 # bindsym $meta+$space exec --no-startup-id dmenu_run -b -fn 'JetBrains Mono-8' -nb '#000000' -nf '#CCFF00' -sb '#00ADD8' -sf '#000000'
 
 ## open Windows Start Menu / Mac Launchpad
-bindsym F4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $super+a exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $meta+F1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $super+F1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
@@ -303,7 +305,9 @@ bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/
 # reload the configuration file
 #bindsym $super+$shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
+# Desktop Restart
 bindsym $super+$shift+r restart
+# Desktop Kill
 bindsym $super+$shift+k exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill
 # exit i3 (logs you out of your X session)
 #bindsym $super+$shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"

@@ -1,6 +1,7 @@
 #!/bin/bash
 
 SCRIPT_NAME="start-desktop.sh"
+
 KILL_ONLY=false
 
 for arg in "$@"; do
