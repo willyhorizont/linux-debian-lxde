@@ -329,11 +329,70 @@ end
 
 local fav_apps = load_fav_apps()
 
-local menubar_utils = require("menubar.utils")
+local icon_index = nil
+
+local function build_icon_index()
+    icon_index = {}
+    local home = os.getenv("HOME") or ""
+    local cmd = string.format(
+        'find /usr/share/icons /usr/share/pixmaps "%s/.local/share/icons" \\( -name "*.png" -o -name "*.svg" \\) 2>/dev/null',
+        home
+    )
+    local p = io.popen(cmd)
+    if not p then return end
+    for full_path in p:lines() do
+        local name = full_path:match("([^/]+)$")
+        local base_name = name and (name:match("^(.+)%.png$") or name:match("^(.+)%.svg$"))
+        if base_name then
+            local size = 0
+            if full_path:match("scalable") then
+                size = 9999
+            else
+                local w = full_path:match("(%d+)x%d+")
+                if w then size = tonumber(w) or 0 end
+            end
+            local priority = full_path:lower():match("papirus") and (100000 + size) or size
+            local existing = icon_index[base_name]
+            if not existing or priority > existing.priority then
+                icon_index[base_name] = { priority = priority, path = full_path }
+            end
+        end
+    end
+    p:close()
+end
+
+local fallback_icon_cached = nil
+local function get_fallback_icon()
+    if fallback_icon_cached then return fallback_icon_cached end
+    local fallbacks = {
+        "/usr/share/icons/Papirus/32x32/mimetypes/unknown.svg",
+        "/usr/share/icons/breeze/emblems/22/emblem-question.svg",
+        "/usr/share/icons/Adwaita/scalable/status/image-missing.svg",
+        "/usr/share/icons/Papirus/32x32/status/image-missing.svg",
+        "/usr/share/icons/breeze/status/22/image-missing.svg",
+    }
+    for _, fb in ipairs(fallbacks) do
+        if gears.filesystem.file_readable(fb) then
+            fallback_icon_cached = fb
+            return fb
+        end
+    end
+    fallback_icon_cached = beautiful.awesome_icon
+    return fallback_icon_cached
+end
+
 local function get_icon_path(icon_name)
-    if not icon_name then return beautiful.awesome_icon end
-    if gears.filesystem.file_readable(icon_name) then return icon_name end
-    return menubar_utils.lookup_icon(icon_name) or beautiful.awesome_icon
+    if not icon_index then
+        build_icon_index()
+    end
+    if not icon_name or icon_name == "" then
+        return get_fallback_icon()
+    end
+    if gears.filesystem.file_readable(icon_name) then
+        return icon_name
+    end
+    local entry = icon_index[icon_name]
+    return entry and entry.path or get_fallback_icon()
 end
 
 local function create_dock_widget(s)

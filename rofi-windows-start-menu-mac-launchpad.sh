@@ -62,26 +62,24 @@ fi
 
 if [ "$INDICATOR_MODE" = true ]; then
     ICON_NAME="distributor-logo-debian"
-    ICON_PATH=$(find /usr/share/icons/Papirus /usr/share/icons/Papirus-Light /usr/share/icons/Papirus-Dark /usr/share/icons /usr/share/pixmaps "$HOME/.local/share/icons" -name "${ICON_NAME}.png" -o -name "${ICON_NAME}.svg" 2>/dev/null | awk '
+    ICON_PATH=$(find /usr/share/icons /usr/share/pixmaps "$HOME/.local/share/icons" \( -name "${ICON_NAME}.png" -o -name "${ICON_NAME}.svg" \) 2>/dev/null | awk '
+    BEGIN { best_prio = -1; best_path = "" }
     {
         if ($0 ~ /scalable/) {
             size = 9999
+        } else if (match($0, /[0-9]+x[0-9]+/)) {
+            split(substr($0, RSTART, RLENGTH), parts, "x")
+            size = parts[1] + 0
         } else {
-            match($0, /[0-9]+x[0-9]+/)
-            if (RSTART > 0) {
-                split(substr($0, RSTART, RLENGTH), parts, "x")
-                size = parts[1]
-            } else {
-                size = 0
-            }
+            size = 0
         }
-        if (tolower($0) ~ /papirus/) {
-            priority = 100000 + size
-        } else {
-            priority = size
+        priority = (tolower($0) ~ /papirus/) ? (100000 + size) : size
+        if (priority > best_prio) {
+            best_prio = priority
+            best_path = $0
         }
-        print priority, $0
-    }' | sort -nr -k1 | awk '{print $2}' | head -n 1)
+    }
+    END { if (best_path != "") print best_path }')
     set_fallback_icon_path() {
         local icon_path="$1"
         [ -z "$ICON_PATH" ] && [ -f "$icon_path" ] && ICON_PATH="$icon_path"
