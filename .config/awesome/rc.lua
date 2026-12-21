@@ -54,6 +54,37 @@ beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "sky/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "xresources/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "zenburn/theme.lua")
+
+beautiful.bg_normal       = "#FFFFFF"
+beautiful.fg_normal       = "#000000"
+beautiful.bg_focus        = "#FFFFFF"
+beautiful.fg_focus        = "#000000"
+beautiful.bg_urgent       = "#FF0000"
+beautiful.fg_urgent       = "#000000"
+beautiful.bg_minimize     = "#FF0000"
+beautiful.fg_minimize     = "#000000"
+beautiful.titlebar_bg_normal = "#EEEEEE"
+beautiful.titlebar_fg_normal = "#666666"
+beautiful.titlebar_bg_focus  = "#FFFFFF"
+beautiful.titlebar_fg_focus  = "#000000"
+beautiful.border_width    = 2
+beautiful.border_normal   = "#666666"
+beautiful.border_focus    = "#FF1493"
+beautiful.border_marked   = "#00ADD8"
+beautiful.useless_gap     = 2
+
+local states = { "normal", "focus" }
+for _, st in ipairs(states) do
+    local base_inact  = beautiful["titlebar_floating_button_" .. st .. "_inactive"]
+    local base_act    = beautiful["titlebar_floating_button_" .. st .. "_active"]
+    local hover_inact = beautiful["titlebar_floating_button_" .. st .. "_inactive_hover"]
+    local hover_act   = beautiful["titlebar_floating_button_" .. st .. "_active_hover"]
+    beautiful["titlebar_floating_button_" .. st .. "_inactive"]       = base_act
+    beautiful["titlebar_floating_button_" .. st .. "_active"]         = base_inact
+    beautiful["titlebar_floating_button_" .. st .. "_inactive_hover"] = hover_act
+    beautiful["titlebar_floating_button_" .. st .. "_active_hover"]   = hover_inact
+end
+
 local widget_hotkeys_popup_path = "/usr/share/awesome/lib/awful/hotkeys_popup/widget.lua"
 local f = io.open(widget_hotkeys_popup_path, "r")
 if f then
@@ -422,7 +453,7 @@ local function create_dock_widget(s)
                     bottom = 2,
                     widget = wibox.container.margin
                 },
-                bg = is_focused and "#222222" or "#00000000",
+                bg = is_focused and "#E0E0E0" or "#00000000",
                 shape = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
                 widget = wibox.container.background
             }
@@ -445,10 +476,10 @@ local function create_dock_widget(s)
             }
 
             app_button:connect_signal("mouse::enter", function()
-                app_button.bg = is_focused and "#333333" or "#1a1a1a"
+                app_button.bg = is_focused and "#D4D4D4" or "#EAEAEA"
             end)
             app_button:connect_signal("mouse::leave", function()
-                app_button.bg = is_focused and "#222222" or "#00000000"
+                app_button.bg = is_focused and "#E0E0E0" or "#00000000"
             end)
 
             local function activate_client(c)
@@ -1034,6 +1065,38 @@ client.connect_signal("request::titlebars", function(c)
         {}
     )
 
+    local float_btn  = awful.titlebar.widget.floatingbutton(c)
+    local min_btn    = awful.titlebar.widget.minimizebutton(c)
+    local max_btn    = awful.titlebar.widget.maximizedbutton(c)
+
+    local float_slot  = wibox.layout.fixed.horizontal()
+    local minmax_slot = wibox.layout.fixed.horizontal()
+
+    local function update_titlebar_buttons()
+        if not c.valid or not c.screen then return end
+        local is_floating_layout = (awful.layout.get(c.screen) == awful.layout.suit.floating)
+
+        float_slot:reset()
+        minmax_slot:reset()
+
+        if is_floating_layout then
+            minmax_slot:add(min_btn)
+            minmax_slot:add(max_btn)
+        else
+            float_slot:add(float_btn)
+        end
+    end
+
+    tag.connect_signal("property::layout", update_titlebar_buttons)
+    tag.connect_signal("property::selected", update_titlebar_buttons)
+    c:connect_signal("property::screen", update_titlebar_buttons)
+    c:connect_signal("unmanage", function()
+        tag.disconnect_signal("property::layout", update_titlebar_buttons)
+        tag.disconnect_signal("property::selected", update_titlebar_buttons)
+    end)
+
+    update_titlebar_buttons()
+
     awful.titlebar(c) : setup {
         { -- Left
             awful.titlebar.widget.iconwidget(c),
@@ -1042,18 +1105,21 @@ client.connect_signal("request::titlebars", function(c)
         },
         { -- Middle
             { -- Title
-                align  = "center",
+                align  = "left",
                 widget = awful.titlebar.widget.titlewidget(c)
             },
             buttons = buttons,
             layout  = wibox.layout.flex.horizontal
         },
         { -- Right
-            awful.titlebar.widget.floatingbutton (c),
-            awful.titlebar.widget.maximizedbutton(c),
-            awful.titlebar.widget.stickybutton   (c),
-            awful.titlebar.widget.ontopbutton    (c),
-            awful.titlebar.widget.closebutton    (c),
+            -- awful.titlebar.widget.floatingbutton(c),
+            float_slot,
+            -- awful.titlebar.widget.ontopbutton(c),
+            -- awful.titlebar.widget.stickybutton(c),
+            minmax_slot,
+            -- awful.titlebar.widget.minimizebutton(c),
+            -- awful.titlebar.widget.maximizedbutton(c),
+            awful.titlebar.widget.closebutton(c),
             layout = wibox.layout.fixed.horizontal()
         },
         layout = wibox.layout.align.horizontal
@@ -1061,9 +1127,9 @@ client.connect_signal("request::titlebars", function(c)
 end)
 
 -- Enable sloppy focus, so that focus follows mouse.
-client.connect_signal("mouse::enter", function(c)
-    c:emit_signal("request::activate", "mouse_enter", {raise = false})
-end)
+-- client.connect_signal("mouse::enter", function(c)
+--     c:emit_signal("request::activate", "mouse_enter", {raise = false})
+-- end)
 
 client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal end)
