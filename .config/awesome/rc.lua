@@ -54,8 +54,8 @@ beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "sky/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "xresources/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "zenburn/theme.lua")
-local widget_path = "/usr/share/awesome/lib/awful/hotkeys_popup/widget.lua"
-local f = io.open(widget_path, "r")
+local widget_hotkeys_popup_path = "/usr/share/awesome/lib/awful/hotkeys_popup/widget.lua"
+local f = io.open(widget_hotkeys_popup_path, "r")
 if f then
     local src = f:read("*all")
     f:close()
@@ -67,7 +67,7 @@ if f then
         'markup%.font%(self%.font,%s*modifiers %.%. %(key%.key or ""%) %.%. " "%s*%) %.%. markup%.font%(self%.description_font,%s*key%.description or ""%s*%)',
         'markup.font(self.description_font, (key.description or "") .. " ") .. markup.font(self.font, modifiers .. (key.key or ""))'
     )
-    local patched_widget = load(src, widget_path)()
+    local patched_widget = load(src, widget_hotkeys_popup_path)()
     hotkeys_popup.widget = patched_widget
     hotkeys_popup.show_help = patched_widget.show_help
     hotkeys_popup.add_hotkeys = patched_widget.add_hotkeys
@@ -241,9 +241,9 @@ local tasklist_buttons = gears.table.join(
                                                   )
                                               end
                                           end),
-                    --  awful.button({ }, 3, function()
-                    --                           awful.menu.client_list({ theme = { width = 250 } })
-                    --                       end),
+                     awful.button({ }, 3, function()
+                                              awful.menu.client_list({ theme = { width = 250 } })
+                                          end),
                      -- awful.button({ }, 4, function ()
                      --                          awful.client.focus.byidx(1)
                      --                      end),
@@ -267,6 +267,313 @@ end
 
 -- Re-set wallpaper when a screen's geometry changes (e.g. different resolution)
 screen.connect_signal("property::geometry", set_wallpaper)
+
+-- {{{ Dock
+local function load_fav_apps()
+    local home = os.getenv("HOME")
+    local primary_path = home .. "/willyhorizont.github.io/.config/fav-apps.txt"
+    local fallback_path = home .. "/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+
+    local f = io.open(primary_path, "r") or io.open(fallback_path, "r")
+    local apps = {}
+    if not f then return apps end
+
+    for line in f:lines() do
+        if not line:match("^%s*$") and not line:match("^%s*#") then
+            local _, cmd_raw, wm_class, icon_name, desc = line:match("^%s*(%S+)%s+(%S+)%s+(%S+)%s+(%S+)%s*(.-)%s*$")
+            if cmd_raw and wm_class then
+                local cmd = cmd_raw:gsub("%.desktop$", "")
+                table.insert(apps, {
+                    wm_class = wm_class,
+                    cmd      = cmd,
+                    icon     = icon_name,
+                    desc     = (desc and desc ~= "") and desc or cmd,
+                })
+            end
+        end
+    end
+    f:close()
+    return apps
+end
+
+local fav_apps = load_fav_apps()
+
+local menubar_utils = require("menubar.utils")
+local function get_icon_path(icon_name)
+    if not icon_name then return beautiful.awesome_icon end
+    if gears.filesystem.file_readable(icon_name) then return icon_name end
+    return menubar_utils.lookup_icon(icon_name) or beautiful.awesome_icon
+end
+
+local function create_dock_widget(s)
+    local dock_layout = wibox.layout.fixed.horizontal()
+    dock_layout.spacing = 4
+    local dock_menu = nil
+
+    local function close_dock_menu()
+        if dock_menu then
+            dock_menu.visible = false
+            dock_menu = nil
+        end
+    end
+    s.close_dock_menu = close_dock_menu
+
+    client.connect_signal("button::press", close_dock_menu)
+    root.buttons(gears.table.join(
+        root.buttons(),
+        awful.button({}, 1, close_dock_menu),
+        awful.button({}, 3, close_dock_menu),
+        {}
+    ))
+
+    local function update_dock()
+        dock_layout:reset()
+
+        local groups = {}
+        local ordered_keys = {}
+
+        for _, app in ipairs(fav_apps) do
+            local key = app.wm_class
+            groups[key] = { app = app, clients = {} }
+            table.insert(ordered_keys, key)
+        end
+
+        for _, c in ipairs(client.get(s)) do
+            if not c.skip_taskbar then
+                local full_wm_class = (c.instance or "") .. "." .. (c.class or "")
+                if not groups[full_wm_class] then
+                    groups[full_wm_class] = {
+                        app = {
+                            wm_class = full_wm_class,
+                            cmd      = nil,
+                            icon     = nil,
+                            desc     = c.name or c.class or full_wm_class,
+                        },
+                        clients = {}
+                    }
+                    table.insert(ordered_keys, full_wm_class)
+                end
+                table.insert(groups[full_wm_class].clients, c)
+            end
+        end
+
+        for _, key in ipairs(ordered_keys) do
+            local item = groups[key]
+            local count = #item.clients
+            local is_focused = false
+            for _, c in ipairs(item.clients) do
+                if client.focus == c then
+                    is_focused = true
+                    break
+                end
+            end
+
+            local icon_widget
+            if count > 0 and item.clients[1].icon then
+                icon_widget = wibox.widget {
+                    client = item.clients[1],
+                    widget = awful.widget.clienticon
+                }
+            else
+                icon_widget = wibox.widget {
+                    image = get_icon_path(item.app.icon),
+                    resize = true,
+                    widget = wibox.widget.imagebox
+                }
+            end
+
+            local indicator_color = "#00000000"
+            local indicator_width = 16
+            if is_focused then
+                indicator_color = "#FF1493"
+            elseif count > 0 then
+                indicator_color = "#00ADD8"
+            end
+
+            local app_button = wibox.widget {
+                {
+                    {
+                        {
+                            icon_widget,
+                            forced_width = 20,
+                            forced_height = 20,
+                            halign = "center",
+                            valign = "center",
+                            widget = wibox.container.place
+                        },
+                        {
+                            {
+                                wibox.widget.base.make_widget(),
+                                forced_width = indicator_width,
+                                forced_height = 3,
+                                bg = indicator_color,
+                                shape = gears.shape.rounded_bar,
+                                widget = wibox.container.background
+                            },
+                            halign = "center",
+                            widget = wibox.container.place
+                        },
+                        spacing = 2,
+                        layout = wibox.layout.fixed.vertical
+                    },
+                    left = 6,
+                    right = 6,
+                    top = 3,
+                    bottom = 2,
+                    widget = wibox.container.margin
+                },
+                bg = is_focused and "#222222" or "#00000000",
+                shape = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
+                widget = wibox.container.background
+            }
+
+            local tooltip_text = item.app.desc
+            if count > 1 then
+                tooltip_text = tooltip_text .. " (" .. count .. ")"
+            elseif count == 1 and not item.app.cmd and item.clients[1].name then
+                tooltip_text = item.clients[1].name
+            end
+            awful.tooltip {
+                objects = { app_button },
+                text = tooltip_text,
+                delay_show = 0.2,
+                bg = "#000000",
+                fg = "#CCFF00",
+                border_color = "#FF1493",
+                border_width = 1,
+                font = "JetBrains Mono 8",
+            }
+
+            app_button:connect_signal("mouse::enter", function()
+                app_button.bg = is_focused and "#333333" or "#1a1a1a"
+            end)
+            app_button:connect_signal("mouse::leave", function()
+                app_button.bg = is_focused and "#222222" or "#00000000"
+            end)
+
+            local function activate_client(c)
+                if c.first_tag and not c.first_tag.selected then
+                    c.first_tag:view_only()
+                end
+                c:emit_signal("request::activate", "dock", { raise = true })
+            end
+
+            app_button:buttons(gears.table.join(
+                awful.button({}, 1, function()
+                    if dock_menu then dock_menu:hide(); dock_menu = nil end
+                    if count == 0 then
+                        if item.app.cmd then awful.spawn(item.app.cmd) end
+                    elseif count == 1 then
+                        local c = item.clients[1]
+                        if client.focus ~= c then
+                            activate_client(c)
+                        end
+                    else
+                        local next_idx = 1
+                        for idx, c in ipairs(item.clients) do
+                            if client.focus == c then
+                                next_idx = (idx % count) + 1
+                                break
+                            end
+                        end
+                        activate_client(item.clients[next_idx])
+                    end
+                end),
+                awful.button({}, 2, function()
+                    if dock_menu then dock_menu:hide(); dock_menu = nil end
+                    if item.app.cmd then awful.spawn(item.app.cmd) end
+                end),
+                awful.button({}, 3, function()
+                    close_dock_menu()
+                    if #item.clients == 0 then return end
+
+                    local m = mouse.coords()
+                    local margin_right = 16
+                    local max_allowed_width = math.max(120, (s.workarea.x + s.workarea.width) - m.x - margin_right)
+
+                    local rows = wibox.layout.fixed.vertical()
+
+                    for _, c in ipairs(item.clients) do
+                        local ws_label = c.first_tag and ("[" .. c.first_tag.name .. "] ") or ""
+                        local full_text = ws_label .. (c.name or c.class or "Window")
+
+                        local tb = wibox.widget {
+                            markup    = gears.string.xml_escape(full_text),
+                            font      = "JetBrains Mono 8",
+                            widget    = wibox.widget.textbox,
+                        }
+
+                        local row = wibox.widget {
+                            {
+                                tb,
+                                left   = 6,
+                                right  = 6,
+                                top    = 4,
+                                bottom = 4,
+                                widget = wibox.container.margin,
+                            },
+                            bg     = "#000000",
+                            fg     = "#CCFF00",
+                            widget = wibox.container.background,
+                        }
+
+                        row:connect_signal("mouse::enter", function()
+                            row.bg = "#00ADD8"
+                            row.fg = "#000000"
+                        end)
+                        row:connect_signal("mouse::leave", function()
+                            row.bg = "#000000"
+                            row.fg = "#CCFF00"
+                        end)
+                        row:buttons(gears.table.join(
+                            awful.button({}, 1, function()
+                                close_dock_menu()
+                                activate_client(c)
+                            end)
+                        ))
+
+                        rows:add(row)
+                    end
+
+                    dock_menu = awful.popup {
+                        widget              = rows,
+                        maximum_width       = max_allowed_width,
+                        border_color        = "#FF1493",
+                        border_width        = 1,
+                        bg                  = "#000000",
+                        ontop               = true,
+                        preferred_positions = { "top" },
+                        preferred_anchors   = { "front" },
+                        placement           = function(c)
+                            awful.placement.next_to(c, {
+                                preferred_positions = { "top" },
+                                preferred_anchors   = { "front" },
+                                geometry            = {
+                                    x      = m.x,
+                                    y      = s.workarea.y + s.workarea.height,
+                                    width  = 1,
+                                    height = 1,
+                                },
+                            })
+                        end,
+                        visible             = true,
+                    }
+                end)
+            ))
+
+            dock_layout:add(app_button)
+        end
+    end
+
+    for _, sig in ipairs({ "manage", "unmanage", "focus", "unfocus", "property::minimized", "property::hidden", "tagged", "untagged" }) do
+        client.connect_signal(sig, update_dock)
+    end
+    tag.connect_signal("property::selected", update_dock)
+
+    update_dock()
+    return dock_layout
+end
+-- }}}
 
 awful.screen.connect_for_each_screen(function(s)
     -- Wallpaper
@@ -295,11 +602,11 @@ awful.screen.connect_for_each_screen(function(s)
     }
 
     -- Create a tasklist widget
-    s.mytasklist = awful.widget.tasklist {
-        screen  = s,
-        filter  = awful.widget.tasklist.filter.currenttags,
-        buttons = tasklist_buttons
-    }
+    -- s.mytasklist = awful.widget.tasklist {
+    --     screen  = s,
+    --     filter  = awful.widget.tasklist.filter.currenttags,
+    --     buttons = tasklist_buttons
+    -- }
 
     -- Create the wibox
     s.wibar_top_bar = awful.wibar({ position = "top", screen = s, height = 16 })
@@ -313,7 +620,8 @@ awful.screen.connect_for_each_screen(function(s)
             -- s.mytaglist,
             -- s.mypromptbox,
         },
-        nil, -- s.mytasklist, -- Middle widget
+        nil, -- Middle widget
+        -- s.mytasklist, -- Middle widget
         -- Right widgets
         {
             layout = wibox.layout.fixed.horizontal,
@@ -324,6 +632,9 @@ awful.screen.connect_for_each_screen(function(s)
         },
     }
 
+    -- Create the custom dock widget
+    s.mydock = create_dock_widget(s)
+
     -- Create the wibox
     s.wibar_bottom_panel = awful.wibar({ position = "bottom", screen = s, height = 32 })
     -- Add widgets to the wibox
@@ -333,11 +644,13 @@ awful.screen.connect_for_each_screen(function(s)
         {
             layout = wibox.layout.fixed.horizontal,
             -- mylauncher,
+            s.mydock,
             s.mytaglist,
             s.mylayoutbox,
             -- s.mypromptbox,
         },
-        s.mytasklist, -- Middle widget
+        nil, -- Middle widget
+        -- s.mytasklist, -- Middle widget
         -- Right widgets
         {
             layout = wibox.layout.fixed.horizontal,
@@ -346,6 +659,13 @@ awful.screen.connect_for_each_screen(function(s)
             -- mytextclock,
         },
     }
+
+    s.wibar_top_bar:connect_signal("button::press", function()
+        if s.close_dock_menu then s.close_dock_menu() end
+    end)
+    s.wibar_bottom_panel:connect_signal("button::press", function()
+        if s.close_dock_menu then s.close_dock_menu() end
+    end)
 end)
 -- }}}
 
@@ -353,7 +673,12 @@ end)
 root.buttons(gears.table.join(
     -- -- awful.button({ }, 3, function () mymainmenu:toggle() end),
     -- awful.button({ }, 4, awful.tag.viewnext),
-    -- awful.button({ }, 5, awful.tag.viewprev)
+    -- awful.button({ }, 5, awful.tag.viewprev),
+    awful.button({ }, 1, function()
+        local s = awful.screen.focused()
+        if s and s.close_dock_menu then s.close_dock_menu() end
+    end),
+    {}
 ))
 -- }}}
 
@@ -671,11 +996,11 @@ awful.rules.rules = {
     --   properties = { screen = 1, tag = "2" } },
 
     -- Desktop Manager
-    { rule = { instance = "nemo-desktop",     class = "Nemo-desktop",    name = "^Desktop$",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, }, callback = function(c) c:geometry(c.screen.workarea) end, },
-    { rule = { instance = "spacefm",          class = "Spacefm",         name = "^spacefm$",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, }, callback = function(c) c:geometry(c.screen.workarea) end, },
-    { rule = { instance = "pcmanfm",          class = "Pcmanfm",         name = "^pcmanfm$",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, }, callback = function(c) c:geometry(c.screen.workarea) end, },
-    { rule = { instance = "xfdesktop",        class = "Xfdesktop",       name = "^Desktop$",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, }, callback = function(c) c:geometry(c.screen.workarea) end, },
-    { rule = { instance = "desktop_window",   class = "Caja",            name = "^Desktop$",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, }, callback = function(c) c:geometry(c.screen.workarea) end, },
+    { rule = { instance = "nemo-desktop",     class = "Nemo-desktop",    name = "^Desktop$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "spacefm",          class = "Spacefm",         name = "^spacefm$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "pcmanfm",          class = "Pcmanfm",         name = "^pcmanfm$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "xfdesktop",        class = "Xfdesktop",       name = "^Desktop$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "desktop_window",   class = "Caja",            name = "^Desktop$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
 }
 -- }}}
 
