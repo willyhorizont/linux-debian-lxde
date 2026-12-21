@@ -146,12 +146,12 @@ key_pgdn        = "Next" or "Page_Down"
 
 -- Table of layouts to cover with awful.layout.inc, order matters.
 awful.layout.layouts = {
-    awful.layout.suit.spiral.dwindle,
-    awful.layout.suit.spiral,
     awful.layout.suit.tile,
     awful.layout.suit.tile.left,
     awful.layout.suit.tile.bottom,
     awful.layout.suit.tile.top,
+    awful.layout.suit.spiral.dwindle,
+    awful.layout.suit.spiral,
     awful.layout.suit.fair,
     awful.layout.suit.fair.horizontal,
     awful.layout.suit.corner.nw,
@@ -218,7 +218,7 @@ local taglist_buttons = gears.table.join(
                                                   client.focus:move_to_tag(t)
                                               end
                                           end),
-                    awful.button({ }, 3, awful.tag.viewtoggle),
+                    -- awful.button({ }, 3, awful.tag.viewtoggle),
                     awful.button({ modkey }, 3, function(t)
                                               if client.focus then
                                                   client.focus:toggle_tag(t)
@@ -241,9 +241,9 @@ local tasklist_buttons = gears.table.join(
                                                   )
                                               end
                                           end),
-                     awful.button({ }, 3, function()
-                                              awful.menu.client_list({ theme = { width = 250 } })
-                                          end),
+                    --  awful.button({ }, 3, function()
+                    --                           awful.menu.client_list({ theme = { width = 250 } })
+                    --                       end),
                      -- awful.button({ }, 4, function ()
                      --                          awful.client.focus.byidx(1)
                      --                      end),
@@ -599,7 +599,8 @@ clientbuttons = gears.table.join(
     awful.button({ modkey }, 3, function (c)
         c:emit_signal("request::activate", "mouse_click", {raise = true})
         awful.mouse.client.resize(c)
-    end)
+    end),
+    {}
 )
 
 -- Set keys
@@ -704,7 +705,8 @@ client.connect_signal("request::titlebars", function(c)
         awful.button({ }, 3, function()
             c:emit_signal("request::activate", "titlebar", {raise = true})
             awful.mouse.client.resize(c)
-        end)
+        end),
+        {}
     )
 
     awful.titlebar(c) : setup {
