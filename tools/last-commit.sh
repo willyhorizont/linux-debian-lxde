@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.18.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.18.2" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,13 +17,12 @@ M="
 [old]
 
 [new]
-update awesome config init;
-fix reversed desc;
+update awesome rc lua config, upate awful.hotkeys_popup, remove awful.widget.launcher, remove awful.widget.keyboardlayout, remove awful.widget.prompt, remove scrollup scrolldown MMB, add basic wibar_top_bar, add basic wibar_bottom_panel, update win rule, add Desktop Manager win rule;
 
 [working on]
 # mkdir -p ./.config/awesome/themes && cp -r /usr/share/awesome/themes/. ./.config/awesome/themes/
-update i3 config, add show KB;
-update lxde openbox rc xml config, add show KB;
+update i3 config, add show KB, add mov focused win to ws kb;
+update lxde openbox rc xml config, add show KB, add mov focused win to ws kb;
 
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
 try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
