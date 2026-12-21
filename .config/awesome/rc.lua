@@ -336,13 +336,13 @@ globalkeys = gears.table.join(
               {description = "show KB", group = "Window Manager"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
     awful.key({ key_control, key_meta }, key_left,   awful.tag.viewprev,
-              {description = "go to next ws", group = "Window Manager"}), -- TODO
+              {description = "go to prev ws", group = "Window Manager"}), -- TODO
     awful.key({ key_control, key_super }, key_left,   awful.tag.viewprev,
-              {description = "go to next ws", group = "Window Manager"}), -- TODO
+              {description = "go to prev ws", group = "Window Manager"}), -- TODO
     awful.key({ key_control, key_meta }, key_right,  awful.tag.viewnext,
-              {description = "go to prev ws", group = "Window Manager"}), -- TODO
+              {description = "go to next ws", group = "Window Manager"}), -- TODO
     awful.key({ key_control, key_super }, key_right,  awful.tag.viewnext,
-              {description = "go to prev ws", group = "Window Manager"}), -- TODO
+              {description = "go to next ws", group = "Window Manager"}), -- TODO
     -- awful.key({ modkey }, "Escape", awful.tag.history.restore,
     --           {description = "go back", group = "tag"}),
     -- awful.key({ modkey }, "j",
