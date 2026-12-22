@@ -2,12 +2,6 @@
 
 SCRIPT_NAME="rofi-windows-task-view-mac-mission-control.sh"
 case "$DESKTOP_SESSION" in
-    LXDE|openbox)
-        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
-            exit 1
-        fi
-        ;;
     i3)
         if ! command -v i3-msg >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
             notify-send "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
@@ -15,26 +9,47 @@ case "$DESKTOP_SESSION" in
         fi
         ;;
     *)
-        notify-send "[$SCRIPT_NAME] Error: Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
+        # LXDE|openbox or any EWMH compliant WM
+        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
+            notify-send "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
+            exit 1
+        fi
         ;;
 esac
 
 switch_workspace() {
     local trgt_ws_nm="$1"
-    if ! echo "$trgt_ws_nm" | grep -qE '^[0-9]+$'; then
+    if ! echo "$trgt_ws_nm" | grep -qE '^[1-9][0-9]*$'; then
         notify-send "[$SCRIPT_NAME]" "Error: invalid input!"
         exit 1
     fi
     case "$DESKTOP_SESSION" in
-        LXDE|openbox)
+        i3)
+            if [ "$MOV_WIN_MODE" = true ]; then
+                i3-msg "[id=\"$TRGT_WIN_ID_DEC\"] move container to workspace number $trgt_ws_nm" >/dev/null
+            elif [ "$MOV_WS_MODE" = true ]; then
+                i3-msg "[workspace=\"$CUR_WS_NM\"] move container to workspace number $trgt_ws_nm" >/dev/null
+            fi
+            i3-msg workspace "$trgt_ws_nm" >/dev/null
+            ;;
+        *)
+            # LXDE|openbox or any EWMH compliant WM
             "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh"
             local ws_nms_len
             local trgt_ws_i
             trgt_ws_i=$((trgt_ws_nm - 1))
             ws_nms_len=$(xdotool get_num_desktops 2>/dev/null)
             if [ "$trgt_ws_i" -ge "${ws_nms_len:-1}" ]; then
-                xdotool set_num_desktops $((trgt_ws_i + 1))
+                case "$DESKTOP_SESSION" in
+                    awesome)
+                        awesome-client "_G.tgt_ws_nm = '$((trgt_ws_i + 1))'; dofile('$HOME/willyhorizont.github.io/linux-debian-lxde/awesome/set-num-ws.lua')"
+                        ;;
+                    *)
+                        # LXDE|openbox or any EWMH compliant WM [_NET_NUMBER_OF_DESKTOPS]
+                        xdotool set_num_desktops $((trgt_ws_i + 1))
+                        # wmctrl -n $((trgt_ws_i + 1))
+                        ;;
+                esac
             fi
             if [ "$MOV_WIN_MODE" = true ]; then
                 xdotool set_desktop_for_window "$TRGT_WIN_ID_DEC" "$trgt_ws_i"
@@ -44,14 +59,6 @@ switch_workspace() {
                 done <<< "$CUR_WS_WIDS"
             fi
             xdotool set_desktop "$trgt_ws_i"
-            ;;
-        i3)
-            if [ "$MOV_WIN_MODE" = true ]; then
-                i3-msg "[id=\"$TRGT_WIN_ID_DEC\"] move container to workspace number $trgt_ws_nm" >/dev/null
-            elif [ "$MOV_WS_MODE" = true ]; then
-                i3-msg "[workspace=\"$CUR_WS_NM\"] move container to workspace number $trgt_ws_nm" >/dev/null
-            fi
-            i3-msg workspace "$trgt_ws_nm" >/dev/null
             ;;
     esac
 }
@@ -129,13 +136,14 @@ rofi_win_pick() {
         exit 0
     fi
 
-    PRINT_OUTPUT=$(echo "$ROFI_INPUT" | awk '{print $0}')
-    echo "$PRINT_OUTPUT"
+    echo "$ROFI_INPUT"
 }
 
 IS_I3_MODE=false
 MODE_SELECTED=false
+GOTO_WS_MODE=false
 MOV_WIN_MODE=false
+MOV_CUR_WIN_MODE=false
 MOV_WS_MODE=false
 TRGT_WIN_ID_DEC=""
 WIN_DATA=""
@@ -168,6 +176,7 @@ while [[ $# -gt 0 ]]; do
             ;;
         --goto-ws)
             MODE_SELECTED=true
+            GOTO_WS_MODE=true
             shift
             ;;
         --mov-win)
@@ -181,6 +190,7 @@ while [[ $# -gt 0 ]]; do
             if [ -z "$TRGT_WIN_ID_HEX" ]; then
                 exit 0
             fi
+            TRGT_WIN_ID_DEC=$((TRGT_WIN_ID_HEX))
             WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $3}')
             FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=""; sub(/^[ \t]+/, ""); print}')
             shift
@@ -188,6 +198,7 @@ while [[ $# -gt 0 ]]; do
         --mov-cur-win)
             MODE_SELECTED=true
             MOV_WIN_MODE=true
+            MOV_CUR_WIN_MODE=true
             TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
             if [ -z "$TRGT_WIN_ID_DEC" ]; then
                 notify-send "[$SCRIPT_NAME]" "Error: active window not found!"
@@ -210,12 +221,11 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --number)
-            ACTION="--number"
             TRGT_WS_NM="$2"
             shift 2
             ;;
         *)
-            echo "Usage: $0 [--i3-mode] [--goto-win] [--goto-ws] [--mov-win] [--mov-cur-win] [--mov-cur-ws] [--plus] [--prev] [--next] [--number workspace_number]"
+            echo "Usage: $0 [--i3-mode] [--goto-win] [--goto-ws [--number N]] [--mov-win] [--mov-cur-win [--number N]] [--mov-cur-ws [--number N]] [--plus] [--prev] [--next]"
             exit 1
             ;;
     esac
@@ -224,7 +234,11 @@ done
 case "$ACTION" in
     --plus)
         case "$DESKTOP_SESSION" in
-            LXDE|openbox)
+            i3)
+                TRGT_WS_NM=$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
+                ;;
+            *)
+                # LXDE|openbox or any EWMH compliant WM
                 if [ "$IS_I3_MODE" = true ]; then
                     CUR_WS_NM=$(( $(xdotool get_desktop 2>/dev/null) + 1 ))
                     LS_WS_NM=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2 + 1}')
@@ -246,16 +260,21 @@ case "$ACTION" in
                     TRGT_WS_NM="$WS_NMS_LEN"
                 fi
                 ;;
-            i3)
-                TRGT_WS_NM=$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
-                ;;
         esac
         switch_workspace "$TRGT_WS_NM"
         exit 0
         ;;
     --prev|--next)
         case "$DESKTOP_SESSION" in
-            LXDE|openbox)
+            i3)
+                if [ "$ACTION" = "--next" ]; then
+                    i3-msg workspace next >/dev/null
+                else
+                    i3-msg workspace prev >/dev/null
+                fi
+                ;;
+            *)
+                # LXDE|openbox or any EWMH compliant WM
                 if [ "$IS_I3_MODE" = true ]; then
                     WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
                     CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
@@ -297,22 +316,7 @@ case "$ACTION" in
                     switch_workspace "$TRGT_WS_NM"
                 fi
                 ;;
-            i3)
-                if [ "$ACTION" = "--next" ]; then
-                    i3-msg workspace next >/dev/null
-                else
-                    i3-msg workspace prev >/dev/null
-                fi
-                ;;
         esac
-        exit 0
-        ;;
-    --number)
-        if ! echo "$TRGT_WS_NM" | grep -qE '^[1-9][0-9]*$'; then
-            notify-send "[$SCRIPT_NAME]" "Error: invalid input!"
-            exit 1
-        fi
-        switch_workspace "$TRGT_WS_NM"
         exit 0
         ;;
 esac
@@ -321,16 +325,43 @@ OPEN_WINS_DATA=${OPEN_WINS_DATA:-$("$HOME/willyhorizont.github.io/linux-debian-l
 WS_NMS=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')
 CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
 
-if [ -z "$WIN_META" ] && [ -z "$FULL_NM" ]; then
-    TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
-    if [ -z "$TRGT_WIN_ID_DEC" ]; then
-        notify-send "[$SCRIPT_NAME]" "Error: active window not found!"
+case "$DESKTOP_SESSION" in
+    i3)
+        CUR_WS_NM=$(i3-msg -t get_workspaces | jq -r '.[] | select(.focused==true).num')
+        ;;
+    *)
+        # LXDE|openbox or any EWMH compliant WM
+        CUR_WS_NM=$(echo "$WS_NMS" | awk -v ws_i="$CUR_WS_I" 'NR == ws_i + 1 {print $0}')
+        ;;
+esac
+WS_NM="[${CUR_WS_NM}]"
+
+CUR_WS_WIDS=$(echo "$OPEN_WINS_DATA" | awk -v ws="$CUR_WS_I" '$2 == ws {print $1}')
+
+if [ -n "$TRGT_WS_NM" ]; then
+    if [ "$GOTO_WS_MODE" != true ] && [ "$MOV_CUR_WIN_MODE" != true ] && [ "$MOV_WS_MODE" != true ]; then
+        notify-send "[$SCRIPT_NAME]" "Error: --number requires --goto-ws, --mov-cur-win, or --mov-cur-ws!"
         exit 1
     fi
-    TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
-    WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v widdec="$TRGT_WIN_ID_DEC" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(widdec) || tolower($1) == tolower(widhex) {print $0}')
-    WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
-    FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=$4=$5=$6=$7=$8=""; sub(/^[ \t]+/, ""); print}')
+    if ! echo "$TRGT_WS_NM" | grep -qE '^[1-9][0-9]*$'; then
+        notify-send "[$SCRIPT_NAME]" "Error: invalid input!"
+        exit 1
+    fi
+    if [ "$MOV_WS_MODE" = true ] && [ -z "$CUR_WS_WIDS" ]; then
+        exit 0
+    fi
+    switch_workspace "$TRGT_WS_NM"
+    exit 0
+fi
+
+if [ -z "$WIN_META" ] && [ -z "$FULL_NM" ]; then
+    TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
+    if [ -n "$TRGT_WIN_ID_DEC" ]; then
+        TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
+        WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v widdec="$TRGT_WIN_ID_DEC" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(widdec) || tolower($1) == tolower(widhex) {print $0}')
+        WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
+        FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=$4=$5=$6=$7=$8=""; sub(/^[ \t]+/, ""); print}')
+    fi
 fi
 
 if [ -z "$WIN_NM" ]; then
@@ -342,18 +373,6 @@ if [ -z "$WIN_NM" ]; then
     WIN_NM="$WIN_META $SHORT_NM"
     WIN_NM="[${WIN_NM}]"
 fi
-
-case "$DESKTOP_SESSION" in
-    LXDE|openbox)
-        CUR_WS_NM=$(echo "$WS_NMS" | awk -v ws_i="$CUR_WS_I" 'NR == ws_i + 1 {print $0}')
-        ;;
-    i3)
-        CUR_WS_NM=$(i3-msg -t get_workspaces | jq -r '.[] | select(.focused==true).num')
-        ;;
-esac
-WS_NM="[${CUR_WS_NM}]"
-
-CUR_WS_WIDS=$(echo "$OPEN_WINS_DATA" | awk -v ws="$CUR_WS_I" '$2 == ws {print $1}')
 
 MAIN_MENU_OPTIONS=(
     "Go to Workspace"

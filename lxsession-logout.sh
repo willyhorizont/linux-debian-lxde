@@ -1,16 +1,6 @@
 #!/bin/bash
 
 SCRIPT_NAME="lxsession-logout.sh"
-case "$DESKTOP_SESSION" in
-    LXDE)
-        ;;
-    openbox)
-        ;;
-    *)
-        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
-        ;;
-esac
 
 ACTION=""
 

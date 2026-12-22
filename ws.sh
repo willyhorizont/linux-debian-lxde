@@ -3,12 +3,6 @@
 SCRIPT_NAME="ws.sh"
 
 case "$DESKTOP_SESSION" in
-    LXDE|openbox)
-        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
-            exit 1
-        fi
-        ;;
     i3)
         if ! command -v i3-msg >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
             "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
@@ -16,8 +10,11 @@ case "$DESKTOP_SESSION" in
         fi
         ;;
     *)
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
+        # LXDE|openbox or any EWMH compliant WM
+        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
+            exit 1
+        fi
         ;;
 esac
 
@@ -120,7 +117,23 @@ fetch_workspaces() {
         done
     else
         case "$DESKTOP_SESSION" in
-            LXDE|openbox)
+            i3)
+                local ws_data
+                ws_data=$(i3-msg -t get_workspaces 2>/dev/null)
+                [ -z "$ws_data" ] && return 1
+                local parsed_ws
+                parsed_ws=$(echo "$ws_data" | jq -r '.[] | "\(.name) \(.focused)"')
+                [ "$REVERSE_ORDER" = true ] && parsed_ws=$(echo "$parsed_ws" | tac)
+                while read -r name focused; do
+                    if [ -z "$name" ]; then continue; fi
+                    WS_NAMES+=("$name")
+                    WS_FOCUSED+=("$focused")
+                    [ "$focused" = "true" ] && CUR_IDX=$idx
+                    idx=$((idx + 1))
+                done <<< "$parsed_ws"
+                ;;
+            *)
+                # LXDE|openbox or any EWMH compliant WM
                 local cur_ws_i
                 local ls_ws
                 local max_open_wins_ws_i
@@ -144,7 +157,16 @@ fetch_workspaces() {
                 local ws_nms_len
                 ws_nms_len=$(xdotool get_num_desktops 2>/dev/null)
                 if [ "$ws_nms_len" -ne "$ws_nms_len_nu" ]; then
-                    xdotool set_num_desktops "$ws_nms_len_nu"
+                    case "$DESKTOP_SESSION" in
+                        awesome)
+                            awesome-client "_G.tgt_ws_nm = '$ws_nms_len_nu'; dofile('$HOME/willyhorizont.github.io/linux-debian-lxde/awesome/set-num-ws.lua')"
+                            ;;
+                        *)
+                            # LXDE|openbox or any EWMH compliant WM [_NET_NUMBER_OF_DESKTOPS]
+                            xdotool set_num_desktops "$ws_nms_len_nu"
+                            # wmctrl -n "$ws_nms_len_nu"
+                            ;;
+                    esac
                     ws_nms_len="$ws_nms_len_nu"
                 fi
                 [ "$IS_MGR_MODE" = true ] && return 0
@@ -194,25 +216,6 @@ fetch_workspaces() {
                     fi
                     idx=$((idx + 1))
                 done
-                ;;
-            i3)
-                local ws_data
-                ws_data=$(i3-msg -t get_workspaces 2>/dev/null)
-                [ -z "$ws_data" ] && return 1
-                local parsed_ws
-                parsed_ws=$(echo "$ws_data" | jq -r '.[] | "\(.name) \(.focused)"')
-                [ "$REVERSE_ORDER" = true ] && parsed_ws=$(echo "$parsed_ws" | tac)
-                while read -r name focused; do
-                    if [ -z "$name" ]; then continue; fi
-                    WS_NAMES+=("$name")
-                    WS_FOCUSED+=("$focused")
-                    [ "$focused" = "true" ] && CUR_IDX=$idx
-                    idx=$((idx + 1))
-                done <<< "$parsed_ws"
-                ;;
-            *)
-                notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-                exit 1
                 ;;
         esac
     fi
@@ -481,17 +484,14 @@ handle_change
 if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
     [ -z "$GENMON_ID" ] && exit 0
     case "$DESKTOP_SESSION" in
-        LXDE|openbox)
-            pgrep -f ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
-            ;;
         i3)
             pgrep -f ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
             setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e '\''.container.window_properties | (false or (.instance == "nemo-desktop" and .class == "Nemo-desktop" and .title == "Desktop") or (.instance == "spacefm" and .class == "Spacefm" and .title == "spacefm") or (.instance == "pcmanfm" and .class == "Pcmanfm" and .title == "pcmanfm") or (.instance == "xfdesktop" and .class == "Xfdesktop" and .title == "Desktop") or (.instance == "desktop_window" and .class == "Caja" and .title == "Desktop") or false)'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
         *)
-            notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-            exit 1
+            # LXDE|openbox or any EWMH compliant WM
+            pgrep -f ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
+            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
     esac
     exit 0
@@ -505,19 +505,6 @@ EOF
 printf "%s" "$TOOLTIP_TXT" 1>&2
 
 case "$DESKTOP_SESSION" in
-    LXDE|openbox)
-        xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do
-            sleep 0.2
-            case "$ln" in
-                _NET_ACTIVE_WINDOW*)
-                    "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change
-                    ;;
-                *)
-                    handle_change
-                    ;;
-            esac
-        done
-        ;;
     i3)
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
             if echo "$event" | jq -e '.container.window_properties | (false or
@@ -534,7 +521,17 @@ case "$DESKTOP_SESSION" in
         done
         ;;
     *)
-        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
+        # LXDE|openbox or any EWMH compliant WM
+        xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do
+            sleep 0.2
+            case "$ln" in
+                _NET_ACTIVE_WINDOW*)
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change
+                    ;;
+                *)
+                    handle_change
+                    ;;
+            esac
+        done
         ;;
 esac

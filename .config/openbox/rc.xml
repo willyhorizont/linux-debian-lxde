@@ -309,12 +309,12 @@
     <!-- open Windows Task Manager / Mac Activity Monitor -->
     <keybind key="C-S-Escape">
       <action name="Execute">
-        <command>xfce4-terminal -e btop</command>
+        <command>x-terminal-emulator -e btop</command>
       </action>
     </keybind>
     <keybind key="W-A-Escape">
       <action name="Execute">
-        <command>xfce4-terminal -e btop</command>
+        <command>x-terminal-emulator -e btop</command>
       </action>
     </keybind>
     <!-- toggle show dekstop -->
@@ -568,56 +568,63 @@
         <wrap>no</wrap>
       </action>
     </keybind>
-    <keybind key="W-1">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 1</command>
-        </action>
-    </keybind>
-    <keybind key="W-2">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 2</command>
-        </action>
-    </keybind>
-    <keybind key="W-3">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 3</command>
-        </action>
-    </keybind>
-    <keybind key="W-4">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 4</command>
-        </action>
-    </keybind>
-    <keybind key="W-5">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 5</command>
-        </action>
-    </keybind>
-    <keybind key="W-6">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 6</command>
-        </action>
-    </keybind>
-    <keybind key="W-7">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 7</command>
-        </action>
-    </keybind>
-    <keybind key="W-8">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 8</command>
-        </action>
-    </keybind>
-    <keybind key="W-9">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 9</command>
-        </action>
-    </keybind>
-    <keybind key="W-0">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 10</command>
-        </action>
-    </keybind>
+    <!-- go to other ws -->
+    <!--
+    <keybind key="W-1"><action name="GoToDesktop"><to>1</to></action></keybind>
+    <keybind key="W-2"><action name="GoToDesktop"><to>2</to></action></keybind>
+    <keybind key="W-3"><action name="GoToDesktop"><to>3</to></action></keybind>
+    <keybind key="W-4"><action name="GoToDesktop"><to>4</to></action></keybind>
+    <keybind key="W-5"><action name="GoToDesktop"><to>5</to></action></keybind>
+    <keybind key="W-6"><action name="GoToDesktop"><to>6</to></action></keybind>
+    <keybind key="W-7"><action name="GoToDesktop"><to>7</to></action></keybind>
+    <keybind key="W-8"><action name="GoToDesktop"><to>8</to></action></keybind>
+    <keybind key="W-9"><action name="GoToDesktop"><to>9</to></action></keybind>
+    <keybind key="W-0"><action name="GoToDesktop"><to>10</to></action></keybind>
+    -->
+    <keybind key="W-1"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 1</command></action></keybind>
+    <keybind key="W-2"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 2</command></action></keybind>
+    <keybind key="W-3"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 3</command></action></keybind>
+    <keybind key="W-4"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 4</command></action></keybind>
+    <keybind key="W-5"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 5</command></action></keybind>
+    <keybind key="W-6"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 6</command></action></keybind>
+    <keybind key="W-7"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 7</command></action></keybind>
+    <keybind key="W-8"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 8</command></action></keybind>
+    <keybind key="W-9"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 9</command></action></keybind>
+    <keybind key="W-0"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 10</command></action></keybind>
+    <!-- move focused win to other ws -->
+    <!--
+    <keybind key="W-S-1"><action name="SendToDesktop"><to>1</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop"><to>2</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop"><to>3</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop"><to>4</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-5"><action name="SendToDesktop"><to>5</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-6"><action name="SendToDesktop"><to>6</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-7"><action name="SendToDesktop"><to>7</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-8"><action name="SendToDesktop"><to>8</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-9"><action name="SendToDesktop"><to>9</to><follow>yes</follow></action></keybind>
+    <keybind key="W-S-0"><action name="SendToDesktop"><to>10</to><follow>yes</follow></action></keybind>
+    -->
+    <keybind key="W-S-1"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 1</command></action></keybind>
+    <keybind key="W-S-2"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 2</command></action></keybind>
+    <keybind key="W-S-3"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 3</command></action></keybind>
+    <keybind key="W-S-4"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 4</command></action></keybind>
+    <keybind key="W-S-5"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 5</command></action></keybind>
+    <keybind key="W-S-6"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 6</command></action></keybind>
+    <keybind key="W-S-7"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 7</command></action></keybind>
+    <keybind key="W-S-8"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 8</command></action></keybind>
+    <keybind key="W-S-9"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 9</command></action></keybind>
+    <keybind key="W-S-0"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 10</command></action></keybind>
+    <!-- move all win in cur ws to other ws (openbox have no native method) -->
+    <keybind key="W-C-S-1"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 1</command></action></keybind>
+    <keybind key="W-C-S-2"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 2</command></action></keybind>
+    <keybind key="W-C-S-3"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 3</command></action></keybind>
+    <keybind key="W-C-S-4"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 4</command></action></keybind>
+    <keybind key="W-C-S-5"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 5</command></action></keybind>
+    <keybind key="W-C-S-6"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 6</command></action></keybind>
+    <keybind key="W-C-S-7"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 7</command></action></keybind>
+    <keybind key="W-C-S-8"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 8</command></action></keybind>
+    <keybind key="W-C-S-9"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 9</command></action></keybind>
+    <keybind key="W-C-S-0"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 10</command></action></keybind>
     <!-- Keybindings for windows -->
     <!-- kill focused win -->
     <keybind key="A-F4">
@@ -683,7 +690,7 @@
         </action>
     </keybind>
     -->
-    <!-- cycle through Windows Tasks / Mac applications / Linux windows -->
+    <!-- cycle between Windows Tasks / Mac applications / Linux windows -->
     <keybind key="A-Tab">
         <action name="NextWindow"/>
     </keybind>
@@ -761,25 +768,25 @@
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
         </action>
     </keybind>
-    <!-- new Windows Virtual Desktop / Mac Space / Linux Workspace -->
+    <!-- new ws -->
     <keybind key="C-W-plus">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus</command>
         </action>
     </keybind>
-    <!-- go to Windows Virtual Desktop / Mac Space / Linux Workspace -->
+    <!-- go to other ws -->
     <keybind key="C-W-Return">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws</command>
         </action>
     </keybind>
-    <!-- move window to Windows Virtual Desktop / Mac Space / Linux Workspace -->
+    <!-- move focused win to other ws -->
     <keybind key="C-W-x">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win</command>
         </action>
     </keybind>
-    <!-- move windows in current Windows Virtual Desktop / Mac Space / Linux Workspace to other -->
+    <!-- move all win in cur ws to other ws -->
     <keybind key="C-W-S-x">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws</command>

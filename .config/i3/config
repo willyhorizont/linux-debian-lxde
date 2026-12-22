@@ -146,8 +146,8 @@ bindsym $meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian
 bindsym $super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
 
 # open Windows Task Manager / Mac Activity Monitor
-bindsym $control+$shift+$escape exec --no-startup-id xfce4-terminal -e btop
-bindsym $super+$meta+$escape exec --no-startup-id xfce4-terminal -e btop
+bindsym $control+$shift+$escape exec --no-startup-id x-terminal-emulator -e btop
+bindsym $super+$meta+$escape exec --no-startup-id x-terminal-emulator -e btop
 
 # toggle show dekstop
 bindsym $control+$super+d exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
@@ -214,7 +214,7 @@ bindsym $control+$super+f floating toggle
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
 
-# switch to workspace
+# go to other ws
 bindsym $super+1 workspace number 1
 bindsym $super+2 workspace number 2
 bindsym $super+3 workspace number 3
@@ -225,30 +225,62 @@ bindsym $super+7 workspace number 7
 bindsym $super+8 workspace number 8
 bindsym $super+9 workspace number 9
 bindsym $super+0 workspace number 10
-# bindsym $super+1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 1
-# bindsym $super+2 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 2
-# bindsym $super+3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 3
-# bindsym $super+4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 4
-# bindsym $super+5 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 5
-# bindsym $super+6 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 6
-# bindsym $super+7 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 7
-# bindsym $super+8 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 8
-# bindsym $super+9 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 9
-# bindsym $super+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --number 10
+# bindsym $super+1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 1
+# bindsym $super+2 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 2
+# bindsym $super+3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 3
+# bindsym $super+4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 4
+# bindsym $super+5 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 5
+# bindsym $super+6 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 6
+# bindsym $super+7 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 7
+# bindsym $super+8 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 8
+# bindsym $super+9 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 9
+# bindsym $super+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number 10
 
-# move focused container to workspace
-# bindsym $super+$shift+1 move container to workspace number 1
-# bindsym $super+$shift+2 move container to workspace number 2
-# bindsym $super+$shift+3 move container to workspace number 3
-# bindsym $super+$shift+4 move container to workspace number 4
-# bindsym $super+$shift+5 move container to workspace number 5
-# bindsym $super+$shift+6 move container to workspace number 6
-# bindsym $super+$shift+7 move container to workspace number 7
-# bindsym $super+$shift+8 move container to workspace number 8
-# bindsym $super+$shift+9 move container to workspace number 9
-# bindsym $super+$shift+0 move container to workspace number 10
+# move focused win to other ws
+bindsym $super+$shift+1 move container to workspace number 1, workspace number 1
+bindsym $super+$shift+2 move container to workspace number 2, workspace number 2
+bindsym $super+$shift+3 move container to workspace number 3, workspace number 3
+bindsym $super+$shift+4 move container to workspace number 4, workspace number 4
+bindsym $super+$shift+5 move container to workspace number 5, workspace number 5
+bindsym $super+$shift+6 move container to workspace number 6, workspace number 6
+bindsym $super+$shift+7 move container to workspace number 7, workspace number 7
+bindsym $super+$shift+8 move container to workspace number 8, workspace number 8
+bindsym $super+$shift+9 move container to workspace number 9, workspace number 9
+bindsym $super+$shift+0 move container to workspace number 10, workspace number 10
+# bindsym $super+$shift+1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 1
+# bindsym $super+$shift+2 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 2
+# bindsym $super+$shift+3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 3
+# bindsym $super+$shift+4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 4
+# bindsym $super+$shift+5 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 5
+# bindsym $super+$shift+6 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 6
+# bindsym $super+$shift+7 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 7
+# bindsym $super+$shift+8 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 8
+# bindsym $super+$shift+9 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 9
+# bindsym $super+$shift+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number 10
 
-# cycle through Windows Tasks / Mac applications / Linux windows
+# move all win in cur ws to other ws
+bindsym $super+$control+$shift+1 [workspace="__focused__"] move container to workspace number 1, workspace number 1
+bindsym $super+$control+$shift+2 [workspace="__focused__"] move container to workspace number 2, workspace number 2
+bindsym $super+$control+$shift+3 [workspace="__focused__"] move container to workspace number 3, workspace number 3
+bindsym $super+$control+$shift+4 [workspace="__focused__"] move container to workspace number 4, workspace number 4
+bindsym $super+$control+$shift+5 [workspace="__focused__"] move container to workspace number 5, workspace number 5
+bindsym $super+$control+$shift+6 [workspace="__focused__"] move container to workspace number 6, workspace number 6
+bindsym $super+$control+$shift+7 [workspace="__focused__"] move container to workspace number 7, workspace number 7
+bindsym $super+$control+$shift+8 [workspace="__focused__"] move container to workspace number 8, workspace number 8
+bindsym $super+$control+$shift+9 [workspace="__focused__"] move container to workspace number 9, workspace number 9
+bindsym $super+$control+$shift+0 [workspace="__focused__"] move container to workspace number 10, workspace number 10
+# bindsym $super+$control+$shift+1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 1
+# bindsym $super+$control+$shift+2 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 2
+# bindsym $super+$control+$shift+3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 3
+# bindsym $super+$control+$shift+4 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 4
+# bindsym $super+$control+$shift+5 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 5
+# bindsym $super+$control+$shift+6 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 6
+# bindsym $super+$control+$shift+7 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 7
+# bindsym $super+$control+$shift+8 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 8
+# bindsym $super+$control+$shift+9 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 9
+# bindsym $super+$control+$shift+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 10
+
+# cycle between Windows Tasks / Mac applications / Linux windows
 bindsym $meta+$tab workspace next
 bindsym $super+$tab workspace next
 bindsym $meta+$grave workspace next
@@ -286,20 +318,20 @@ bindsym $control+$meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux
 bindsym $control+$super+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 bindsym $control+$meta+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 
-# new Windows Virtual Desktop / Mac Space / Linux Workspace
+# new ws
 # bindsym $control+$super+plus exec --no-startup-id sh -c "i3-msg workspace \$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')"
 # bindsym $control+$super+plus exec --no-startup-id i3-msg workspace $(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
 bindsym $control+$super+plus exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode
 
-# go to Windows Virtual Desktop / Mac Space / Linux Workspace
+# go to other ws
 # bindsym $control+$super+$return exec --no-startup-id i3-input -P 'Go to workspace: ' -F 'workspace %s'
 bindsym $control+$super+$return exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws
 
-# move window to Windows Virtual Desktop / Mac Space / Linux Workspace
+# move focused win to other ws
 # bindsym $control+$super+x exec --no-startup-id i3-input -P 'Move window to workspace: ' -F 'move container to workspace %s'
 bindsym $control+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win
 
-# move windows in current Windows Virtual Desktop / Mac Space / Linux Workspace to other
+# move all win in cur ws to other ws
 bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws
 
 # reload the configuration file

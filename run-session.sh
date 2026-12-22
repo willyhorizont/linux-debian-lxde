@@ -8,22 +8,18 @@ for pid in $(pgrep -f ".*willyhorizont.*${SCRIPT_NAME}.*"); do
     fi
 done
 
-case "$DESKTOP_SESSION" in
-    LXDE|openbox)
-        ;;
-    i3)
-        ;;
-    *)
-        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
-        ;;
-esac
-
 set_ws_nms_len() {
     local ws_nms_len_nu="$1"
     case "$DESKTOP_SESSION" in
-        LXDE|openbox)
+        i3)
+            ;;
+        awesome)
+            awesome-client "_G.tgt_ws_nm = '$ws_nms_len_nu'; dofile('$HOME/willyhorizont.github.io/linux-debian-lxde/awesome/set-num-ws.lua')"
+            ;;
+        *)
+            # LXDE|openbox or any EWMH compliant WM [_NET_NUMBER_OF_DESKTOPS]
             xdotool set_num_desktops "$ws_nms_len_nu"
+            # wmctrl -n "$ws_nms_len_nu"
             ;;
     esac
 }
@@ -32,11 +28,12 @@ mov_cur_win() {
     local wid_dec="$1"
     local tgt_ws_nm="$2"
     case "$DESKTOP_SESSION" in
-        LXDE|openbox)
-            xdotool set_desktop_for_window "$wid_dec" "$((tgt_ws_nm - 1))"
-            ;;
         i3)
             i3-msg "[id=$wid_dec] move container to workspace $tgt_ws_nm"
+            ;;
+        *)
+            # LXDE|openbox or any EWMH compliant WM
+            xdotool set_desktop_for_window "$wid_dec" "$((tgt_ws_nm - 1))"
             ;;
     esac
 }
@@ -44,11 +41,12 @@ mov_cur_win() {
 goto_ws() {
     local tgt_ws_nm="$1"
     case "$DESKTOP_SESSION" in
-        LXDE|openbox)
-            xdotool set_desktop "$((tgt_ws_nm - 1))"
-            ;;
         i3)
             i3-msg "workspace $tgt_ws_nm"
+            ;;
+        *)
+            # LXDE|openbox or any EWMH compliant WM
+            xdotool set_desktop "$((tgt_ws_nm - 1))"
             ;;
     esac
 }

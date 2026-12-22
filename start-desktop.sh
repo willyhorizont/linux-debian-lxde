@@ -11,17 +11,6 @@ for arg in "$@"; do
     fi
 done
 
-if [ "$KILL_ONLY" = false ]; then
-    case "$DESKTOP_SESSION" in
-        LXDE|openbox|i3)
-            ;;
-        *)
-            notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-            exit 1
-            ;;
-    esac
-fi
-
 for pid in $(pgrep -f ".*start-desktop.*"); do
     if [ "$pid" != "$$" ]; then
         kill -9 "$pid" 2>/dev/null
@@ -127,7 +116,7 @@ done
 [ "$KILL_ONLY" = true ] && exit 0
 
 case "$DESKTOP_SESSION" in
-    i3|qtile|notion)
+    i3)
         python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-gtk-css.py"
         ;;
     *)

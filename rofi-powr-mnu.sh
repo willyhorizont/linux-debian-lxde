@@ -2,18 +2,14 @@
 
 SCRIPT_NAME="rofi-powr-mnu.sh"
 case "$DESKTOP_SESSION" in
-    LXDE)
-        CMD_LOGOUT="$HOME/willyhorizont.github.io/linux-debian-lxde/lxsession-logout.sh --logout"
-        ;;
-    openbox)
+    LXDE|openbox)
         CMD_LOGOUT="$HOME/willyhorizont.github.io/linux-debian-lxde/lxsession-logout.sh --logout"
         ;;
     i3)
         CMD_LOGOUT="i3-msg exit"
         ;;
     *)
-        notify-send "[$SCRIPT_NAME]" "Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
+        CMD_LOGOUT=""
         ;;
 esac
 
@@ -102,7 +98,8 @@ else
 fi
 
 if [ -z "${ALL_ACTIONS[$ACTION_KEY]}" ]; then
-    notify-send "$SCRIPT_NAME" "Error: Invalid input!"
+    notify-send "$SCRIPT_NAME" "Error: Unsupported action [${ACTION_KEY}]"
+    exit 1
 fi
 
 if [[ "$ACTION_KEY" =~ ^(shutdown|reboot|suspend|logout)$ ]] && ! [[ "$CMD_LOGOUT" == *"lxsession-logout.sh --logout"* && "$ACTION_KEY" == "logout" ]]; then
