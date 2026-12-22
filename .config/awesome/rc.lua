@@ -857,7 +857,8 @@ awful.screen.connect_for_each_screen(function(s)
 
     -- Each screen has its own tag table.
     -- awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s, awful.layout.layouts[1])
-    awful.tag({ "1" }, s, awful.layout.layouts[1])
+    -- awful.tag({ "1" }, s, awful.layout.layouts[1])
+    awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }, s, awful.layout.layouts[1])
 
     -- Create a promptbox for each screen
     -- s.mypromptbox = awful.widget.prompt()
@@ -1041,23 +1042,109 @@ local function smart_cycle_prev()
     end
 end
 
+local function ensure_tag(s, target_num)
+    for idx = #s.tags + 1, target_num do
+        awful.tag.add(tostring(idx), {
+            screen = s,
+            layout = awful.layout.layouts[1],
+        })
+    end
+    return s.tags[target_num]
+end
+
+local last_tag_before_show_desktop = nil
+local minimized_by_show_desktop = {}
+
+local function toggle_show_desktop()
+    local s = awful.screen.focused()
+    if not s then return end
+    local cur_tag = s.selected_tag
+    if not cur_tag then return end
+    local wins = {}
+    for _, c in ipairs(cur_tag:clients()) do
+        if not c.skip_taskbar then
+            table.insert(wins, c)
+        end
+    end
+    if awful.layout.get(s) == awful.layout.suit.floating then
+        local any_visible = false
+        for _, c in ipairs(wins) do
+            if not c.minimized then
+                any_visible = true
+                break
+            end
+        end
+        if any_visible then
+            minimized_by_show_desktop = {}
+            for _, c in ipairs(wins) do
+                if not c.minimized then
+                    c.minimized = true
+                    table.insert(minimized_by_show_desktop, c)
+                end
+            end
+        else
+            for _, c in ipairs(minimized_by_show_desktop) do
+                if c.valid and c.minimized then
+                    c.minimized = false
+                end
+            end
+            minimized_by_show_desktop = {}
+            if #wins > 0 then
+                wins[1]:emit_signal("request::activate", "show_desktop", { raise = true })
+            end
+        end
+    else
+        if #wins == 0 then
+            local target = last_tag_before_show_desktop
+            last_tag_before_show_desktop = nil
+            if target and target.valid and target ~= cur_tag then
+                target:view_only()
+            else
+                smart_cycle_prev()
+            end
+        else
+            last_tag_before_show_desktop = cur_tag
+            local max_ws_num = 1
+            for _, t in ipairs(s.tags) do
+                local t_has_win = false
+                for _, c in ipairs(t:clients()) do
+                    if not c.skip_taskbar then
+                        t_has_win = true
+                        break
+                    end
+                end
+                if t.selected or t_has_win then
+                    local num = tonumber(t.name)
+                    if num and num > max_ws_num then
+                        max_ws_num = num
+                    end
+                end
+            end
+            local empty_tag = ensure_tag(s, max_ws_num + 1)
+            if empty_tag then
+                empty_tag:view_only()
+            end
+        end
+    end
+end
+
 globalkeys = gears.table.join(
     awful.key({ key_super, key_shift }, key_slash, hotkeys_popup.show_help,
               {description = "show KB", group = "Window Manager"}),
     awful.key({ }, "XF86ScreenSaver",             function () awful.spawn.with_shell("xtrlock") end,
-              {description = "lock",              group = "Window Manager"}),
+              {description = "lock",              group = "I/O"}),
     awful.key({ }, "XF86AudioRaiseVolume",        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
-              {description = "volume up",         group = "Window Manager"}),
+              {description = "volume up",         group = "I/O"}),
     awful.key({ }, "XF86AudioLowerVolume",        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
-              {description = "volume down",       group = "Window Manager"}),
+              {description = "volume down",       group = "I/O"}),
     awful.key({ }, "XF86AudioMute",               function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
-              {description = "mute volume",       group = "Window Manager"}),
+              {description = "mute volume",       group = "I/O"}),
     awful.key({ }, "XF86AudioMicMute",            function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
-              {description = "mute mic",          group = "Window Manager"}),
+              {description = "mute mic",          group = "I/O"}),
     awful.key({ }, "XF86MonBrightnessUp",         function () awful.spawn.with_shell("brightnessctl set +10%") end,
-              {description = "brightness up",     group = "Window Manager"}),
+              {description = "brightness up",     group = "I/O"}),
     awful.key({ }, "XF86MonBrightnessDown",       function () awful.spawn.with_shell("brightnessctl set 10%-") end,
-              {description = "brightness down",   group = "Window Manager"}),
+              {description = "brightness down",   group = "I/O"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
     awful.key({ key_control, key_meta }, key_left,   awful.tag.viewprev,
               {description = "go to prev ws", group = "Window Manager"}),
@@ -1232,12 +1319,12 @@ globalkeys = gears.table.join(
               {description = "open Windows Task Manager / Mac Activity Monitor", group = "App"}),
     awful.key({ key_super, key_meta }, key_escape, function () awful.spawn.with_shell("x-terminal-emulator -e btop") end,
               {description = "open Windows Task Manager / Mac Activity Monitor", group = "App"}),
-    -- awful.key({ key_control, key_super }, "d", toggle_show_desktop, -- TODO
-    --           {description = "toggle show dekstop", group = "Window Manager"}),
-    -- awful.key({ key_control, key_meta }, "d", toggle_show_desktop, -- TODO
-    --           {description = "toggle show dekstop", group = "Window Manager"}),
-    -- awful.key({ key_super }, "F3", toggle_show_desktop, -- TODO
-    --           {description = "toggle show dekstop", group = "Window Manager"}),
+    awful.key({ key_control, key_super }, "d", toggle_show_desktop,
+              {description = "toggle show dekstop", group = "Window Manager"}),
+    awful.key({ key_control, key_meta }, "d", toggle_show_desktop,
+              {description = "toggle show dekstop", group = "Window Manager"}),
+    awful.key({ key_super }, "F3", toggle_show_desktop,
+              {description = "toggle show dekstop", group = "Window Manager"}),
     {}
 )
 
@@ -1344,16 +1431,6 @@ clientkeys = gears.table.join(
 --         {}
 --     )
 -- end
-
-local function ensure_tag(s, target_num)
-    for idx = #s.tags + 1, target_num do
-        awful.tag.add(tostring(idx), {
-            screen = s,
-            layout = awful.layout.layouts[1],
-        })
-    end
-    return s.tags[target_num]
-end
 
 for i = 1, 10 do
     local keycode = "#" .. (i + 9)

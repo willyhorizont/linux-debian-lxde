@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.18.15" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.18.16" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,18 +17,7 @@ M="
 [old]
 
 [new]
-add awesome set-num-ws.lua;
-remove DESKTOP_SESSION req;
-support awesome;
-update rofi-windows-task-view-mac-mission-control.sh, remove DESKTOP_SESSION req, fix --plus, fix --mov-win, support awesome, use awesome set-num-ws.lua, update --goto-ws --mov-cur-win --mov-cur-ws, make --number require one of --goto-ws --mov-cur-win --mov-cur-ws;
-update lxsession-logout.sh, remove DESKTOP_SESSION req;
-update rofi-powr-mnu.sh, remove DESKTOP_SESSION req, notify unsupported action instead;
-update run-session.sh, remove DESKTOP_SESSION req, support awesome, use awesome set-num-ws.lua;
-update start-desktop.sh, remove DESKTOP_SESSION req;
-update ws.sh, remove DESKTOP_SESSION req, support awesome, use awesome set-num-ws.lua;
-update awesome rc lua config, add alttab kb, add go to ws kb, add mov focused win to ws kb, add vol-up vol-down mute-mic mute-vol brightness-up brightness-down lock kb, use rofi-windows-task-view-mac-mission-control.sh --goto-ws --mov-cur-win --mov-cur-ws, add more kb;
-update i3 config, add --mov-cur-ws --number x;
-update lxde openbox rc xml config, add --mov-cur-ws --number x;
+update awesome rc lua config, add toggle show desktop kb;
 
 [working on]
 update rofi-powr-mnu.sh, add awesome cmd logout;
