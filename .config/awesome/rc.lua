@@ -356,6 +356,62 @@ local function get_icon_path(icon_name)
     return entry and entry.path or get_fallback_icon()
 end
 
+local function create_panel_launcher_btn(opts)
+    local btn = wibox.widget {
+        {
+            {
+                image  = get_icon_path(opts.icon),
+                resize = true,
+                widget = wibox.widget.imagebox,
+            },
+            forced_width  = 24,
+            forced_height = 24,
+            halign        = "center",
+            valign        = "center",
+            widget        = wibox.container.place,
+        },
+        left   = 5,
+        right  = 5,
+        top    = 2,
+        bottom = 2,
+        widget = wibox.container.margin,
+    }
+    local container = wibox.widget {
+        btn,
+        bg     = "#00000000",
+        shape  = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
+        widget = wibox.container.background,
+    }
+    container:connect_signal("mouse::enter", function()
+        container.bg = "#CCCCCC"
+    end)
+    container:connect_signal("mouse::leave", function()
+        container.bg = "#00000000"
+    end)
+    container:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            local s = awful.screen.focused()
+            if s and s.close_dock_menu then s.close_dock_menu() end
+            awful.spawn.with_shell(opts.exec)
+        end)
+    ))
+    awful.tooltip {
+        objects      = { container },
+        markup       = string.format(
+            "<b>%s</b>\n%s",
+            gears.string.xml_escape(opts.name),
+            gears.string.xml_escape(opts.comment)
+        ),
+        delay_show   = 0.2,
+        bg           = "#000000",
+        fg           = "#CCFF00",
+        border_color = "#FF1493",
+        border_width = 1,
+        font         = "JetBrains Mono 8",
+    }
+    return container
+end
+
 local function create_dock_widget(s)
     local dock_layout = wibox.layout.fixed.horizontal()
     dock_layout.spacing = 4
@@ -496,10 +552,15 @@ local function create_dock_widget(s)
             if count == 1 and not item.app.cmd and item.clients[1].name then
                 base_desc = item.clients[1].name
             end
-            local tooltip_text = (count > 0) and ("(" .. count .. ") " .. base_desc) or base_desc
+            local line1 = (count > 0) and ("(" .. count .. ") " .. item.app.desc) or item.app.desc
+            local line2 = ""
             awful.tooltip {
                 objects      = { app_button },
-                text         = tooltip_text,
+                markup       = string.format(
+                    "<b>%s</b>\n%s",
+                    gears.string.xml_escape(line1),
+                    gears.string.xml_escape(line2)
+                ),
                 delay_show   = 0.2,
                 bg           = "#000000",
                 fg           = "#CCFF00",
@@ -842,6 +903,29 @@ awful.screen.connect_for_each_screen(function(s)
         },
     }
 
+    local home = os.getenv("HOME") or ""
+
+    s.btn_menu = create_panel_launcher_btn({
+        name    = "Menu",
+        comment = "rofi-windows-start-menu-mac-launchpad.sh",
+        exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32",
+        icon    = "distributor-logo-debian",
+    })
+
+    s.btn_launcher = create_panel_launcher_btn({
+        name    = "Run Launcher",
+        comment = "Run Launcher",
+        exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight",
+        icon    = home .. "/willyhorizont.github.io/linux-debian-lxde/icons/awesome-logo.png",
+    })
+
+    s.btn_taskview = create_panel_launcher_btn({
+        name    = "Windows Task View / Mac Mission Control",
+        comment = "rofi-windows-task-view-mac-mission-control.sh",
+        exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh",
+        icon    = "workspace-switcher",
+    })
+
     -- Create the custom dock & workspace switcher widgets
     s.mydock = create_dock_widget(s)
     s.myws   = create_ws_widget(s)
@@ -855,8 +939,11 @@ awful.screen.connect_for_each_screen(function(s)
         {
             layout = wibox.layout.fixed.horizontal,
             -- mylauncher,
+            s.btn_menu,
+            s.btn_launcher,
             s.mydock,
             -- s.mytaglist,
+            s.btn_taskview,
             s.myws,
             s.mylayoutbox,
             -- s.mypromptbox,
