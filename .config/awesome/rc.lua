@@ -1146,20 +1146,61 @@ root.keys(globalkeys)
 
 -- {{{ Rules
 -- Rules to apply to new clients (through the "manage" signal).
+
+local force_tile_props = {
+    floating             = false,
+    maximized            = false,
+    maximized_horizontal = false,
+    maximized_vertical   = false,
+    size_hints_honor     = false,
+    tag                  = function() return awful.screen.focused().selected_tag end,
+}
+local function force_tile_cb(c)
+    c.floating  = false
+    c.maximized = false
+    awful.layout.arrange(c.screen)
+end
+local desktop_mgr_props = {
+    sticky = true,
+    floating = true,
+    below = true,
+    ontop = false,
+    focusable = false,
+    border_width = 0,
+    titlebars_enabled = false,
+    skip_taskbar = true,
+    size_hints_honor = false,
+}
+local function desktop_mgr_cb(c)
+    c:geometry(c.screen.workarea)
+    c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end)
+end
+local launcher_props = {
+    floating = true,
+    border_width = 0,
+    titlebars_enabled = false,
+    ontop = true,
+    placement = awful.placement.centered,
+}
+
 awful.rules.rules = {
     -- All clients will match this rule.
     {
         rule = { },
         properties = {
-            border_width = beautiful.border_width,
-            border_color = beautiful.border_normal,
-            focus = awful.client.focus.filter,
-            raise = true,
-            keys = clientkeys,
-            buttons = clientbuttons,
-            screen = awful.screen.preferred,
-            placement = awful.placement.no_overlap + awful.placement.no_offscreen,
-            size_hints_honor = false,
+            border_width         = beautiful.border_width,
+            border_color         = beautiful.border_normal,
+            focus                = awful.client.focus.filter,
+            raise                = true,
+            keys                 = clientkeys,
+            buttons              = clientbuttons,
+            screen               = awful.screen.preferred,
+            placement            = awful.placement.no_overlap + awful.placement.no_offscreen,
+            size_hints_honor     = false,
+            maximized            = false,
+            maximized_horizontal = false,
+            maximized_vertical   = false,
+            floating             = false,
         },
     },
     -- Floating clients.
@@ -1195,7 +1236,6 @@ awful.rules.rules = {
         },
         properties = { floating = true },
     },
-
     -- Add titlebars to normal clients and dialogs
     {
         rule_any = {
@@ -1203,21 +1243,21 @@ awful.rules.rules = {
         },
         properties = { titlebars_enabled = true },
     },
-
     -- Set Firefox to always map on the tag named "2" on screen 1.
     -- { rule = { class = "Firefox" },
     --   properties = { screen = 1, tag = "2" } },
-
     -- Desktop Manager rule
-    { rule = { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "pcmanfm",                   class = "Pcmanfm",                    name = "^pcmanfm$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "xfdesktop",                 class = "Xfdesktop",                  name = "^Desktop$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "desktop_window",            class = "Caja",                       name = "^Desktop$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-
+    { rule = { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "pcmanfm",                   class = "Pcmanfm",                    name = "^pcmanfm$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "xfdesktop",                 class = "Xfdesktop",                  name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "desktop_window",            class = "Caja",                       name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
     -- Run Launcher and Menu rule
-    { rule = { instance = "rofi",                      class = "Rofi"                                                                             }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
-    { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder"                                                                  }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
+    { rule = { instance = "rofi",                      class = "Rofi"                                                                             }, properties = launcher_props, },
+    { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder"                                                                  }, properties = launcher_props, },
+    -- Special rule
+    { rule = { instance = "chromium",                  class = "Chromium",                                                   type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
+    { rule = { instance = "vivaldi-stable",            class = "Vivaldi-stable",                                             type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
 }
 -- }}}
 
@@ -1227,12 +1267,25 @@ client.connect_signal("manage", function (c)
     -- Set the windows at the slave,
     -- i.e. put it at the end of others instead of setting it master.
     -- if not awesome.startup then awful.client.setslave(c) end
-
     if awesome.startup
       and not c.size_hints.user_position
       and not c.size_hints.program_position then
         -- Prevent clients from being unreachable after screen count changes.
         awful.placement.no_offscreen(c)
+    end
+    c.maximized            = false
+    c.maximized_horizontal = false
+    c.maximized_vertical   = false
+    if c.screen then
+        awful.layout.arrange(c.screen)
+    end
+end)
+
+client.connect_signal("request::maximize", function(c, context)
+    if context == "ewmh" and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
+        c.maximized = false
+        c.floating  = false
+        awful.layout.arrange(c.screen)
     end
 end)
 
