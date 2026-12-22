@@ -19,8 +19,8 @@ local hotkeys_popup = require("awful.hotkeys_popup")
 -- require("awful.hotkeys_popup.keys")
 
 -- Load Debian menu entries
-local debian = require("debian.menu")
-local has_fdo, freedesktop = pcall(require, "freedesktop")
+-- local debian = require("debian.menu")
+-- local has_fdo, freedesktop = pcall(require, "freedesktop")
 
 -- {{{ Error handling
 -- Check if awesome encountered an error during startup and fell back to
@@ -159,31 +159,31 @@ awful.layout.layouts = {
 
 -- {{{ Menu
 -- Create a launcher widget and a main menu
-myawesomemenu = {
-   { "hotkeys", function() hotkeys_popup.show_help(nil, awful.screen.focused()) end },
-   { "manual", terminal .. " -e man awesome" },
-   { "edit config", editor_cmd .. " " .. awesome.conffile },
-   { "restart", awesome.restart },
-   { "quit", function() awesome.quit() end },
-}
+-- myawesomemenu = {
+--    { "hotkeys", function() hotkeys_popup.show_help(nil, awful.screen.focused()) end },
+--    { "manual", terminal .. " -e man awesome" },
+--    { "edit config", editor_cmd .. " " .. awesome.conffile },
+--    { "restart", awesome.restart },
+--    { "quit", function() awesome.quit() end },
+-- }
 
-local menu_awesome = { "awesome", myawesomemenu, beautiful.awesome_icon }
-local menu_terminal = { "open terminal", terminal }
+-- local menu_awesome = { "awesome", myawesomemenu, beautiful.awesome_icon }
+-- local menu_terminal = { "open terminal", terminal }
 
-if has_fdo then
-    mymainmenu = freedesktop.menu.build({
-        before = { menu_awesome },
-        after =  { menu_terminal }
-    })
-else
-    mymainmenu = awful.menu({
-        items = {
-                  menu_awesome,
-                  { "Debian", debian.menu.Debian_menu.Debian },
-                  menu_terminal,
-                }
-    })
-end
+-- if has_fdo then
+--     mymainmenu = freedesktop.menu.build({
+--         before = { menu_awesome },
+--         after =  { menu_terminal }
+--     })
+-- else
+--     mymainmenu = awful.menu({
+--         items = {
+--                   menu_awesome,
+--                   { "Debian", debian.menu.Debian_menu.Debian },
+--                   menu_terminal,
+--                 }
+--     })
+-- end
 
 
 -- mylauncher = awful.widget.launcher({
@@ -203,47 +203,47 @@ menubar.utils.terminal = terminal -- Set the terminal for applications that requ
 mytextclock = wibox.widget.textclock()
 
 -- Create a wibox for each screen and add it
-local taglist_buttons = gears.table.join(
-                    awful.button({ }, 1, function(t) t:view_only() end),
-                    awful.button({ modkey }, 1, function(t)
-                                              if client.focus then
-                                                  client.focus:move_to_tag(t)
-                                              end
-                                          end),
-                    -- awful.button({ }, 3, awful.tag.viewtoggle),
-                    awful.button({ modkey }, 3, function(t)
-                                              if client.focus then
-                                                  client.focus:toggle_tag(t)
-                                              end
-                                          end),
-                    -- awful.button({ }, 4, function(t) awful.tag.viewnext(t.screen) end),
-                    -- awful.button({ }, 5, function(t) awful.tag.viewprev(t.screen) end),
-                    {}
-                )
+-- local taglist_buttons = gears.table.join(
+--                     awful.button({ }, 1, function(t) t:view_only() end),
+--                     awful.button({ modkey }, 1, function(t)
+--                                               if client.focus then
+--                                                   client.focus:move_to_tag(t)
+--                                               end
+--                                           end),
+--                     -- awful.button({ }, 3, awful.tag.viewtoggle),
+--                     awful.button({ modkey }, 3, function(t)
+--                                               if client.focus then
+--                                                   client.focus:toggle_tag(t)
+--                                               end
+--                                           end),
+--                     -- awful.button({ }, 4, function(t) awful.tag.viewnext(t.screen) end),
+--                     -- awful.button({ }, 5, function(t) awful.tag.viewprev(t.screen) end),
+--                     {}
+--                 )
 
-local tasklist_buttons = gears.table.join(
-                     awful.button({ }, 1, function (c)
-                                              if c == client.focus then
-                                                  c.minimized = true
-                                              else
-                                                  c:emit_signal(
-                                                      "request::activate",
-                                                      "tasklist",
-                                                      {raise = true}
-                                                  )
-                                              end
-                                          end),
-                     awful.button({ }, 3, function()
-                                              awful.menu.client_list({ theme = { width = 250 } })
-                                          end),
-                     -- awful.button({ }, 4, function ()
-                     --                          awful.client.focus.byidx(1)
-                     --                      end),
-                     -- awful.button({ }, 5, function ()
-                     --                          awful.client.focus.byidx(-1)
-                     --                      end),
-                     {}
-                )
+-- local tasklist_buttons = gears.table.join(
+--                      awful.button({ }, 1, function (c)
+--                                               if c == client.focus then
+--                                                   c.minimized = true
+--                                               else
+--                                                   c:emit_signal(
+--                                                       "request::activate",
+--                                                       "tasklist",
+--                                                       {raise = true}
+--                                                   )
+--                                               end
+--                                           end),
+--                      awful.button({ }, 3, function()
+--                                               awful.menu.client_list({ theme = { width = 250 } })
+--                                           end),
+--                      -- awful.button({ }, 4, function ()
+--                      --                          awful.client.focus.byidx(1)
+--                      --                      end),
+--                      -- awful.button({ }, 5, function ()
+--                      --                          awful.client.focus.byidx(-1)
+--                      --                      end),
+--                      {}
+--                 )
 
 local function set_wallpaper(s)
     -- Wallpaper
@@ -360,7 +360,6 @@ local function create_dock_widget(s)
     local dock_layout = wibox.layout.fixed.horizontal()
     dock_layout.spacing = 4
     local dock_menu = nil
-
     local function close_dock_menu()
         if dock_menu then
             dock_menu.visible = false
@@ -368,7 +367,6 @@ local function create_dock_widget(s)
         end
     end
     s.close_dock_menu = close_dock_menu
-
     client.connect_signal("button::press", close_dock_menu)
     root.buttons(gears.table.join(
         root.buttons(),
@@ -376,19 +374,15 @@ local function create_dock_widget(s)
         awful.button({}, 3, close_dock_menu),
         {}
     ))
-
     local function update_dock()
         dock_layout:reset()
-
         local groups = {}
         local ordered_keys = {}
-
         for _, app in ipairs(fav_apps) do
             local key = app.wm_class
             groups[key] = { app = app, clients = {} }
             table.insert(ordered_keys, key)
         end
-
         for _, c in ipairs(client.get(s)) do
             if not c.skip_taskbar then
                 local full_wm_class = (c.instance or "") .. "." .. (c.class or "")
@@ -407,7 +401,6 @@ local function create_dock_widget(s)
                 table.insert(groups[full_wm_class].clients, c)
             end
         end
-
         for _, key in ipairs(ordered_keys) do
             local item = groups[key]
             local count = #item.clients
@@ -418,7 +411,6 @@ local function create_dock_widget(s)
                     break
                 end
             end
-
             local icon_widget
             if count > 0 and item.clients[1].icon then
                 icon_widget = wibox.widget {
@@ -432,18 +424,16 @@ local function create_dock_widget(s)
                     widget = wibox.widget.imagebox
                 }
             end
-
             local indicator_color = "#00000000"
             if is_focused then
                 indicator_color = "#FF1493"
             elseif count > 0 then
                 indicator_color = "#00ADD8"
             end
-
             local bottom_indicator
             if count > 0 then
                 local count_str = tostring(count)
-                local badge_label = (#count_str > 1) and "^" or count_str
+                local badge_label = (#count_str > 1) and "▲" or count_str
                 bottom_indicator = wibox.widget {
                     {
                         {
@@ -502,7 +492,6 @@ local function create_dock_widget(s)
                 shape  = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
                 widget = wibox.container.background,
             }
-
             local base_desc = item.app.desc
             if count == 1 and not item.app.cmd and item.clients[1].name then
                 base_desc = item.clients[1].name
@@ -518,21 +507,18 @@ local function create_dock_widget(s)
                 border_width = 1,
                 font         = "JetBrains Mono 8",
             }
-
             app_button:connect_signal("mouse::enter", function()
                 app_button.bg = is_focused and "#D4D4D4" or "#EAEAEA"
             end)
             app_button:connect_signal("mouse::leave", function()
                 app_button.bg = is_focused and "#E0E0E0" or "#00000000"
             end)
-
             local function activate_client(c)
                 if c.first_tag and not c.first_tag.selected then
                     c.first_tag:view_only()
                 end
                 c:emit_signal("request::activate", "dock", { raise = true })
             end
-
             app_button:buttons(gears.table.join(
                 awful.button({}, 1, function()
                     if dock_menu then dock_menu:hide(); dock_menu = nil end
@@ -561,23 +547,18 @@ local function create_dock_widget(s)
                 awful.button({}, 3, function()
                     close_dock_menu()
                     if #item.clients == 0 then return end
-
                     local m = mouse.coords()
                     local margin_right = 16
                     local max_allowed_width = math.max(120, (s.workarea.x + s.workarea.width) - m.x - margin_right)
-
                     local rows = wibox.layout.fixed.vertical()
-
                     for _, c in ipairs(item.clients) do
                         local ws_label = c.first_tag and ("[" .. c.first_tag.name .. "] ") or ""
                         local full_text = ws_label .. (c.name or c.class or "Window")
-
                         local tb = wibox.widget {
                             markup    = gears.string.xml_escape(full_text),
                             font      = "JetBrains Mono 8",
                             widget    = wibox.widget.textbox,
                         }
-
                         local row = wibox.widget {
                             {
                                 tb,
@@ -591,7 +572,6 @@ local function create_dock_widget(s)
                             fg     = "#CCFF00",
                             widget = wibox.container.background,
                         }
-
                         row:connect_signal("mouse::enter", function()
                             row.bg = "#00ADD8"
                             row.fg = "#000000"
@@ -606,10 +586,8 @@ local function create_dock_widget(s)
                                 activate_client(c)
                             end)
                         ))
-
                         rows:add(row)
                     end
-
                     dock_menu = awful.popup {
                         widget              = rows,
                         maximum_width       = max_allowed_width,
@@ -635,18 +613,175 @@ local function create_dock_widget(s)
                     }
                 end)
             ))
-
             dock_layout:add(app_button)
         end
     end
-
     for _, sig in ipairs({ "manage", "unmanage", "focus", "unfocus", "property::minimized", "property::hidden", "tagged", "untagged" }) do
         client.connect_signal(sig, update_dock)
     end
     tag.connect_signal("property::selected", update_dock)
-
     update_dock()
     return dock_layout
+end
+-- }}}
+
+-- {{{ WS
+local max_ws_count = 5
+
+local function create_ws_widget(s)
+    local ws_layout = wibox.layout.fixed.horizontal()
+    ws_layout.spacing = 0
+    local function update_ws()
+        ws_layout:reset()
+        local active_tags = {}
+        local cur_idx = nil
+        for _, t in ipairs(s.tags) do
+            local has_clients = false
+            for _, c in ipairs(t:clients()) do
+                if not c.skip_taskbar then
+                    has_clients = true
+                    break
+                end
+            end
+            if t.selected or has_clients then
+                table.insert(active_tags, t)
+                if t.selected then
+                    cur_idx = #active_tags
+                end
+            end
+        end
+        local n = #active_tags
+        if n == 0 then return end
+        cur_idx = cur_idx or 1
+        local items = {}
+        if n <= max_ws_count or max_ws_count < 3 then
+            for i = 1, n do
+                local t = active_tags[i]
+                table.insert(items, {
+                    label      = t.name,
+                    target_tag = t,
+                    is_current = t.selected,
+                })
+            end
+        else
+            local edge_limit = max_ws_count - 1
+            if cur_idx <= edge_limit then
+                -- Cur WS in the LEFT
+                for i = 1, edge_limit - 1 do
+                    local t = active_tags[i]
+                    table.insert(items, {
+                        label      = t.name,
+                        target_tag = t,
+                        is_current = t.selected,
+                    })
+                end
+                local t_start = active_tags[edge_limit]
+                local t_end   = active_tags[n]
+                table.insert(items, {
+                    label      = t_start.name .. "..." .. t_end.name,
+                    target_tag = t_start.selected and t_start or (t_end.selected and t_end or t_start),
+                    is_current = t_start.selected or t_end.selected,
+                })
+            elseif cur_idx >= (n - edge_limit + 1) then
+                -- Cur WS in the RIGHT
+                local t_first = active_tags[1]
+                local t_bound = active_tags[n - edge_limit + 1]
+                table.insert(items, {
+                    label      = t_first.name .. "..." .. t_bound.name,
+                    target_tag = t_bound.selected and t_bound or (t_first.selected and t_first or t_bound),
+                    is_current = t_first.selected or t_bound.selected,
+                })
+                for i = n - edge_limit + 2, n do
+                    local t = active_tags[i]
+                    table.insert(items, {
+                        label      = t.name,
+                        target_tag = t,
+                        is_current = t.selected,
+                    })
+                end
+            else
+                -- Cur WS in the MIDDLE
+                local t_first = active_tags[1]
+                local t_prev  = active_tags[cur_idx - 1]
+                local t_cur   = active_tags[cur_idx]
+                local t_next  = active_tags[cur_idx + 1]
+                local t_last  = active_tags[n]
+                table.insert(items, {
+                    label      = t_first.name .. "..." .. t_prev.name,
+                    target_tag = t_prev,
+                    is_current = false,
+                })
+                table.insert(items, {
+                    label      = t_cur.name,
+                    target_tag = t_cur,
+                    is_current = true,
+                })
+                table.insert(items, {
+                    label      = t_next.name .. "..." .. t_last.name,
+                    target_tag = t_next,
+                    is_current = false,
+                })
+            end
+        end
+        for idx, entry in ipairs(items) do
+            if idx > 1 then
+                local sep = wibox.widget {
+                    wibox.widget.base.make_widget(),
+                    forced_width = 2,
+                    bg           = "#FF1493",
+                    widget       = wibox.container.background,
+                }
+                ws_layout:add(sep)
+            end
+            local bg_col = entry.is_current and "#00ADD8" or "#000000"
+            local fg_col = entry.is_current and "#000000" or "#CCFF00"
+            local ws_box = wibox.widget {
+                {
+                    {
+                        markup = string.format(
+                            '<span foreground="%s" font="JetBrains Mono Bold 8">%s</span>',
+                            fg_col,
+                            gears.string.xml_escape(entry.label)
+                        ),
+                        align  = "center",
+                        valign = "center",
+                        widget = wibox.widget.textbox,
+                    },
+                    left   = 7,
+                    right  = 7,
+                    widget = wibox.container.margin,
+                },
+                bg     = bg_col,
+                widget = wibox.container.background,
+            }
+            ws_box:buttons(gears.table.join(
+                awful.button({}, 1, function()
+                    if s.close_dock_menu then s.close_dock_menu() end
+                    entry.target_tag:view_only()
+                end),
+                awful.button({ modkey }, 1, function()
+                    if client.focus then
+                        client.focus:move_to_tag(entry.target_tag)
+                    end
+                end)
+            ))
+            ws_layout:add(ws_box)
+        end
+    end
+    for _, sig in ipairs({ "manage", "unmanage", "tagged", "untagged", "property::skip_taskbar" }) do
+        client.connect_signal(sig, update_ws)
+    end
+    tag.connect_signal("property::selected", update_ws)
+    tag.connect_signal("property::name", update_ws)
+    update_ws()
+    return wibox.widget {
+        ws_layout,
+        top    = 6,
+        bottom = 6,
+        left   = 6,
+        right  = 6,
+        widget = wibox.container.margin,
+    }
 end
 -- }}}
 
@@ -670,11 +805,11 @@ awful.screen.connect_for_each_screen(function(s)
                            {}
                         ))
     -- Create a taglist widget
-    s.mytaglist = awful.widget.taglist {
-        screen  = s,
-        filter  = awful.widget.taglist.filter.all,
-        buttons = taglist_buttons
-    }
+    -- s.mytaglist = awful.widget.taglist {
+    --     screen  = s,
+    --     filter  = awful.widget.taglist.filter.all,
+    --     buttons = taglist_buttons
+    -- }
 
     -- Create a tasklist widget
     -- s.mytasklist = awful.widget.tasklist {
@@ -707,8 +842,9 @@ awful.screen.connect_for_each_screen(function(s)
         },
     }
 
-    -- Create the custom dock widget
+    -- Create the custom dock & workspace switcher widgets
     s.mydock = create_dock_widget(s)
+    s.myws   = create_ws_widget(s)
 
     -- Create the wibox
     s.wibar_bottom_panel = awful.wibar({ position = "bottom", screen = s, height = 32 })
@@ -720,7 +856,8 @@ awful.screen.connect_for_each_screen(function(s)
             layout = wibox.layout.fixed.horizontal,
             -- mylauncher,
             s.mydock,
-            s.mytaglist,
+            -- s.mytaglist,
+            s.myws,
             s.mylayoutbox,
             -- s.mypromptbox,
         },
