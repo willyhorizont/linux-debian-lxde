@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.18.13" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.18.14" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,7 +17,7 @@ M="
 [old]
 
 [new]
-update awesome rc lua config, add btn menu, add btn runlauncher, add btn taskviewmissioncontrol;
+update awesome rc lua config, update dock el indicator, update dock el tooltip;
 
 [working on]
 update i3 config, add show KB, add mov focused win to ws kb;

@@ -412,6 +412,20 @@ local function create_panel_launcher_btn(opts)
     return container
 end
 
+local function get_full_wm_class(c)
+    local inst = c.instance and c.instance ~= "" and c.instance or nil
+    local cls  = c.class    and c.class    ~= "" and c.class    or nil
+    if inst and cls then
+        return inst .. "." .. cls
+    elseif cls then
+        return cls
+    elseif inst then
+        return inst
+    else
+        return "unknown.Unknown"
+    end
+end
+
 local function create_dock_widget(s)
     local dock_layout = wibox.layout.fixed.horizontal()
     dock_layout.spacing = 4
@@ -441,14 +455,14 @@ local function create_dock_widget(s)
         end
         for _, c in ipairs(client.get(s)) do
             if not c.skip_taskbar then
-                local full_wm_class = (c.instance or "") .. "." .. (c.class or "")
+                local full_wm_class = get_full_wm_class(c)
                 if not groups[full_wm_class] then
                     groups[full_wm_class] = {
                         app = {
                             wm_class = full_wm_class,
                             cmd      = nil,
                             icon     = nil,
-                            desc     = c.name or c.class or full_wm_class,
+                            desc     = full_wm_class,
                         },
                         clients = {}
                     }
@@ -486,11 +500,12 @@ local function create_dock_widget(s)
             elseif count > 0 then
                 indicator_color = "#00ADD8"
             end
-            local bottom_indicator
+            local icon_size = (count > 0) and 20 or 24
+            local button_content
             if count > 0 then
                 local count_str = tostring(count)
                 local badge_label = (#count_str > 1) and "▲" or count_str
-                bottom_indicator = wibox.widget {
+                local bottom_indicator = wibox.widget {
                     {
                         {
                             wibox.widget.base.make_widget(),
@@ -510,57 +525,47 @@ local function create_dock_widget(s)
                     halign = "center",
                     widget = wibox.container.place,
                 }
-            else
-                bottom_indicator = wibox.widget {
+                button_content = wibox.widget {
                     {
-                        wibox.widget.base.make_widget(),
-                        forced_width  = 8,
-                        forced_height = 3,
-                        bg            = "#00000000",
-                        widget        = wibox.container.background,
+                        icon_widget,
+                        forced_width  = icon_size,
+                        forced_height = icon_size,
+                        halign        = "center",
+                        valign        = "center",
+                        widget        = wibox.container.place,
                     },
-                    halign = "center",
-                    widget = wibox.container.place,
+                    bottom_indicator,
+                    spacing = 1,
+                    layout  = wibox.layout.fixed.vertical,
+                }
+            else
+                button_content = wibox.widget {
+                    icon_widget,
+                    forced_width  = icon_size,
+                    forced_height = icon_size,
+                    halign        = "center",
+                    valign        = "center",
+                    widget        = wibox.container.place,
                 }
             end
             local app_button = wibox.widget {
                 {
-                    {
-                        {
-                            icon_widget,
-                            forced_width  = 20,
-                            forced_height = 20,
-                            halign        = "center",
-                            valign        = "center",
-                            widget        = wibox.container.place,
-                        },
-                        bottom_indicator,
-                        spacing = 1,
-                        layout  = wibox.layout.fixed.vertical,
-                    },
-                    left   = 6,
-                    right  = 6,
+                    button_content,
+                    left   = 5,
+                    right  = 5,
                     top    = 2,
-                    bottom = 1,
+                    bottom = 2,
                     widget = wibox.container.margin,
                 },
                 bg     = is_focused and "#BDBDBD" or "#00000000",
                 shape  = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
                 widget = wibox.container.background,
             }
-            local base_desc = item.app.desc
-            if count == 1 and not item.app.cmd and item.clients[1].name then
-                base_desc = item.clients[1].name
-            end
-            local line1 = (count > 0) and ("(" .. count .. ") " .. item.app.desc) or item.app.desc
-            local line2 = ""
+            local app_name = item.app.desc
+            local tooltip_text = (count > 0) and ("(" .. count .. ") " .. app_name) or app_name
             awful.tooltip {
                 objects      = { app_button },
-                markup       = string.format(
-                    "<b>%s</b>\n%s",
-                    gears.string.xml_escape(line1),
-                    gears.string.xml_escape(line2)
-                ),
+                markup       = string.format("<b>%s</b>", gears.string.xml_escape(tooltip_text)),
                 delay_show   = 0.2,
                 bg           = "#000000",
                 fg           = "#CCFF00",
@@ -914,7 +919,7 @@ awful.screen.connect_for_each_screen(function(s)
 
     s.btn_launcher = create_panel_launcher_btn({
         name    = "Run Launcher",
-        comment = "Run Launcher",
+        comment = "rofi",
         exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight",
         icon    = home .. "/willyhorizont.github.io/linux-debian-lxde/icons/awesome-logo.png",
     })
