@@ -217,7 +217,11 @@ LS_PKG=(
 clean_install
 curl -fsSL https://dl.brave.com/install.sh | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Brave Web Browser failed to install"
 bash "$HOME/willyhorizont.github.io/linux-debian-lxde/download-web-browser-vivaldi.sh" >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Vivaldi Web Browser failed to install"
-curl -fsSL https://linux.firefox.com | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Firefox Web Browser failed to install"
+if curl -fsSL https://linux.firefox.com | sh -s -- -y >/dev/null; then
+    sudo sed -i 's/Pin-Priority: 1000/Pin-Priority: 500/' /etc/apt/preferences.d/mozilla
+else
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Firefox Web Browser failed to install"
+fi
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Task Manager / Activity Monitor"
 LS_PKG=(

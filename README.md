@@ -3,8 +3,10 @@
 Lightweight, ~600 MB RAM usage on idle, familiar workflow, familiar UI/UX, and familiar keybinds.  
 Automated post-installation setup and dotfile configuration for a **Debian LXDE** environment with **tiling window manager** support.
 
-![Debian LXDE Screenshot](https://github.com/willyhorizont/linux-debian-lxde/blob/main/screenshot.jpg)  
-![Debian LXDE i3 Screenshot](https://github.com/willyhorizont/linux-debian-lxde/blob/main/i3/screenshot.jpg)  
+![Debian LXDE Screenshot](https://github.com/willyhorizont/linux-debian-lxde/blob/main/screenshot-lxde.jpg)  
+![Debian LXDE openbox Screenshot](https://github.com/willyhorizont/linux-debian-lxde/blob/main/screenshot-openbox.jpg)  
+![Debian LXDE i3 Screenshot #1](https://github.com/willyhorizont/linux-debian-lxde/blob/main/i3/screenshot-1.jpg)  
+![Debian LXDE i3 Screenshot #2](https://github.com/willyhorizont/linux-debian-lxde/blob/main/i3/screenshot-2.jpg)  
 
 ## Installation
 

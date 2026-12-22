@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.18.10" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.18.11" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,7 +17,9 @@ M="
 [old]
 
 [new]
-update awesome rc lua config, add ws, remove awful.widget.taglist;
+update screenshots;
+fix firefox-esr upgrayedd;
+update install.sh, fix firefox install command;
 
 [working on]
 update i3 config, add show KB, add mov focused win to ws kb;
