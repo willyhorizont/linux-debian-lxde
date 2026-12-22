@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.18.7" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.18.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,8 +17,8 @@ M="
 [old]
 
 [new]
-fix fav-apps.txt icon;
-update awesome rc lua config, fix fav-apps.txt icon;
+add awesome xl theme;
+update awesome rc lua config, update titlebar btn group;
 
 [working on]
 update i3 config, add show KB, add mov focused win to ws kb;

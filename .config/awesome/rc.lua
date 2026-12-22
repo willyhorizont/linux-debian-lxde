@@ -49,41 +49,12 @@ end
 
 -- {{{ Variable definitions
 -- Themes define colours, icons, font and wallpapers.
-beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
+beautiful.init(gears.filesystem.get_configuration_dir() .. "themes/xl/theme.lua")
+-- beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "gtk/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "sky/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "xresources/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "zenburn/theme.lua")
-
-beautiful.bg_normal       = "#FFFFFF"
-beautiful.fg_normal       = "#000000"
-beautiful.bg_focus        = "#FFFFFF"
-beautiful.fg_focus        = "#000000"
-beautiful.bg_urgent       = "#FF0000"
-beautiful.fg_urgent       = "#000000"
-beautiful.bg_minimize     = "#FF0000"
-beautiful.fg_minimize     = "#000000"
-beautiful.titlebar_bg_normal = "#EEEEEE"
-beautiful.titlebar_fg_normal = "#666666"
-beautiful.titlebar_bg_focus  = "#FFFFFF"
-beautiful.titlebar_fg_focus  = "#000000"
-beautiful.border_width    = 2
-beautiful.border_normal   = "#666666"
-beautiful.border_focus    = "#FF1493"
-beautiful.border_marked   = "#00ADD8"
-beautiful.useless_gap     = 2
-
-local states = { "normal", "focus" }
-for _, st in ipairs(states) do
-    local base_inact  = beautiful["titlebar_floating_button_" .. st .. "_inactive"]
-    local base_act    = beautiful["titlebar_floating_button_" .. st .. "_active"]
-    local hover_inact = beautiful["titlebar_floating_button_" .. st .. "_inactive_hover"]
-    local hover_act   = beautiful["titlebar_floating_button_" .. st .. "_active_hover"]
-    beautiful["titlebar_floating_button_" .. st .. "_inactive"]       = base_act
-    beautiful["titlebar_floating_button_" .. st .. "_active"]         = base_inact
-    beautiful["titlebar_floating_button_" .. st .. "_inactive_hover"] = hover_act
-    beautiful["titlebar_floating_button_" .. st .. "_active_hover"]   = hover_inact
-end
 
 local widget_hotkeys_popup_path = "/usr/share/awesome/lib/awful/hotkeys_popup/widget.lua"
 local f = io.open(widget_hotkeys_popup_path, "r")
@@ -133,16 +104,6 @@ awful.key = setmetatable({
         return orig_awful_key(mod, key, press, release, data)
     end
 })
-beautiful.hotkeys_bg                      = "#000000"
-beautiful.hotkeys_fg                      = "#FF1493"
-beautiful.hotkeys_modifiers_fg            = "#FF1493"
-beautiful.hotkeys_border_color            = "#FF1493"
-beautiful.hotkeys_border_width            = 2
-beautiful.hotkeys_label_bg                = "#00ADD8"
-beautiful.hotkeys_label_fg                = "#000000"
-beautiful.hotkeys_font                    = "JetBrains Mono 8"
-beautiful.hotkeys_description_font        = "JetBrains Mono 8"
-beautiful.hotkeys_group_margin            = 8
 
 -- This is used later as the default terminal and editor to run.
 terminal = "x-terminal-emulator"
@@ -1036,7 +997,8 @@ awful.rules.rules = {
             keys = clientkeys,
             buttons = clientbuttons,
             screen = awful.screen.preferred,
-            placement = awful.placement.no_overlap+awful.placement.no_offscreen,
+            placement = awful.placement.no_overlap + awful.placement.no_offscreen,
+            size_hints_honor = false,
         },
     },
     -- Floating clients.
@@ -1085,12 +1047,16 @@ awful.rules.rules = {
     -- { rule = { class = "Firefox" },
     --   properties = { screen = 1, tag = "2" } },
 
-    -- Desktop Manager
-    { rule = { instance = "nemo-desktop",     class = "Nemo-desktop",    name = "^Desktop$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "spacefm",          class = "Spacefm",         name = "^spacefm$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "pcmanfm",          class = "Pcmanfm",         name = "^pcmanfm$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "xfdesktop",        class = "Xfdesktop",       name = "^Desktop$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
-    { rule = { instance = "desktop_window",   class = "Caja",            name = "^Desktop$",    type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    -- Desktop Manager rule
+    { rule = { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "pcmanfm",                   class = "Pcmanfm",                    name = "^pcmanfm$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "xfdesktop",                 class = "Xfdesktop",                  name = "^Desktop$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+    { rule = { instance = "desktop_window",            class = "Caja",                       name = "^Desktop$",             type = "desktop",    }, properties = { sticky = true, floating = true, below = true, ontop = false, focusable = false, border_width = 0, titlebars_enabled = false, skip_taskbar = true, size_hints_honor = false, }, callback = function(c) c:geometry(c.screen.workarea); c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end) end, },
+
+    -- Run Launcher and Menu rule
+    { rule = { instance = "rofi",                      class = "Rofi"                                                                             }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
+    { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder"                                                                  }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
 }
 -- }}}
 
@@ -1127,23 +1093,23 @@ client.connect_signal("request::titlebars", function(c)
     local float_btn  = awful.titlebar.widget.floatingbutton(c)
     local min_btn    = awful.titlebar.widget.minimizebutton(c)
     local max_btn    = awful.titlebar.widget.maximizedbutton(c)
+    local close_btn  = awful.titlebar.widget.closebutton(c)
 
-    local float_slot  = wibox.layout.fixed.horizontal()
-    local minmax_slot = wibox.layout.fixed.horizontal()
+    local titlebar_btn_group = wibox.layout.fixed.horizontal()
+    titlebar_btn_group.spacing = 4
 
     local function update_titlebar_buttons()
         if not c.valid or not c.screen then return end
         local is_floating_layout = (awful.layout.get(c.screen) == awful.layout.suit.floating)
 
-        float_slot:reset()
-        minmax_slot:reset()
-
+        titlebar_btn_group:reset()
         if is_floating_layout then
-            minmax_slot:add(min_btn)
-            minmax_slot:add(max_btn)
+            titlebar_btn_group:add(min_btn)
+            titlebar_btn_group:add(max_btn)
         else
-            float_slot:add(float_btn)
+            titlebar_btn_group:add(float_btn)
         end
+        titlebar_btn_group:add(close_btn)
     end
 
     tag.connect_signal("property::layout", update_titlebar_buttons)
@@ -1156,32 +1122,49 @@ client.connect_signal("request::titlebars", function(c)
 
     update_titlebar_buttons()
 
-    awful.titlebar(c) : setup {
+    awful.titlebar(c, { size = 16 }) : setup {
         { -- Left
-            awful.titlebar.widget.iconwidget(c),
-            buttons = buttons,
-            layout  = wibox.layout.fixed.horizontal
+            {
+                {
+                    awful.titlebar.widget.iconwidget(c),
+                    buttons = buttons,
+                    layout  = wibox.layout.fixed.horizontal,
+                },
+                titlebar_btn_group,
+                spacing = 4,
+                layout  = wibox.layout.fixed.horizontal,
+            },
+            top    = 2,
+            bottom = 2,
+            left   = 4,
+            right  = 6,
+            widget = wibox.container.margin,
         },
         { -- Middle
-            { -- Title
-                align  = "left",
-                widget = awful.titlebar.widget.titlewidget(c)
+            {
+                { -- Title
+                    align  = "left",
+                    widget = awful.titlebar.widget.titlewidget(c)
+                },
+                right  = 6,
+                widget = wibox.container.margin,
             },
             buttons = buttons,
-            layout  = wibox.layout.flex.horizontal
+            layout  = wibox.layout.flex.horizontal,
         },
-        { -- Right
-            -- awful.titlebar.widget.floatingbutton(c),
-            float_slot,
-            -- awful.titlebar.widget.ontopbutton(c),
-            -- awful.titlebar.widget.stickybutton(c),
-            minmax_slot,
-            -- awful.titlebar.widget.minimizebutton(c),
-            -- awful.titlebar.widget.maximizedbutton(c),
-            awful.titlebar.widget.closebutton(c),
-            layout = wibox.layout.fixed.horizontal()
-        },
-        layout = wibox.layout.align.horizontal
+        nil, -- Right
+        -- { -- Right
+        --     -- awful.titlebar.widget.floatingbutton(c),
+        --     -- awful.titlebar.widget.ontopbutton(c),
+        --     -- awful.titlebar.widget.stickybutton(c),
+        --     -- awful.titlebar.widget.minimizebutton(c),
+        --     -- awful.titlebar.widget.maximizedbutton(c),
+        --     top    = 2,
+        --     bottom = 2,
+        --     right  = 4,
+        --     widget = wibox.container.margin,
+        -- },
+        layout = wibox.layout.align.horizontal,
     }
 end)
 
@@ -1190,6 +1173,6 @@ end)
 --     c:emit_signal("request::activate", "mouse_enter", {raise = false})
 -- end)
 
-client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus end)
-client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal end)
+client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus or "#FF1493" end)
+client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal or "#666666" end)
 -- }}}
