@@ -434,65 +434,89 @@ local function create_dock_widget(s)
             end
 
             local indicator_color = "#00000000"
-            local indicator_width = 16
             if is_focused then
                 indicator_color = "#FF1493"
             elseif count > 0 then
                 indicator_color = "#00ADD8"
             end
 
+            local bottom_indicator
+            if count > 0 then
+                local count_str = tostring(count)
+                local badge_label = (#count_str > 1) and "^" or count_str
+                bottom_indicator = wibox.widget {
+                    {
+                        {
+                            wibox.widget.base.make_widget(),
+                            forced_width  = 8,
+                            forced_height = 3,
+                            bg            = indicator_color,
+                            shape         = gears.shape.rounded_bar,
+                            widget        = wibox.container.background,
+                        },
+                        {
+                            markup = string.format('<span foreground="#000000" font="JetBrains Mono Bold 6">%s</span>', badge_label),
+                            widget = wibox.widget.textbox,
+                        },
+                        spacing = 2,
+                        layout  = wibox.layout.fixed.horizontal,
+                    },
+                    halign = "center",
+                    widget = wibox.container.place,
+                }
+            else
+                bottom_indicator = wibox.widget {
+                    {
+                        wibox.widget.base.make_widget(),
+                        forced_width  = 8,
+                        forced_height = 3,
+                        bg            = "#00000000",
+                        widget        = wibox.container.background,
+                    },
+                    halign = "center",
+                    widget = wibox.container.place,
+                }
+            end
             local app_button = wibox.widget {
                 {
                     {
                         {
                             icon_widget,
-                            forced_width = 20,
+                            forced_width  = 20,
                             forced_height = 20,
-                            halign = "center",
-                            valign = "center",
-                            widget = wibox.container.place
+                            halign        = "center",
+                            valign        = "center",
+                            widget        = wibox.container.place,
                         },
-                        {
-                            {
-                                wibox.widget.base.make_widget(),
-                                forced_width = indicator_width,
-                                forced_height = 3,
-                                bg = indicator_color,
-                                shape = gears.shape.rounded_bar,
-                                widget = wibox.container.background
-                            },
-                            halign = "center",
-                            widget = wibox.container.place
-                        },
-                        spacing = 2,
-                        layout = wibox.layout.fixed.vertical
+                        bottom_indicator,
+                        spacing = 1,
+                        layout  = wibox.layout.fixed.vertical,
                     },
-                    left = 6,
-                    right = 6,
-                    top = 3,
-                    bottom = 2,
-                    widget = wibox.container.margin
+                    left   = 6,
+                    right  = 6,
+                    top    = 2,
+                    bottom = 1,
+                    widget = wibox.container.margin,
                 },
-                bg = is_focused and "#E0E0E0" or "#00000000",
-                shape = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
-                widget = wibox.container.background
+                bg     = is_focused and "#BDBDBD" or "#00000000",
+                shape  = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
+                widget = wibox.container.background,
             }
 
-            local tooltip_text = item.app.desc
-            if count > 1 then
-                tooltip_text = tooltip_text .. " (" .. count .. ")"
-            elseif count == 1 and not item.app.cmd and item.clients[1].name then
-                tooltip_text = item.clients[1].name
+            local base_desc = item.app.desc
+            if count == 1 and not item.app.cmd and item.clients[1].name then
+                base_desc = item.clients[1].name
             end
+            local tooltip_text = (count > 0) and ("(" .. count .. ") " .. base_desc) or base_desc
             awful.tooltip {
-                objects = { app_button },
-                text = tooltip_text,
-                delay_show = 0.2,
-                bg = "#000000",
-                fg = "#CCFF00",
+                objects      = { app_button },
+                text         = tooltip_text,
+                delay_show   = 0.2,
+                bg           = "#000000",
+                fg           = "#CCFF00",
                 border_color = "#FF1493",
                 border_width = 1,
-                font = "JetBrains Mono 8",
+                font         = "JetBrains Mono 8",
             }
 
             app_button:connect_signal("mouse::enter", function()
