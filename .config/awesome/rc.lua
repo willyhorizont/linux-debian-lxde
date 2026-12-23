@@ -427,6 +427,52 @@ local function get_full_wm_class(c)
     end
 end
 
+local function load_window_ignore()
+    local home = os.getenv("HOME") or ""
+    local primary_path  = home .. "/willyhorizont.github.io/.config/awesome/.windowignore"
+    local fallback_path = home .. "/willyhorizont.github.io/.config/.windowignore"
+    local f = io.open(primary_path, "r") or io.open(fallback_path, "r")
+    local ignore_class = {}
+    local ignore_class_and_title = {}
+    if not f then
+        return ignore_class, ignore_class_and_title
+    end
+    for line in f:lines() do
+        local trimmed = line:match("^%s*(.-)%s*$")
+        if trimmed ~= "" and not trimmed:match("^#") then
+            local win_class, title = trimmed:match("^(%S+)%s*(.-)$")
+            if win_class and win_class ~= "" then
+                if title and title ~= "" then
+                    ignore_class_and_title[win_class] = title
+                else
+                    ignore_class[win_class] = true
+                end
+            end
+        end
+    end
+    f:close()
+    return ignore_class, ignore_class_and_title
+end
+
+local ignore_class_map, ignore_class_title_map = load_window_ignore()
+
+local function is_ignored_win(c)
+    if not c then return true end
+    local cur_class = get_full_wm_class(c)
+    if ignore_class_map[cur_class] then
+        return true
+    end
+    local req_title = ignore_class_title_map[cur_class]
+    if req_title then
+        local cur_title = c.name or ""
+        local lua_pat = req_title:gsub("%-", "%%-")
+        if cur_title == req_title or cur_title:match(lua_pat) then
+            return true
+        end
+    end
+    return false
+end
+
 local function create_dock_widget(s)
     local dock_layout = wibox.layout.fixed.horizontal()
     dock_layout.spacing = 4
@@ -455,7 +501,7 @@ local function create_dock_widget(s)
             table.insert(ordered_keys, key)
         end
         for _, c in ipairs(client.get(s)) do
-            if not c.skip_taskbar then
+            if not is_ignored_win(c) then
                 local full_wm_class = get_full_wm_class(c)
                 if not groups[full_wm_class] then
                     groups[full_wm_class] = {
@@ -702,19 +748,22 @@ local function ensure_tag(s, target_num)
     return s.tags[target_num]
 end
 
+local function get_is_ws_not_empty(t)
+    if not t then return false end
+    for _, c in ipairs(t:clients()) do
+        if not is_ignored_win(c) then
+            return true
+        end
+    end
+    return false
+end
+
 local function add_new_ws()
     local s = awful.screen.focused()
     if not s then return end
     local max_ws_num = 1
     for _, t in ipairs(s.tags) do
-        local has_win = false
-        for _, c in ipairs(t:clients()) do
-            if not c.skip_taskbar then
-                has_win = true
-                break
-            end
-        end
-        if t.selected or has_win then
+        if t.selected or get_is_ws_not_empty(t) then
             local num = tonumber(t.name)
             if num and num > max_ws_num then
                 max_ws_num = num
@@ -739,7 +788,7 @@ local function smart_cycle_next()
         local active_tags = {}
         local cur_pos = 1
         for _, t in ipairs(s.tags) do
-            if t.selected or #t:clients() > 0 then
+            if t.selected or get_is_ws_not_empty(t) then
                 table.insert(active_tags, t)
                 if t.selected then cur_pos = #active_tags end
             end
@@ -765,7 +814,7 @@ local function smart_cycle_prev()
         local active_tags = {}
         local cur_pos = 1
         for _, t in ipairs(s.tags) do
-            if t.selected or #t:clients() > 0 then
+            if t.selected or get_is_ws_not_empty(t) then
                 table.insert(active_tags, t)
                 if t.selected then cur_pos = #active_tags end
             end
@@ -789,7 +838,7 @@ local function create_ws_widget(s)
         if not t then return 0 end
         local count = 0
         for _, c in ipairs(t:clients()) do
-            if not c.skip_taskbar then
+            if not is_ignored_win(c) then
                 count = count + 1
             end
         end
@@ -1151,7 +1200,7 @@ local function toggle_show_desktop()
     if not cur_tag then return end
     local wins = {}
     for _, c in ipairs(cur_tag:clients()) do
-        if not c.skip_taskbar then
+        if not is_ignored_win(c) then
             table.insert(wins, c)
         end
     end
@@ -1216,13 +1265,13 @@ globalkeys = gears.table.join(
     awful.key({ }, "XF86MonBrightnessDown",       function () awful.spawn.with_shell("brightnessctl set 10%-") end,
               {description = "brightness down",   group = "I/O"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
-    awful.key({ key_control, key_meta }, key_left,   awful.tag.viewprev,
+    awful.key({ key_control, key_meta }, key_left,   smart_cycle_prev,
               {description = "ws prev", group = "Window Manager"}),
-    awful.key({ key_control, key_super }, key_left,   awful.tag.viewprev,
+    awful.key({ key_control, key_super }, key_left,   smart_cycle_prev,
               {description = "ws prev", group = "Window Manager"}),
-    awful.key({ key_control, key_meta }, key_right,  awful.tag.viewnext,
+    awful.key({ key_control, key_meta }, key_right,  smart_cycle_next,
               {description = "ws next", group = "Window Manager"}),
-    awful.key({ key_control, key_super }, key_right,  awful.tag.viewnext,
+    awful.key({ key_control, key_super }, key_right,  smart_cycle_next,
               {description = "ws next", group = "Window Manager"}),
     -- awful.key({ key_control, key_meta }, key_left,   function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode") end,
     --           {description = "ws prev", group = "Window Manager"}),
@@ -1543,7 +1592,7 @@ for i = 1, 10 do
                       local target_tag = ensure_tag(screen, i)
                       if cur_tag and target_tag and cur_tag ~= target_tag then
                           for _, c in ipairs(cur_tag:clients()) do
-                              if not c.skip_taskbar then
+                              if not is_ignored_win(c) then
                                   c:move_to_tag(target_tag)
                               end
                           end
@@ -1814,6 +1863,46 @@ end)
 
 client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus or "#FF1493" end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal or "#666666" end)
+
+-- ws.sh --mgr-mode
+local is_syncing_ws = false
+local function sync_trailing_ws()
+    is_syncing_ws = false
+    if awesome.startup then return end
+    for s in screen do
+        local cur_idx = nil
+        local max_non_empty_idx = 1
+        for i, t in ipairs(s.tags) do
+            if t.selected then
+                cur_idx = i
+            end
+            if get_is_ws_not_empty(t) then
+                max_non_empty_idx = i
+            end
+        end
+        if not cur_idx then return end
+        local target_len = math.max(1, cur_idx, max_non_empty_idx)
+        local cur_len = #s.tags
+        if target_len < cur_len then
+            for i = cur_len, target_len + 1, -1 do
+                local t = s.tags[i]
+                if t and t.screen and not t.selected and not get_is_ws_not_empty(t) then
+                    t:delete()
+                end
+            end
+        end
+    end
+end
+local function schedule_sync_trailing_ws()
+    if is_syncing_ws then return end
+    is_syncing_ws = true
+    gears.timer.delayed_call(sync_trailing_ws)
+end
+for _, sig in ipairs({ "manage", "unmanage", "tagged", "untagged" }) do
+    client.connect_signal(sig, schedule_sync_trailing_ws)
+end
+tag.connect_signal("property::selected", schedule_sync_trailing_ws)
+schedule_sync_trailing_ws()
 
 awesome.connect_signal("exit", function(is_restarting)
     if not is_restarting then return end

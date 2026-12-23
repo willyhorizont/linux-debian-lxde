@@ -327,6 +327,8 @@ clean_install
 LS_PKG=(
     "i3-wm"
     # "autotiling"
+
+    "awesome"
 )
 clean_install
 

@@ -40,16 +40,7 @@ switch_workspace() {
             trgt_ws_i=$((trgt_ws_nm - 1))
             ws_nms_len=$(xdotool get_num_desktops 2>/dev/null)
             if [ "$trgt_ws_i" -ge "${ws_nms_len:-1}" ]; then
-                case "$DESKTOP_SESSION" in
-                    awesome)
-                        awesome-client "_G.tgt_ws_nm = '$((trgt_ws_i + 1))'; dofile('$HOME/willyhorizont.github.io/linux-debian-lxde/awesome/set-num-ws.lua')"
-                        ;;
-                    *)
-                        # LXDE|openbox or any EWMH compliant WM [_NET_NUMBER_OF_DESKTOPS]
-                        xdotool set_num_desktops $((trgt_ws_i + 1))
-                        # wmctrl -n $((trgt_ws_i + 1))
-                        ;;
-                esac
+                "$HOME/willyhorizont.github.io/linux-debian-lxde/set-num-ws.sh" $((trgt_ws_i + 1))
             fi
             if [ "$MOV_WIN_MODE" = true ]; then
                 xdotool set_desktop_for_window "$TRGT_WIN_ID_DEC" "$trgt_ws_i"
@@ -459,17 +450,39 @@ if [ "$MODE_SELECTED" = false ]; then
     esac
 fi
 
+WS_LN=""
+if [ -n "$WS_NMS" ]; then
+    WS_LN=$(echo "$WS_NMS" | awk -v wins="$OPEN_WINS_DATA" '
+        BEGIN {
+            split(wins, win_lines, "\n");
+            for (k in win_lines) {
+                if (win_lines[k] == "") continue;
+                split(win_lines[k], f, /[ \t]+/);
+                if (f[2] != "" && f[2] != "-1") {
+                    cnt[f[2] + 0]++;
+                }
+            }
+        }
+        {
+            ws_nm = $0;
+            ws_i = NR - 1;
+            w_cnt = cnt[ws_i] + 0;
+            printf "Workspace %s (%d windows)\n", ws_nm, w_cnt;
+        }
+    ')
+fi
+
 ROFI_LIST="Back"
-[ -n "$WS_NMS" ] && ROFI_LIST="${ROFI_LIST}\n${WS_NMS}"
+[ -n "$WS_LN" ] && ROFI_LIST="${ROFI_LIST}\n${WS_LN}"
 if [ "$MOV_WIN_MODE" = true ]; then
     PROMPT_MSG="[$SCRIPT_NAME] Move $WIN_NM to Workspace"
-    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
+    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 elif [ "$MOV_WS_MODE" = true ]; then
     PROMPT_MSG="[$SCRIPT_NAME] Move All Window in Workspace $WS_NM to Other Workspace"
-    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
+    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 else
     PROMPT_MSG="[$SCRIPT_NAME] Go to Workspace"
-    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -p "$PROMPT_MSG")
+    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 fi
 
 if [ -z "$ROFI_INPUT" ]; then
@@ -478,7 +491,11 @@ elif [ "$ROFI_INPUT" = "Back" ]; then
     exec "$0"
 fi
 
-TRGT_WS_NM="$ROFI_INPUT"
+if [[ "$ROFI_INPUT" =~ ^Workspace[[:space:]]+([0-9]+) ]]; then
+    TRGT_WS_NM="${BASH_REMATCH[1]}"
+else
+    TRGT_WS_NM="$ROFI_INPUT"
+fi
 
 if [ -z "$TRGT_WS_NM" ]; then
     exit 0

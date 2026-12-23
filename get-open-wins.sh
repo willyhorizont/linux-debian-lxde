@@ -5,7 +5,7 @@ if ! command -v wmctrl >/dev/null 2>&1; then
     exit 1
 fi
 
-WINDOW_IGNORE_FILE=""
+WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/.windowignore"
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
@@ -13,6 +13,12 @@ case "$DESKTOP_SESSION" in
         ;;
     i3)
         WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/i3/.windowignore"
+        ;;
+    awesome)
+        WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/awesome/.windowignore"
+        ;;
+    *)
+        WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/.windowignore"
         ;;
 esac
 

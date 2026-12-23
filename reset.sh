@@ -37,6 +37,14 @@ setup_window_manager_config() {
         *)
             ;;
     esac
+
+    # Window Manager ignore Config
+    mkdir -p ~/willyhorizont.github.io/.config/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/.windowignore
+    mkdir -p ~/willyhorizont.github.io/.config/i3/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
+    mkdir -p ~/willyhorizont.github.io/.config/awesome/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/awesome/.windowignore ~/willyhorizont.github.io/.config/awesome/.windowignore
 }
 
 if [ "$SYNC_WM_CONF_ONLY" = true ]; then
@@ -132,12 +140,6 @@ EOF
 # Notification Manager Config
 mkdir -p ~/.config/dunst/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.config/dunst/dunstrc ~/.config/dunst/dunstrc
-
-# Window Manager Config
-mkdir -p ~/willyhorizont.github.io/.config/
-cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/.windowignore
-mkdir -p ~/willyhorizont.github.io/.config/i3/
-cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
 
 # Theme Config
 mkdir -p ~/.config/gtk-3.0/

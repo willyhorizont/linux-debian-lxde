@@ -157,16 +157,7 @@ fetch_workspaces() {
                 local ws_nms_len
                 ws_nms_len=$(xdotool get_num_desktops 2>/dev/null)
                 if [ "$ws_nms_len" -ne "$ws_nms_len_nu" ]; then
-                    case "$DESKTOP_SESSION" in
-                        awesome)
-                            awesome-client "_G.tgt_ws_nm = '$ws_nms_len_nu'; dofile('$HOME/willyhorizont.github.io/linux-debian-lxde/awesome/set-num-ws.lua')"
-                            ;;
-                        *)
-                            # LXDE|openbox or any EWMH compliant WM [_NET_NUMBER_OF_DESKTOPS]
-                            xdotool set_num_desktops "$ws_nms_len_nu"
-                            # wmctrl -n "$ws_nms_len_nu"
-                            ;;
-                    esac
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/set-num-ws.sh" "$ws_nms_len_nu"
                     ws_nms_len="$ws_nms_len_nu"
                 fi
                 [ "$IS_MGR_MODE" = true ] && return 0

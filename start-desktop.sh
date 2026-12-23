@@ -11,7 +11,7 @@ for arg in "$@"; do
     fi
 done
 
-for pid in $(pgrep -f ".*start-desktop.*"); do
+for pid in $(pgrep -f ".*willyhorizont.*start-desktop.*"); do
     if [ "$pid" != "$$" ]; then
         kill -9 "$pid" 2>/dev/null
     fi
