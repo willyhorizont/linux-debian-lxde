@@ -65,6 +65,7 @@ switch_workspace() {
 
 rofi_win_pick() {
     local title="$1"
+    local filter_ws_i="$2"
 
     WINS_RAW=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
 
@@ -75,12 +76,13 @@ rofi_win_pick() {
 
     WS_NMS=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')
 
-    ROFI_LIST=$(echo "$WINS_RAW" | awk -v ws_nms="$WS_NMS" '
+    ROFI_LIST=$(echo "$WINS_RAW" | awk -v ws_nms="$WS_NMS" -v filter_ws="$filter_ws_i" '
         BEGIN {
             split(ws_nms, ws_nms_arr, "\n");
         }
         {
             if (NF == 0 || $2 == -1) next;
+            if (filter_ws != "" && $2 != filter_ws) next;
             ws_nm = ws_nms_arr[$2 + 1];
             if (ws_nm == "") ws_nm = $2;
             gsub(/[^0-9]/, "", ws_nm);
@@ -144,6 +146,7 @@ MODE_SELECTED=false
 GOTO_WS_MODE=false
 MOV_WIN_MODE=false
 MOV_CUR_WIN_MODE=false
+MOV_CUR_WS_WIN_MODE=false
 MOV_WS_MODE=false
 TRGT_WIN_ID_DEC=""
 WIN_DATA=""
@@ -195,6 +198,24 @@ while [[ $# -gt 0 ]]; do
             FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=""; sub(/^[ \t]+/, ""); print}')
             shift
             ;;
+        --mov-cur-ws-win)
+            MODE_SELECTED=true
+            MOV_WIN_MODE=true
+            MOV_CUR_WS_WIN_MODE=true
+            local_cur_ws_i=$(xdotool get_desktop 2>/dev/null)
+            WIN_DATA=$(rofi_win_pick "[$SCRIPT_NAME] Choose Window in Current Workspace to Move" "$local_cur_ws_i")
+            if [ "$WIN_DATA" = "Back" ]; then
+                exec "$0"
+            fi
+            TRGT_WIN_ID_HEX=$(echo "$WIN_DATA" | awk '{print $1}')
+            if [ -z "$TRGT_WIN_ID_HEX" ]; then
+                exit 0
+            fi
+            TRGT_WIN_ID_DEC=$((TRGT_WIN_ID_HEX))
+            WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $3}')
+            FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=""; sub(/^[ \t]+/, ""); print}')
+            shift
+            ;;
         --mov-cur-win)
             MODE_SELECTED=true
             MOV_WIN_MODE=true
@@ -225,7 +246,7 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         *)
-            echo "Usage: $0 [--i3-mode] [--goto-win] [--goto-ws [--number N]] [--mov-win] [--mov-cur-win [--number N]] [--mov-cur-ws [--number N]] [--plus] [--prev] [--next]"
+            echo "Usage: $0 [--i3-mode] [--goto-win] [--goto-ws [--number N]] [--mov-win] [--mov-cur-win [--number N]] [--mov-cur-ws-win [--number N]] [--mov-cur-ws [--number N]] [--plus] [--prev] [--next]"
             exit 1
             ;;
     esac
@@ -339,8 +360,8 @@ WS_NM="[${CUR_WS_NM}]"
 CUR_WS_WIDS=$(echo "$OPEN_WINS_DATA" | awk -v ws="$CUR_WS_I" '$2 == ws {print $1}')
 
 if [ -n "$TRGT_WS_NM" ]; then
-    if [ "$GOTO_WS_MODE" != true ] && [ "$MOV_CUR_WIN_MODE" != true ] && [ "$MOV_WS_MODE" != true ]; then
-        notify-send "[$SCRIPT_NAME]" "Error: --number requires --goto-ws, --mov-cur-win, or --mov-cur-ws!"
+    if [ "$GOTO_WS_MODE" != true ] && [ "$MOV_CUR_WIN_MODE" != true ] && [ "$MOV_CUR_WS_WIN_MODE" != true ] && [ "$MOV_WS_MODE" != true ]; then
+        notify-send "[$SCRIPT_NAME]" "Error: --number requires --goto-ws, --mov-cur-win, --mov-cur-ws-win, or --mov-cur-ws!"
         exit 1
     fi
     if ! echo "$TRGT_WS_NM" | grep -qE '^[1-9][0-9]*$'; then
@@ -381,7 +402,7 @@ MAIN_MENU_OPTIONS=(
 if [ -n "$OPEN_WINS_DATA" ]; then
     MAIN_MENU_OPTIONS+=(
         "Go to Window"
-        "Move Window to Workspace"
+        "Move Window to Other Workspace"
     )
     if [ -n "$WIN_DATA" ]; then
         MAIN_MENU_OPTIONS+=(
@@ -390,6 +411,7 @@ if [ -n "$OPEN_WINS_DATA" ]; then
     fi
     if [ -n "$CUR_WS_WIDS" ]; then
         MAIN_MENU_OPTIONS+=(
+            "Move Window in Workspace $WS_NM to Other Workspace"
             "Move All Window in Workspace $WS_NM to Other Workspace"
         )
     fi
@@ -410,11 +432,14 @@ if [ "$MODE_SELECTED" = false ]; then
         "Go to Workspace")
             exec "$0" --goto-ws
             ;;
-        "Move Window to Workspace")
+        "Move Window to Other Workspace")
             exec "$0" --mov-win
             ;;
         "Move $WIN_NM to Workspace")
             exec "$0" --mov-cur-win
+            ;;
+        "Move Window in Workspace $WS_NM to Other Workspace")
+            exec "$0" --mov-cur-ws-win
             ;;
         "Move All Window in Workspace $WS_NM to Other Workspace")
             exec "$0" --mov-cur-ws
