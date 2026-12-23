@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.18.17" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.18.18" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,8 +17,7 @@ M="
 [old]
 
 [new]
-update rofi-windows-task-view-mac-mission-control.sh, add [--mov-cur-ws-win [--number N]];
-update awesome rc lua config, update ws;
+update awesome rc lua config ws widget, remove RMB, keep tooltip on hover show window count when > 1, remove all mode except [ < | 6 | 7 | 8 | > | + ];
 -- update awesome rc lua config ws widget, add mode i3trunc i3btn btn, btn mode is not hiding empty ws [ < | 6 | 7 | 8 | > | + ], i3btn mode is hiding empty ws [ < | 6 | 7 | 13 | > | + ], i3trunc mode is hiding empty ws and truc [ 1...6 | 7 | 13...404 ] --
 
 [working on]

@@ -586,7 +586,6 @@ local function create_dock_widget(s)
             end
             app_button:buttons(gears.table.join(
                 awful.button({}, 1, function()
-                    if s.close_ws_menu then s.close_ws_menu() end
                     if dock_menu then dock_menu:hide(); dock_menu = nil end
                     if count == 0 then
                         if item.app.cmd then awful.spawn(item.app.cmd) end
@@ -607,12 +606,10 @@ local function create_dock_widget(s)
                     end
                 end),
                 awful.button({}, 2, function()
-                    if s.close_ws_menu then s.close_ws_menu() end
                     if dock_menu then dock_menu:hide(); dock_menu = nil end
                     if item.app.cmd then awful.spawn(item.app.cmd) end
                 end),
                 awful.button({}, 3, function()
-                    if s.close_ws_menu then s.close_ws_menu() end
                     close_dock_menu()
                     if #item.clients == 0 then return end
                     local m = mouse.coords()
@@ -782,40 +779,10 @@ end
 
 -- {{{ WS
 local max_ws_count = 5
-local ws_switcher_mode = "btn"
-
-local function format_win_nm(c)
-    if not c or not c.valid then return "[]" end
-    local hex_id = string.format("0x%08x", c.window or 0)
-    local wm_cls = get_full_wm_class(c)
-    local full_nm = c.name or ""
-    local short_nm
-    if #full_nm > 43 then
-        short_nm = full_nm:sub(1, 20) .. "..." .. full_nm:sub(-20)
-    else
-        short_nm = full_nm
-    end
-    return string.format("[%s %s %s]", hex_id, wm_cls, short_nm)
-end
 
 local function create_ws_widget(s)
     local ws_layout = wibox.layout.fixed.horizontal()
     ws_layout.spacing = 0
-    local ws_menu = nil
-    local function close_ws_menu()
-        if ws_menu then
-            ws_menu.visible = false
-            ws_menu = nil
-        end
-    end
-    s.close_ws_menu = close_ws_menu
-    client.connect_signal("button::press", close_ws_menu)
-    root.buttons(gears.table.join(
-        root.buttons(),
-        awful.button({}, 1, close_ws_menu),
-        awful.button({}, 3, close_ws_menu),
-        {}
-    ))
     local function count_tag_wins(t)
         if not t then return 0 end
         local count = 0
@@ -825,113 +792,6 @@ local function create_ws_widget(s)
             end
         end
         return count
-    end
-    local function open_ws_context_menu(target_tag)
-        if s.close_dock_menu then s.close_dock_menu() end
-        close_ws_menu()
-        local cur_tag = s.selected_tag
-        if not target_tag or target_tag == cur_tag then return end
-        local cur_ws_nm = cur_tag and cur_tag.name or "?"
-        local tgt_ws_nm = target_tag.name
-        local menu_items = {}
-        local fc = client.focus
-        if fc and fc.valid and not fc.skip_taskbar then
-            local win_nm = format_win_nm(fc)
-            table.insert(menu_items, {
-                label = string.format("Move %s to Workspace [%s]", win_nm, tgt_ws_nm),
-                action = function()
-                    fc:move_to_tag(target_tag)
-                    target_tag:view_only()
-                end,
-            })
-        end
-        if count_tag_wins(cur_tag) > 0 then
-            table.insert(menu_items, {
-                label = string.format("Move Window in Workspace [%s] to Workspace [%s]", cur_ws_nm, tgt_ws_nm),
-                action = function()
-                    awful.spawn.with_shell(
-                        string.format(
-                            '~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws-win --number %s',
-                            tgt_ws_nm
-                        )
-                    )
-                end,
-            })
-            table.insert(menu_items, {
-                label = string.format("Move All Window in Workspace [%s] to Workspace [%s]", cur_ws_nm, tgt_ws_nm),
-                action = function()
-                    for _, c in ipairs(cur_tag:clients()) do
-                        if not c.skip_taskbar then
-                            c:move_to_tag(target_tag)
-                        end
-                    end
-                    target_tag:view_only()
-                end,
-            })
-        end
-        if #menu_items == 0 then return end
-        local m = mouse.coords()
-        local margin_right = 16
-        local max_allowed_width = math.max(120, (s.workarea.x + s.workarea.width) - m.x - margin_right)
-        local rows = wibox.layout.fixed.vertical()
-        for _, opt in ipairs(menu_items) do
-            local tb = wibox.widget {
-                markup = gears.string.xml_escape(opt.label),
-                font   = "JetBrains Mono 8",
-                widget = wibox.widget.textbox,
-            }
-            local row = wibox.widget {
-                {
-                    tb,
-                    left   = 6,
-                    right  = 6,
-                    top    = 4,
-                    bottom = 4,
-                    widget = wibox.container.margin,
-                },
-                bg     = "#000000",
-                fg     = "#CCFF00",
-                widget = wibox.container.background,
-            }
-            row:connect_signal("mouse::enter", function()
-                row.bg = "#00ADD8"
-                row.fg = "#000000"
-            end)
-            row:connect_signal("mouse::leave", function()
-                row.bg = "#000000"
-                row.fg = "#CCFF00"
-            end)
-            row:buttons(gears.table.join(
-                awful.button({}, 1, function()
-                    close_ws_menu()
-                    opt.action()
-                end)
-            ))
-            rows:add(row)
-        end
-        ws_menu = awful.popup {
-            widget              = rows,
-            maximum_width       = max_allowed_width,
-            border_color        = "#FF1493",
-            border_width        = 1,
-            bg                  = "#000000",
-            ontop               = true,
-            preferred_positions = { "top" },
-            preferred_anchors   = { "front" },
-            placement           = function(c)
-                awful.placement.next_to(c, {
-                    preferred_positions = { "top" },
-                    preferred_anchors   = { "front" },
-                    geometry            = {
-                        x      = m.x,
-                        y      = s.workarea.y + s.workarea.height,
-                        width  = 1,
-                        height = 1,
-                    },
-                })
-            end,
-            visible             = true,
-        }
     end
     local function update_ws()
         ws_layout:reset()
@@ -949,10 +809,10 @@ local function create_ws_widget(s)
         if n == 0 then return end
         cur_idx = cur_idx or 1
         local items = {}
-        local function make_tag_entry(t, custom_label, is_cur)
-            local cur = (is_cur ~= nil) and is_cur or t.selected
+        local function make_tag_entry(t)
+            local cur = t.selected
             return {
-                label     = custom_label or t.name,
+                label     = t.name,
                 bg_col    = cur and "#00ADD8" or "#000000",
                 fg_col    = cur and "#000000" or "#CCFF00",
                 hover_bg  = cur and "#33C2E6" or "#2A2A2A",
@@ -960,12 +820,8 @@ local function create_ws_widget(s)
                 win_count = count_tag_wins(t),
                 on_lmb    = function()
                     if s.close_dock_menu then s.close_dock_menu() end
-                    close_ws_menu()
                     t:view_only()
                 end,
-                on_rmb    = (not cur) and function()
-                    open_ws_context_menu(t)
-                end or nil,
             }
         end
         local function make_nav_entry(label, target_tag)
@@ -978,12 +834,8 @@ local function create_ws_widget(s)
                 win_count = count_tag_wins(target_tag),
                 on_lmb    = function()
                     if s.close_dock_menu then s.close_dock_menu() end
-                    close_ws_menu()
                     target_tag:view_only()
                 end,
-                on_rmb    = (target_tag ~= s.selected_tag) and function()
-                    open_ws_context_menu(target_tag)
-                end or nil,
             }
         end
         if n <= max_ws_count or max_ws_count < 3 then
@@ -992,60 +844,26 @@ local function create_ws_widget(s)
             end
         else
             local edge_limit = max_ws_count - 1
-            if false then
-                -- placeholder
-            elseif ws_switcher_mode == "trunc" then
-                if cur_idx <= edge_limit then
-                    -- Cur WS in the LEFT
-                    for i = 1, edge_limit - 1 do
-                        table.insert(items, make_tag_entry(active_tags[i]))
-                    end
-                    local t_start = active_tags[edge_limit]
-                    local t_end   = active_tags[n]
-                    local tgt     = t_start.selected and t_start or (t_end.selected and t_end or t_start)
-                    table.insert(items, make_tag_entry(tgt, t_start.name .. "..." .. t_end.name, t_start.selected or t_end.selected))
-                elseif cur_idx >= (n - edge_limit + 1) then
-                    -- Cur WS in the RIGHT
-                    local t_first = active_tags[1]
-                    local t_bound = active_tags[n - edge_limit + 1]
-                    local tgt     = t_bound.selected and t_bound or (t_first.selected and t_first or t_bound)
-                    table.insert(items, make_tag_entry(tgt, t_first.name .. "..." .. t_bound.name, t_first.selected or t_bound.selected))
-                    for i = n - edge_limit + 2, n do
-                        table.insert(items, make_tag_entry(active_tags[i]))
-                    end
-                else
-                    -- Cur WS in the MIDDLE
-                    local t_first = active_tags[1]
-                    local t_prev  = active_tags[cur_idx - 1]
-                    local t_cur   = active_tags[cur_idx]
-                    local t_next  = active_tags[cur_idx + 1]
-                    local t_last  = active_tags[n]
-                    table.insert(items, make_tag_entry(t_prev, t_first.name .. "..." .. t_prev.name, false))
-                    table.insert(items, make_tag_entry(t_cur,  t_cur.name, true))
-                    table.insert(items, make_tag_entry(t_next, t_next.name .. "..." .. t_last.name, false))
+            if cur_idx <= edge_limit then
+                -- Cur WS in the LEFT
+                for i = 1, edge_limit do
+                    table.insert(items, make_tag_entry(active_tags[i]))
                 end
-            elseif ws_switcher_mode == "btn" then
-                if cur_idx <= edge_limit then
-                    -- Cur WS in the LEFT
-                    for i = 1, edge_limit do
-                        table.insert(items, make_tag_entry(active_tags[i]))
-                    end
-                    table.insert(items, make_nav_entry(">", active_tags[edge_limit + 1]))
-                elseif cur_idx >= (n - edge_limit + 1) then
-                    -- Cur WS in the RIGHT
-                    local first_visible = n - edge_limit + 1
-                    table.insert(items, make_nav_entry("<", active_tags[first_visible - 1]))
-                    for i = first_visible, n do
-                        table.insert(items, make_tag_entry(active_tags[i]))
-                    end
-                else
-                    -- Cur WS in the MIDDLE
-                    table.insert(items, make_nav_entry("<", active_tags[cur_idx - 2]))
-                    table.insert(items, make_tag_entry(active_tags[cur_idx - 1]))
-                    table.insert(items, make_tag_entry(active_tags[cur_idx]))
-                    table.insert(items, make_tag_entry(active_tags[cur_idx + 1]))
-                    table.insert(items, make_nav_entry(">", active_tags[cur_idx + 2]))
+                table.insert(items, make_nav_entry(">", active_tags[edge_limit + 1]))
+            elseif cur_idx >= (n - edge_limit + 1) then
+                -- Cur WS in the RIGHT
+                local first_visible = n - edge_limit + 1
+                table.insert(items, make_nav_entry("<", active_tags[first_visible - 1]))
+                for i = first_visible, n do
+                    table.insert(items, make_tag_entry(active_tags[i]))
                 end
+            else
+                -- Cur WS in the MIDDLE
+                table.insert(items, make_nav_entry("<", active_tags[cur_idx - 2]))
+                table.insert(items, make_tag_entry(active_tags[cur_idx - 1]))
+                table.insert(items, make_tag_entry(active_tags[cur_idx]))
+                table.insert(items, make_tag_entry(active_tags[cur_idx + 1]))
+                table.insert(items, make_nav_entry(">", active_tags[cur_idx + 2]))
             end
         end
         table.insert(items, {
@@ -1057,7 +875,6 @@ local function create_ws_widget(s)
             win_count = 0,
             on_lmb    = function()
                 if s.close_dock_menu then s.close_dock_menu() end
-                close_ws_menu()
                 add_new_ws()
                 -- awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode")
             end,
@@ -1111,11 +928,9 @@ local function create_ws_widget(s)
                     font         = "JetBrains Mono 8",
                 }
             end
-            local btns = gears.table.join(
-                awful.button({}, 1, entry.on_lmb),
-                entry.on_rmb and awful.button({}, 3, entry.on_rmb) or nil
-            )
-            ws_box:buttons(btns)
+            ws_box:buttons(gears.table.join(
+                awful.button({}, 1, entry.on_lmb)
+            ))
             ws_layout:add(ws_box)
         end
     end
@@ -1253,11 +1068,9 @@ awful.screen.connect_for_each_screen(function(s)
 
     s.wibar_top_bar:connect_signal("button::press", function()
         if s.close_dock_menu then s.close_dock_menu() end
-        if s.close_ws_menu then s.close_ws_menu() end
     end)
     s.wibar_bottom_panel:connect_signal("button::press", function()
         if s.close_dock_menu then s.close_dock_menu() end
-        if s.close_ws_menu then s.close_ws_menu() end
     end)
 end)
 -- }}}
