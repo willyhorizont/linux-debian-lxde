@@ -11,6 +11,7 @@ local wibox = require("wibox")
 -- Theme handling library
 local beautiful = require("beautiful")
 -- Notification library
+package.loaded["naughty.dbus"] = {}
 local naughty = require("naughty")
 local menubar = require("menubar")
 local hotkeys_popup = require("awful.hotkeys_popup")
@@ -1300,7 +1301,7 @@ globalkeys = gears.table.join(
     awful.key({ key_super }, "e", function () awful.spawn.with_shell("xdg-open .") end,
               {description = "open Windows File Explorer / Mac Finder / Linux File Manager", group = "App"}),
     awful.key({ key_super, key_shift }, "r", awesome.restart,
-              {description = "Desktop Restart", group = "Window Manager"}), -- TODO also add awesome -k befire running start-desktop.sh
+              {description = "Desktop Restart", group = "Window Manager"}),
     awful.key({ key_super, key_shift }, "k", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill") end,
               {description = "Desktop Kill", group = "Window Manager"}),
     awful.key({ key_control, key_meta }, key_delete, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh") end,
@@ -1310,7 +1311,7 @@ globalkeys = gears.table.join(
     awful.key({ key_super, key_shift }, "e", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh") end,
               {description = "open power menu", group = "App"}),
     -- awful.key({ key_super, key_shift }, "e", awesome.quit,
-    --           {description = "quit awesome", group = "Window Manager"}), -- TODO
+    --           {description = "quit awesome", group = "Window Manager"}),
     -- WM control
     -- awful.key({ modkey }, "l",     function () awful.tag.incmwfact( 0.05)          end,
     --           {description = "increase master width factor", group = "layout"}),
@@ -1790,4 +1791,6 @@ end)
 
 client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus or "#FF1493" end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal or "#666666" end)
+
+awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh")
 -- }}}

@@ -8,6 +8,9 @@ case "$DESKTOP_SESSION" in
     i3)
         CMD_LOGOUT="i3-msg exit"
         ;;
+    awesome)
+        CMD_LOGOUT="awesome-client 'awesome.quit()'"
+        ;;
     *)
         CMD_LOGOUT=""
         ;;
@@ -83,11 +86,7 @@ else
             printf "%b\n" "${DISPLAY_NAME}\0icon\x1f${ICON_NAME}"
         done
     } | rofi -dmenu -p "$SCRIPT_NAME" -show-icons -i)
-
-    if [ -z "$CHOICE" ]; then
-        exit 0
-    fi
-
+    [ -z "$CHOICE" ] && exit 0
     ACTION_KEY=""
     for key in "${!ALL_LABELS[@]}"; do
         if [[ "${ALL_LABELS[$key]}" == "$CHOICE" ]]; then

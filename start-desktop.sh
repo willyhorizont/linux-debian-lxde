@@ -166,112 +166,124 @@ if [ -f "$HOME/.config/gtk-3.0/gtk.css" ]; then
     sed -i "s|^tooltip image.*|tooltip image { background-image: none; padding: 0px; min-width: 24px; min-height: 24px; border: 4px solid #FFFFFF; background-color: ${WM_BG_COLOR}; color: ${WM_FG_COLOR}; }|" "$HOME/.config/gtk-3.0/gtk.css"
 fi
 
-cat << EOF > ~/.config/xfce4/panel/launcher-32/run-launcher.desktop
-[Desktop Entry]
-Type=Application
-Name=Run Launcher
-Comment=Run Launcher
-Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight"
-Icon=$WM_ICON
-Terminal=false
-EOF
-
-FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
-[ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
-FAV_APPS=()
-[ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
-
-MENU_FILE="$HOME/willyhorizont.github.io/.config/menu.sh"
-MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$MENU_FILE" 2>/dev/null)
-MENU_GENMON_ID=61
-[ -z "$MENU" ] && MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/menu.sh" 2>/dev/null)
-case "$MENU" in
-    "xfce4-appfinder &")
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R 2>/dev/null
-        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -r -R 2>/dev/null
-        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -n -t string -s "launcher"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID/items -n -a -t string -s "xfce4-appfinder.desktop"
-        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk -v menu_genmon_id="$MENU_GENMON_ID" '/^[0-9]+$/ {print ($1 == 1 ? menu_genmon_id : $1)}')
-        ARGS=()
-        for id in "${PLUGIN_IDS[@]}"; do
-            ARGS+=(-t int -s "$id")
-        done
-        xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -r -R
-        xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
+case "$DESKTOP_SESSION" in
+    awesome)
         ;;
     *)
-        xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -r -R 2>/dev/null
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R 2>/dev/null
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1 -n -t string -s "whiskermenu"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-width -n -t int -s 470
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-height -n -t int -s 370
-        if [ "${#FAV_APPS[@]}" -gt 0 ]; then
-            WHISKER_ARGS=()
-            for app_name in "${FAV_APPS[@]}"; do
-                WHISKER_ARGS+=(-t string -s "$app_name.desktop")
-            done
-            xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -r -R 2>/dev/null
-            xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -n -a "${WHISKER_ARGS[@]}"
+        cat << EOF > ~/.config/xfce4/panel/launcher-32/run-launcher.desktop
+        [Desktop Entry]
+        Type=Application
+        Name=Run Launcher
+        Comment=Run Launcher
+        Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight"
+        Icon=$WM_ICON
+        Terminal=false
+EOF
+        FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/.config/fav-apps.txt"
+        [ ! -f "$FAV_APPS_LIST_FILE_PATH" ] && FAV_APPS_LIST_FILE_PATH="$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
+        FAV_APPS=()
+        [ -f "$FAV_APPS_LIST_FILE_PATH" ] && mapfile -t FAV_APPS < <(awk '!/^[[:space:]]*(#|$)/ && $2 != "" {sub(/\.desktop$/, "", $2); print $2}' "$FAV_APPS_LIST_FILE_PATH")
+        MENU_FILE="$HOME/willyhorizont.github.io/.config/menu.sh"
+        MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$MENU_FILE" 2>/dev/null)
+        MENU_GENMON_ID=61
+        [ -z "$MENU" ] && MENU=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/menu.sh" 2>/dev/null)
+        case "$MENU" in
+            "xfce4-appfinder &")
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R 2>/dev/null
+                xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -r -R 2>/dev/null
+                xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -n -t string -s "launcher"
+                xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID/items -n -a -t string -s "xfce4-appfinder.desktop"
+                mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk -v menu_genmon_id="$MENU_GENMON_ID" '/^[0-9]+$/ {print ($1 == 1 ? menu_genmon_id : $1)}')
+                ARGS=()
+                for id in "${PLUGIN_IDS[@]}"; do
+                    ARGS+=(-t int -s "$id")
+                done
+                xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -r -R
+                xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
+                ;;
+            *)
+                xfconf-query -c xfce4-panel -p /plugins/plugin-$MENU_GENMON_ID -r -R 2>/dev/null
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1 -r -R 2>/dev/null
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1 -n -t string -s "whiskermenu"
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-width -n -t int -s 470
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/menu-height -n -t int -s 370
+                if [ "${#FAV_APPS[@]}" -gt 0 ]; then
+                    WHISKER_ARGS=()
+                    for app_name in "${FAV_APPS[@]}"; do
+                        WHISKER_ARGS+=(-t string -s "$app_name.desktop")
+                    done
+                    xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -r -R 2>/dev/null
+                    xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites -n -a "${WHISKER_ARGS[@]}"
+                fi
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -n -t string -s "distributor-logo-debian"
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-title -n -t string -s "Menu"
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/view-mode -n -t int -s 1
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-name -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-tooltip -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-description -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-icon-size -n -t int -s 1
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-categories-horizontal -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-categories-alternate -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-profile-alternate -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-search-alternate -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-commands-alternate -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-single-row -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/default-category -n -t int -s 0
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/hover-switch-category -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/stay-on-focus-out -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/sort-categories -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/recent-items-max -n -t int -s 0
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites-in-recent -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/confirm-session-command -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-settings -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-lockscreen -n -t string -s "xtrlock"
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-switchuser -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logoutuser -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logoutuser -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --logout"'
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-restart -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-restart -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --reboot"'
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-shutdown -n -t bool -s true
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-shutdown -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-suspend -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-suspend -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --suspend"'
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-hibernate -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-menueditor -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-profile -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logout -n -t bool -s false
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logout -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
+                xfconf-query -c xfce4-panel -p /plugins/plugin-1/search-actions -n -t int -s 0
+                mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk -v menu_genmon_id="$MENU_GENMON_ID" '/^[0-9]+$/ {print ($1 == menu_genmon_id ? 1 : $1)}')
+                ARGS=()
+                for id in "${PLUGIN_IDS[@]}"; do
+                    ARGS+=(-t int -s "$id")
+                done
+                xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -r -R
+                xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
+                ;;
+        esac
+        DOCKLIKE_FILE="$HOME/.config/xfce4/panel/docklike-2.rc"
+        if [ -f "$DOCKLIKE_FILE" ] && [ "${#FAV_APPS[@]}" -gt 0 ]; then
+            PINNED_APPS=$(printf "%s;" "${FAV_APPS[@]}")
+            if grep -q "^pinned=" "$DOCKLIKE_FILE"; then
+                sed -i "s|^pinned=.*|pinned=$PINNED_APPS|" "$DOCKLIKE_FILE"
+            else
+                echo "pinned=$PINNED_APPS" >> "$DOCKLIKE_FILE"
+            fi
         fi
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-icon -n -t string -s "distributor-logo-debian"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-title -n -t string -s "Menu"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/view-mode -n -t int -s 1
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-name -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-tooltip -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-show-description -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/launcher-icon-size -n -t int -s 1
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-categories-horizontal -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-categories-alternate -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-profile-alternate -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-search-alternate -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/position-commands-alternate -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/button-single-row -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/default-category -n -t int -s 0
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/hover-switch-category -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/stay-on-focus-out -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/sort-categories -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/recent-items-max -n -t int -s 0
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/favorites-in-recent -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/confirm-session-command -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-settings -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-lockscreen -n -t string -s "xtrlock"
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-switchuser -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logoutuser -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logoutuser -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --logout"'
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-restart -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-restart -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --reboot"'
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-shutdown -n -t bool -s true
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-shutdown -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-suspend -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-suspend -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh --suspend"'
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-hibernate -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-menueditor -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-profile -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/show-command-logout -n -t bool -s false
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/command-logout -n -t string -s 'sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh"'
-        xfconf-query -c xfce4-panel -p /plugins/plugin-1/search-actions -n -t int -s 0
-        mapfile -t PLUGIN_IDS < <(xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids | awk -v menu_genmon_id="$MENU_GENMON_ID" '/^[0-9]+$/ {print ($1 == menu_genmon_id ? 1 : $1)}')
-        ARGS=()
-        for id in "${PLUGIN_IDS[@]}"; do
-            ARGS+=(-t int -s "$id")
-        done
-        xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -r -R
-        xfconf-query -c xfce4-panel -p /panels/panel-1/plugin-ids -n -a "${ARGS[@]}"
         ;;
 esac
 
-DOCKLIKE_FILE="$HOME/.config/xfce4/panel/docklike-2.rc"
-if [ -f "$DOCKLIKE_FILE" ] && [ "${#FAV_APPS[@]}" -gt 0 ]; then
-    PINNED_APPS=$(printf "%s;" "${FAV_APPS[@]}")
-    if grep -q "^pinned=" "$DOCKLIKE_FILE"; then
-        sed -i "s|^pinned=.*|pinned=$PINNED_APPS|" "$DOCKLIKE_FILE"
-    else
-        echo "pinned=$PINNED_APPS" >> "$DOCKLIKE_FILE"
-    fi
-fi
+case "$DESKTOP_SESSION" in
+    LXDE|openbox)
+        openbox --reconfigure
+        ;;
+    *)
+        ;;
+esac
 
-openbox --reconfigure
-
+pgrep -x "picom" >/dev/null 2>&1 || setsid -f picom --backend=xrender --no-fading-openclose --no-fading-destroyed-argb --shadow-opacity=0 --blur-method=none --active-opacity=1.0 --inactive-opacity=1.0 --inactive-dim=0 --corner-radius=0 >/dev/null 2>&1
+pgrep -x "dunst" >/dev/null 2>&1 || setsid -f dunst >/dev/null 2>&1
+dunstctl reload 2>/dev/null || true
 xset -dpms >/dev/null 2>&1 &
 xset s 240 240 >/dev/null 2>&1 &
 xset s noblank >/dev/null 2>&1 &
@@ -283,72 +295,78 @@ setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/blu-lght-fltr.sh" >/d
 
 hsetroot -fill "$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg" &
 
-setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop.sh" >/dev/null 2>&1
+setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop-manager.sh" >/dev/null 2>&1
 
-BAR_FILE="$HOME/willyhorizont.github.io/.config/bar.sh"
-BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$BAR_FILE" 2>/dev/null)
-[ -z "$BAR" ] && BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/bar.sh" 2>/dev/null)
-case "$BAR" in
+case "$DESKTOP_SESSION" in
+    awesome)
+        ;;
     *)
-        setsid -f xfce4-panel >/dev/null 2>&1
-        declare -A GENMON_MAP=(
-            [21]="Toggle Show Desktop"
-            [22]="Toggle Notification History"
-            [23]="powr-indctr.sh"
-            [24]="vol.sh"
-            [25]="mic.sh"
-            [26]="cam.sh"
-            [27]="net.sh"
-            [28]="bt.sh"
-            [29]="tux-indctr.sh"
-            [30]="ws.sh"
-            [41]="SPRM"
-            [42]="uptime"
-            [43]="SuckMyClock"
-            [44]="WhoAmI"
-            [45]="WhatIsThis"
-            [46]="Available"
-            [47]="Space"
-        )
-        get_genmon_ids
-        is_all_genmons_ready() {
-            for genmon_id in $GENMON_IDS; do
-                local desc="${GENMON_MAP[$genmon_id]:-Unknown ($genmon_id)}"
-                if pgrep -f ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*" >/dev/null; then
-                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[GENMON_READY_STATUS] [READY] $genmon_id - $desc"
-                else
-                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[GENMON_READY_STATUS] [WAITING] $genmon_id - $desc"
-                    return 1
-                fi
-            done
-            return 0
-        }
-        MAX_WAIT=25 # 5 sec (25 x 0.2s)
-        wc=0
-        while [ "$wc" -lt "$MAX_WAIT" ]; do
-            OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-            IS_PANEL_READY=$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)
-            IS_START_MENU_READY=$(pgrep -f ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*")
-            IS_DOCKLIKE_READY=$(pgrep -f ".*libdocklike.*so 2 .*docklike Docklike.*")
-            IS_SYSTRAY_READY=$(pgrep -f ".*libsystray.*so 4 .*systray Status Tray Plugin.*")
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[PANEL_READY_STATUS] ${IS_PANEL_READY:-WAITING}"
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[START_MENU_READY_STATUS] ${IS_START_MENU_READY:-WAITING}"
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[DOCKLIKE_READY_STATUS] ${IS_DOCKLIKE_READY:-WAITING}"
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[SYSTRAY_READY_STATUS] ${IS_SYSTRAY_READY:-WAITING}"
-            if true &&
-                [ -n "$IS_PANEL_READY" ] &&
-                [ -n "$IS_START_MENU_READY" ] &&
-                [ -n "$IS_DOCKLIKE_READY" ] &&
-                is_all_genmons_ready &&
-                [ -n "$IS_SYSTRAY_READY" ] &&
-                true; then
-                "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[PANEL_INIT] All panel items ready!"
-                break
-            fi
-            wc=$((wc + 1))
-            sleep 0.2
-        done
-        setsid -f xfce4-panel --restart >/dev/null 2>&1
+        BAR_FILE="$HOME/willyhorizont.github.io/.config/bar.sh"
+        BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$BAR_FILE" 2>/dev/null)
+        [ -z "$BAR" ] && BAR=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/bar.sh" 2>/dev/null)
+        case "$BAR" in
+            *)
+                setsid -f xfce4-panel >/dev/null 2>&1
+                declare -A GENMON_MAP=(
+                    [21]="Toggle Show Desktop"
+                    [22]="Toggle Notification History"
+                    [23]="powr-indctr.sh"
+                    [24]="vol.sh"
+                    [25]="mic.sh"
+                    [26]="cam.sh"
+                    [27]="net.sh"
+                    [28]="bt.sh"
+                    [29]="tux-indctr.sh"
+                    [30]="ws.sh"
+                    [41]="SPRM"
+                    [42]="uptime"
+                    [43]="SuckMyClock"
+                    [44]="WhoAmI"
+                    [45]="WhatIsThis"
+                    [46]="Available"
+                    [47]="Space"
+                )
+                get_genmon_ids
+                is_all_genmons_ready() {
+                    for genmon_id in $GENMON_IDS; do
+                        local desc="${GENMON_MAP[$genmon_id]:-Unknown ($genmon_id)}"
+                        if pgrep -f ".*libgenmon.*so ${genmon_id} .*genmon Generic Monitor.*" >/dev/null; then
+                            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[GENMON_READY_STATUS] [READY] $genmon_id - $desc"
+                        else
+                            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[GENMON_READY_STATUS] [WAITING] $genmon_id - $desc"
+                            return 1
+                        fi
+                    done
+                    return 0
+                }
+                MAX_WAIT=25 # 5 sec (25 x 0.2s)
+                wc=0
+                while [ "$wc" -lt "$MAX_WAIT" ]; do
+                    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
+                    IS_PANEL_READY=$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)
+                    IS_START_MENU_READY=$(pgrep -f ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*")
+                    IS_DOCKLIKE_READY=$(pgrep -f ".*libdocklike.*so 2 .*docklike Docklike.*")
+                    IS_SYSTRAY_READY=$(pgrep -f ".*libsystray.*so 4 .*systray Status Tray Plugin.*")
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[PANEL_READY_STATUS] ${IS_PANEL_READY:-WAITING}"
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[START_MENU_READY_STATUS] ${IS_START_MENU_READY:-WAITING}"
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[DOCKLIKE_READY_STATUS] ${IS_DOCKLIKE_READY:-WAITING}"
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[SYSTRAY_READY_STATUS] ${IS_SYSTRAY_READY:-WAITING}"
+                    if true &&
+                        [ -n "$IS_PANEL_READY" ] &&
+                        [ -n "$IS_START_MENU_READY" ] &&
+                        [ -n "$IS_DOCKLIKE_READY" ] &&
+                        is_all_genmons_ready &&
+                        [ -n "$IS_SYSTRAY_READY" ] &&
+                        true; then
+                        "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[PANEL_INIT] All panel items ready!"
+                        break
+                    fi
+                    wc=$((wc + 1))
+                    sleep 0.2
+                done
+                setsid -f xfce4-panel --restart >/dev/null 2>&1
+                ;;
+        esac
         ;;
 esac
 

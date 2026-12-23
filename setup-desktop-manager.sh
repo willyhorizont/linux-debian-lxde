@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SCRIPT_NAME="setup-desktop.sh"
+SCRIPT_NAME="setup-desktop-manager.sh"
 
 WALLPAPER="$HOME/willyhorizont.github.io/linux-debian-lxde/wallpapers/pexels-arina-dmitrieva-66352626-11066411-1.jpg"
 

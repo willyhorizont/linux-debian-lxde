@@ -30,7 +30,13 @@ setup_window_manager_config() {
     cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.config/awesome/rc.lua" "$HOME/.config/awesome/rc.lua"
     mkdir -p ~/.config/awesome/themes/xl
     cp -r ~/Codes/linux-debian-lxde/.config/awesome/themes/xl ~/.config/awesome/themes
-    command -v awesome >/dev/null 2>&1 && awesome -k
+    case "$DESKTOP_SESSION" in
+        awesome)
+            command -v awesome >/dev/null 2>&1 && awesome -k
+            ;;
+        *)
+            ;;
+    esac
 }
 
 if [ "$SYNC_WM_CONF_ONLY" = true ]; then

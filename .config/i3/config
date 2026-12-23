@@ -318,7 +318,7 @@ bindsym $control+$meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux
 bindsym $control+$super+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 bindsym $control+$meta+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 
-# new ws
+# ws new
 # bindsym $control+$super+plus exec --no-startup-id sh -c "i3-msg workspace \$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')"
 # bindsym $control+$super+plus exec --no-startup-id i3-msg workspace $(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
 bindsym $control+$super+plus exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode
@@ -384,10 +384,6 @@ bindsym $super+$shift+e exec --no-startup-id ~/willyhorizont.github.io/linux-deb
 #        #status_command i3status
 #        status_command i3blocks
 #}
-
-exec --no-startup-id picom --backend=xrender --daemon --no-fading-openclose --no-fading-destroyed-argb --shadow-opacity=0 --blur-method=none --active-opacity=1.0 --inactive-opacity=1.0 --inactive-dim=0 --corner-radius=0
-
-exec --no-startup-id dunst
 
 exec_always --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh
 

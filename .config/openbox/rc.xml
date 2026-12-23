@@ -768,7 +768,7 @@
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
         </action>
     </keybind>
-    <!-- new ws -->
+    <!-- ws new -->
     <keybind key="C-W-plus">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus</command>
