@@ -78,6 +78,7 @@ if f then
 end
 local all_groups = {
     "App",
+    "I/O",
     "Menu",
     "Run Launcher",
     "Window Manager",
@@ -150,7 +151,7 @@ awful.layout.layouts = {
     awful.layout.suit.corner.ne,
     awful.layout.suit.corner.sw,
     awful.layout.suit.corner.se,
-    awful.layout.suit.floating,
+    -- awful.layout.suit.floating,
     -- awful.layout.suit.max,
     -- awful.layout.suit.max.fullscreen,
     -- awful.layout.suit.magnifier,
@@ -972,6 +973,32 @@ awful.screen.connect_for_each_screen(function(s)
                            -- awful.button({ }, 5, function () awful.layout.inc(-1) end),
                            {}
                         ))
+    s.mylayoutbox_container = wibox.widget {
+        {
+            {
+                s.mylayoutbox,
+                forced_width  = 24,
+                forced_height = 24,
+                halign        = "center",
+                valign        = "center",
+                widget        = wibox.container.place,
+            },
+            left   = 5,
+            right  = 5,
+            top    = 2,
+            bottom = 2,
+            widget = wibox.container.margin,
+        },
+        bg     = "#00000000",
+        shape  = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
+        widget = wibox.container.background,
+    }
+    s.mylayoutbox_container:connect_signal("mouse::enter", function()
+        s.mylayoutbox_container.bg = "#CCCCCC"
+    end)
+    s.mylayoutbox_container:connect_signal("mouse::leave", function()
+        s.mylayoutbox_container.bg = "#00000000"
+    end)
     -- Create a taglist widget
     -- s.mytaglist = awful.widget.taglist {
     --     screen  = s,
@@ -1052,7 +1079,7 @@ awful.screen.connect_for_each_screen(function(s)
             -- s.mytaglist,
             s.btn_taskview,
             s.myws,
-            s.mylayoutbox,
+            s.mylayoutbox_container,
             -- s.mypromptbox,
         },
         nil, -- Middle widget
@@ -1149,7 +1176,7 @@ end
 
 globalkeys = gears.table.join(
     awful.key({ key_super, key_shift }, key_slash, hotkeys_popup.show_help,
-              {description = "show KB", group = "Window Manager"}),
+              {description = "show KB", group = "App"}),
     awful.key({ }, "XF86ScreenSaver",             function () awful.spawn.with_shell("xtrlock") end,
               {description = "lock",              group = "I/O"}),
     awful.key({ }, "XF86AudioRaiseVolume",        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
@@ -1166,37 +1193,37 @@ globalkeys = gears.table.join(
               {description = "brightness down",   group = "I/O"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
     awful.key({ key_control, key_meta }, key_left,   awful.tag.viewprev,
-              {description = "go to prev ws", group = "Window Manager"}),
+              {description = "ws prev", group = "Window Manager"}),
     awful.key({ key_control, key_super }, key_left,   awful.tag.viewprev,
-              {description = "go to prev ws", group = "Window Manager"}),
+              {description = "ws prev", group = "Window Manager"}),
     awful.key({ key_control, key_meta }, key_right,  awful.tag.viewnext,
-              {description = "go to next ws", group = "Window Manager"}),
+              {description = "ws next", group = "Window Manager"}),
     awful.key({ key_control, key_super }, key_right,  awful.tag.viewnext,
-              {description = "go to next ws", group = "Window Manager"}),
+              {description = "ws next", group = "Window Manager"}),
     -- awful.key({ key_control, key_meta }, key_left,   function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode") end,
-    --           {description = "go to prev ws", group = "Window Manager"}),
+    --           {description = "ws prev", group = "Window Manager"}),
     -- awful.key({ key_control, key_super }, key_left,   function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode") end,
-    --           {description = "go to prev ws", group = "Window Manager"}),
+    --           {description = "ws prev", group = "Window Manager"}),
     -- awful.key({ key_control, key_meta }, key_right,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode") end,
-    --           {description = "go to next ws", group = "Window Manager"}),
+    --           {description = "ws next", group = "Window Manager"}),
     -- awful.key({ key_control, key_super }, key_right,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode") end,
-    --           {description = "go to next ws", group = "Window Manager"}),
+    --           {description = "ws next", group = "Window Manager"}),
     awful.key({ key_control, key_meta }, key_space,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
-              {description = "open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager", group = "Window Manager"}),
+              {description = "open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager", group = "App"}),
     awful.key({ key_control, key_super }, key_space,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
-              {description = "open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager", group = "Window Manager"}),
+              {description = "open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager", group = "App"}),
     awful.key({ key_control, key_super }, key_tab,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
-              {description = "open Windows Task View / Mac Mission Control", group = "Window Manager"}),
+              {description = "open Windows Task View / Mac Mission Control", group = "App"}),
     awful.key({ key_control, key_meta }, key_tab,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
-              {description = "open Windows Task View / Mac Mission Control", group = "Window Manager"}),
+              {description = "open Windows Task View / Mac Mission Control", group = "App"}),
     awful.key({ key_control, key_super }, key_up,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
-              {description = "open Windows Task View / Mac Mission Control", group = "Window Manager"}),
+              {description = "open Windows Task View / Mac Mission Control", group = "App"}),
     awful.key({ key_control, key_meta }, key_up,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
-              {description = "open Windows Task View / Mac Mission Control", group = "Window Manager"}),
+              {description = "open Windows Task View / Mac Mission Control", group = "App"}),
     awful.key({ key_control, key_super }, "equal", add_new_ws,
-              {description = "new ws", group = "Window Manager"}),
+              {description = "ws new", group = "Window Manager"}),
     -- awful.key({ key_control, key_super }, "equal", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode") end,
-    --           {description = "new ws", group = "Window Manager"}),
+    --           {description = "ws new", group = "Window Manager"}),
     awful.key({ key_control, key_super }, key_return,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws") end,
               {description = "go to other ws", group = "Window Manager"}),
     awful.key({ key_control, key_super }, "x",  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win") end,
@@ -1277,11 +1304,11 @@ globalkeys = gears.table.join(
     awful.key({ key_super, key_shift }, "k", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill") end,
               {description = "Desktop Kill", group = "Window Manager"}),
     awful.key({ key_control, key_meta }, key_delete, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh") end,
-              {description = "open power menu", group = "Window Manager"}),
+              {description = "open power menu", group = "App"}),
     awful.key({ key_control, key_super }, key_delete, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh") end,
-              {description = "open power menu", group = "Window Manager"}),
+              {description = "open power menu", group = "App"}),
     awful.key({ key_super, key_shift }, "e", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh") end,
-              {description = "open power menu", group = "Window Manager"}),
+              {description = "open power menu", group = "App"}),
     -- awful.key({ key_super, key_shift }, "e", awesome.quit,
     --           {description = "quit awesome", group = "Window Manager"}), -- TODO
     -- WM control
@@ -1359,13 +1386,13 @@ clientkeys = gears.table.join(
     -- awful.key({ modkey, "Shift"   }, "c",      function (c) c:kill()                         end,
     --           {description = "close", group = "client"}),
     awful.key({ key_meta }, "F4",      function (c) c:kill()                         end,
-              {description = "kill focused win", group = "Window Manager"}),
+              {description = "kill focused window", group = "Window Manager"}),
     awful.key({ key_super }, "q",      function (c) c:kill()                         end,
-              {description = "kill focused win", group = "Window Manager"}),
+              {description = "kill focused window", group = "Window Manager"}),
     awful.key({ key_meta }, "q",      function (c) c:kill()                         end,
-              {description = "kill focused win", group = "Window Manager"}),
+              {description = "kill focused window", group = "Window Manager"}),
     awful.key({ key_super, key_shift }, "q",   function (c) c:kill()                         end,
-              {description = "kill focused win", group = "Window Manager"}),
+              {description = "kill focused window", group = "Window Manager"}),
     -- awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
     --           {description = "toggle floating", group = "client"}),
     -- awful.key({ modkey, "Control" }, "Return", function (c) c:swap(awful.client.getmaster()) end,
@@ -1713,12 +1740,12 @@ client.connect_signal("request::titlebars", function(c)
     awful.titlebar(c, { size = 16 }) : setup {
         { -- Left
             {
+                titlebar_btn_group,
                 {
                     awful.titlebar.widget.iconwidget(c),
                     buttons = buttons,
                     layout  = wibox.layout.fixed.horizontal,
                 },
-                titlebar_btn_group,
                 spacing = 4,
                 layout  = wibox.layout.fixed.horizontal,
             },

@@ -116,7 +116,7 @@ done
 [ "$KILL_ONLY" = true ] && exit 0
 
 case "$DESKTOP_SESSION" in
-    i3)
+    i3|awesome|qtile|notion)
         python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-gtk-css.py"
         ;;
     *)

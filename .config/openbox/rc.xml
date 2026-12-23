@@ -626,7 +626,7 @@
     <keybind key="W-C-S-9"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 9</command></action></keybind>
     <keybind key="W-C-S-0"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 10</command></action></keybind>
     <!-- Keybindings for windows -->
-    <!-- kill focused win -->
+    <!-- kill focused window -->
     <keybind key="A-F4">
         <action name="Close"/>
     </keybind>

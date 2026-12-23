@@ -1,3 +1,86 @@
+[Last updated: 24 Dec 2026 @ 12:28 AM][version: 0.18.19]
+[old]
+
+[new]
+update awesome rc lua config ws widget, change titlebar_btn_group order, update show KB win, update awful.widget.layoutbox;
+
+[working on]
+test i3 GTK3/GTK4/Libadwaita;
+test i3 move all win in cur ws to other ws kb;
+update rofi-powr-mnu.sh, add awesome cmd logout;
+update i3 config, add show KB, add move focused win to other ws kb, add move focused ws to other ws kb;
+update lxde openbox rc xml config, add show KB, add move focused win to other ws kb, add move focused ws to other ws kb;
+
+try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
+try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
+
+try qtile (EWMH, default panel have my 3 req feature);
+try awesomewm (EWMH, default panel have my 3 req feature);
+try notionwm, sudo apt install notion;
+
+try LXPanel;
+
+try Eww (ElKowar's Wacky Widgets - X11 & Wayland) (defpoll/deflisten + :tooltip + :onclick);
+
+rename indicator to widget;
+add align-csv.sh;
+add gen-config.sh;
+add windows-control-panel.sh;
+add snap-win.sh;
+add lock.sh, open idle win on lock kb press in lxde openbox;
+add panic.sh, cover screen with windows bsod or windows update;
+add lock-mgr.sh;
+add mac-control-center.sh;
+add fastfetch on click avatar whiskermenu;
+try running xpenguins on i3 container;
+try running xpenguins on all desktop manager in i3;
+tinkering with lightdm, theming, session position;
+create tiling wm autotiling program;
+
+[TODO #1 i3]
+fix i3 openbox logo not showing in lightdm session picker;
+try limit tile per ws;
+
+[TODO #1 lxde openbox]
+add refresh-desktop.sh to desktop RMB menu;
+
+[TODO #1]
+create rofi Windows Notification Area or System Tray / Mac Menu Bar Extras or Status Menus / Linux Status Notifier Area or System Tray;
+customize i3 title bar;
+
+create xalendar.py holiday-calendar.py;
+
+try herbstluftwm (EWMH);
+try spectrwm (Not EWMH);
+try bspwm (Not EWMH, need sxhkd);
+try dwm; (Not EWMH, need compile);
+
+--try xmonad--, reason: haskell;
+--try leftwm--, reason: no apt install;
+
+install flameshot;
+try pavucontrol;
+fix screenshot, maybe try flameshot scrot i3-scrot;
+add /bin/bash to shell prompt, maybe add distro and session also;
+add i3 openbox lxde logo to wallpaper;
+search xtrlock alternative;
+on idle autolock show Windows Update or Windows BSOD;
+
+[TODO i3 #2]
+[TODO i3 #3]
+tinkering with i3gaps;
+
+[TODO lxde openbox #2]
+[TODO lxde openbox #3]
+
+[TODO #2]
+try sxhkd sxhkdrc;
+[TODO #3]
+backup ~/.profile after another setup;
+remove LXfcDE;
+remove debian netinst based;
+add run-session*.sh to ~/.bashrc;
+
 [Last updated: 23 Dec 2026 @ 11:26 PM][version: 0.18.18]
 [old]
 
