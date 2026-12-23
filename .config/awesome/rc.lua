@@ -953,6 +953,7 @@ local function create_ws_widget(s)
 end
 -- }}}
 
+local last_session_state_file = "/tmp/awesome-last-session.lua"
 awful.screen.connect_for_each_screen(function(s)
     -- Wallpaper
     set_wallpaper(s)
@@ -960,7 +961,29 @@ awful.screen.connect_for_each_screen(function(s)
     -- Each screen has its own tag table.
     -- awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s, awful.layout.layouts[1])
     -- awful.tag({ "1" }, s, awful.layout.layouts[1])
-    awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }, s, awful.layout.layouts[1])
+    -- awful.tag({ "1", "2", "3", "4", "5", "6", "7", "8", "9", "10" }, s, awful.layout.layouts[1])
+    local restored = false
+    local f_state = io.open(last_session_state_file, "r")
+    if f_state then
+        f_state:close()
+        local ok, state = pcall(dofile, last_session_state_file)
+        os.remove(last_session_state_file)
+        if ok and type(state) == "table" and state.names and #state.names > 0 then
+            local layouts = {}
+            for i = 1, #state.names do
+                local l_idx = state.layouts and state.layouts[i] or 1
+                layouts[i] = awful.layout.layouts[l_idx] or awful.layout.layouts[1]
+            end
+            awful.tag(state.names, s, layouts)
+            if state.selected and s.tags[state.selected] then
+                s.tags[state.selected]:view_only()
+            end
+            restored = true
+        end
+    end
+    if not restored then
+        awful.tag({ "1" }, s, awful.layout.layouts[1])
+    end
 
     -- Create a promptbox for each screen
     -- s.mypromptbox = awful.widget.prompt()
@@ -1791,6 +1814,39 @@ end)
 
 client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus or "#FF1493" end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal or "#666666" end)
+
+awesome.connect_signal("exit", function(is_restarting)
+    if not is_restarting then return end
+    local s = awful.screen.focused() or screen[1]
+    if not s or #s.tags == 0 then return end
+    local names = {}
+    local layouts = {}
+    local selected_idx = 1
+    for i, t in ipairs(s.tags) do
+        table.insert(names, string.format("%q", t.name))
+        if t.selected then
+            selected_idx = i
+        end
+        local l_idx = 1
+        for idx, l in ipairs(awful.layout.layouts) do
+            if l == t.layout then
+                l_idx = idx
+                break
+            end
+        end
+        table.insert(layouts, tostring(l_idx))
+    end
+    local f = io.open(last_session_state_file, "w")
+    if f then
+        f:write(string.format(
+            "return { names = { %s }, layouts = { %s }, selected = %d }\n",
+            table.concat(names, ", "),
+            table.concat(layouts, ", "),
+            selected_idx
+        ))
+        f:close()
+    end
+end)
 
 awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh")
 -- }}}
