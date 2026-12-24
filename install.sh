@@ -146,6 +146,13 @@ LS_PKG=(
 )
 clean_install
 
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Widget Theme"
+LS_PKG=(
+    "breeze-gtk-theme"
+    "gnome-themes-extra"
+)
+clean_install
+
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Brightness control"
 LS_PKG=(
     "brightnessctl"
@@ -640,6 +647,13 @@ clean_purge
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Panel or Bar"
 LS_PKG=(
     "lxpanel"
+)
+clean_purge
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Spell Checker"
+LS_PKG=(
+    "hspell"
+    "hspell-gui"
 )
 clean_purge
 

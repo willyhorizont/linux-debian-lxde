@@ -84,9 +84,10 @@ ii  bluez                                 5.82-1.1                             a
 ii  bluez-firmware                        1.2-13                               all          Firmware for Bluetooth devices
 ii  bluez-obexd                           5.82-1.1                             amd64        bluez obex daemon
 ii  bluez-tools                           2.0~20170911.0.7cb788c-4+b1          amd64        Set of tools to manage Bluetooth devices for linux
-ii  brave-browser                         1.101.67                             amd64        The web browser from Brave
+ii  brave-browser                         1.101.68                             amd64        The web browser from Brave
 ii  brave-keyring                         1.20                                 all          Brave Browser keyring and repository files
 ii  breeze-cursor-theme                   4:6.3.5-1                            all          Default Plasma cursor theme
+ii  breeze-gtk-theme                      6.3.4-1                              amd64        GTK theme built to match KDE's Breeze
 ii  breeze-icon-theme                     4:5.116.0-1                          all          Default Plasma icon theme - transitional dummy package
 ii  brightness-udev                       0.5.1-3.1                            all          Control backlight brightness - udev rules
 ii  brightnessctl                         0.5.1-3.1                            amd64        Control backlight brightness
@@ -196,7 +197,7 @@ ii  fdisk                                 2.41.5-0+deb13u1                     a
 ii  ffmpeg                                7:7.1.6-0+deb13u1                    amd64        Tools for transcoding, streaming and playing of multimedia files
 ii  file                                  1:5.46-5                             amd64        Recognize the type of data in a file using "magic" numbers
 ii  findutils                             4.10.0-3                             amd64        utilities for finding files--find, xargs
-ii  firefox                               162.0.1~build1                       amd64        Mozilla Firefox
+ii  firefox                               162.0.2~build1                       amd64        Mozilla Firefox
 ii  firefox-esr                           153.9.0esr-1~deb13u1                 amd64        Mozilla Firefox web browser - Extended Support Release (ESR)
 ii  firefox-esr-l10n-ar                   153.9.0esr-1~deb13u1                 all          Arabic language package for Firefox ESR
 ii  firefox-esr-l10n-ast                  153.9.0esr-1~deb13u1                 all          Asturian language package for Firefox ESR
@@ -524,8 +525,6 @@ ii  gzip                                  1.13-1+deb13u1                       a
 ii  hicolor-icon-theme                    0.18-2                               all          default fallback theme for FreeDesktop.org icon themes
 ii  hostname                              3.25                                 amd64        utility to set/show the host name or domain name
 ii  hsetroot                              1.0.5-1+b1                           amd64        tool for composing root-pixmaps for X11
-ii  hspell                                1.4-3.1                              amd64        Hebrew spell checker and morphological analyzer
-ii  hspell-gui                            0.2.6-7+b1                           amd64        graphical front-end for the hspell Hebrew spell checker
 ii  htop                                  3.4.1-5                              amd64        interactive processes viewer
 ii  hunspell                              1.7.2+really1.7.2-10+b4              amd64        spell checker and morphological analyzer (program)
 ii  hunspell-ar                           3.5.2014-11-08-5                     all          Arabic dictionary for hunspell
@@ -876,8 +875,6 @@ ii  libfreetype6:amd64                    2.13.3+dfsg-1+deb13u2                a
 ii  libfribidi0:amd64                     1.0.16-1                             amd64        Free Implementation of the Unicode BiDi algorithm
 ii  libfuse3-4:amd64                      3.17.2-3                             amd64        Filesystem in Userspace (library) (3.x version)
 ii  libgail-3-0t64:amd64                  3.24.49-3                            amd64        GNOME Accessibility Implementation Library -- shared libraries
-ii  libgail-common:amd64                  2.24.33-7                            amd64        GNOME Accessibility Implementation Library -- common modules
-ii  libgail18t64:amd64                    2.24.33-7                            amd64        GNOME Accessibility Implementation Library -- shared libraries
 ii  libgarcon-1-0:amd64                   4.20.0-1                             amd64        freedesktop.org compliant menu implementation for Xfce
 ii  libgarcon-common                      4.20.0-1                             all          common files for libgarcon menu implementation
 ii  libgarcon-gtk3-1-0:amd64              4.20.0-1                             amd64        menu library for Xfce (GTK3 library)
@@ -968,9 +965,6 @@ ii  libgtk-4-bin                          4.18.6+ds-2                          a
 ii  libgtk-4-common                       4.18.6+ds-2                          all          common files for the GTK graphical user interface library
 ii  libgtk-4-media-gstreamer              4.18.6+ds-2                          amd64        GStreamer media backend for the GTK graphical user interface library
 ii  libgtk-layer-shell0                   0.9.0-2                              amd64        Wayland Layer Shell protocol desktop component library
-ii  libgtk2.0-0t64:amd64                  2.24.33-7                            amd64        GTK graphical user interface library - old version
-ii  libgtk2.0-bin                         2.24.33-7                            amd64        programs for the GTK graphical user interface library
-ii  libgtk2.0-common                      2.24.33-7                            all          common files for the GTK graphical user interface library
 ii  libgtk3-perl                          0.038-3                              all          Perl bindings for the GTK+ graphical user interface library
 ii  libgtkd-3-0:amd64                     3.10.0-4                             amd64        GTK+ graphical user interface library - D bindings
 ii  libgtkmm-4.0-0:amd64                  4.18.0-1                             amd64        C++ wrappers for GTK4 (shared libraries)
@@ -1046,7 +1040,7 @@ ii  libitm1:amd64                         14.2.0-19                            a
 ii  libiw30t64:amd64                      30~pre9-18+b1                        amd64        Wireless tools - library
 ii  libjack-jackd2-0:amd64                1.9.22~dfsg-4                        amd64        JACK Audio Connection Kit (libraries)
 ii  libjansson4:amd64                     2.14-2+b3                            amd64        C library for encoding, decoding and manipulating JSON data
-ii  libjavascriptcoregtk-4.1-0:amd64      2.54.3-1~deb13u1                     amd64        JavaScript engine library from WebKitGTK
+ii  libjavascriptcoregtk-4.1-0:amd64      2.54.5-1~deb13u1                     amd64        JavaScript engine library from WebKitGTK
 ii  libjbig0:amd64                        2.1-6.1+b2                           amd64        JBIGkit libraries
 ii  libjbig2dec0:amd64                    0.20-1+deb13u1                       amd64        JBIG2 decoder library - shared libraries
 ii  libjpeg62-turbo:amd64                 1:2.1.5-4                            amd64        libjpeg-turbo JPEG runtime library
@@ -1558,7 +1552,7 @@ ii  libwayland-cursor0:amd64              1.23.1-3                             a
 ii  libwayland-egl1:amd64                 1.23.1-3                             amd64        wayland compositor infrastructure - EGL library
 ii  libwayland-server0:amd64              1.23.1-3                             amd64        wayland compositor infrastructure - server library
 ii  libwbclient0:amd64                    2:4.22.11+dfsg-0+deb13u3             amd64        Samba winbind client library
-ii  libwebkit2gtk-4.1-0:amd64             2.54.3-1~deb13u1                     amd64        Web content engine library for GTK
+ii  libwebkit2gtk-4.1-0:amd64             2.54.5-1~deb13u1                     amd64        Web content engine library for GTK
 ii  libwebp7:amd64                        1.5.0-0.1                            amd64        Lossy compression of digital photographic images (shared library)
 ii  libwebpdemux2:amd64                   1.5.0-0.1                            amd64        Lossy compression of digital photographic images (libwebpdemux library)
 ii  libwebpmux3:amd64                     1.5.0-0.1                            amd64        Lossy compression of digital photographic images (libwebpmux library)
@@ -1895,7 +1889,7 @@ ii  speech-dispatcher-espeak-ng           0.12.0-5                             a
 ii  spice-vdagent                         0.22.1-4.1+deb13u1                   amd64        Spice agent for Linux
 ii  sqv                                   1.3.0-3+b2                           amd64        OpenPGP signature verification program from Sequoia
 ii  ssl-cert                              1.1.3                                all          simple debconf wrapper for OpenSSL
-ii  sudo                                  1.9.16p2-3+deb13u5                   amd64        Provide limited super user privileges to specific users
+ii  sudo                                  1.9.16p2-3+deb13u9                   amd64        Provide limited super user privileges to specific users
 ii  synapse                               0.2.99.4-4+b1                        amd64        semantic file launcher
 ii  systemd                               257.13-1~deb13u1                     amd64        system and service manager
 ii  systemd-sysv                          257.13-1~deb13u1                     amd64        system and service manager - SysV compatibility symlinks

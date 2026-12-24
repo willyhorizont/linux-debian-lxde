@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.4" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.5" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -25,16 +25,16 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
--- update LXDE openbox desktop conf, update ThemeName CursorThemeName --;
 
 [new]
-update open-dir.sh, add --win;
-add collect-files-to-drag.sh;
+update install.sh, add Purge Unused Spell Checker, add minstall Widget theme;
 
 [working on]
-minstall Window Border theme;
+minstall more Widget theme;
+update xfce4-panel systray css height;
 update awesome rc lua config, make floating win can not be minimized;
 update awesome rc lua config, add dialog win rule to float;
+update awesome rc lua config ws widget, make it overflow scroll;
 
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
 try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
