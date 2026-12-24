@@ -335,30 +335,41 @@ local function create_stream_pango_widget(opts)
             end)
         ))
     end
-    local err_lines = {}
-    local pid = awful.spawn.with_line_callback(opts.cmd, {
-        stdout = function(line)
-            if line and line ~= "" then
-                tb.markup = line
-            end
-        end,
-        stderr = function(line)
-            if not line then return end
-            if line:find("^\27%[2J") then
-                err_lines = {}
-                local first = line:gsub("^\27%[2J", "")
-                if first ~= "" then
-                    table.insert(err_lines, first)
+    local cur_pid = nil
+    local ls_err_ln = {}
+    local function start_stream()
+        if cur_pid then
+            awesome.kill(cur_pid, 9)
+            cur_pid = nil
+        end
+        ls_err_ln = {}
+        local pid = awful.spawn.with_line_callback(opts.cmd, {
+            stdout = function(line)
+                if line and line ~= "" then
+                    tb.markup = line
                 end
-            else
-                table.insert(err_lines, line)
-            end
-            tt.text = table.concat(err_lines, "\n")
-        end,
-    })
-    if type(pid) == "number" then
-        table.insert(spawned_indicator_pids, pid)
+            end,
+            stderr = function(line)
+                if not line then return end
+                if line:find("^\27%[2J") then
+                    ls_err_ln = {}
+                    local fst = line:gsub("^\27%[2J", "")
+                    if fst ~= "" then
+                        table.insert(ls_err_ln, fst)
+                    end
+                else
+                    table.insert(ls_err_ln, line)
+                end
+                tt.text = table.concat(ls_err_ln, "\n")
+            end,
+        })
+        if type(pid) == "number" then
+            cur_pid = pid
+            table.insert(spawned_indicator_pids, pid)
+        end
     end
+    start_stream()
+    container.restart = start_stream
     return container
 end
 
@@ -1264,6 +1275,30 @@ local function toggle_show_desktop()
     end
 end
 
+local function run_vol_cmd(cmd)
+    awful.spawn.easy_async_with_shell(cmd, function()
+        for s in screen do
+            if s.w_vol and s.w_vol.restart then s.w_vol.restart() end
+        end
+    end)
+end
+
+local function run_mic_cmd(cmd)
+    awful.spawn.easy_async_with_shell(cmd, function()
+        for s in screen do
+            if s.w_mic and s.w_mic.restart then s.w_mic.restart() end
+        end
+    end)
+end
+
+local function run_powr_cmd(cmd)
+    awful.spawn.easy_async_with_shell(cmd, function()
+        for s in screen do
+            if s.w_powr and s.w_powr.restart then s.w_powr.restart() end
+        end
+    end)
+end
+
 local last_session_state_file = "/tmp/awesome-last-session.lua"
 awful.screen.connect_for_each_screen(function(s)
     -- Wallpaper
@@ -1484,14 +1519,17 @@ awful.screen.connect_for_each_screen(function(s)
         cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/mic.sh --indicator --pref "| " --pango',
         cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/mic.sh",
     })
+    s.w_mic = w_mic
     local w_vol = create_stream_pango_widget({
         cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/vol.sh --indicator --pref "| " --pango',
         cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/vol.sh",
     })
+    s.w_vol = w_vol
     local w_powr = create_stream_pango_widget({
         cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/powr-indctr.sh --pref "| " --sep " | " --pango',
         cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/powr-mgr.sh",
     })
+    s.w_powr = w_powr
     s.btn_notif = create_bottom_panel_widget_static_btn({
         text     = "| 🔔 ",
         tooltip  = "Notification History",
@@ -1575,45 +1613,45 @@ globalkeys = gears.table.join(
               {description = "lock",                     group = "I/O"}),
     awful.key({ key_super, key_shift }, "l",             function () awful.spawn.with_shell("xtrlock") end,
               {description = "lock",                     group = "I/O"}),
-    awful.key({ }, "XF86MonBrightnessUp",                function () awful.spawn.with_shell("brightnessctl set +10%") end,
+    awful.key({ }, "XF86MonBrightnessUp",                function () run_powr_cmd("brightnessctl set +10%") end,
               {description = "brightness up",            group = "I/O"}),
-    awful.key({ }, "XF86MonBrightnessDown",              function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+    awful.key({ }, "XF86MonBrightnessDown",              function () run_powr_cmd("brightnessctl set 10%-") end,
               {description = "brightness down",          group = "I/O"}),
-    awful.key({ key_super, key_meta }, "6",              function () awful.spawn.with_shell("brightnessctl set +10%") end,
+    awful.key({ key_super, key_meta }, "6",              function () run_powr_cmd("brightnessctl set +10%") end,
               {description = "brightness up",            group = "I/O"}),
-    awful.key({ key_super, key_meta }, "v",              function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+    awful.key({ key_super, key_meta }, "v",              function () run_powr_cmd("brightnessctl set 10%-") end,
               {description = "brightness down",          group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_period,       function () awful.spawn.with_shell("brightnessctl set +10%") end,
+    awful.key({ key_super, key_meta }, key_period,       function () run_powr_cmd("brightnessctl set +10%") end,
               {description = "brightness up",            group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_comma,        function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+    awful.key({ key_super, key_meta }, key_comma,        function () run_powr_cmd("brightnessctl set 10%-") end,
               {description = "brightness down",          group = "I/O"}),
-    awful.key({ }, "XF86AudioRaiseVolume",               function () awful.spawn.with_shell(cmd_vol_up) end,
+    awful.key({ }, "XF86AudioRaiseVolume",               function () run_vol_cmd(cmd_vol_up) end,
               {description = "volume up",                group = "I/O"}),
-    awful.key({ }, "XF86AudioLowerVolume",               function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+    awful.key({ }, "XF86AudioLowerVolume",               function () run_vol_cmd("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
               {description = "volume down",              group = "I/O"}),
-    awful.key({ }, "XF86AudioMute",                      function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
+    awful.key({ }, "XF86AudioMute",                      function () run_vol_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
               {description = "mute volume",              group = "I/O"}),
-    awful.key({ }, "XF86AudioMicMute",                   function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
+    awful.key({ }, "XF86AudioMicMute",                   function () run_mic_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
               {description = "mute mic",                 group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_plus,         function () awful.spawn.with_shell(cmd_vol_up) end,
+    awful.key({ key_super, key_meta }, key_plus,         function () run_vol_cmd(cmd_vol_up) end,
               {description = "volume up",                group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_minus,        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+    awful.key({ key_super, key_meta }, key_minus,        function () run_vol_cmd("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
               {description = "volume down",              group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_up,           function () awful.spawn.with_shell(cmd_vol_up) end,
+    awful.key({ key_super, key_meta }, key_up,           function () run_vol_cmd(cmd_vol_up) end,
               {description = "volume up",                group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_down,         function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+    awful.key({ key_super, key_meta }, key_down,         function () run_vol_cmd("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
               {description = "volume down",              group = "I/O"}),
-    awful.key({ key_super           }, "m",              function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
+    awful.key({ key_super           }, "m",              function () run_vol_cmd("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
               {description = "mute volume",              group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_bracketright, function () awful.spawn.with_shell(cmd_mic_up) end,
-              {description = "mic volume up",            group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_bracketleft,  function () awful.spawn.with_shell("pactl set-source-volume @DEFAULT_SOURCE@ -5%") end,
-              {description = "mic volume down",          group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_right,        function () awful.spawn.with_shell(cmd_mic_up) end,
-              {description = "mic volume up",            group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_left,         function () awful.spawn.with_shell("pactl set-source-volume @DEFAULT_SOURCE@ -5%") end,
-              {description = "mic volume down",          group = "I/O"}),
-    awful.key({ key_super           }, "n",              function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
+    awful.key({ key_super, key_meta }, key_bracketright, function () run_mic_cmd(cmd_mic_up) end,
+              {description = "mic up",            group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_bracketleft,  function () run_mic_cmd("pactl set-source-volume @DEFAULT_SOURCE@ -5%") end,
+              {description = "mic down",          group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_right,        function () run_mic_cmd(cmd_mic_up) end,
+              {description = "mic up",            group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_left,         function () run_mic_cmd("pactl set-source-volume @DEFAULT_SOURCE@ -5%") end,
+              {description = "mic down",          group = "I/O"}),
+    awful.key({ key_super           }, "n",              function () run_mic_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
               {description = "mute mic",                 group = "I/O"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
     awful.key({ key_control, key_meta }, key_left,   smart_cycle_prev,
