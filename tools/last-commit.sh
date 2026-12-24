@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.19.3" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,30 +17,18 @@ M="
 [old]
 
 [new]
-replace hardcoded terminal emulator with x-terminal-emulator;
-update bt.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update net.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update cam.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update mic.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update vol.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update powr-indctr.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update create-desktop-shortcuts.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update rofi-powr-mnu.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update SPRM.awk, replace hardcoded terminal emulator with x-terminal-emulator;
-update SPRM.c, replace hardcoded terminal emulator with x-terminal-emulator;
-update SPRM.cpp, replace hardcoded terminal emulator with x-terminal-emulator;
-update SPRM.pl, replace hardcoded terminal emulator with x-terminal-emulator;
-update SPRM.py, replace hardcoded terminal emulator with x-terminal-emulator;
-update SPRM.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update SuckMyClock.awk, replace hardcoded terminal emulator with x-terminal-emulator;
-update SuckMyClock.c, replace hardcoded terminal emulator with x-terminal-emulator;
-update SuckMyClock.cpp, replace hardcoded terminal emulator with x-terminal-emulator;
-update SuckMyClock.pl, replace hardcoded terminal emulator with x-terminal-emulator;
-update SuckMyClock.py, replace hardcoded terminal emulator with x-terminal-emulator;
-update SuckMyClock.sh, replace hardcoded terminal emulator with x-terminal-emulator;
-update awesome rc lua config wibar_top_bar, remove all previous widget, add SPRM uptime space available whatisthis whoami SuckMyClock;
+update awesome rc lua config wibar_bottom_panel, add bt net cam mic vol powr-indctr btn_notif btn_toggle_show_desktop;
+update awesome rc lua config, add fallback audio kb;
+update i3 config, add fallback audio kb;
+update lxde openbox rc xml config, add fallback audio kb;
+small fix in mic.sh, fix double output by resetting output for each call;
+small fix in net.sh, fix double output by resetting output for each call;
+small fix in powr-indctr.sh, fix double output by resetting output for each call;
+small fix in vol.sh, fix double output by resetting output for each call;
 
 [working on]
+fix audio kb problem;
+add find-file.sh;
 update awesome rc lua config, make floating win can not be minimized;
 update awesome rc lua config, add dialog win rule to float;
 update LXDE openbox desktop conf, update ThemeName CursorThemeName;

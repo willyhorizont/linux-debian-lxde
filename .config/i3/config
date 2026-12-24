@@ -42,6 +42,8 @@ set $down Down
 set $up Up
 set $right Right
 set $slash slash
+set $plus plus
+set $minus minus
 set $pgup Prior # or Page_Up
 set $pgdn Next # or Page_Down
 
@@ -77,13 +79,19 @@ exec --no-startup-id dex --autostart --environment i3
 # bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
 # bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 # bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
-bindsym XF86ScreenSaver exec --no-startup-id xtrlock
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
-bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
-bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
+bindsym XF86ScreenSaver          exec --no-startup-id xtrlock
+bindsym XF86AudioRaiseVolume     exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym XF86AudioLowerVolume     exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute            exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute         exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym XF86MonBrightnessUp      exec --no-startup-id brightnessctl set +10%
+bindsym XF86MonBrightnessDown    exec --no-startup-id brightnessctl set 10%-
+bindsym $super+$meta+$up         exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym $super+$meta+$down       exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym $super+$meta+$plus       exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym $super+$meta+$minus      exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym $super+m                 exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym $super+$meta+m            exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
 # use these keys for focus, movement, and resize directions when reaching for
 # the arrows is not convenient
@@ -101,9 +109,9 @@ tiling_drag modifier titlebar
 
 ## open Terminal Emulator
 #bindsym $mod+$return exec i3-sensible-terminal
-bindsym $super+$return exec x-terminal-emulator
-bindsym $control+$meta+t exec x-terminal-emulator
-bindsym $super+t exec x-terminal-emulator
+bindsym $super+$return      exec x-terminal-emulator
+bindsym $control+$meta+t    exec x-terminal-emulator
+bindsym $super+t            exec x-terminal-emulator
 
 # open Windows File Explorer / Mac Finder / Linux File Manager
 bindsym $super+e exec xdg-open .
@@ -115,11 +123,11 @@ bindsym $super+$prtsc exec --no-startup-id mkdir -p ~/Pictures/Screenshots && sc
 bindsym $super+$shift+s exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --freeze --select --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
 
 ## kill focused window
-bindsym $meta+F4 kill
-bindsym $super+q kill
-bindsym $meta+q kill
-bindsym $super+$shift+q kill
-bindsym Control+button1 kill
+bindsym $meta+F4         kill
+bindsym $super+q         kill
+bindsym $meta+q          kill
+bindsym $super+$shift+q  kill
+bindsym Control+button1  kill
 
 # start dmenu (a program launcher)
 #bindsym $mod+d exec --no-startup-id dmenu_run
@@ -134,25 +142,25 @@ bindsym Control+button1 kill
 # bindsym $meta+$space exec --no-startup-id dmenu_run -b -fn 'JetBrains Mono-8' -nb '#000000' -nf '#CCFF00' -sb '#00ADD8' -sf '#000000'
 
 ## open Windows Start Menu / Mac Launchpad
-bindsym $super+a exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
-bindsym $meta+F1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
-bindsym $super+F1 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
+bindsym $super+a         exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
+bindsym $meta+F1         exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
+bindsym $super+F1        exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 bindsym $control+$escape exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32
 
 ## open Mac Spotlight
-bindsym $super+d exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
-bindsym $super+r exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
-bindsym $meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
-bindsym $super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
+bindsym $super+d         exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
+bindsym $super+r         exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
+bindsym $meta+$space     exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
+bindsym $super+$space    exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight
 
 # open Windows Task Manager / Mac Activity Monitor
-bindsym $control+$shift+$escape exec --no-startup-id x-terminal-emulator -e btop
-bindsym $super+$meta+$escape exec --no-startup-id x-terminal-emulator -e btop
+bindsym $control+$shift+$escape    exec --no-startup-id x-terminal-emulator -e btop
+bindsym $super+$meta+$escape       exec --no-startup-id x-terminal-emulator -e btop
 
 # toggle show dekstop
-bindsym $control+$super+d exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
-bindsym $control+$meta+d exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
-bindsym $super+F3 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
+bindsym $control+$super+d  exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
+bindsym $control+$meta+d   exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
+bindsym $super+F3          exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-show-desktop.sh
 
 # change focus
 #bindsym $super+j focus left
@@ -289,47 +297,47 @@ bindsym $meta+$shift+$tab workspace prev
 bindsym $super+$shift+$tab workspace prev
 bindsym $meta+$shift+$grave workspace prev
 bindsym $super+$shift+$grave workspace prev
-# bindsym $meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
-# bindsym $super+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
-# bindsym $meta+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
-# bindsym $super+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
-# bindsym $meta+$shift+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
-# bindsym $super+$shift+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
-# bindsym $meta+$shift+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
-# bindsym $super+$shift+$grave exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $meta+$tab                exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $super+$tab               exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $meta+$grave              exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $super+$grave             exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $meta+$shift+$tab         exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $super+$shift+$tab        exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $meta+$shift+$grave       exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $super+$shift+$grave      exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
 
 # cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
 bindsym $control+$meta+$right workspace next
 bindsym $control+$super+$right workspace next
 bindsym $control+$meta+$left workspace prev
 bindsym $control+$super+$left workspace prev
-# bindsym $control+$meta+$right exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
-# bindsym $control+$super+$right exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
-# bindsym $control+$meta+$left exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
-# bindsym $control+$super+$left exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $control+$meta+$right     exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $control+$super+$right    exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
+# bindsym $control+$meta+$left      exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
+# bindsym $control+$super+$left     exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev --i3-mode
 
 # open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager
-bindsym $control+$meta+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
-bindsym $control+$super+$space exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$meta+$space             exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$super+$space            exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 
 # open Windows Task View / Mac Mission Control
-bindsym $control+$super+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
-bindsym $control+$meta+$tab exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
-bindsym $control+$super+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
-bindsym $control+$meta+$up exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$super+$tab              exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$meta+$tab               exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$super+$up               exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
+bindsym $control+$meta+$up                exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh
 
 # ws new
-# bindsym $control+$super+plus exec --no-startup-id sh -c "i3-msg workspace \$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')"
-# bindsym $control+$super+plus exec --no-startup-id i3-msg workspace $(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
-bindsym $control+$super+plus exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode
+# bindsym $control+$super+n               exec --no-startup-id sh -c "i3-msg workspace \$(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')"
+# bindsym $control+$super+n               exec --no-startup-id i3-msg workspace $(i3-msg -t get_workspaces | jq '[.[].num] | max + 1')
+bindsym $control+$super+n                 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode
 
 # go to other ws
-# bindsym $control+$super+$return exec --no-startup-id i3-input -P 'Go to workspace: ' -F 'workspace %s'
-bindsym $control+$super+$return exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws
+# bindsym $control+$super+$return         exec --no-startup-id i3-input -P 'Go to workspace: ' -F 'workspace %s'
+bindsym $control+$super+$return           exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws
 
 # move focused win to other ws
-# bindsym $control+$super+x exec --no-startup-id i3-input -P 'Move window to workspace: ' -F 'move container to workspace %s'
-bindsym $control+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win
+# bindsym $control+$super+x               exec --no-startup-id i3-input -P 'Move window to workspace: ' -F 'move container to workspace %s'
+bindsym $control+$super+x                 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win
 
 # move all win in cur ws to other ws
 bindsym $control+$shift+$super+x exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws
@@ -344,9 +352,9 @@ bindsym $super+$shift+k exec --no-startup-id ~/willyhorizont.github.io/linux-deb
 # exit i3 (logs you out of your X session)
 #bindsym $super+$shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 # open power menu
-bindsym $control+$meta+$delete exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh
-bindsym $control+$super+$delete exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh
-bindsym $super+$shift+e exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh
+bindsym $control+$meta+$delete            exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh
+bindsym $control+$super+$delete           exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh
+bindsym $super+$shift+e                   exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh
 
 # resize window (you can also use the mouse for that)
 #mode "resize" {

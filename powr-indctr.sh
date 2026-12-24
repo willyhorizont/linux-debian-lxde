@@ -69,6 +69,7 @@ get_bat_icon() {
 OUT_TXT=""
 
 format_out() {
+    OUT_TXT=""
     local bat_ic="$1"
     local cap_val="$2"
     local ac_ic="$3"

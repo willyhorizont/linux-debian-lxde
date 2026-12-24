@@ -46,6 +46,7 @@ done
 OUT_TXT=""
 
 format_vol_out() {
+    OUT_TXT=""
     local icon="$1"
     local val_pad="$2"
     if $USE_PANGO; then

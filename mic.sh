@@ -44,6 +44,7 @@ done
 OUT_TXT=""
 
 get_mic_stat() {
+    OUT_TXT=""
     local mic_vol
     mic_vol=$(pactl get-source-volume @DEFAULT_SOURCE@ 2>/dev/null | awk '{print $5}' | tr -d '%')
     local icon_str=""

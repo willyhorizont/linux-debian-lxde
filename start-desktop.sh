@@ -287,7 +287,7 @@ dunstctl reload 2>/dev/null || true
 xset -dpms >/dev/null 2>&1 &
 xset s 240 240 >/dev/null 2>&1 &
 xset s noblank >/dev/null 2>&1 &
-xss-lock --transfer-sleep-lock -- xtrlock &
+pgrep -x "xss-lock" >/dev/null 2>&1 || setsid -f xss-lock --transfer-sleep-lock -- xtrlock >/dev/null 2>&1
 
 (until pactl info >/dev/null 2>&1; do true; done && pactl set-source-mute @DEFAULT_SOURCE@ 1) >/dev/null 2>&1 &
 

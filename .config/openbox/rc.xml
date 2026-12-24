@@ -211,37 +211,19 @@
         </action>
     </keybind>
     <!-- Audio control -->
-    <keybind key="XF86AudioRaiseVolume">
-      <action name="Execute">
-        <command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command>
-      </action>
-    </keybind>
-    <keybind key="XF86AudioLowerVolume">
-      <action name="Execute">
-        <command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command>
-      </action>
-    </keybind>
-    <keybind key="XF86AudioMute">
-      <action name="Execute">
-        <command>pactl set-sink-mute @DEFAULT_SINK@ toggle</command>
-      </action>
-    </keybind>
-    <keybind key="XF86AudioMicMute">
-      <action name="Execute">
-        <command>pactl set-source-mute @DEFAULT_SOURCE@ toggle</command>
-      </action>
-    </keybind>
+    <keybind key="XF86AudioRaiseVolume">      <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
+    <keybind key="XF86AudioLowerVolume">      <action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
+    <keybind key="XF86AudioMute">             <action name="Execute"><command>pactl set-sink-mute @DEFAULT_SINK@ toggle</command></action></keybind>
+    <keybind key="XF86AudioMicMute">          <action name="Execute"><command>pactl set-source-mute @DEFAULT_SOURCE@ toggle</command></action></keybind>
+    <keybind key="C+A+Up">                    <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
+    <keybind key="C+A+Down">                  <action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
+    <keybind key="C+A+Plus">                  <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
+    <keybind key="C+A+Minus">                 <action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
+    <keybind key="C+m">                       <action name="Execute"><command>pactl set-sink-mute @DEFAULT_SINK@ toggle</command></action></keybind>
+    <keybind key="C+A+m">                     <action name="Execute"><command>pactl set-source-mute @DEFAULT_SOURCE@ toggle</command></action></keybind>
     <!-- Brightness control -->
-    <keybind key="XF86MonBrightnessUp">
-      <action name="Execute">
-        <command>brightnessctl set +10%</command>
-      </action>
-    </keybind>
-    <keybind key="XF86MonBrightnessDown">
-      <action name="Execute">
-        <command>brightnessctl set 10%-</command>
-      </action>
-    </keybind>
+    <keybind key="XF86MonBrightnessUp">       <action name="Execute"><command>brightnessctl set +10%</command></action></keybind>
+    <keybind key="XF86MonBrightnessDown">     <action name="Execute"><command>brightnessctl set 10%-</command></action></keybind>
     <!-- open Terminal Emulator -->
     <keybind key="W-Return">
       <action name="Execute">
@@ -769,7 +751,7 @@
         </action>
     </keybind>
     <!-- ws new -->
-    <keybind key="C-W-plus">
+    <keybind key="C-W-n">
         <action name="Execute">
             <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus</command>
         </action>

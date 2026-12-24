@@ -136,6 +136,8 @@ key_down        = "Down"
 key_up          = "Up"
 key_right       = "Right"
 key_slash       = "slash"
+key_plus        = "equal"
+key_minus       = "minus"
 key_pgup        = "Prior" or "Page_Up"
 key_pgdn        = "Next" or "Page_Down"
 
@@ -295,6 +297,114 @@ local function create_pango_cmd_widget(opts)
         callback  = refresh,
     }
     return tb
+end
+
+local spawned_indicator_pids = {}
+local function create_stream_pango_widget(opts)
+    local tb = wibox.widget {
+        markup = "",
+        font   = "JetBrains Mono 8",
+        align  = "center",
+        valign = "center",
+        widget = wibox.widget.textbox,
+    }
+    local container = wibox.widget {
+        tb,
+        bg     = "#FFFFFF",
+        fg     = "#000000",
+        widget = wibox.container.background,
+    }
+    local tt = awful.tooltip {
+        objects      = { container },
+        text         = "",
+        delay_show   = 0.2,
+        bg           = "#000000",
+        fg           = "#CCFF00",
+        border_color = "#FF1493",
+        border_width = 1,
+        font         = "JetBrains Mono 8",
+    }
+    if opts.cmd_click and opts.cmd_click ~= "" then
+        container:buttons(gears.table.join(
+            awful.button({}, 1, function()
+                awful.spawn.with_shell(opts.cmd_click)
+            end)
+        ))
+    end
+    local err_lines = {}
+    local pid = awful.spawn.with_line_callback(opts.cmd, {
+        stdout = function(line)
+            if line and line ~= "" then
+                tb.markup = line
+            end
+        end,
+        stderr = function(line)
+            if not line then return end
+            if line:find("^\27%[2J") then
+                err_lines = {}
+                local first = line:gsub("^\27%[2J", "")
+                if first ~= "" then
+                    table.insert(err_lines, first)
+                end
+            else
+                table.insert(err_lines, line)
+            end
+            tt.text = table.concat(err_lines, "\n")
+        end,
+    })
+    if type(pid) == "number" then
+        table.insert(spawned_indicator_pids, pid)
+    end
+    return container
+end
+
+local function create_bottom_panel_widget_static_btn(opts)
+    local tb = wibox.widget {
+        markup = string.format(
+            "<span background='#FFFFFF' foreground='#000000'>%s</span>",
+            gears.string.xml_escape(opts.text or "")
+        ),
+        font   = "JetBrains Mono 8",
+        align  = "center",
+        valign = "center",
+        widget = wibox.widget.textbox,
+    }
+    local container = wibox.widget {
+        tb,
+        bg     = "#FFFFFF",
+        fg     = "#000000",
+        widget = wibox.container.background,
+    }
+    container:connect_signal("mouse::enter", function()
+        tb.markup = string.format(
+            "<span background='#E0E0E0' foreground='#000000'>%s</span>",
+            gears.string.xml_escape(opts.text or "")
+        )
+    end)
+    container:connect_signal("mouse::leave", function()
+        tb.markup = string.format(
+            "<span background='#FFFFFF' foreground='#000000'>%s</span>",
+            gears.string.xml_escape(opts.text or "")
+        )
+    end)
+    if opts.on_click then
+        container:buttons(gears.table.join(
+            awful.button({}, 1, opts.on_click)
+        ))
+    end
+    if opts.tooltip and opts.tooltip ~= "" then
+        awful.tooltip {
+            objects      = { container },
+            text         = opts.tooltip,
+            delay_show   = 0.2,
+            bg           = "#000000",
+            fg           = "#CCFF00",
+            border_color = "#FF1493",
+            border_width = 1,
+            font         = "JetBrains Mono 8",
+        }
+    end
+    return container
 end
 
 -- Create a wibox for each screen and add it
@@ -1093,6 +1203,63 @@ local function create_ws_widget(s)
 end
 -- }}}
 
+local last_ws_before_show_desktop = nil
+local minimized_by_show_desktop = {}
+
+local function toggle_show_desktop()
+    local s = awful.screen.focused()
+    if not s then return end
+    local cur_tag = s.selected_tag
+    if not cur_tag then return end
+    local wins = {}
+    for _, c in ipairs(cur_tag:clients()) do
+        if not is_ignored_win(c) then
+            table.insert(wins, c)
+        end
+    end
+    if awful.layout.get(s) == awful.layout.suit.floating then
+        local any_visible = false
+        for _, c in ipairs(wins) do
+            if not c.minimized then
+                any_visible = true
+                break
+            end
+        end
+        if any_visible then
+            minimized_by_show_desktop = {}
+            for _, c in ipairs(wins) do
+                if not c.minimized then
+                    c.minimized = true
+                    table.insert(minimized_by_show_desktop, c)
+                end
+            end
+        else
+            for _, c in ipairs(minimized_by_show_desktop) do
+                if c.valid and c.minimized then
+                    c.minimized = false
+                end
+            end
+            minimized_by_show_desktop = {}
+            if #wins > 0 then
+                wins[1]:emit_signal("request::activate", "show_desktop", { raise = true })
+            end
+        end
+    else
+        if #wins == 0 then
+            local target = last_ws_before_show_desktop
+            last_ws_before_show_desktop = nil
+            if target and target.valid and target ~= cur_tag then
+                target:view_only()
+            else
+                smart_cycle_prev()
+            end
+        else
+            last_ws_before_show_desktop = cur_tag
+            add_new_ws()
+        end
+    end
+end
+
 local last_session_state_file = "/tmp/awesome-last-session.lua"
 awful.screen.connect_for_each_screen(function(s)
     -- Wallpaper
@@ -1177,6 +1344,7 @@ awful.screen.connect_for_each_screen(function(s)
     --     buttons = tasklist_buttons
     -- }
 
+    -- wibar top bar
     local desktop_session = os.getenv("DESKTOP_SESSION") or "awesome"
     local w_sprm = create_pango_cmd_widget({
         cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/SPRM-c --pango --pref " " --suff " |"',
@@ -1250,34 +1418,90 @@ awful.screen.connect_for_each_screen(function(s)
             -- s.mylayoutbox,
         },
     }
-
     s.btn_menu = create_panel_launcher_btn({
         name    = "Menu",
         comment = "rofi-windows-start-menu-mac-launchpad.sh",
         exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32",
         icon    = "distributor-logo-debian",
     })
-
     s.btn_launcher = create_panel_launcher_btn({
         name    = "Run Launcher",
         comment = "rofi",
         exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight",
         icon    = home .. "/willyhorizont.github.io/linux-debian-lxde/icons/awesome-logo.png",
     })
-
     s.btn_taskview = create_panel_launcher_btn({
         name    = "Windows Task View / Mac Mission Control",
         comment = "rofi-windows-task-view-mac-mission-control.sh",
         exec    = home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh",
         icon    = "workspace-switcher",
     })
-
     -- Create the custom dock & workspace switcher widgets
     s.mydock = create_dock_widget(s)
     s.myws   = create_ws_widget(s)
 
+    -- wibar bottom panel
+    local bottom_panel_h = 32
+    local function get_systray_icon_sz_in_px(sz)
+        return math.floor((bottom_panel_h - sz) / 2)
+    end
+    s.mysystray_container = wibox.widget {
+        {
+            wibox.widget.systray(),
+            top    = get_systray_icon_sz_in_px(12),
+            bottom = get_systray_icon_sz_in_px(12),
+            left   = 5,
+            right  = 5,
+            widget = wibox.container.margin,
+        },
+        bg     = "#00000000",
+        shape  = function(cr, w, h) gears.shape.rounded_rect(cr, w, h, 4) end,
+        widget = wibox.container.background,
+    }
+    s.mysystray_container:connect_signal("mouse::enter", function()
+        s.mysystray_container.bg = "#CCCCCC"
+    end)
+    s.mysystray_container:connect_signal("mouse::leave", function()
+        s.mysystray_container.bg = "#00000000"
+    end)
+    local w_bt = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/bt.sh --indicator --pref "| " --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/bt.sh",
+    })
+    local w_net = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/net.sh --indicator --pref "| " --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/net.sh",
+    })
+    local w_cam = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/cam.sh --indicator --pref "| " --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/cam.sh",
+    })
+    local w_mic = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/mic.sh --indicator --pref "| " --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/mic.sh",
+    })
+    local w_vol = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/vol.sh --indicator --pref "| " --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/vol.sh",
+    })
+    local w_powr = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/powr-indctr.sh --pref "| " --sep " | " --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/powr-mgr.sh",
+    })
+    s.btn_notif = create_bottom_panel_widget_static_btn({
+        text     = "| 🔔 ",
+        tooltip  = "Notification History",
+        on_click = function()
+            awful.spawn.with_shell("dunstctl history-pop")
+        end,
+    })
+    s.btn_toggle_show_desktop = create_bottom_panel_widget_static_btn({
+        text     = "| _ ",
+        tooltip  = "Toggle Show Desktop",
+        on_click = toggle_show_desktop,
+    })
     -- Create the wibox
-    s.wibar_bottom_panel = awful.wibar({ position = "bottom", screen = s, height = 32, bg = "#FFFFFF", fg = "#000000" })
+    s.wibar_bottom_panel = awful.wibar({ position = "bottom", screen = s, height = bottom_panel_h, bg = "#FFFFFF", fg = "#000000" })
     -- Add widgets to the wibox
     s.wibar_bottom_panel:setup {
         layout = wibox.layout.align.horizontal,
@@ -1285,14 +1509,14 @@ awful.screen.connect_for_each_screen(function(s)
         {
             layout = wibox.layout.fixed.horizontal,
             -- mylauncher,
+            -- s.mytaglist,
+            -- s.mypromptbox,
             s.btn_menu,
             s.btn_launcher,
             s.mydock,
-            -- s.mytaglist,
             s.btn_taskview,
             s.myws,
             s.mylayoutbox_container,
-            -- s.mypromptbox,
         },
         nil, -- Middle widget
         -- s.mytasklist, -- Middle widget
@@ -1300,8 +1524,16 @@ awful.screen.connect_for_each_screen(function(s)
         {
             layout = wibox.layout.fixed.horizontal,
             -- mykeyboardlayout,
-            wibox.widget.systray(),
             -- mytextclock,
+            s.mysystray_container,
+            w_bt,
+            w_net,
+            w_cam,
+            w_mic,
+            w_vol,
+            w_powr,
+            s.btn_notif,
+            s.btn_toggle_show_desktop,
         },
     }
 
@@ -1329,80 +1561,35 @@ root.buttons(gears.table.join(
 
 -- {{{ Key bindings
 
-local last_tag_before_show_desktop = nil
-local minimized_by_show_desktop = {}
-
-local function toggle_show_desktop()
-    local s = awful.screen.focused()
-    if not s then return end
-    local cur_tag = s.selected_tag
-    if not cur_tag then return end
-    local wins = {}
-    for _, c in ipairs(cur_tag:clients()) do
-        if not is_ignored_win(c) then
-            table.insert(wins, c)
-        end
-    end
-    if awful.layout.get(s) == awful.layout.suit.floating then
-        local any_visible = false
-        for _, c in ipairs(wins) do
-            if not c.minimized then
-                any_visible = true
-                break
-            end
-        end
-        if any_visible then
-            minimized_by_show_desktop = {}
-            for _, c in ipairs(wins) do
-                if not c.minimized then
-                    c.minimized = true
-                    table.insert(minimized_by_show_desktop, c)
-                end
-            end
-        else
-            for _, c in ipairs(minimized_by_show_desktop) do
-                if c.valid and c.minimized then
-                    c.minimized = false
-                end
-            end
-            minimized_by_show_desktop = {}
-            if #wins > 0 then
-                wins[1]:emit_signal("request::activate", "show_desktop", { raise = true })
-            end
-        end
-    else
-        if #wins == 0 then
-            local target = last_tag_before_show_desktop
-            last_tag_before_show_desktop = nil
-            if target and target.valid and target ~= cur_tag then
-                target:view_only()
-            else
-                smart_cycle_prev()
-            end
-        else
-            last_tag_before_show_desktop = cur_tag
-            add_new_ws()
-        end
-    end
-end
-
 globalkeys = gears.table.join(
     awful.key({ key_super, key_shift }, key_slash, hotkeys_popup.show_help,
               {description = "show KB", group = "App"}),
-    awful.key({ }, "XF86ScreenSaver",             function () awful.spawn.with_shell("xtrlock") end,
-              {description = "lock",              group = "I/O"}),
-    awful.key({ }, "XF86AudioRaiseVolume",        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
-              {description = "volume up",         group = "I/O"}),
-    awful.key({ }, "XF86AudioLowerVolume",        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
-              {description = "volume down",       group = "I/O"}),
-    awful.key({ }, "XF86AudioMute",               function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
-              {description = "mute volume",       group = "I/O"}),
-    awful.key({ }, "XF86AudioMicMute",            function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
-              {description = "mute mic",          group = "I/O"}),
-    awful.key({ }, "XF86MonBrightnessUp",         function () awful.spawn.with_shell("brightnessctl set +10%") end,
-              {description = "brightness up",     group = "I/O"}),
-    awful.key({ }, "XF86MonBrightnessDown",       function () awful.spawn.with_shell("brightnessctl set 10%-") end,
-              {description = "brightness down",   group = "I/O"}),
+    awful.key({ }, "XF86ScreenSaver",               function () awful.spawn.with_shell("xtrlock") end,
+              {description = "lock",                group = "I/O"}),
+    awful.key({ }, "XF86AudioRaiseVolume",          function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
+              {description = "volume up",           group = "I/O"}),
+    awful.key({ }, "XF86AudioLowerVolume",          function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+              {description = "volume down",         group = "I/O"}),
+    awful.key({ }, "XF86AudioMute",                 function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
+              {description = "mute volume",         group = "I/O"}),
+    awful.key({ }, "XF86AudioMicMute",              function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
+              {description = "mute mic",            group = "I/O"}),
+    awful.key({ }, "XF86MonBrightnessUp",           function () awful.spawn.with_shell("brightnessctl set +10%") end,
+              {description = "brightness up",       group = "I/O"}),
+    awful.key({ }, "XF86MonBrightnessDown",         function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+              {description = "brightness down",     group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_up,      function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
+              {description = "volume up",           group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_down,    function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+              {description = "volume down",         group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_plus,    function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
+              {description = "volume up",           group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_minus,   function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+              {description = "volume down",         group = "I/O"}),
+    awful.key({ key_super            }, "m",        function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
+              {description = "mute volume",         group = "I/O"}),
+    awful.key({ key_super, key_meta  }, "m",        function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
+              {description = "mute mic",            group = "I/O"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
     awful.key({ key_control, key_meta }, key_left,   smart_cycle_prev,
               {description = "ws prev", group = "Window Manager"}),
@@ -1432,9 +1619,9 @@ globalkeys = gears.table.join(
               {description = "open Windows Task View / Mac Mission Control", group = "App"}),
     awful.key({ key_control, key_meta }, key_up,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh") end,
               {description = "open Windows Task View / Mac Mission Control", group = "App"}),
-    awful.key({ key_control, key_super }, "equal", add_new_ws,
+    awful.key({ key_control, key_super }, "n", add_new_ws,
               {description = "ws new", group = "Window Manager"}),
-    -- awful.key({ key_control, key_super }, "equal", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode") end,
+    -- awful.key({ key_control, key_super }, "n", function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus --i3-mode") end,
     --           {description = "ws new", group = "Window Manager"}),
     awful.key({ key_control, key_super }, key_return,  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws") end,
               {description = "go to other ws", group = "Window Manager"}),
@@ -2044,6 +2231,10 @@ tag.connect_signal("property::selected", schedule_sync_trailing_ws)
 schedule_sync_trailing_ws()
 
 awesome.connect_signal("exit", function(is_restarting)
+    for _, pid in ipairs(spawned_indicator_pids) do
+        awesome.kill(-pid, 9)
+        awesome.kill(pid, 9)
+    end
     if not is_restarting then return end
     local s = awful.screen.focused() or screen[1]
     if not s or #s.tags == 0 then return end
