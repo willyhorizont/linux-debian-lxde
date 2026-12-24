@@ -1,13 +1,23 @@
 #!/bin/bash
 
-$HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Commit" || exit 1
-
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.3" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.4" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
-
+esc_v() {
+    [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || return 1
+    printf '%s' "${1//./\\.}"
+}
+if ! v_esc=$(esc_v "$V"); then
+    echo "[Error] Invalid version format [$V]!" >&2
+    exit 1
+fi
+if [ -f "$RD/changelog.txt" ] && grep -q "version: ${v_esc}" "$RD/changelog.txt"; then
+    echo "[Error] Version [$V] already used!" >&2
+    exit 1
+fi
+$HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Commit" || exit 1
 H="
 [Last updated: $T][version: $V]
 "
@@ -15,16 +25,16 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
+-- update LXDE openbox desktop conf, update ThemeName CursorThemeName --;
 
 [new]
-update awesome rc lua config, fix mic vol wibar widget not sync with kb, fix power-indctr tt win not update after kb press;
+update open-dir.sh, add --win;
+add collect-files-to-drag.sh;
 
 [working on]
 minstall Window Border theme;
-add find-file.sh;
 update awesome rc lua config, make floating win can not be minimized;
 update awesome rc lua config, add dialog win rule to float;
-update LXDE openbox desktop conf, update ThemeName CursorThemeName;
 
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
 try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
