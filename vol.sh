@@ -1,6 +1,6 @@
 #!/bin/bash
 
-CMD_CLICK="xfce4-terminal -e $HOME/willyhorizont.github.io/linux-debian-lxde/vol.sh"
+CMD_CLICK="x-terminal-emulator -e $HOME/willyhorizont.github.io/linux-debian-lxde/vol.sh"
 
 declare -A ALL_MODES
 ALL_MODES=(

@@ -4,7 +4,7 @@ import sys
 import datetime
 import calendar
 
-CMD_CLICK = "xfce4-terminal -e calcurse"
+CMD_CLICK = "x-terminal-emulator -e calcurse"
 
 
 def main():

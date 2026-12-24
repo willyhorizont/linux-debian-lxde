@@ -1,7 +1,7 @@
 #!/bin/sh
 
 CACHE_FILE="/tmp/sprm-cache-sh.json"
-CMD_CLICK="xfce4-terminal -e btop"
+CMD_CLICK="x-terminal-emulator -e btop"
 
 mode="tint2"
 pref="["

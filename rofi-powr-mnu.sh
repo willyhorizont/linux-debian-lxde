@@ -44,7 +44,7 @@ ALL_ACTIONS=(
     ["suspend"]="systemctl suspend"
     ["logout"]="$CMD_LOGOUT"
     ["lock"]="$CMD_LOCK"
-    ["btop"]="xfce4-terminal -e btop"
+    ["btop"]="x-terminal-emulator -e btop"
 )
 
 declare -A ALL_LABELS

@@ -113,8 +113,8 @@ LS_KV=(
     'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
     'org.xfce.mousepad.desktop;          s|^Name=.*|Name=Mousepad Xfce Text Editor|'
     'org.gnome.TextEditor.desktop;       s|^Name=.*|Name=GNOME Text Editor|'
-    'micro.desktop;                      s|^Name=.*|Name=Micro TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e micro %F|'
-    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e fresh %F|'
+    'micro.desktop;                      s|^Name=.*|Name=Micro TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e micro %F|'
+    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e fresh %F|'
     'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
     'SciTE.desktop;                      s|^Name=.*|Name=SciTE Text Editor|'
     'gobby-0.5.desktop;                  s|^Name=.*|Name=Gobby Text Editor|'
@@ -140,8 +140,8 @@ LS_KV=(
     'xarchiver.desktop;                  s|^Name=.*|Name=Xarchiver Archive Manager|'
     
     'lxtask.desktop;                     s|^Name=.*|Name=LXTask LXDE Task Manager|'
-    'btop.desktop;                       s|^Name=.*|Name=BTOP++ Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e btop|'
-    # 'htop.desktop;                       s|^Name=.*|Name=htop Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xfce4-terminal -e htop|'
+    'btop.desktop;                       s|^Name=.*|Name=BTOP++ Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e btop|'
+    # 'htop.desktop;                       s|^Name=.*|Name=htop Task Manager|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e htop|'
     
     'cmatrix.desktop;                    s|^Name=.*|Name=cmatrix|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=xterm -xrm "XTerm*color2: #008000" -xrm "XTerm*color7: #FFFFFF" -e cmatrix -a|'
     

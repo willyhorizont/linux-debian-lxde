@@ -11,7 +11,7 @@ function get_total_days(year, month) {
 }
 
 BEGIN {
-    CMD_CLICK = "xfce4-terminal -e calcurse"
+    CMD_CLICK = "x-terminal-emulator -e calcurse"
     mode = "tint2"
     pref = "["
     suff = "]"

@@ -5,7 +5,7 @@
 #include <string>
 #include <cstring>
 
-#define CMD_CLICK "xfce4-terminal -e calcurse"
+#define CMD_CLICK "x-terminal-emulator -e calcurse"
 
 int get_total_days(int year, int month) {
     const int days[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};

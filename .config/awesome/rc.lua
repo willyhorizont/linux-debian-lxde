@@ -49,6 +49,7 @@ end
 -- }}}
 
 -- {{{ Variable definitions
+local home = os.getenv("HOME") or ""
 -- Themes define colours, icons, font and wallpapers.
 beautiful.init(gears.filesystem.get_configuration_dir() .. "themes/xl/theme.lua")
 -- beautiful.init(gears.filesystem.get_themes_dir() .. "default/theme.lua")
@@ -201,7 +202,100 @@ menubar.utils.terminal = terminal -- Set the terminal for applications that requ
 
 -- {{{ Wibar
 -- Create a textclock widget
-mytextclock = wibox.widget.textclock()
+-- mytextclock = wibox.widget.textclock()
+
+local function create_free_text_widget(opts)
+    local pref   = opts.pref   or ""
+    local suff   = opts.suff   or ""
+    local txt    = opts.txt    or ""
+    local val_bg = opts.val_bg or "#000000"
+    local val_fg = opts.val_fg or "#FF1493"
+    local markup_str = string.format(
+        "<span background='#000000' foreground='#00ADD8'>%s</span>" ..
+        "<span background='%s' foreground='%s'>%s</span>" ..
+        "<span background='#000000' foreground='#00ADD8'>%s</span>",
+        gears.string.xml_escape(pref),
+        val_bg,
+        val_fg,
+        gears.string.xml_escape(txt),
+        gears.string.xml_escape(suff)
+    )
+    local tb = wibox.widget {
+        markup = markup_str,
+        font   = "JetBrains Mono 6",
+        align  = "center",
+        valign = "center",
+        widget = wibox.widget.textbox,
+    }
+    if opts.cmd_click and opts.cmd_click ~= "" then
+        tb:buttons(gears.table.join(
+            awful.button({}, 1, function()
+                awful.spawn.with_shell(opts.cmd_click)
+            end)
+        ))
+    end
+    if opts.tooltip and opts.tooltip ~= "" then
+        awful.tooltip {
+            objects      = { tb },
+            text         = opts.tooltip,
+            delay_show   = 0.2,
+            bg           = "#000000",
+            fg           = "#CCFF00",
+            border_color = "#FF1493",
+            border_width = 1,
+            font         = "JetBrains Mono 8",
+        }
+    end
+    return tb
+end
+
+local function create_pango_cmd_widget(opts)
+    local tb = wibox.widget {
+        markup = "",
+        font   = "JetBrains Mono 6",
+        align  = "center",
+        valign = "center",
+        widget = wibox.widget.textbox,
+    }
+    local tt = awful.tooltip {
+        objects      = { tb },
+        text         = "",
+        delay_show   = 0.2,
+        bg           = "#000000",
+        fg           = "#CCFF00",
+        border_color = "#FF1493",
+        border_width = 1,
+        font         = "JetBrains Mono 8",
+    }
+    if opts.cmd_click and opts.cmd_click ~= "" then
+        tb:buttons(gears.table.join(
+            awful.button({}, 1, function()
+                awful.spawn.with_shell(opts.cmd_click)
+            end)
+        ))
+    end
+    local function refresh()
+        awful.spawn.easy_async_with_shell(opts.cmd, function(stdout, stderr)
+            if stdout and stdout ~= "" then
+                tb.markup = stdout:gsub("[\r\n]+$", "")
+            end
+            if stderr then
+                local clean_err = stderr:gsub("\27%[2J", ""):gsub("^[\r\n]+", ""):gsub("[\r\n]+$", "")
+                if clean_err ~= "" then
+                    tt.text = clean_err
+                end
+            end
+        end)
+    end
+    refresh()
+    gears.timer {
+        timeout   = opts.interval or 2,
+        call_now  = false,
+        autostart = true,
+        callback  = refresh,
+    }
+    return tb
+end
 
 -- Create a wibox for each screen and add it
 -- local taglist_buttons = gears.table.join(
@@ -263,7 +357,6 @@ screen.connect_signal("property::geometry", set_wallpaper)
 
 -- {{{ Dock
 local function load_fav_apps()
-    local home = os.getenv("HOME")
     local primary_path = home .. "/willyhorizont.github.io/.config/fav-apps.txt"
     local fallback_path = home .. "/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt"
 
@@ -295,7 +388,6 @@ local icon_index = nil
 
 local function build_icon_index()
     icon_index = {}
-    local home = os.getenv("HOME") or ""
     local cmd = string.format(
         'find /usr/share/icons /usr/share/pixmaps "%s/.local/share/icons" \\( -name "*.png" -o -name "*.svg" \\) 2>/dev/null',
         home
@@ -428,7 +520,6 @@ local function get_full_wm_class(c)
 end
 
 local function load_window_ignore()
-    local home = os.getenv("HOME") or ""
     local primary_path  = home .. "/willyhorizont.github.io/.config/awesome/.windowignore"
     local fallback_path = home .. "/willyhorizont.github.io/.config/.windowignore"
     local f = io.open(primary_path, "r") or io.open(fallback_path, "r")
@@ -1086,31 +1177,79 @@ awful.screen.connect_for_each_screen(function(s)
     --     buttons = tasklist_buttons
     -- }
 
+    local desktop_session = os.getenv("DESKTOP_SESSION") or "awesome"
+    local w_sprm = create_pango_cmd_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/SPRM-c --pango --pref " " --suff " |"',
+        interval  = 2,
+        cmd_click = "x-terminal-emulator -e btop",
+    })
+    local w_uptime = create_pango_cmd_widget({
+        cmd      = home .. '/willyhorizont.github.io/linux-debian-lxde/uptime-c --pango --pref " " --suff " |"',
+        interval = 30,
+    })
+    local w_space = create_free_text_widget({
+        txt = " SPACE ",
+    })
+    local w_available = create_free_text_widget({
+        txt = " AVAILABLE ",
+    })
+    local w_whatisthis = create_free_text_widget({
+        txt    = " " .. desktop_session .. " @ Linux Debian LXDE ",
+        pref   = "|",
+        suff   = "",
+        val_bg = "#CCFF00",
+        val_fg = "#000000",
+    })
+    local w_whoami = create_free_text_widget({
+        txt    = " willyhorizont.github.io ",
+        pref   = "|",
+        suff   = "",
+        val_bg = "#00ADD8",
+        val_fg = "#000000",
+    })
+    local w_suckmyclock = create_pango_cmd_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/SuckMyClock-c --pango --pref "| " --suff " "',
+        interval  = 1,
+        cmd_click = "x-terminal-emulator -e calcurse",
+    })
     -- Create the wibox
-    s.wibar_top_bar = awful.wibar({ position = "top", screen = s, height = 16 })
+    s.wibar_top_bar = awful.wibar({ position = "top", screen = s, height = 16, bg = "#000000", fg = "#FFFFFF" })
     -- Add widgets to the wibox
     s.wibar_top_bar:setup {
         layout = wibox.layout.align.horizontal,
         -- Left widgets
         {
             layout = wibox.layout.fixed.horizontal,
+            w_sprm,
+            w_uptime,
             -- mylauncher,
             -- s.mytaglist,
             -- s.mypromptbox,
         },
-        nil, -- Middle widget
+        -- nil, -- Middle widget
         -- s.mytasklist, -- Middle widget
+        -- Middle widgets
+        {
+            {
+                layout = wibox.layout.fixed.horizontal,
+                w_space,
+                w_available,
+            },
+            halign = "center",
+            widget = wibox.container.place,
+        },
         -- Right widgets
         {
             layout = wibox.layout.fixed.horizontal,
+            w_whatisthis,
+            w_whoami,
+            w_suckmyclock,
             -- mykeyboardlayout,
             -- wibox.widget.systray(),
-            mytextclock,
+            -- mytextclock,
             -- s.mylayoutbox,
         },
     }
-
-    local home = os.getenv("HOME") or ""
 
     s.btn_menu = create_panel_launcher_btn({
         name    = "Menu",
@@ -1138,7 +1277,7 @@ awful.screen.connect_for_each_screen(function(s)
     s.myws   = create_ws_widget(s)
 
     -- Create the wibox
-    s.wibar_bottom_panel = awful.wibar({ position = "bottom", screen = s, height = 32 })
+    s.wibar_bottom_panel = awful.wibar({ position = "bottom", screen = s, height = 32, bg = "#FFFFFF", fg = "#000000" })
     -- Add widgets to the wibox
     s.wibar_bottom_panel:setup {
         layout = wibox.layout.align.horizontal,
