@@ -196,11 +196,11 @@ print_indicator
 if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
     [ -z "$GENMON_ID" ] && exit 0
     pgrep -f ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-    setsid -f bash -c 'udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight 2>/dev/null | while read -r ln; do [[ "$ln" == *"UDEV"* ]] && pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
+    setsid -f bash -c 'stdbuf -oL udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight 2>/dev/null | while read -r ln; do [[ "$ln" == *"UDEV"* ]] && pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
     exit 0
 fi
 
-udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight 2>/dev/null | while read -r ln; do
+stdbuf -oL udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight 2>/dev/null | while read -r ln; do
     if [[ "$ln" == *"UDEV"* ]]; then
         print_indicator
     fi

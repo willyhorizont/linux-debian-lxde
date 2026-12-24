@@ -87,13 +87,17 @@ get_net_stat() {
         local ssid
         local sig
         local sig_pad
-        wifi_info=$(nmcli -t -f active,ssid,signal dev wifi | awk -F: '/^yes:/ {print $2 "," $3}')
+        wifi_info=$(nmcli -t -f active,ssid,signal dev wifi --rescan no 2>/dev/null | awk -F: '/^yes:/ {s=$NF; sub(/^yes:/, ""); sub(":" s "$", ""); print $0 "," s; exit}')
         ssid=${wifi_info%,*}
         sig=${wifi_info#*,}
-        sig_pad=$(printf "%3d" "${sig:-0}")
+        if ! [[ "$sig" =~ ^[0-9]+$ ]]; then
+            sig=$(awk 'NR==3 {gsub(/\./, "", $3); printf "%d", ($3 * 100 / 70)}' /proc/net/wireless 2>/dev/null)
+            [[ "$sig" =~ ^[0-9]+$ ]] || sig=0
+        fi
+        sig_pad=$(printf "%3d" "$sig")
         STATE="WIFI"
         format_out "${IC_WIFI}" "${sig_pad}"
-        DVC_INFO="${IC_WIFI} ${ssid:-Unknown}"
+        DVC_INFO="${IC_WIFI} ${ssid:-WiFi}"
     elif [ "$(nmcli radio wifi)" = "disabled" ]; then
         STATE="NONE"
         format_out "${IC_NONE}" "  0"
@@ -133,10 +137,10 @@ if $IS_INDICATOR; then
     if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
         [ -z "$GENMON_ID" ] && exit 0
         pgrep -f ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-        setsid -f bash -c 'nmcli monitor 2>/dev/null | while read -r _; do pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
+        setsid -f bash -c 'stdbuf -oL nmcli monitor 2>/dev/null | while read -r _; do pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
         exit 0
     fi
-    nmcli monitor 2>/dev/null | while read -r _; do
+    stdbuf -oL nmcli monitor 2>/dev/null | while read -r _; do
         print_indicator
     done
     exit 0

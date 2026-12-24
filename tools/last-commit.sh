@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,14 +17,12 @@ M="
 [old]
 
 [new]
-update awesome rc lua config wibar_bottom_panel, add bt net cam mic vol powr-indctr btn_notif btn_toggle_show_desktop;
-update awesome rc lua config, add fallback audio kb;
-update i3 config, add fallback audio kb;
-update lxde openbox rc xml config, add fallback audio kb;
-small fix in mic.sh, fix double output by resetting output for each call;
-small fix in net.sh, fix double output by resetting output for each call;
-small fix in powr-indctr.sh, fix double output by resetting output for each call;
-small fix in vol.sh, fix double output by resetting output for each call;
+small fix in bt.sh, add flush output;
+small fix in cam.sh, add flush output;
+small fix in mic.sh, add flush output;
+small fix in net.sh, add flush output, fix empty line;
+small fix in powr-indctr.sh, add flush output;
+small fix in vol.sh, add flush output;
 
 [working on]
 fix audio kb problem;
