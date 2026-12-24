@@ -140,6 +140,10 @@ key_plus        = "equal"
 key_minus       = "minus"
 key_pgup        = "Prior" or "Page_Up"
 key_pgdn        = "Next" or "Page_Down"
+key_bracketleft  = "bracketleft"
+key_bracketright = "bracketright"
+key_period       = "period"
+key_comma        = "comma"
 
 -- Table of layouts to cover with awful.layout.inc, order matters.
 awful.layout.layouts = {
@@ -825,7 +829,7 @@ local function create_dock_widget(s)
                 app_button.bg = is_focused and "#D4D4D4" or "#EAEAEA"
             end)
             app_button:connect_signal("mouse::leave", function()
-                app_button.bg = is_focused and "#E0E0E0" or "#00000000"
+                app_button.bg = is_focused and "#BDBDBD" or "#00000000"
             end)
             local function activate_client(c)
                 if c.first_tag and not c.first_tag.selected then
@@ -1186,7 +1190,7 @@ local function create_ws_widget(s)
             ws_layout:add(ws_box)
         end
     end
-    for _, sig in ipairs({ "manage", "unmanage", "tagged", "untagged", "property::skip_taskbar" }) do
+    for _, sig in ipairs({ "manage", "unmanage", "tagged", "untagged", "property::skip_taskbar", "property::name" }) do
         client.connect_signal(sig, update_ws)
     end
     tag.connect_signal("property::selected", update_ws)
@@ -1561,35 +1565,56 @@ root.buttons(gears.table.join(
 
 -- {{{ Key bindings
 
+local cmd_vol_up = [[pactl set-sink-volume @DEFAULT_SINK@ +5% && VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk '{print $5}' | head -n1 | tr -d '%'); if [ "${VOL:-0}" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi]]
+local cmd_mic_up = [[pactl set-source-volume @DEFAULT_SOURCE@ +5% && VOL=$(pactl get-source-volume @DEFAULT_SOURCE@ | awk '{print $5}' | head -n1 | tr -d '%'); if [ "${VOL:-0}" -gt 100 ]; then pactl set-source-volume @DEFAULT_SOURCE@ 100%; fi]]
+
 globalkeys = gears.table.join(
     awful.key({ key_super, key_shift }, key_slash, hotkeys_popup.show_help,
               {description = "show KB", group = "App"}),
-    awful.key({ }, "XF86ScreenSaver",               function () awful.spawn.with_shell("xtrlock") end,
-              {description = "lock",                group = "I/O"}),
-    awful.key({ }, "XF86AudioRaiseVolume",          function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
-              {description = "volume up",           group = "I/O"}),
-    awful.key({ }, "XF86AudioLowerVolume",          function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
-              {description = "volume down",         group = "I/O"}),
-    awful.key({ }, "XF86AudioMute",                 function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
-              {description = "mute volume",         group = "I/O"}),
-    awful.key({ }, "XF86AudioMicMute",              function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
-              {description = "mute mic",            group = "I/O"}),
-    awful.key({ }, "XF86MonBrightnessUp",           function () awful.spawn.with_shell("brightnessctl set +10%") end,
-              {description = "brightness up",       group = "I/O"}),
-    awful.key({ }, "XF86MonBrightnessDown",         function () awful.spawn.with_shell("brightnessctl set 10%-") end,
-              {description = "brightness down",     group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_up,      function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
-              {description = "volume up",           group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_down,    function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
-              {description = "volume down",         group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_plus,    function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ +5%") end,
-              {description = "volume up",           group = "I/O"}),
-    awful.key({ key_super, key_meta }, key_minus,   function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
-              {description = "volume down",         group = "I/O"}),
-    awful.key({ key_super            }, "m",        function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
-              {description = "mute volume",         group = "I/O"}),
-    awful.key({ key_super, key_meta  }, "m",        function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
-              {description = "mute mic",            group = "I/O"}),
+    awful.key({ }, "XF86ScreenSaver",                    function () awful.spawn.with_shell("xtrlock") end,
+              {description = "lock",                     group = "I/O"}),
+    awful.key({ key_super, key_shift }, "l",             function () awful.spawn.with_shell("xtrlock") end,
+              {description = "lock",                     group = "I/O"}),
+    awful.key({ }, "XF86MonBrightnessUp",                function () awful.spawn.with_shell("brightnessctl set +10%") end,
+              {description = "brightness up",            group = "I/O"}),
+    awful.key({ }, "XF86MonBrightnessDown",              function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+              {description = "brightness down",          group = "I/O"}),
+    awful.key({ key_super, key_meta }, "6",              function () awful.spawn.with_shell("brightnessctl set +10%") end,
+              {description = "brightness up",            group = "I/O"}),
+    awful.key({ key_super, key_meta }, "v",              function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+              {description = "brightness down",          group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_period,       function () awful.spawn.with_shell("brightnessctl set +10%") end,
+              {description = "brightness up",            group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_comma,        function () awful.spawn.with_shell("brightnessctl set 10%-") end,
+              {description = "brightness down",          group = "I/O"}),
+    awful.key({ }, "XF86AudioRaiseVolume",               function () awful.spawn.with_shell(cmd_vol_up) end,
+              {description = "volume up",                group = "I/O"}),
+    awful.key({ }, "XF86AudioLowerVolume",               function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+              {description = "volume down",              group = "I/O"}),
+    awful.key({ }, "XF86AudioMute",                      function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
+              {description = "mute volume",              group = "I/O"}),
+    awful.key({ }, "XF86AudioMicMute",                   function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
+              {description = "mute mic",                 group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_plus,         function () awful.spawn.with_shell(cmd_vol_up) end,
+              {description = "volume up",                group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_minus,        function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+              {description = "volume down",              group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_up,           function () awful.spawn.with_shell(cmd_vol_up) end,
+              {description = "volume up",                group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_down,         function () awful.spawn.with_shell("pactl set-sink-volume @DEFAULT_SINK@ -5%") end,
+              {description = "volume down",              group = "I/O"}),
+    awful.key({ key_super           }, "m",              function () awful.spawn.with_shell("pactl set-sink-mute @DEFAULT_SINK@ toggle") end,
+              {description = "mute volume",              group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_bracketright, function () awful.spawn.with_shell(cmd_mic_up) end,
+              {description = "mic volume up",            group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_bracketleft,  function () awful.spawn.with_shell("pactl set-source-volume @DEFAULT_SOURCE@ -5%") end,
+              {description = "mic volume down",          group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_right,        function () awful.spawn.with_shell(cmd_mic_up) end,
+              {description = "mic volume up",            group = "I/O"}),
+    awful.key({ key_super, key_meta }, key_left,         function () awful.spawn.with_shell("pactl set-source-volume @DEFAULT_SOURCE@ -5%") end,
+              {description = "mic volume down",          group = "I/O"}),
+    awful.key({ key_super           }, "n",              function () awful.spawn.with_shell("pactl set-source-mute @DEFAULT_SOURCE@ toggle") end,
+              {description = "mute mic",                 group = "I/O"}),
     -- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces
     awful.key({ key_control, key_meta }, key_left,   smart_cycle_prev,
               {description = "ws prev", group = "Window Manager"}),

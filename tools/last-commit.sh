@@ -4,7 +4,7 @@ $HOME/willyhorizont.github.io/linux-debian-lxde/confirm-cmd.sh --msg "Confirm Co
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.2" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 
@@ -17,15 +17,12 @@ M="
 [old]
 
 [new]
-small fix in bt.sh, add flush output;
-small fix in cam.sh, add flush output;
-small fix in mic.sh, add flush output;
-small fix in net.sh, add flush output, fix empty line;
-small fix in powr-indctr.sh, add flush output;
-small fix in vol.sh, add flush output;
+fix audio kb problem;
+update awesome rc lua config, update I/O kb, add and use keyboard independent kb;
+update i3 config, update I/O kb, add and use keyboard independent kb;
+update lxde openbox rc xml config, update I/O kb, add and use keyboard independent kb;
 
 [working on]
-fix audio kb problem;
 add find-file.sh;
 update awesome rc lua config, make floating win can not be minimized;
 update awesome rc lua config, add dialog win rule to float;

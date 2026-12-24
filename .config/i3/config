@@ -42,10 +42,12 @@ set $down Down
 set $up Up
 set $right Right
 set $slash slash
-set $plus plus
+set $plus equal
 set $minus minus
-set $pgup Prior # or Page_Up
-set $pgdn Next # or Page_Down
+set $pgup Prior
+# set $pgup Page_Up
+set $pgdn Next
+# set $pgdn Page_Down
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -79,19 +81,29 @@ exec --no-startup-id dex --autostart --environment i3
 # bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
 # bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 # bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
-bindsym XF86ScreenSaver          exec --no-startup-id xtrlock
-bindsym XF86AudioRaiseVolume     exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym XF86AudioLowerVolume     exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym XF86AudioMute            exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym XF86AudioMicMute         exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
-bindsym XF86MonBrightnessUp      exec --no-startup-id brightnessctl set +10%
-bindsym XF86MonBrightnessDown    exec --no-startup-id brightnessctl set 10%-
-bindsym $super+$meta+$up         exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym $super+$meta+$down       exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym $super+$meta+$plus       exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
-bindsym $super+$meta+$minus      exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
-bindsym $super+m                 exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
-bindsym $super+$meta+m            exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+# I/O
+bindsym XF86ScreenSaver             exec --no-startup-id xtrlock
+bindsym $super+$shift+l             exec --no-startup-id xtrlock
+bindsym XF86MonBrightnessUp         exec --no-startup-id brightnessctl set +10%
+bindsym XF86MonBrightnessDown       exec --no-startup-id brightnessctl set 10%-
+bindsym $super+$meta+6              exec --no-startup-id brightnessctl set +10%
+bindsym $super+$meta+v              exec --no-startup-id brightnessctl set 10%-
+bindsym $super+$meta+period         exec --no-startup-id brightnessctl set +10%
+bindsym $super+$meta+comma          exec --no-startup-id brightnessctl set 10%-
+bindsym XF86AudioRaiseVolume        exec --no-startup-id bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% && VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print $5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'
+bindsym XF86AudioLowerVolume        exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym XF86AudioMute               exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMicMute            exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym $super+$meta+$plus          exec --no-startup-id bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% && VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print $5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'
+bindsym $super+$meta+$minus         exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym $super+$meta+$up            exec --no-startup-id bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% && VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print $5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'
+bindsym $super+$meta+$down          exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym $super+m                    exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym $super+$meta+bracketright   exec --no-startup-id bash -c 'pactl set-source-volume @DEFAULT_SOURCE@ +5% && VOL=$(pactl get-source-volume @DEFAULT_SOURCE@ | awk "{print $5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-source-volume @DEFAULT_SOURCE@ 100%; fi'
+bindsym $super+$meta+bracketleft    exec --no-startup-id pactl set-source-volume @DEFAULT_SOURCE@ -5%
+bindsym $super+$meta+$right         exec --no-startup-id bash -c 'pactl set-source-volume @DEFAULT_SOURCE@ +5% && VOL=$(pactl get-source-volume @DEFAULT_SOURCE@ | awk "{print $5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-source-volume @DEFAULT_SOURCE@ 100%; fi'
+bindsym $super+$meta+$left          exec --no-startup-id pactl set-source-volume @DEFAULT_SOURCE@ -5%
+bindsym $super+n                    exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
 # use these keys for focus, movement, and resize directions when reaching for
 # the arrows is not convenient
