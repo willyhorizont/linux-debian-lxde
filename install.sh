@@ -91,6 +91,12 @@ LS_PKG=(
     # mandatory
     "nano"
 
+    # Neovim
+    "neovim"
+
+    # Vim
+    "vim"
+
     # Micro
     "micro"
 
@@ -105,6 +111,13 @@ LS_PKG=(
     "gedit-plugin-code-comment"
 )
 clean_install
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Fix Neovim"
+GH_HOST="github.com"
+REPO_PATH="savq/paq-nvim.git"
+TARGET_DIR="$HOME/.local/share/nvim/site/pack/paqs/start/paq-nvim"
+rm -rf "$TARGET_DIR"
+git clone --depth=1 "https://${GH_HOST}/${REPO_PATH}" "$TARGET_DIR"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Terminal Emulator"
 LS_PKG=(
@@ -125,8 +138,10 @@ clean_install
 LS_PKG=(
     "git"
     "gh"
-    "lazygit"
-    "git-delta"
+    "diffutils"
+
+    "diffuse"
+    "tkdiff"
 )
 clean_install
 

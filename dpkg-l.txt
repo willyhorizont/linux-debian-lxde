@@ -143,6 +143,7 @@ rc  cups-pk-helper                        0.2.6-2.1                            a
 ii  cups-ppdc                             2.4.10-3+deb13u2                     amd64        Common UNIX Printing System(tm) - PPD manipulation utilities
 ii  cups-server-common                    2.4.10-3+deb13u2                     all          Common UNIX Printing System(tm) - server common files
 ii  curl                                  8.14.1-2+deb13u7                     amd64        command line tool for transferring data with URL syntax
+ii  cvs                                   2:1.12.13+real-30                    amd64        Concurrent Versions System
 ii  dahdi-firmware-nonfree                2.11.1.0.20170917-3                  all          DAHDI non-free firmware
 ii  dash                                  0.5.12-12                            amd64        POSIX-compliant shell
 ii  dbus                                  1.16.6-0+deb13u1                     amd64        simple interprocess messaging system (system message bus)
@@ -164,6 +165,7 @@ ii  desktop-file-utils                    0.28-1                               a
 ii  dex                                   0.10.1-1                             all          generate and execute Application type .desktop files
 ii  dhcpcd-base                           1:10.1.0-11+deb13u5                  amd64        DHCPv4 and DHCPv6 dual-stack client (binaries and exit hooks)
 ii  dictionaries-common                   1.30.10                              all          spelling dictionaries - common utilities
+ii  diffuse                               0.9.0-1                              all          graphical tool for merging and comparing text files
 ii  diffutils                             1:3.10-4                             amd64        File comparison utilities
 ii  dirmngr                               2.4.7-21+deb13u1+b5                  amd64        GNU privacy guard - network certificate management service
 ii  dmidecode                             3.6-2                                amd64        SMBIOS/DMI table decoder
@@ -521,7 +523,6 @@ ii  gir1.2-vte-2.91:amd64                 0.80.1-1                             a
 ii  gir1.2-wnck-3.0:amd64                 43.2-1                               amd64        GObject introspection data for the WNCK library
 ii  gir1.2-xmlb-2.0:amd64                 0.3.22-1                             amd64        GObject introspection data for libxmlb
 ii  git                                   1:2.47.3-0+deb13u1                   amd64        fast, scalable, distributed revision control system
-ii  git-delta                             0.18.2-4+b1                          amd64        syntax-highlighting pager for git, diff, and grep output
 ii  git-man                               1:2.47.3-0+deb13u1                   all          fast, scalable, distributed revision control system (manual pages)
 ii  glib-networking:amd64                 2.80.1-1                             amd64        network-related giomodules for GLib
 ii  glib-networking-common                2.80.1-1                             all          network-related giomodules for GLib - data files
@@ -691,7 +692,6 @@ ii  klibc-utils                           2.0.14-1                             a
 ii  kmod                                  34.2-2                               amd64        tools for managing Linux kernel modules
 ii  kupfer                                328-1                                all          fast and lightweight desktop summoner/launcher
 ii  laptop-detect                         0.16+nmu1                            all          system chassis type checker
-ii  lazygit                               0.50.0+ds1-1+b2                      amd64        Simple terminal UI for git commands
 ii  less                                  668-1                                amd64        pager program similar to more
 ii  liba52-0.7.4:amd64                    0.7.4-20+b3                          amd64        library for decoding ATSC A/52 streams
 ii  libaa1:amd64                          1.4p5-51.1+b1                        amd64        ASCII art library
@@ -1151,6 +1151,8 @@ ii  liblua5.1-0:amd64                     5.1.5-11                             a
 ii  liblua5.2-0:amd64                     5.2.4-3+b3                           amd64        Shared library for the Lua interpreter version 5.2
 ii  liblua5.3-0:amd64                     5.3.6-2+b4                           amd64        Shared library for the Lua interpreter version 5.3
 ii  liblua5.4-0:amd64                     5.4.7-1+b2                           amd64        Shared library for the Lua interpreter version 5.4
+ii  libluajit-5.1-2:amd64                 2.1.0+openresty20250117-2            amd64        OpenResty-maintained branch of LuaJIT (shared objects)
+ii  libluajit-5.1-common                  2.1.0+openresty20250117-2            all          OpenResty-maintained branch of LuaJIT (common files)
 ii  liblwp-mediatypes-perl                6.04-2                               all          module to guess media type for a file or a URL
 ii  liblwp-protocol-https-perl            6.14-1                               all          HTTPS driver for LWP::UserAgent
 ii  liblz4-1:amd64                        1.10.0-4                             amd64        Fast LZ compression algorithm library - runtime
@@ -1190,6 +1192,7 @@ ii  libmpeg2encpp-2.1-0t64:amd64          1:2.1.0+debian-8.1+b1                a
 ii  libmpfr6:amd64                        4.2.2-1                              amd64        multiple precision floating-point computation
 ii  libmpg123-0t64:amd64                  1.32.10-1+deb13u1                    amd64        MPEG layer 1/2/3 audio decoder (shared library)
 ii  libmplex2-2.1-0t64:amd64              1:2.1.0+debian-8.1+b1                amd64        MJPEG capture/editing/replay and MPEG encoding toolset (library)
+ii  libmsgpack-c2:amd64                   6.0.1-3+b1                           amd64        binary-based efficient object serialization library
 ii  libmsgraph-1-1:amd64                  0.3.3-3                              amd64        library for accessing the Microsoft Graph API
 ii  libmspub-0.1-1:amd64                  0.1.4-3+b5                           amd64        library for parsing the mspub file structure
 ii  libmtdev1t64:amd64                    1.1.7-1                              amd64        Multitouch Protocol Translation Library - shared library
@@ -1536,6 +1539,7 @@ ii  libsystemd0:amd64                     257.13-1~deb13u1                     a
 ii  libtag2:amd64                         2.0.2-2                              amd64        audio meta-data library
 ii  libtalloc2:amd64                      2:2.6.0+samba4.22.11+dfsg-0+deb13u3  amd64        hierarchical pool based memory allocator
 ii  libtasn1-6:amd64                      4.20.0-2+deb13u1                     amd64        Manage ASN.1 structures (runtime)
+ii  libtcl8.6:amd64                       8.6.16+dfsg-1                        amd64        Tcl (the Tool Command Language) v8.6 - run-time library files
 ii  libtdb1:amd64                         2:1.4.13+samba4.22.11+dfsg-0+deb13u3 amd64        Trivial Database - shared library
 ii  libteamdctl0:amd64                    1.31-1+b2                            amd64        library for communication with `teamd` process
 ii  libtevent0t64:amd64                   2:0.16.2+samba4.22.11+dfsg-0+deb13u3 amd64        talloc-based event loop library - shared library
@@ -1554,6 +1558,8 @@ ii  libtimedate-perl                      2.3300-2                             a
 ii  libtinfo6:amd64                       6.5+20250216-2                       amd64        shared low-level terminfo library for terminal handling
 ii  libtirpc-common                       1.3.6+ds-1                           all          transport-independent RPC library - common files
 ii  libtirpc3t64:amd64                    1.3.6+ds-1                           amd64        transport-independent RPC library
+ii  libtk8.6:amd64                        8.6.16-1                             amd64        Tk toolkit for Tcl and X11 v8.6 - run-time files
+ii  libtree-sitter0.22:amd64              0.22.6-6+b1                          amd64        incremental parsing system for programming tools
 ii  libtry-tiny-perl                      0.32-1                               all          module providing minimalistic try/catch
 ii  libtsan2:amd64                        14.2.0-19                            amd64        ThreadSanitizer -- a Valgrind-based detector of data races (runtime)
 ii  libtumbler-1-0t64:amd64               4.20.0-1                             amd64        library for tumbler, a D-Bus thumbnailing service
@@ -1563,6 +1569,7 @@ ii  libuchardet0:amd64                    0.0.8-1+b2                           a
 ii  libudev1:amd64                        257.13-1~deb13u1                     amd64        libudev shared library
 ii  libudfread0:amd64                     1.1.2-1+b2                           amd64        UDF reader library
 ii  libudisks2-0:amd64                    2.10.1-12.1+deb13u2                  amd64        GObject based library to access udisks2
+ii  libunibilium4:amd64                   2.1.1-2+b1                           amd64        simple, self-contained terminfo library
 ii  libunibreak6:amd64                    6.1-3                                amd64        line breaking library for Unicode (shared library)
 ii  libunistring5:amd64                   1.3-2                                amd64        Unicode string library for C
 ii  libuno-cppu3t64                       4:26.8.3.1-0+deb13u1                 amd64        LibreOffice UNO runtime environment -- CPPU public library
@@ -1603,6 +1610,7 @@ ii  libvpx9:amd64                         1.15.0-2.1+deb13u1                   a
 ii  libvte-2.91-0:amd64                   0.80.1-1                             amd64        Terminal emulator widget for GTK 3 - runtime files
 ii  libvte-2.91-common                    0.80.1-1                             amd64        Terminal emulator widget for GTK 3 - common files
 ii  libvted-3-0:amd64                     3.10.0-4                             amd64        Terminal emulator widget for GTK+ - D bindings
+ii  libvterm0:amd64                       0.3.3-3+b1                           amd64        abstract terminal library
 ii  libvulkan1:amd64                      1.4.309.0-1                          amd64        Vulkan loader library
 ii  libwacom-common                       2.14.0-1                             all          Wacom model feature query library (common files)
 ii  libwacom9:amd64                       2.14.0-1                             amd64        Wacom model feature query library
@@ -1754,6 +1762,8 @@ ii  logsave                               1.47.2-3+b12                         a
 ii  lsb-release                           12.1-1                               all          Linux Standard Base version reporting utility (minimal implementation)
 ii  lsof                                  4.99.4+dfsg-2                        amd64        utility to list open files
 ii  lua-lgi:amd64                         0.9.2-4                              amd64        Lua bridge to GObject based libraries
+ii  lua-lpeg:amd64                        1.1.0-2                              amd64        LPeg library for the Lua language
+ii  lua-luv:amd64                         1.48.0-2-3                           amd64        libuv bindings for Lua
 ii  luit                                  2.0.20240910-1                       amd64        locale and ISO 2022 support for Unicode terminals
 ii  lxappearance                          0.6.4-1                              amd64        LXDE GTK+ theme switcher
 ii  lxappearance-obconf                   0.2.4-1                              amd64        LXDE GTK+ theme switcher (plugin)
@@ -1826,6 +1836,8 @@ ii  ncurses-bin                           6.5+20250216-2                       a
 ii  ncurses-term                          6.5+20250216-2                       all          additional terminal type definitions
 ii  nemo                                  6.4.5-1                              amd64        File manager and graphical shell for Cinnamon
 ii  nemo-data                             6.4.5-1                              all          File manager and graphical shell for Cinnamon (data files)
+ii  neovim                                0.10.4-8+deb13u1                     amd64        heavily refactored vim fork
+ii  neovim-runtime                        0.10.4-8+deb13u1                     all          heavily refactored vim fork (runtime files)
 ii  netbase                               6.5                                  all          Basic TCP/IP networking system
 ii  netselect                             0.3.ds1-31                           amd64        speed tester for choosing a fast network server
 ii  netselect-apt                         0.3.ds1-31                           all          speed tester for choosing a fast Debian mirror
@@ -2029,11 +2041,16 @@ ii  task-welsh-desktop                    3.81                                 a
 ii  task-xhosa-desktop                    3.81                                 all          Xhosa desktop
 ii  tasksel                               3.81                                 all          tool for selecting tasks for installation on Debian systems
 ii  tasksel-data                          3.81                                 all          official tasks used for installation of Debian systems
+ii  tcl                                   8.6.16                               amd64        Tool Command Language (default version) - shell
+ii  tcl8.6                                8.6.16+dfsg-1                        amd64        Tcl (the Tool Command Language) v8.6 - shell
 ii  thunar                                4.20.2-1+deb13u1                     amd64        File Manager for Xfce
 ii  thunar-data                           4.20.2-1+deb13u1                     all          Provides thunar documentation, icons and translations
 ii  tilix                                 1.9.6-3                              amd64        Tiling terminal emulator for GNOME
 ii  tilix-common                          1.9.6-3                              all          Tiling terminal emulator - data files
 ii  timgm6mb-soundfont                    1.3-5                                all          TimGM6mb SoundFont from MuseScore 1.3
+ii  tk                                    8.6.16                               amd64        Toolkit for Tcl and X11 (default version) - windowing shell
+ii  tk8.6                                 8.6.16-1                             amd64        Tk toolkit for Tcl and X11 v8.6 - windowing shell
+ii  tkcvs                                 8.2.3-6                              all          Graphical front-end to CVS and Subversion
 ii  tmatrix                               1.4+dfsg-3                           amd64        program that simulates the digital rain from The Matrix
 ii  transmission-common                   4.1.0~beta2+dfsg-3+deb13u2           amd64        lightweight BitTorrent client (common files)
 ii  transmission-gtk                      4.1.0~beta2+dfsg-3+deb13u2           amd64        lightweight BitTorrent client (GTK+ interface)
@@ -2056,7 +2073,9 @@ ii  util-linux-locales                    2.41.5-0+deb13u1                     a
 ii  uuid-runtime                          2.41.5-0+deb13u1                     amd64        runtime components for the Universally Unique ID library
 ii  va-driver-all:amd64                   2.22.0-3                             amd64        Video Acceleration (VA) API -- driver metapackage
 ii  vdpau-driver-all:amd64                1.5-3+b1                             amd64        Video Decode and Presentation API for Unix (driver metapackage)
+ii  vim                                   2:9.1.1230-2+deb13u2                 amd64        Vi IMproved - enhanced vi editor
 ii  vim-common                            2:9.1.1230-2+deb13u2                 all          Vi IMproved - Common files
+ii  vim-runtime                           2:9.1.1230-2+deb13u2                 all          Vi IMproved - Runtime files
 ii  vim-tiny                              2:9.1.1230-2+deb13u2                 amd64        Vi IMproved - enhanced vi editor - compact version
 ii  vivaldi-stable                        8.3.4191.64-1                        amd64        Experience the web in a whole new way with Vivaldi.
 ii  voikko-fi                             2.5-2                                amd64        Description of Finnish morphology written for libvoikko

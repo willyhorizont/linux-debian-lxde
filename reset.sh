@@ -163,10 +163,6 @@ fi
 mkdir -p ~/.config/fastfetch/
 cp ~/willyhorizont.github.io/linux-debian-lxde/.config/fastfetch/config.jsonc ~/.config/fastfetch/config.jsonc
 
-# Version Control Config
-mkdir -p ~/.config/lazygit/
-cp ~/willyhorizont.github.io/linux-debian-lxde/.config/lazygit/config.yml ~/.config/lazygit/config.yml
-
 # Reset Fav Apps Config
 cp "$HOME/willyhorizont.github.io/linux-debian-lxde/fav-apps.txt" "$HOME/willyhorizont.github.io/.config/fav-apps.txt"
 
@@ -234,6 +230,16 @@ setup_terminal_emulator_config() {
 setup_terminal_emulator_config
 
 setup_text_editor_config() {
+    # Neovim Text Editor Config
+    #  cp ~/willyhorizont.github.io/linux-debian-lxde/.config/nvim/init.lua ~/.config/nvim/init.lua
+    #  cp ~/willyhorizont.github.io/linux-debian-lxde/.config/nvim/init.vim ~/.config/nvim/init.vim
+    # TODO
+
+    # Vim Text Editor Config
+    #  cp ~/willyhorizont.github.io/linux-debian-lxde/.vimrc ~/.vimrc
+    #  cp ~/willyhorizont.github.io/linux-debian-lxde/.vim/vimrc ~/.vim/vimrc
+    # TODO
+
     # micro Text Editor Config
     mkdir -p ~/.config/micro/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/micro/settings.json ~/.config/micro/settings.json
@@ -539,6 +545,10 @@ setup_archived_config() {
     [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.TextEditor"
     dconf reset -f /org/gnome/TextEditor/
     dconf load /org/gnome/TextEditor/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/TextEditor/gnome-text-editor.ini"
+
+    # Version Control Config
+    mkdir -p ~/.config/lazygit/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/lazygit/config.yml ~/.config/lazygit/config.yml
 }
 setup_archived_config
 
