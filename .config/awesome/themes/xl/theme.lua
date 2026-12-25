@@ -120,7 +120,7 @@ local function layout_icon(filename)
     return gears.color.recolor_image(themes_path .. "layouts/" .. filename, "#FF1493")
 end
 
-theme.wallpaper = themes_path .. "background.png"
+theme.wallpaper = themes_path .. "background_white.png"
 
 -- You can use your own layout icons like this:
 theme.layout_fairh      = layout_icon("fairhw.png")

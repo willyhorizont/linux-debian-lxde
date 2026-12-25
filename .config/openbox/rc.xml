@@ -210,8 +210,8 @@
     <keybind key="W-S-l">                     <action name="Execute"><command>xtrlock</command></action></keybind>
     <keybind key="XF86MonBrightnessUp">       <action name="Execute"><command>brightnessctl set +10%</command></action></keybind>
     <keybind key="XF86MonBrightnessDown">     <action name="Execute"><command>brightnessctl set 10%-</command></action></keybind>
-    <keybind key="W-A-6">                     <action name="Execute"><command>brightnessctl set +10%</command></action></keybind>
-    <keybind key="W-A-v">                     <action name="Execute"><command>brightnessctl set 10%-</command></action></keybind>
+    <keybind key="W-A-0">                     <action name="Execute"><command>brightnessctl set +10%</command></action></keybind>
+    <keybind key="W-A-9">                     <action name="Execute"><command>brightnessctl set 10%-</command></action></keybind>
     <keybind key="W-A-period">                <action name="Execute"><command>brightnessctl set +10%</command></action></keybind>
     <keybind key="W-A-comma">                 <action name="Execute"><command>brightnessctl set 10%-</command></action></keybind>
     <keybind key="XF86AudioRaiseVolume">      <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
@@ -1284,147 +1284,37 @@
 
   # end of the example
 -->
-    <application class="X-terminal-emulator">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="XTerm">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="URxvt">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Xfce4-terminal">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Tilix">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Alacritty">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="kitty">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Pluma">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Geany">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Mousepad">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <!--
-    <application class="Gedit">
-    </application>
-    -->
-    <application class="Thunar">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Nemo">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Pcmanfm">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Caja">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Rofi">
-        <decor>no</decor>
-        <layer>above</layer>
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Xfce4-appfinder">
-        <decor>no</decor>
-        <layer>above</layer>
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
+    <!-- Mandatory -->
+    <application class="XTerm"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="URxvt"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+
+    <!-- Terminal Emulator -->
+    <application class="Xfce4-terminal"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Tilix"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Alacritty"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="kitty"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+
+    <!-- Text Editor -->
+    <application class="Geany"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <!-- <application class="Gedit"></application> -->
+
+    <!-- File Manager -->
+    <application class="Thunar"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Nemo"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Pcmanfm"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Caja"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+
+    <!-- Run Launcher -->
+    <application class="Rofi"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position><decor>no</decor><layer>above</layer></application>
+
+    <!-- Menu -->
+    <application class="Xfce4-appfinder"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position><decor>no</decor><layer>above</layer></application>
+
     <!-- GTK3/GTK4/Libadwaita window rule -->
-    <application class="epiphany">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="Gedit">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
-    <application class="gnome-text-editor">
-        <focus>yes</focus>
-        <position force="yes">
-            <x>center</x>
-            <y>center</y>
-        </position>
-    </application>
+     <!-- Text Editor -->
+    <application class="Gedit"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+
+    <!-- Web Browser -->
+    <application class="epiphany"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
   </applications>
 </openbox_config>

@@ -86,8 +86,8 @@ bindsym XF86ScreenSaver             exec --no-startup-id xtrlock
 bindsym $super+$shift+l             exec --no-startup-id xtrlock
 bindsym XF86MonBrightnessUp         exec --no-startup-id brightnessctl set +10%
 bindsym XF86MonBrightnessDown       exec --no-startup-id brightnessctl set 10%-
-bindsym $super+$meta+6              exec --no-startup-id brightnessctl set +10%
-bindsym $super+$meta+v              exec --no-startup-id brightnessctl set 10%-
+bindsym $super+$meta+0              exec --no-startup-id brightnessctl set +10%
+bindsym $super+$meta+9              exec --no-startup-id brightnessctl set 10%-
 bindsym $super+$meta+period         exec --no-startup-id brightnessctl set +10%
 bindsym $super+$meta+comma          exec --no-startup-id brightnessctl set 10%-
 bindsym XF86AudioRaiseVolume        exec --no-startup-id bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% && VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print $5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'

@@ -79,7 +79,6 @@
                 <value type="string" value="brave-browser.desktop" />
                 <value type="string" value="vivaldi-stable.desktop" />
                 <value type="string" value="firefox.desktop" />
-                <value type="string" value="pluma.desktop" />
             </property>
             <property name="button-icon" type="string" value="distributor-logo-debian" />
             <property name="button-title" type="string" value="Menu" />

@@ -234,10 +234,9 @@ setup_terminal_emulator_config() {
 setup_terminal_emulator_config
 
 setup_text_editor_config() {
-    # pluma Text Editor Config
-    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.pluma"
-    dconf reset -f /org/mate/pluma/
-    dconf load /org/mate/pluma/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/pluma/pluma.ini"
+    # micro Text Editor Config
+    mkdir -p ~/.config/micro/
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.config/micro/settings.json ~/.config/micro/settings.json
 
     # geany Text Editor Config
     mkdir -p ~/.config/geany/colorschemes/
@@ -257,28 +256,14 @@ setup_text_editor_config() {
     dconf reset -f /org/gnome/gedit/
     dconf load /org/gnome/gedit/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/gedit/gedit.ini"
 
-    # mousepad Text Editor Config
-    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.xfce\.mousepad"
-    dconf reset -f /org/xfce/mousepad/
-    dconf load /org/xfce/mousepad/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/xfce/mousepad/mousepad.ini"
-
-    # gnome-text-editor Text Editor Config
-    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.TextEditor"
-    dconf reset -f /org/gnome/TextEditor/
-    dconf load /org/gnome/TextEditor/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/TextEditor/gnome-text-editor.ini"
-
     if false; then
         true
-    elif command -v pluma >/dev/null 2>&1; then
-        xdg-mime default pluma.desktop text/plain
+    elif command -v micro >/dev/null 2>&1; then
+        xdg-mime default micro.desktop text/plain
     elif command -v geany >/dev/null 2>&1; then
         xdg-mime default geany.desktop text/plain
     elif command -v gedit >/dev/null 2>&1; then
         xdg-mime default org.gnome.gedit.desktop text/plain
-    elif command -v mousepad >/dev/null 2>&1; then
-        xdg-mime default org.xfce.mousepad.desktop text/plain
-    elif command -v gnome-text-editor >/dev/null 2>&1; then
-        xdg-mime default org.gnome.TextEditor.desktop text/plain
     fi
 
     # fresh Text Editor Config
@@ -426,13 +411,10 @@ setup_web_browser_config() {
         local EPI="org.gnome.Epiphany"
         local EPI_WEB="org.gnome.Epiphany.web:/org/gnome/epiphany/web/"
         local EPI_UI="org.gnome.Epiphany.ui"
-
         $GS reset-recursively "$EPI"
         $GS reset-recursively "$EPI_WEB"
         $GS reset-recursively "$EPI_UI"
-
         safe_set_gsettings "$EPI" use-google-search-suggestions true
-
         safe_set_gsettings "$EPI" ask-for-default false
         safe_set_gsettings "$EPI" content-filters "['https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part1.json', 'https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part2.json']"
         safe_set_gsettings "$EPI" default-search-engine 'Google'
@@ -446,14 +428,12 @@ setup_web_browser_config() {
         safe_set_gsettings "$EPI" start-in-incognito-mode false
         safe_set_gsettings "$EPI" use-search-suggestions true
         safe_set_gsettings "$EPI" warn-on-close-unsubmitted-data true
-
         safe_set_gsettings "$EPI_UI" bottom-url-bar false
         safe_set_gsettings "$EPI_UI" expand-tabs-bar false
         safe_set_gsettings "$EPI_UI" keep-window-open false
         safe_set_gsettings "$EPI_UI" tabs-bar-visibility-policy 'always'
         safe_set_gsettings "$EPI_UI" webkit-features-page false
         safe_set_gsettings "$EPI_UI" webkit-features-page-show-internal false
-
         safe_set_gsettings "$EPI_WEB" always-show-full-url true
         safe_set_gsettings "$EPI_WEB" ask-on-download true
         safe_set_gsettings "$EPI_WEB" autofill-data false
@@ -544,6 +524,21 @@ setup_archived_config() {
 
     # scite Text Editor Config
     cp "$HOME/willyhorizont.github.io/linux-debian-lxde/.SciTEUser.properties" "$HOME/.SciTEUser.properties"
+
+    # pluma Text Editor Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.mate\.pluma"
+    dconf reset -f /org/mate/pluma/
+    dconf load /org/mate/pluma/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/mate/pluma/pluma.ini"
+
+    # mousepad Text Editor Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.xfce\.mousepad"
+    dconf reset -f /org/xfce/mousepad/
+    dconf load /org/xfce/mousepad/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/xfce/mousepad/mousepad.ini"
+
+    # gnome-text-editor Text Editor Config
+    [ "$VIEW_ALL_POSSIBLE_VALUE" = true ] && gsettings list-recursively | grep "^org\.gnome\.TextEditor"
+    dconf reset -f /org/gnome/TextEditor/
+    dconf load /org/gnome/TextEditor/ < "$HOME/willyhorizont.github.io/linux-debian-lxde/dconf/org/gnome/TextEditor/gnome-text-editor.ini"
 }
 setup_archived_config
 

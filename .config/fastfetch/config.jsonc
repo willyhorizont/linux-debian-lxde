@@ -177,23 +177,26 @@
             // "format": "Alacritty Terminal Emulator",
             // "format": "Kitty Terminal Emulator",
         },
-        {
-            "key": "Text Editor",
-            "type": "custom",
-            "format": "Pluma MATE Text Editor",
-            // "format": "Geany Text Editor",
-            // "format": "Gedit GNOME Text Editor",
-            // "format": "Mousepad Xfce Text Editor",
-            // "format": "GNOME Text Editor",
-        },
-        {
-            "key": "Web Browser",
-            "type": "custom",
-            "format": "Brave Web Browser",
-            // "format": "Vivaldi Web Browser",
-            // "format": "Firefox Web Browser",
-            // "format": "Epiphany GNOME Web Browser",
-            // "format": "Chromium Web Browser",
-        },
+        // {
+        //     "key": "Text Editor",
+        //     "type": "custom",
+
+        //     "format": "Geany Text Editor",
+        //     // "format": "Gedit GNOME Text Editor",
+
+        //     // "format": "Pluma MATE Text Editor",
+
+        //     // "format": "Mousepad Xfce Text Editor",
+        //     // "format": "GNOME Text Editor",
+        // },
+        // {
+        //     "key": "Web Browser",
+        //     "type": "custom",
+        //     "format": "Brave Web Browser",
+        //     // "format": "Vivaldi Web Browser",
+        //     // "format": "Firefox Web Browser",
+        //     // "format": "Epiphany GNOME Web Browser",
+        //     // "format": "Chromium Web Browser",
+        // },
     ]
 }

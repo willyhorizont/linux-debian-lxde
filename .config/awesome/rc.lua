@@ -1617,9 +1617,9 @@ globalkeys = gears.table.join(
               {description = "brightness up",            group = "I/O"}),
     awful.key({ }, "XF86MonBrightnessDown",              function () run_powr_cmd("brightnessctl set 10%-") end,
               {description = "brightness down",          group = "I/O"}),
-    awful.key({ key_super, key_meta }, "6",              function () run_powr_cmd("brightnessctl set +10%") end,
+    awful.key({ key_super, key_meta }, "0",              function () run_powr_cmd("brightnessctl set +10%") end,
               {description = "brightness up",            group = "I/O"}),
-    awful.key({ key_super, key_meta }, "v",              function () run_powr_cmd("brightnessctl set 10%-") end,
+    awful.key({ key_super, key_meta }, "9",              function () run_powr_cmd("brightnessctl set 10%-") end,
               {description = "brightness down",          group = "I/O"}),
     awful.key({ key_super, key_meta }, key_period,       function () run_powr_cmd("brightnessctl set +10%") end,
               {description = "brightness up",            group = "I/O"}),
@@ -2121,6 +2121,9 @@ awful.rules.rules = {
     -- Special rule
     { rule = { instance = "chromium",                  class = "Chromium",                                                   type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
     { rule = { instance = "vivaldi-stable",            class = "Vivaldi-stable",                                             type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
+    { rule = { instance = "libreoffice",               class = "libreoffice-calc",                                           type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
+    { rule = { instance = "libreoffice",               class = "libreoffice-writer",                                         type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
+    { rule = { instance = "libreoffice",               class = "libreoffice-impress",                                        type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
 }
 -- }}}
 

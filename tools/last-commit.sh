@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.5" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.6" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,9 +27,11 @@ M="
 [old]
 
 [new]
-update install.sh, add Purge Unused Spell Checker, add minstall Widget theme;
+sync with text-editor.csv;
 
 [working on]
+rename dmn-screensavr.sh to idle.sh;
+update awesome rc lua config, add idle.sh;
 minstall more Widget theme;
 update xfce4-panel systray css height;
 update awesome rc lua config, make floating win can not be minimized;

@@ -18,6 +18,7 @@ minstall() {
         return 1
     fi
     sudo apt install --no-install-recommends "$@"
+    [ -f "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" ] && "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" >/dev/null 2>&1
 }
 purgex() {
     if [ -z "$1" ]; then
@@ -40,8 +41,33 @@ purgex() {
             ;;
         *)
             sudo apt purge "$@" && sudo apt autoremove --purge
+            [ -f "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" ] && "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" >/dev/null 2>&1
             ;;
     esac
+}
+flatinst() {
+    if ! command -v flatpak >/dev/null 2>&1; then
+        echo "Error: flatpak is not installed."
+        return 1
+    fi
+    if [ -z "$1" ]; then
+        echo "Format: flatinst <app_id1> [app_id2 ...]"
+        return 1
+    fi
+    flatpak install --or-update flathub "$@"
+    [ -f "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" ] && "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" >/dev/null 2>&1
+}
+flatuninst() {
+    if ! command -v flatpak >/dev/null 2>&1; then
+        echo "Error: flatpak is not installed."
+        return 1
+    fi
+    if [ -z "$1" ]; then
+        echo "Format: flatuninst <app_id1> [app_id2 ...]"
+        return 1
+    fi
+    flatpak uninstall --delete-data "$@" && flatpak uninstall --unused
+    [ -f "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" ] && "$HOME/willyhorizont.github.io/linux-debian-lxde/create-desktop-shortcuts.sh" >/dev/null 2>&1
 }
 alias xlrun='$HOME/willyhorizont.github.io/cross-language-programming-concepts/xlrun.sh'
 alias musicsv='export PYTHONDONTWRITEBYTECODE=1; $HOME/willyhorizont.github.io/musicsv-player/runner.sh $HOME/willyhorizont.github.io/musicsv-player/musicsv-player.sh'

@@ -5,6 +5,7 @@
   accounts-daemon.service           loaded active running   Accounts Service
   cron.service                      loaded active running   Regular background program processing daemon
   dbus.service                      loaded active running   D-Bus System Message Bus
+  flatpak-system-helper.service     loaded active running   flatpak system helper
   getty@tty1.service                loaded active running   Getty on tty1
   lightdm.service                   loaded active running   Light Display Manager
   NetworkManager.service            loaded active running   Network Manager
@@ -12,6 +13,7 @@
   power-profiles-daemon.service     loaded active running   Power Profiles daemon
   rtkit-daemon.service              loaded active running   RealtimeKit Scheduling Policy Service
   systemd-journald.service          loaded active running   Journal Service
+  systemd-localed.service           loaded active running   Locale Service
   systemd-logind.service            loaded active running   User Login Management
   systemd-udevd.service             loaded active running   Rule-based Manager for Device Events and Files
   udisks2.service                   loaded active running   Disk Manager
@@ -35,4 +37,4 @@ Legend: LOAD   → Reflects whether the unit definition was properly loaded.
         ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
         SUB    → The low-level unit activation state, values depend on unit type.
 
-31 loaded units listed.
+33 loaded units listed.

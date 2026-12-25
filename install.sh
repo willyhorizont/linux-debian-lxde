@@ -88,15 +88,21 @@ clean_install
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Text Editor"
 LS_PKG=(
+    # mandatory
     "nano"
+
+    # Micro
     "micro"
 
-    "pluma"
+    # Geany (GNOME)
     "geany"
-    "gedit"
+    "geany-plugin-commander"
+    "geany-plugins"
 
-    "mousepad"
-    "gnome-text-editor"
+    # Gedit (GNOME)
+    "gedit"
+    "gedit-plugin-multi-edit"
+    "gedit-plugin-code-comment"
 )
 clean_install
 

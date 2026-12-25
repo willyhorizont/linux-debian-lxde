@@ -174,7 +174,7 @@ case "$DESKTOP_SESSION" in
         [Desktop Entry]
         Type=Application
         Name=Run Launcher
-        Comment=Run Launcher
+        Comment=rofi
         Exec=sh -c "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight"
         Icon=$WM_ICON
         Terminal=false

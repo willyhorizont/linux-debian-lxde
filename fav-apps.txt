@@ -3,4 +3,3 @@
 2     brave-browser         brave-browser.Brave-browser      brave-browser                Brave Web Browser
 3     vivaldi-stable        vivaldi-stable.Vivaldi-stable    vivaldi                      Vivaldi Web Browser
 4     firefox               Navigator.firefox                firefox                      Firefox Web Browser
-5     pluma                 pluma.Pluma                      accessories-text-editor      Pluma MATE Text Editor

@@ -108,16 +108,13 @@ LS_KV=(
     'pcmanfm.desktop;                    s|^Name=.*|Name=PCMan LXDE File Manager|'
     'caja-browser.desktop;               s|^Name=.*|Name=Caja MATE File Manager|'
     
-    'pluma.desktop;                      s|^Name=.*|Name=Pluma MATE Text Editor|'
-    'geany.desktop;                      s|^Name=.*|Name=Geany Text Editor|'
+    'micro.desktop;                      s|^Name=.*|Name=Micro Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e micro %F|'
+    'geany.desktop;                      s|^Name=.*|Name=Geany GNOME Text Editor|'
     'org.gnome.gedit.desktop;            s|^Name=.*|Name=Gedit GNOME Text Editor|'
-    'org.xfce.mousepad.desktop;          s|^Name=.*|Name=Mousepad Xfce Text Editor|'
-    'org.gnome.TextEditor.desktop;       s|^Name=.*|Name=GNOME Text Editor|'
-    'micro.desktop;                      s|^Name=.*|Name=Micro TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e micro %F|'
-    'fresh.desktop;                      s|^Name=.*|Name=Fresh TUI Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e fresh %F|'
+    
+    'fresh.desktop;                      s|^Name=.*|Name=Fresh Text Editor|; s|^Terminal=.*|Terminal=false|; s|^Exec=.*|Exec=x-terminal-emulator -e fresh %F|'
+    
     'com.microsoft.VSCode.desktop;       s|^Name=.*|Name=Visual Studio Code Text Editor|'
-    'SciTE.desktop;                      s|^Name=.*|Name=SciTE Text Editor|'
-    'gobby-0.5.desktop;                  s|^Name=.*|Name=Gobby Text Editor|'
     
     'brave-browser.desktop;              s|^Name=.*|Name=Brave Web Browser|'
     'vivaldi-stable.desktop;             s|^Name=.*|Name=Vivaldi Web Browser|'
