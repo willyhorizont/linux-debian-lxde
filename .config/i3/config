@@ -218,6 +218,7 @@ bindsym $control+$super+w layout tabbed
 bindsym $control+$super+t layout toggle split
 
 # toggle tiling / floating
+# bindsym $control+$super+f floating toggle, exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/clamp-floating-win.sh
 bindsym $control+$super+f floating toggle
 
 # change focus between tiling / floating windows
@@ -306,14 +307,22 @@ bindsym $super+$control+$shift+0 [workspace="__focused__"] move container to wor
 # bindsym $super+$control+$shift+0 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 10
 
 # cycle between Windows Tasks / Mac applications / Linux windows
-bindsym $meta+$tab workspace next
-bindsym $super+$tab workspace next
-bindsym $meta+$grave workspace next
-bindsym $super+$grave workspace next
-bindsym $meta+$shift+$tab workspace prev
-bindsym $super+$shift+$tab workspace prev
-bindsym $meta+$shift+$grave workspace prev
-bindsym $super+$shift+$grave workspace prev
+bindsym $meta+$tab                  exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --next
+bindsym $super+$tab                 exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --next
+bindsym $meta+$grave                exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --next
+bindsym $super+$grave               exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --next
+bindsym $meta+$shift+$tab           exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --prev
+bindsym $super+$shift+$tab          exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --prev
+bindsym $meta+$shift+$grave         exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --prev
+bindsym $super+$shift+$grave        exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/cycle-win.sh --prev
+# bindsym $meta+$tab                focus next
+# bindsym $super+$tab               focus next
+# bindsym $meta+$grave              focus next
+# bindsym $super+$grave             focus next
+# bindsym $meta+$shift+$tab         focus prev
+# bindsym $super+$shift+$tab        focus prev
+# bindsym $meta+$shift+$grave       focus prev
+# bindsym $super+$shift+$grave      focus prev
 # bindsym $meta+$tab                exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
 # bindsym $super+$tab               exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
 # bindsym $meta+$grave              exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode
@@ -448,18 +457,68 @@ focus_follows_mouse no
 # default_floating_border pixel 2
 # for_window [class=".*"] border pixel 2
 
-# Desktop Manager rule
-for_window [instance="nemo-desktop"       class="Nemo-desktop"     title="^Desktop$"] floating disable, border none
-for_window [instance="spacefm"            class="Spacefm"          title="^spacefm$"] floating disable, border none
-for_window [instance="pcmanfm"            class="Pcmanfm"          title="^pcmanfm$"] floating disable, border none
-for_window [instance="xfdesktop"          class="Xfdesktop"        title="^Desktop$"] floating disable, border none
-for_window [instance="desktop_window"     class="Caja"             title="^Desktop$"] floating disable, border none
+# for_window [class=".*"] floating enable, move position center, exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/clamp-floating-win.sh
+for_window [class=".*"] floating enable, move position center
 
-# Run Launcher and Menu rule
-for_window [instance="rofi"               class="Rofi"                              ] floating enable, border none, move position center
-for_window [instance="xfce4-appfinder"    class="Xfce4-appfinder"                   ] floating enable, border none, move position center
+# Tiling Whitelist [[[
+# for_window [instance="..."   class="..."   title="..."   window_type="normal"   window_role="..."   machine="..."   id="..."   con_id="..."   con_mark="..."   workspace="..."   urgent="latest"   tiling   tiling_from="auto"   floating   floating_from="auto"   all] floating disable
 
-# # GTK3/GTK4/Libadwaita window rule
-# for_window [                              class="epiphany"                          ] border pixel 2
-# for_window [                              class="Gedit"                             ] border pixel 2
-# for_window [                              class="gnome-text-editor"                 ] border pixel 2
+# Mandatory [[
+for_window [                                 class="XTerm"                                                                  window_type="normal"] floating disable
+for_window [                                 class="URxvt"                                                                  window_type="normal"] floating disable
+# ]]
+
+# Office [[
+for_window [instance="libreoffice"           class="libreoffice-calc"                                                       window_type="normal"] floating disable
+for_window [instance="libreoffice"           class="libreoffice-writer"                                                     window_type="normal"] floating disable
+for_window [instance="libreoffice"           class="libreoffice-impress"                                                    window_type="normal"] floating disable
+# ]]
+
+# Terminal Emulator [[
+for_window [                                 class="Xfce4-terminal"                                                         window_type="normal"] floating disable
+for_window [                                 class="Tilix"                                                                  window_type="normal"] floating disable
+for_window [                                 class="Alacritty"                                                              window_type="normal"] floating disable
+for_window [                                 class="kitty"                                                                  window_type="normal"] floating disable
+# ]]
+
+# Text Editor [[
+for_window [                                 class="Geany"                                                                  window_type="normal"] floating disable
+for_window [                                 class="Gedit"                                                                  window_type="normal"] floating disable
+for_window [                                 class="cudatext"                                                               window_type="normal"] floating disable
+for_window [                                 class="NotepadNext"                                                            window_type="normal"] floating disable
+
+for_window [                                 class="com.microsoft.VSCode"                                                   window_type="normal"] floating disable
+# ]]
+
+# File Manager [[
+for_window [                                 class="Thunar"                                                                 window_type="normal"] floating disable
+for_window [                                 class="Nemo"                                                                   window_type="normal"] floating disable
+for_window [                                 class="Pcmanfm"                                                                window_type="normal"] floating disable
+for_window [                                 class="Caja"                                                                   window_type="normal"] floating disable
+# ]]
+
+# Web Browser [[
+for_window [instance="brave-browser"         class="Brave-browser"                                                          window_type="normal"] floating disable
+for_window [instance="vivaldi-stable"        class="Vivaldi-stable"                                                         window_type="normal"] floating disable
+for_window [instance="Navigator"             class="firefox"                                                                window_type="normal"] floating disable
+for_window [instance="epiphany"              class="epiphany"                                                               window_type="normal"] floating disable
+for_window [instance="chromium"              class="Chromium"                                                               window_type="normal"] floating disable
+# ]]
+
+# Screenrecorder [[
+for_window [instance="obs"                   class="obs"                                                                    window_type="normal"] floating disable
+# ]]
+# ]]]
+
+# Desktop Manager rule [[
+for_window [instance="nemo-desktop"          class="Nemo-desktop"                  title="^Desktop$"                                           ] floating disable, border none
+for_window [instance="spacefm"               class="Spacefm"                       title="^spacefm$"                                           ] floating disable, border none
+for_window [instance="pcmanfm"               class="Pcmanfm"                       title="^pcmanfm$"                                           ] floating disable, border none
+for_window [instance="xfdesktop"             class="Xfdesktop"                     title="^Desktop$"                                           ] floating disable, border none
+for_window [instance="desktop_window"        class="Caja"                          title="^Desktop$"                                           ] floating disable, border none
+# ]]
+
+# Run Launcher and Menu rule [[
+for_window [instance="rofi"                  class="Rofi"                                                                                      ] floating enable, border none, move position center
+for_window [instance="xfce4-appfinder"       class="Xfce4-appfinder"                                                                           ] floating enable, border none, move position center
+# ]]

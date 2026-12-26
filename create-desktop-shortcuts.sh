@@ -1,38 +1,96 @@
 #!/bin/bash
 
-mkdir -p ~/.local/share/applications/
+LOCAL_APPS_DIR="$HOME/.local/share/applications"
+SYS_APPS_DIR="/usr/share/applications"
+FLATPAK_APPS_DIR="/var/lib/flatpak/exports/share/applications"
 
-cp /var/lib/flatpak/exports/share/applications/*.desktop ~/.local/share/applications/
+sync_flatpak_exports() {
+    mkdir -p "$LOCAL_APPS_DIR"
+    cp "$FLATPAK_APPS_DIR"/*.desktop "$LOCAL_APPS_DIR"/ 2>/dev/null || true
+}
 
-for f in ~/.local/share/applications/*.desktop; do
-    [ -f "$f" ] || continue
-    exec_ln=$(awk -F= '/^Exec=/ {sub(/^[^=]*=/, ""); print $0; exit}' "$f")
-    cmd=$(printf '%s\n' "$exec_ln" | awk '{for(i=1;i<=NF;i++) if($i!="env" && $i !~ /=/) {gsub(/^["'\'']|["'\'']$/, "", $i); print $i; exit}}')
-    if [ -n "$cmd" ]; then
-        if ! command -v "$cmd" >/dev/null 2>&1; then
-            rm -f "$f"
-        elif [ "${cmd##*/}" = "flatpak" ]; then
-            app_id=$(printf '%s\n' "$exec_ln" | awk '{
-                for(i=1; i<=NF; i++) {
-                    if ($i == "run") {
-                        for(j=i+1; j<=NF; j++) {
-                            if ($j !~ /^-/) {
-                                gsub(/^["'\'']|["'\'']$/, "", $j)
-                                print $j
-                                exit
+cleanup_orphaned_shortcuts() {
+    local f
+    local exec_ln
+    local cmd
+    local app_id
+    for f in "$LOCAL_APPS_DIR"/*.desktop; do
+        [ -f "$f" ] || continue
+        exec_ln=$(awk -F= '/^Exec=/ {sub(/^[^=]*=/, ""); print $0; exit}' "$f")
+        cmd=$(printf '%s\n' "$exec_ln" | awk '{for(i=1;i<=NF;i++) if($i!="env" && $i !~ /=/) {gsub(/^["'\'']|["'\'']$/, "", $i); print $i; exit}}')
+        if [ -n "$cmd" ]; then
+            if ! command -v "$cmd" >/dev/null 2>&1; then
+                rm -f "$f"
+            elif [ "${cmd##*/}" = "flatpak" ]; then
+                app_id=$(printf '%s\n' "$exec_ln" | awk '{
+                    for(i=1; i<=NF; i++) {
+                        if ($i == "run") {
+                            for(j=i+1; j<=NF; j++) {
+                                if ($j !~ /^-/) {
+                                    gsub(/^["'\'']|["'\'']$/, "", $j)
+                                    print $j
+                                    exit
+                                }
                             }
                         }
                     }
-                }
-            }')
-            if [ -n "$app_id" ] && ! flatpak info "$app_id" >/dev/null 2>&1; then
-                rm -f "$f"
+                }')
+                if [ -n "$app_id" ] && ! flatpak info "$app_id" >/dev/null 2>&1; then
+                    rm -f "$f"
+                fi
             fi
         fi
-    fi
-done
+    done
+}
 
-LS_APP_NAME=(
+find_source_desktop() {
+    local file_name="$1"
+    if [ -f "$SYS_APPS_DIR/$file_name" ]; then
+        printf '%s\n' "$SYS_APPS_DIR/$file_name"
+    elif [ -f "$FLATPAK_APPS_DIR/$file_name" ]; then
+        printf '%s\n' "$FLATPAK_APPS_DIR/$file_name"
+    fi
+}
+
+set_desktop_key() {
+    local target_file="$1"
+    local key="$2"
+    local value="$3"
+    if grep -q "^${key}=" "$target_file"; then
+        sed -i "s|^${key}=.*|${key}=${value}|" "$target_file"
+    else
+        sed -i "/^\[Desktop Entry\]/a ${key}=${value}" "$target_file"
+    fi
+}
+
+hide_desktop_shortcut() {
+    local app_name="$1"
+    local file_name="${app_name}.desktop"
+    local src_file
+    local target_file="$LOCAL_APPS_DIR/$file_name"
+    src_file=$(find_source_desktop "$file_name")
+    if [ -n "$src_file" ]; then
+        cp "$src_file" "$target_file" && {
+            set_desktop_key "$target_file" "NoDisplay" "true"
+            set_desktop_key "$target_file" "Hidden" "true"
+        }
+    fi
+}
+
+customize_desktop_shortcut() {
+    local file_name="$1"
+    local sed_args="$2"
+    local src_file
+    local target_file="$LOCAL_APPS_DIR/$file_name"
+    src_file=$(find_source_desktop "$file_name")
+    if [ -n "$src_file" ]; then
+        cp "$src_file" "$target_file" && {
+            sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^Hidden=.*|Hidden=false|; s|^OnlyShowIn=.*||g; ${sed_args}" "$target_file"
+        }
+    fi
+}
+
+LS_HIDDEN_APPS=(
     "display-im7.q16"
     "picom"
     "nemo-desktop"
@@ -40,6 +98,8 @@ LS_APP_NAME=(
     "gucharmap"
     "tkcvs"
     "io.github.mightycreak.Diffuse"
+    "org.flameshot.Flameshot"
+    "org.ksnip.ksnip"
     
     "libreoffice-startcenter"
     "libreoffice-math"
@@ -78,45 +138,11 @@ LS_APP_NAME=(
     "tint2conf"
     "tint2"
     "plank"
-
+    
     "firefox-esr"
 )
 
-for APP_NAME in "${LS_APP_NAME[@]}"; do
-    TGT_F="$HOME/.local/share/applications/$APP_NAME.desktop"
-    if [ -f "/usr/share/applications/$APP_NAME.desktop" ]; then
-        cp "/usr/share/applications/$APP_NAME.desktop" "$TGT_F" && {
-            if grep -q "^NoDisplay=" "$TGT_F"; then
-                sed -i 's/^NoDisplay=.*/NoDisplay=true/' "$TGT_F"
-            else
-                sed -i '/^\[Desktop Entry\]/a NoDisplay=true' "$TGT_F"
-            fi
-            if grep -q "^Hidden=" "$TGT_F"; then
-                sed -i 's/^Hidden=.*/Hidden=true/' "$TGT_F"
-            else
-                sed -i '/^\[Desktop Entry\]/a Hidden=true' "$TGT_F"
-            fi
-        }
-    fi
-done
-
-modify_desktop_shorcuts() {
-    local file_name="$1"
-    local sed_args="$2"
-    if false; then
-        true
-    elif [ -f "/usr/share/applications/$file_name" ]; then
-        cp "/usr/share/applications/$file_name" ~/.local/share/applications/ && {
-            sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g; ${sed_args}" "$HOME/.local/share/applications/$file_name"
-        }
-    elif [ -f "/var/lib/flatpak/exports/share/applications/$file_name" ]; then
-        cp "/var/lib/flatpak/exports/share/applications/$file_name" ~/.local/share/applications/ && {
-            sed -i "s|^NoDisplay=.*|NoDisplay=false|; s|^OnlyShowIn=.*||g; ${sed_args}" "$HOME/.local/share/applications/$file_name"
-        }
-    fi
-}
-
-LS_KV=(
+LS_CUSTOM_APPS=(
     'xfce4-terminal.desktop;                                                             s|^Name=.*|Name=Xfce Terminal Emulator|'
     'com.gexperts.Tilix.desktop;                                                         s|^Name=.*|Name=Tilix Terminal Emulator|'
     'Alacritty.desktop;                                                                  s|^Name=.*|Name=Alacritty Terminal Emulator|; s|^Icon=.*|Icon=utilities-terminal|'
@@ -152,10 +178,7 @@ LS_KV=(
     
     'com.microsoft.VSCode.desktop;                                                       s|^Name=.*|Name=Visual Studio Code Text Editor|'
     
-    'org.flameshot.Flameshot.desktop;                                                    s|^Name=.*|Name=Flameshot Screenshot Tool|'
-    'org.ksnip.ksnip.desktop;                                                            s|^Name=.*|Name=ksnip Screenshot Tool|'
-    
-    'com.obsproject.Studio.desktop;                                                      s|^Name=.*|Name=OBS.Studio Screenrecorder|'
+    'com.obsproject.Studio.desktop;                                                      s|^Name=.*|Name=OBS Studio Screenrecorder|'
     
     'brave-browser.desktop;                                                              s|^Name=.*|Name=Brave Web Browser|'
     'vivaldi-stable.desktop;                                                             s|^Name=.*|Name=Vivaldi Web Browser|'
@@ -192,13 +215,19 @@ LS_KV=(
     # 'com.obsproject.Studio.desktop;                                                      s|^Name=.*|Name=OBS Studio|'
 )
 
-for KV in "${LS_KV[@]}"; do
-    FILE_NAME="${KV%%;*}"
-    RAW_SED="${KV#*;}"
-    SED_ARGS="${RAW_SED#"${RAW_SED%%[![:space:]]*}"}"
-    modify_desktop_shorcuts "$FILE_NAME" "$SED_ARGS"
+sync_flatpak_exports
+cleanup_orphaned_shortcuts
+
+for app_name in "${LS_HIDDEN_APPS[@]}"; do
+    hide_desktop_shortcut "$app_name"
 done
 
-update-desktop-database ~/.local/share/applications && sudo update-desktop-database /usr/share/applications
+for kv in "${LS_CUSTOM_APPS[@]}"; do
+    file_name="${kv%%;*}"
+    raw_sed="${kv#*;}"
+    sed_args="${raw_sed#"${raw_sed%%[![:space:]]*}"}"
+    customize_desktop_shortcut "$file_name" "$sed_args"
+done
 
+update-desktop-database "$LOCAL_APPS_DIR" && sudo update-desktop-database "$SYS_APPS_DIR"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-apps-provider.sh" --clear-cache >/dev/null 2>&1

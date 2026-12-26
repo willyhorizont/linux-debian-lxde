@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.21.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.22.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,14 +27,16 @@ M="
 [old]
 
 [new]
-update awesome rc lua config, small fix of making win can not overlap each other;
+-- update awesome rc lua config, add dialog win rule to float --;
+update awesome rc lua config, make tiling window rule list, make windows default to float except inside the list, make floating windows always on top and can not be minimized, update cycle between wins;
+update i3 config, make tiling window rule list, make windows default to float except inside the list, add cycle between wins;
+big update in create-desktop-shortcuts.sh;
 
 [working on]
 rename dmn-screensavr.sh to idle.sh;
 update awesome rc lua config, add idle.sh;
 minstall more Widget theme;
 update xfce4-panel systray css height;
-update awesome rc lua config, add dialog win rule to float;
 update awesome rc lua config ws widget, make it overflow scroll;
 
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));

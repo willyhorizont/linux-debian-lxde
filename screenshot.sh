@@ -112,7 +112,7 @@ prompt_delay() {
     fi
     ROFI_USED=true
     local input
-    input=$(rofi -dmenu -p "Set Delay in Secs" -theme-str 'window { width: 10%; } listview { enabled: false; }')
+    input=$(rofi -dmenu -p "Set Delay in Secs" -theme-str 'window { width: 10%; } listview {enabled: false;} entry {placeholder: "0";}')
     local exit_code=$?
     if [ $exit_code -ne 0 ]; then
         exit 0

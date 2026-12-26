@@ -992,6 +992,20 @@ local function add_new_ws()
     end
 end
 
+local function cycle_win_next()
+    awful.client.focus.byidx(1)
+    if client.focus then
+        client.focus:raise()
+    end
+end
+
+local function cycle_win_prev()
+    awful.client.focus.byidx(-1)
+    if client.focus then
+        client.focus:raise()
+    end
+end
+
 local function smart_cycle_next()
     local s = awful.screen.focused()
     if not s then return end
@@ -1736,14 +1750,14 @@ globalkeys = gears.table.join(
     -- awful.key({ modkey }, "u", awful.client.urgent.jumpto,
     --           {description = "jump to urgent client", group = "client"}),
     -- cycle between Windows Tasks / Mac applications / Linux windows
-    awful.key({ key_meta },              key_tab,   smart_cycle_next, {description = "cycle next win/ws", group = "Window Manager"}),
-    awful.key({ key_super },             key_tab,   smart_cycle_next, {description = "cycle next win/ws", group = "Window Manager"}),
-    awful.key({ key_meta },              key_grave, smart_cycle_next, {description = "cycle next win/ws", group = "Window Manager"}),
-    awful.key({ key_super },             key_grave, smart_cycle_next, {description = "cycle next win/ws", group = "Window Manager"}),
-    awful.key({ key_meta,  key_shift },  key_tab,   smart_cycle_prev, {description = "cycle prev win/ws", group = "Window Manager"}),
-    awful.key({ key_super, key_shift },  key_tab,   smart_cycle_prev, {description = "cycle prev win/ws", group = "Window Manager"}),
-    awful.key({ key_meta,  key_shift },  key_grave, smart_cycle_prev, {description = "cycle prev win/ws", group = "Window Manager"}),
-    awful.key({ key_super, key_shift },  key_grave, smart_cycle_prev, {description = "cycle prev win/ws", group = "Window Manager"}),
+    awful.key({ key_meta },              key_tab,   cycle_win_next, {description = "cycle next win", group = "Window Manager"}),
+    awful.key({ key_super },             key_tab,   cycle_win_next, {description = "cycle next win", group = "Window Manager"}),
+    awful.key({ key_meta },              key_grave, cycle_win_next, {description = "cycle next win", group = "Window Manager"}),
+    awful.key({ key_super },             key_grave, cycle_win_next, {description = "cycle next win", group = "Window Manager"}),
+    awful.key({ key_meta,  key_shift },  key_tab,   cycle_win_prev, {description = "cycle prev win", group = "Window Manager"}),
+    awful.key({ key_super, key_shift },  key_tab,   cycle_win_prev, {description = "cycle prev win", group = "Window Manager"}),
+    awful.key({ key_meta,  key_shift },  key_grave, cycle_win_prev, {description = "cycle prev win", group = "Window Manager"}),
+    awful.key({ key_super, key_shift },  key_grave, cycle_win_prev, {description = "cycle prev win", group = "Window Manager"}),
     -- awful.key({ key_meta },              key_tab,   function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode") end, {description = "cycle next ws", group = "Window Manager"}),
     -- awful.key({ key_super },             key_tab,   function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode") end, {description = "cycle next ws", group = "Window Manager"}),
     -- awful.key({ key_meta },              key_grave, function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next --i3-mode") end, {description = "cycle next ws", group = "Window Manager"}),
@@ -2025,20 +2039,103 @@ root.keys(globalkeys)
 
 -- {{{ Rules
 -- Rules to apply to new clients (through the "manage" signal).
-
-local force_tile_props = {
-    floating             = false,
-    maximized            = false,
-    maximized_horizontal = false,
-    maximized_vertical   = false,
-    size_hints_honor     = false,
-    tag                  = function() return awful.screen.focused().selected_tag end,
+local tiling_whitelist = {
+    -- {{{ Mandatory
+    {                                         class = "XTerm",                                                      type = "normal", },
+    {                                         class = "URxvt",                                                      type = "normal", },
+    -- }}}
+    
+    -- {{{ Office
+    { instance = "libreoffice",               class = "libreoffice-calc",                                           type = "normal", },
+    { instance = "libreoffice",               class = "libreoffice-writer",                                         type = "normal", },
+    { instance = "libreoffice",               class = "libreoffice-impress",                                        type = "normal", },
+    -- }}}
+    
+    -- {{{ Terminal Emulator
+    {                                         class = "Xfce4-terminal",                                             type = "normal", },
+    {                                         class = "Tilix",                                                      type = "normal", },
+    {                                         class = "Alacritty",                                                  type = "normal", },
+    {                                         class = "kitty",                                                      type = "normal", },
+    -- }}}
+    
+    -- {{{ Text Editor
+    {                                         class = "Geany",                                                      type = "normal", },
+    {                                         class = "Gedit",                                                      type = "normal", },
+    {                                         class = "cudatext",                                                   type = "normal", },
+    {                                         class = "NotepadNext",                                                type = "normal", },
+    
+    {                                         class = "com.microsoft.VSCode",                                       type = "normal", },
+    -- }}}
+    
+    -- {{{ File Manager
+    {                                         class = "Thunar",                                                     type = "normal", },
+    {                                         class = "Nemo",                                                       type = "normal", },
+    {                                         class = "Pcmanfm",                                                    type = "normal", },
+    {                                         class = "Caja",                                                       type = "normal", },
+    -- }}}
+    
+    -- {{{ Web Browser
+    { instance = "brave-browser",             class = "Brave-browser",                                              type = "normal", },
+    { instance = "vivaldi-stable",            class = "Vivaldi-stable",                                             type = "normal", },
+    { instance = "Navigator",                 class = "firefox",                                                    type = "normal", },
+    { instance = "epiphany",                  class = "epiphany",                                                   type = "normal", },
+    { instance = "chromium",                  class = "Chromium",                                                   type = "normal", },
+    -- }}}
+    
+    -- {{{ Screenrecorder
+    { instance = "obs",                       class = "obs",                                              type = "normal", },
+    -- }}}
 }
-local function force_tile_cb(c)
-    c.floating  = false
-    c.maximized = false
-    awful.layout.arrange(c.screen)
+
+local function is_launcher_win(c)
+    local cls = c and c.class or ""
+    return cls == "Rofi" or cls == "Xfce4-appfinder"
 end
+
+local function is_tiling_allowed(c)
+    if not c or not c.valid then return false end
+    local inst  = c.instance or ""
+    local cls   = c.class or ""
+    local title = c.name or ""
+    local wtype = c.type or ""
+    -- local wrole      = c.role or ""
+    -- local is_modal   = c.modal or false
+    -- local is_trans   = (c.transient_for ~= nil)
+    -- local no_tbar    = c.requests_no_titlebar or false
+    -- local is_urgent  = c.urgent or false
+    -- local wmachine   = c.machine or ""
+    -- local wpid       = c.pid
+    for _, rule in ipairs(tiling_whitelist) do
+        local match_inst  = (not rule.instance) or (inst  == rule.instance or inst:match(rule.instance))
+        local match_class = (not rule.class)    or (cls   == rule.class    or cls:match(rule.class))
+        local match_title = (not rule.title)    or (title == rule.title    or title:match(rule.title))
+        local match_type  = (not rule.type)     or (wtype == rule.type     or wtype:match(rule.type))
+        -- local match_role    = (not rule.role)                or (wrole == rule.role or wrole:match(rule.role))
+        -- local match_modal   = (rule.modal == nil)            or (is_modal == rule.modal)
+        -- local match_trans   = (rule.is_transient == nil)     or (is_trans == rule.is_transient)
+        -- local match_no_tbar = (rule.no_titlebar == nil)      or (no_tbar == rule.no_titlebar)
+        -- local match_urgent  = (rule.urgent == nil)           or (is_urgent == rule.urgent)
+        -- local match_machine = (not rule.machine)             or (wmachine == rule.machine or wmachine:match(rule.machine))
+        -- local match_pid     = (not rule.pid)                 or (wpid == rule.pid)
+        if true and
+            match_inst and
+            match_class and
+            match_title and
+            match_type and
+            -- match_role and
+            -- match_modal and
+            -- match_trans and
+            -- match_no_tbar and
+            -- match_urgent and
+            -- match_machine and
+            -- match_pid and
+            true then
+            return true
+        end
+    end
+    return false
+end
+
 local desktop_mgr_props = {
     sticky = true,
     floating = true,
@@ -2067,46 +2164,14 @@ awful.rules.rules = {
             keys                 = clientkeys,
             buttons              = clientbuttons,
             screen               = awful.screen.preferred,
-            placement            = awful.placement.no_overlap + awful.placement.no_offscreen,
+            placement            = awful.placement.centered + awful.placement.no_offscreen,
             size_hints_honor     = false,
             maximized            = false,
             maximized_horizontal = false,
             maximized_vertical   = false,
-            floating             = false,
+            floating             = true,
+            ontop                = true,
         },
-    },
-    -- Floating clients.
-    {
-        rule_any = {
-            instance = {
-                "DTA",  -- Firefox addon DownThemAll.
-                "copyq",  -- Includes session name in class.
-                "pinentry",
-            },
-            class = {
-                "Arandr",
-                "Blueman-manager",
-                "Gpick",
-                "Kruler",
-                "MessageWin",  -- kalarm.
-                "Sxiv",
-                "Tor Browser", -- Needs a fixed window size to avoid fingerprinting by screen size.
-                "Wpa_gui",
-                "veromix",
-                "xtightvncviewer",
-            },
-            -- Note that the name property shown in xprop might be set slightly after creation of the client
-            -- and the name shown there might not match defined rules here.
-            name = {
-                "Event Tester",  -- xev.
-            },
-            role = {
-                "AlarmWindow",  -- Thunderbird's calendar.
-                "ConfigManager",  -- Thunderbird's about:config.
-                "pop-up",       -- e.g. Google Chrome's (detached) Developer Tools.
-            },
-        },
-        properties = { floating = true },
     },
     -- Add titlebars to normal clients and dialogs
     {
@@ -2115,9 +2180,6 @@ awful.rules.rules = {
         },
         properties = { titlebars_enabled = true },
     },
-    -- Set Firefox to always map on the tag named "2" on screen 1.
-    -- { rule = { class = "Firefox" },
-    --   properties = { screen = 1, tag = "2" } },
     -- Desktop Manager rule
     { rule = { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
     { rule = { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
@@ -2127,26 +2189,15 @@ awful.rules.rules = {
     -- Run Launcher and Menu rule
     { rule = { instance = "rofi",                      class = "Rofi",                                                                            }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
     { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder",                                                                 }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, buttons = gears.table.join(awful.button({ }, 1, function(c) c:emit_signal("request::activate", "mouse_click", { raise = true }) end)), } },
-    -- Special rule
-    { rule = { instance = "chromium",                  class = "Chromium",                                                   type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
-    { rule = { instance = "vivaldi-stable",            class = "Vivaldi-stable",                                             type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
-    { rule = { instance = "libreoffice",               class = "libreoffice-calc",                                           type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
-    { rule = { instance = "libreoffice",               class = "libreoffice-writer",                                         type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
-    { rule = { instance = "libreoffice",               class = "libreoffice-impress",                                        type = "normal",     }, properties = force_tile_props, callback = force_tile_cb },
 }
 -- }}}
 
 -- {{{ Signals
--- Signal function to execute when a new client appears.
-local function is_launcher_win(c)
-    local cls = c.class or ""
-    return cls == "Rofi" or cls == "Xfce4-appfinder"
-end
-
-local function enforce_no_overlap_tiling(c)
+local function apply_window_mode(c)
     if not c or not c.valid or not c.screen then return end
     if is_ignored_win(c) or is_launcher_win(c) then return end
-    if awful.layout.get(c.screen) ~= awful.layout.suit.floating then
+    local is_floating_layout = (awful.layout.get(c.screen) == awful.layout.suit.floating)
+    if is_tiling_allowed(c) and not is_floating_layout and not c.manual_float_toggled then
         c.floating             = false
         c.maximized            = false
         c.maximized_horizontal = false
@@ -2154,20 +2205,13 @@ local function enforce_no_overlap_tiling(c)
         c.ontop                = false
         c.above                = false
         awful.layout.arrange(c.screen)
+    elseif not is_tiling_allowed(c) and not c.manual_tile_toggled then
+        c.floating  = true
+        c.ontop     = true
+        c.minimized = false
+        awful.placement.centered(c, { honor_workarea = true })
     end
 end
-
-client.connect_signal("property::floating", function(c)
-    enforce_no_overlap_tiling(c)
-end)
-
-client.connect_signal("property::ontop", function(c)
-    if c.ontop and not is_ignored_win(c) and not is_launcher_win(c) then
-        if c.screen and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
-            c.ontop = false
-        end
-    end
-end)
 
 client.connect_signal("manage", function (c)
     -- Set the windows at the slave,
@@ -2182,10 +2226,10 @@ client.connect_signal("manage", function (c)
     c.maximized            = false
     c.maximized_horizontal = false
     c.maximized_vertical   = false
+    apply_window_mode(c)
     if c.screen then
         awful.layout.arrange(c.screen)
     end
-    enforce_no_overlap_tiling(c)
 end)
 
 client.connect_signal("request::maximize", function(c, context)
@@ -2193,6 +2237,32 @@ client.connect_signal("request::maximize", function(c, context)
         c.maximized = false
         c.floating  = false
         awful.layout.arrange(c.screen)
+    end
+end)
+
+client.connect_signal("property::floating", function(c)
+    if not c or not c.valid or is_ignored_win(c) or is_launcher_win(c) then return end
+    if c.manual_float_toggled or c.manual_tile_toggled then
+        c.ontop = c.floating
+        if not c.floating then
+            c.above = false
+        end
+    else
+        apply_window_mode(c)
+    end
+end)
+
+client.connect_signal("property::minimized", function(c)
+    if not c or not c.valid or is_ignored_win(c) or is_launcher_win(c) then return end
+    if c.minimized and not is_tiling_allowed(c) then
+        c.minimized = false
+    end
+end)
+
+client.connect_signal("property::ontop", function(c)
+    if not c or not c.valid or is_ignored_win(c) or is_launcher_win(c) then return end
+    if c.ontop and not c.floating and c.screen and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
+        c.ontop = false
     end
 end)
 
@@ -2212,6 +2282,26 @@ client.connect_signal("request::titlebars", function(c)
     )
 
     local float_btn  = awful.titlebar.widget.floatingbutton(c)
+    float_btn:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            if c.floating then
+                c.manual_tile_toggled  = true
+                c.manual_float_toggled = false
+                c.floating             = false
+                c.ontop                = false
+                c.above                = false
+            else
+                c.manual_float_toggled = true
+                c.manual_tile_toggled  = false
+                c.floating             = true
+                c.ontop                = true
+                awful.placement.centered(c, { honor_workarea = true })
+            end
+            if c.screen then
+                awful.layout.arrange(c.screen)
+            end
+        end)
+    ))
     local min_btn    = awful.titlebar.widget.minimizebutton(c)
     local max_btn    = awful.titlebar.widget.maximizedbutton(c)
     local close_btn  = awful.titlebar.widget.closebutton(c)
