@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.7" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.20.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,7 +27,21 @@ M="
 [old]
 
 [new]
-sync with side-by-side-diff-editor.csv;
+sync with text-editor.csv;
+update .bashrc, remove minstall purgex flatinst flatuninst termul;
+add minstall.sh, also improve and some fix and optimization;
+add purgex.sh, also improve and some fix and optimization;
+add flatinst.sh, also improve and some fix and optimization;
+add flatuninst.sh, also improve and some fix and optimization;
+add termul.sh;
+-- install flameshot --;
+-- fix screenshot, maybe try flameshot scrot i3-scrot --;
+add screenshot.sh;
+big update in install.sh, replace clean_install with minstall.sh, replace clean_purge with purgex.sh, remove scrot install, add Setup Flatpak, add flatinst LS_FLATPKG, add more neovim fix;
+update create-desktop-shortcuts.sh, cleanup flatpak pkgs, with text-editor.csv, add Screenshot Tool, add Screenrecorder;
+update awesome rc lua config, add screenshot kb;
+update i3 config, add screenshot kb;
+update lxde openbox rc xml config, add screenshot kb, format some xml block to oneline;
 
 [working on]
 rename dmn-screensavr.sh to idle.sh;
@@ -85,9 +99,7 @@ try dwm; (Not EWMH, need compile);
 --try xmonad--, reason: haskell;
 --try leftwm--, reason: no apt install;
 
-install flameshot;
 try pavucontrol;
-fix screenshot, maybe try flameshot scrot i3-scrot;
 add /bin/bash to shell prompt, maybe add distro and session also;
 add i3 openbox lxde logo to wallpaper;
 search xtrlock alternative;

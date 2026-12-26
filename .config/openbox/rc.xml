@@ -177,34 +177,13 @@
   <keyboard>
     <chainQuitKey>C-g</chainQuitKey>
     <!-- Desktop Restart -->
-    <keybind key="W-S-r">
-        <action name="Reconfigure"/>
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh</command>
-        </action>
-    </keybind>
+    <keybind key="W-S-r">                     <action name="Reconfigure"/><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh</command></action></keybind>
     <!-- Desktop Kill -->
-    <keybind key="W-S-k">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill</command>
-        </action>
-    </keybind>
+    <keybind key="W-S-k">                     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/start-desktop.sh --kill</command></action></keybind>
     <!-- open power menu -->
-    <keybind key="C-A-Delete">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh</command>
-        </action>
-    </keybind>
-    <keybind key="C-W-Delete">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh</command>
-        </action>
-    </keybind>
-    <keybind key="S-W-e">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh</command>
-        </action>
-    </keybind>
+    <keybind key="C-A-Delete">                <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh</command></action></keybind>
+    <keybind key="C-W-Delete">                <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh</command></action></keybind>
+    <keybind key="S-W-e">                     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-powr-mnu.sh</command></action></keybind>
     <!-- I/O -->
     <keybind key="XF86ScreenSaver">           <action name="Execute"><command>xtrlock</command></action></keybind>
     <keybind key="W-S-l">                     <action name="Execute"><command>xtrlock</command></action></keybind>
@@ -218,7 +197,7 @@
     <keybind key="XF86AudioLowerVolume">      <action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
     <keybind key="XF86AudioMute">             <action name="Execute"><command>pactl set-sink-mute @DEFAULT_SINK@ toggle</command></action></keybind>
     <keybind key="XF86AudioMicMute">          <action name="Execute"><command>pactl set-source-mute @DEFAULT_SOURCE@ toggle</command></action></keybind>
-    <keybind key="W-A-equal">                  <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
+    <keybind key="W-A-equal">                 <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
     <keybind key="W-A-minus">                 <action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
     <keybind key="W-A-Up">                    <action name="Execute"><command>bash -c 'pactl set-sink-volume @DEFAULT_SINK@ +5% &amp;&amp; VOL=$(pactl get-sink-volume @DEFAULT_SINK@ | awk "{print \$5}" | head -n1 | tr -d "%"); if [ "$VOL" -gt 100 ]; then pactl set-sink-volume @DEFAULT_SINK@ 100%; fi'</command></action></keybind>
     <keybind key="W-A-Down">                  <action name="Execute"><command>pactl set-sink-volume @DEFAULT_SINK@ -5%</command></action></keybind>
@@ -229,280 +208,50 @@
     <keybind key="W-A-Left">                  <action name="Execute"><command>pactl set-source-volume @DEFAULT_SOURCE@ -5%</command></action></keybind>
     <keybind key="W-n">                       <action name="Execute"><command>pactl set-source-mute @DEFAULT_SOURCE@ toggle</command></action></keybind>
     <!-- open Terminal Emulator -->
-    <keybind key="W-Return">
-      <action name="Execute">
-        <command>x-terminal-emulator</command>
-      </action>
-    </keybind>
-    <keybind key="C-A-t">
-      <action name="Execute">
-        <command>x-terminal-emulator</command>
-      </action>
-    </keybind>
-    <keybind key="W-t">
-      <action name="Execute">
-        <command>x-terminal-emulator</command>
-      </action>
-    </keybind>
+    <keybind key="W-Return">                  <action name="Execute"><command>x-terminal-emulator</command></action></keybind>
+    <keybind key="C-A-t">                     <action name="Execute"><command>x-terminal-emulator</command></action></keybind>
+    <keybind key="W-t">                       <action name="Execute"><command>x-terminal-emulator</command></action></keybind>
     <!-- open Windows File Explorer / Mac Finder / Linux File Manager -->
-    <keybind key="W-e">
-      <action name="Execute">
-        <command>xdg-open .</command>
-      </action>
-    </keybind>
+    <keybind key="W-e">                       <action name="Execute"><command>xdg-open .</command></action></keybind>
     <!-- open Windows Start Menu / Mac Launchpad -->
-    <keybind key="W-a">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command>
-      </action>
-    </keybind>
-    <keybind key="A-F1">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command>
-      </action>
-    </keybind>
-    <keybind key="W-F1">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command>
-      </action>
-    </keybind>
-    <keybind key="C-Escape">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command>
-      </action>
-    </keybind>
+    <keybind key="W-a">                       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command></action></keybind>
+    <keybind key="A-F1">                      <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command></action></keybind>
+    <keybind key="W-F1">                      <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command></action></keybind>
+    <keybind key="C-Escape">                  <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --yoffset 32</command></action></keybind>
     <!-- open Mac Spotlight -->
-    <keybind key="W-d">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command>
-      </action>
-    </keybind>
-    <keybind key="W-r">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command>
-      </action>
-    </keybind>
-    <keybind key="A-space">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command>
-      </action>
-    </keybind>
-    <keybind key="W-space">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command>
-      </action>
-    </keybind>
+    <keybind key="W-d">                       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command></action></keybind>
+    <keybind key="W-r">                       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command></action></keybind>
+    <keybind key="A-space">                   <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command></action></keybind>
+    <keybind key="W-space">                   <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-start-menu-mac-launchpad.sh --spotlight</command></action></keybind>
     <!-- open Windows Task Manager / Mac Activity Monitor -->
-    <keybind key="C-S-Escape">
-      <action name="Execute">
-        <command>x-terminal-emulator -e btop</command>
-      </action>
-    </keybind>
-    <keybind key="W-A-Escape">
-      <action name="Execute">
-        <command>x-terminal-emulator -e btop</command>
-      </action>
-    </keybind>
+    <keybind key="C-S-Escape">                <action name="Execute"><command>x-terminal-emulator -e btop</command></action></keybind>
+    <keybind key="W-A-Escape">                <action name="Execute"><command>x-terminal-emulator -e btop</command></action></keybind>
     <!-- toggle show dekstop -->
-    <keybind key="C-W-d">
-      <action name="ToggleShowDesktop"/>
-    </keybind>
-    <keybind key="C-A-d">
-      <action name="ToggleShowDesktop"/>
-    </keybind>
-    <keybind key="W-F3">
-      <action name="ToggleShowDesktop"/>
-    </keybind>
+    <keybind key="C-W-d">                     <action name="ToggleShowDesktop"/></keybind>
+    <keybind key="C-A-d">                     <action name="ToggleShowDesktop"/></keybind>
+    <keybind key="W-F3">                      <action name="ToggleShowDesktop"/></keybind>
     <!-- Tile Current Workspace -->
-    <keybind key="C-W-t">
-      <action name="Execute">
-        <command>~/willyhorizont.github.io/linux-debian-lxde/kb-tile-cur-wrkspc.sh</command>
-      </action>
-    </keybind>
-    <!-- Tile window F Full -->
-    <keybind key="C-W-z">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>0</y>
-        <width>100%</width>
-        <height>100%</height>
-        </action>
-    </keybind>
+    <keybind key="C-W-t">                     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/kb-tile-cur-wrkspc.sh</command></action></keybind>
     <!-- Tile window M Maximized -->
-    <keybind key="C-W-f">
-        <action name="Maximize"/>
-    </keybind>
-    <!-- Tile window CG Center Gap -->
-    <keybind key="C-W-g">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>center</x>
-            <y>center</y>
-        <width>94%</width>
-        <height>91%</height>
-        </action>
-    </keybind>
-    <!-- Tile window L Left -->
-    <keybind key="W-Left">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>0</y>
-        <width>50%</width>
-        <height>100%</height>
-        </action>
-    </keybind>
-    <!-- Tile window R Right -->
-    <keybind key="W-Right">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>-0</x>
-            <y>0</y>
-        <width>50%</width>
-        <height>100%</height>
-        </action>
-    </keybind>
-    <!-- Tile window T Top -->
-    <keybind key="W-Up">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>0</y>
-        <width>100%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window B Bottom -->
-    <keybind key="W-Down">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>-0</y>
-        <width>100%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window LT Left Top -->
-    <keybind key="C-W-S-u">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>0</y>
-        <width>50%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window LT_L Left Top - Left -->
-    <keybind key="C-W-S-t">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window LT_R Left Top - Right -->
-    <keybind key="C-W-S-y">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>402</x>
-            <y>0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window LB Left Bottom -->
-    <keybind key="C-W-S-h">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>-0</y>
-        <width>50%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window LB_L Left Bottom - Left -->
-    <keybind key="C-W-S-f">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>0</x>
-            <y>-0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window LB_R Left Bottom - Right -->
-    <keybind key="C-W-S-g">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>402</x>
-            <y>-0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window RT Right Top -->
-    <keybind key="C-W-S-i">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>-0</x>
-            <y>0</y>
-        <width>50%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window RT_L Right Top - Left -->
-    <keybind key="C-W-S-o">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>802</x>
-            <y>0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window RT_R Right Top - Right -->
-    <keybind key="C-W-S-p">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>-0</x>
-            <y>0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window RB Right Bottom -->
-    <keybind key="C-W-S-j">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>-0</x>
-            <y>-0</y>
-        <width>50%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window RB_L Right Bottom - Left -->
-    <keybind key="C-W-S-k">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>802</x>
-            <y>-0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
-    <!-- Tile window RB_R Right Bottom - Right -->
-    <keybind key="C-W-S-l">
-        <action name="Unmaximize"/>
-        <action name="MoveResizeTo">
-            <x>-0</x>
-            <y>-0</y>
-        <width>25%</width>
-        <height>50%</height>
-        </action>
-    </keybind>
+    <keybind key="C-W-f">                     <action name="Maximize"/></keybind>
+    <keybind key="C-W-z">                     <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>0</y><width>100%</width><height>100%</height></action></keybind>          <!-- Tile window F Full -->
+    <keybind key="C-W-g">                     <action name="Unmaximize"/><action name="MoveResizeTo"><x>center</x><y>center</y><width>94%</width><height>91%</height></action></keybind>  <!-- Tile window CG Center Gap -->
+    <keybind key="W-Left">                    <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>0</y><width>50%</width><height>100%</height></action></keybind>           <!-- Tile window L Left -->
+    <keybind key="W-Right">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>-0</x><y>0</y><width>50%</width><height>100%</height></action></keybind>          <!-- Tile window R Right -->
+    <keybind key="W-Up">                      <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>0</y><width>100%</width><height>50%</height></action></keybind>           <!-- Tile window T Top -->
+    <keybind key="W-Down">                    <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>-0</y><width>100%</width><height>50%</height></action></keybind>          <!-- Tile window B Bottom -->
+    <keybind key="C-W-S-u">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>0</y><width>50%</width><height>50%</height></action></keybind>            <!-- Tile window LT Left Top -->
+    <keybind key="C-W-S-t">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>0</y><width>25%</width><height>50%</height></action></keybind>            <!-- Tile window LT_L Left Top - Left -->
+    <keybind key="C-W-S-y">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>402</x><y>0</y><width>25%</width><height>50%</height></action></keybind>          <!-- Tile window LT_R Left Top - Right -->
+    <keybind key="C-W-S-h">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>-0</y><width>50%</width><height>50%</height></action></keybind>           <!-- Tile window LB Left Bottom -->
+    <keybind key="C-W-S-f">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>0</x><y>-0</y><width>25%</width><height>50%</height></action></keybind>           <!-- Tile window LB_L Left Bottom - Left -->
+    <keybind key="C-W-S-g">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>402</x><y>-0</y><width>25%</width><height>50%</height></action></keybind>         <!-- Tile window LB_R Left Bottom - Right -->
+    <keybind key="C-W-S-i">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>-0</x><y>0</y><width>50%</width><height>50%</height></action></keybind>           <!-- Tile window RT Right Top -->
+    <keybind key="C-W-S-o">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>802</x><y>0</y><width>25%</width><height>50%</height></action></keybind>          <!-- Tile window RT_L Right Top - Left -->
+    <keybind key="C-W-S-p">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>-0</x><y>0</y><width>25%</width><height>50%</height></action></keybind>           <!-- Tile window RT_R Right Top - Right -->
+    <keybind key="C-W-S-j">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>-0</x><y>-0</y><width>50%</width><height>50%</height></action></keybind>          <!-- Tile window RB Right Bottom -->
+    <keybind key="C-W-S-k">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>802</x><y>-0</y><width>25%</width><height>50%</height></action></keybind>         <!-- Tile window RB_L Right Bottom - Left -->
+    <keybind key="C-W-S-l">                   <action name="Unmaximize"/><action name="MoveResizeTo"><x>-0</x><y>-0</y><width>25%</width><height>50%</height></action></keybind>          <!-- Tile window RB_R Right Bottom - Right -->
     <!-- Keybindings for desktop switching -->
     <!--
     <keybind key="C-A-Left">
@@ -613,18 +362,10 @@
     <keybind key="W-C-S-0"><action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number 10</command></action></keybind>
     <!-- Keybindings for windows -->
     <!-- kill focused window -->
-    <keybind key="A-F4">
-        <action name="Close"/>
-    </keybind>
-    <keybind key="W-q">
-        <action name="Close"/>
-    </keybind>
-    <keybind key="A-q">
-        <action name="Close"/>
-    </keybind>
-    <keybind key="W-S-q">
-        <action name="Close"/>
-    </keybind>
+    <keybind key="A-F4">        <action name="Close"/></keybind>
+    <keybind key="W-q">         <action name="Close"/></keybind>
+    <keybind key="A-q">         <action name="Close"/></keybind>
+    <keybind key="W-S-q">       <action name="Close"/></keybind>
     <keybind key="A-Escape">
       <action name="Lower"/>
       <action name="FocusToBottom"/>
@@ -677,107 +418,35 @@
     </keybind>
     -->
     <!-- cycle between Windows Tasks / Mac applications / Linux windows -->
-    <keybind key="A-Tab">
-        <action name="NextWindow"/>
-    </keybind>
-    <keybind key="W-Tab">
-        <action name="NextWindow"/>
-    </keybind>
-    <keybind key="A-grave">
-        <action name="NextWindow"/>
-    </keybind>
-    <keybind key="W-grave">
-        <action name="NextWindow"/>
-    </keybind>
-    <keybind key="A-S-Tab">
-        <action name="PreviousWindow"/>
-    </keybind>
-    <keybind key="W-S-Tab">
-        <action name="PreviousWindow"/>
-    </keybind>
-    <keybind key="A-S-grave">
-        <action name="PreviousWindow"/>
-    </keybind>
-    <keybind key="W-S-grave">
-        <action name="PreviousWindow"/>
-    </keybind>
+    <keybind key="A-Tab">       <action name="NextWindow"/></keybind>
+    <keybind key="W-Tab">       <action name="NextWindow"/></keybind>
+    <keybind key="A-grave">     <action name="NextWindow"/></keybind>
+    <keybind key="W-grave">     <action name="NextWindow"/></keybind>
+    <keybind key="A-S-Tab">     <action name="PreviousWindow"/></keybind>
+    <keybind key="W-S-Tab">     <action name="PreviousWindow"/></keybind>
+    <keybind key="A-S-grave">   <action name="PreviousWindow"/></keybind>
+    <keybind key="W-S-grave">   <action name="PreviousWindow"/></keybind>
     <!-- cycle between Windows Virtual Desktops / Mac Spaces / Linux Workspaces -->
-    <keybind key="C-A-Right">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next</command>
-        </action>
-    </keybind>
-    <keybind key="C-W-Right">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next</command>
-        </action>
-    </keybind>
-    <keybind key="C-A-Left">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev</command>
-        </action>
-    </keybind>
-    <keybind key="C-W-Left">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev</command>
-        </action>
-    </keybind>
+    <keybind key="C-A-Right">   <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next</command></action></keybind>
+    <keybind key="C-W-Right">   <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --next</command></action></keybind>
+    <keybind key="C-A-Left">    <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev</command></action></keybind>
+    <keybind key="C-W-Left">    <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --prev</command></action></keybind>
     <!-- open Windows Virtual Desktops / Mac Spaces / Linux Workspaces manager -->
-    <keybind key="C-A-space">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
-        </action>
-    </keybind>
-    <keybind key="C-W-space">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
-        </action>
-    </keybind>
+    <keybind key="C-A-space">   <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command></action></keybind>
+    <keybind key="C-W-space">   <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command></action></keybind>
     <!-- open Windows Task View / Mac Mission Control -->
-    <keybind key="C-W-Tab">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
-        </action>
-    </keybind>
-    <keybind key="C-A-Tab">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
-        </action>
-    </keybind>
-    <keybind key="C-W-Up">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
-        </action>
-    </keybind>
-    <keybind key="C-A-Up">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command>
-        </action>
-    </keybind>
+    <keybind key="C-W-Tab">     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command></action></keybind>
+    <keybind key="C-A-Tab">     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command></action></keybind>
+    <keybind key="C-W-Up">      <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command></action></keybind>
+    <keybind key="C-A-Up">      <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh</command></action></keybind>
     <!-- ws new -->
-    <keybind key="C-W-n">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus</command>
-        </action>
-    </keybind>
+    <keybind key="C-W-n">       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --plus</command></action></keybind>
     <!-- go to other ws -->
-    <keybind key="C-W-Return">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws</command>
-        </action>
-    </keybind>
+    <keybind key="C-W-Return">  <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws</command></action></keybind>
     <!-- move focused win to other ws -->
-    <keybind key="C-W-x">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win</command>
-        </action>
-    </keybind>
+    <keybind key="C-W-x">       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win</command></action></keybind>
     <!-- move all win in cur ws to other ws -->
-    <keybind key="C-W-S-x">
-        <action name="Execute">
-            <command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws</command>
-        </action>
-    </keybind>
+    <keybind key="C-W-S-x">     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws</command></action></keybind>
     <!-- Keybindings for running applications -->
     <!--keybindings for LXPanel -->
     <!-- <keybind key="W-r">
@@ -803,18 +472,16 @@
     <keybind key="A-F11">
       <action name="ToggleFullscreen"/>
     </keybind>
-    <!-- Screenshot area -->
-    <keybind key="W-S-s">
-        <action name="Execute">
-            <command>bash -c 'mkdir -p "$HOME/Pictures/Screenshots" &amp;&amp; scrot --border --pointer --freeze --select --quality 100 "$HOME/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg"'</command>
-        </action>
-    </keybind>
     <!-- Screenshot -->
-    <keybind key="W-Print">
-        <action name="Execute">
-            <command>bash -c 'mkdir -p "$HOME/Pictures/Screenshots" &amp;&amp; scrot --border --pointer --quality 100 "$HOME/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg"'</command>
-        </action>
-    </keybind>
+    <keybind key="Print">         <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh</command></action></keybind>
+    <keybind key="W-Print">       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full</command></action></keybind>
+    <keybind key="W-p">           <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full</command></action></keybind>
+    <keybind key="W-S-s">         <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area</command></action></keybind>
+    <keybind key="W-A-p">         <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area</command></action></keybind>
+    <keybind key="W-C-Print">     <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full --delay</command></action></keybind>
+    <keybind key="W-C-p">         <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full --delay</command></action></keybind>
+    <keybind key="W-C-S-s">       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area --delay</command></action></keybind>
+    <keybind key="W-C-A-p">       <action name="Execute"><command>~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area --delay</command></action></keybind>
     <!-- Launch gnome-screenshot when PrintScreen is pressed -->
     <!-- <keybind key="Print">
       <action name="Execute">
@@ -1285,36 +952,36 @@
   # end of the example
 -->
     <!-- Mandatory -->
-    <application class="XTerm"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="URxvt"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="XTerm">                                                             <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="URxvt">                                                             <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
 
     <!-- Terminal Emulator -->
-    <application class="Xfce4-terminal"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="Tilix"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="Alacritty"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="kitty"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Xfce4-terminal">                                                    <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Tilix">                                                             <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Alacritty">                                                         <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="kitty">                                                             <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
 
     <!-- Text Editor -->
-    <application class="Geany"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Geany">                                                             <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
     <!-- <application class="Gedit"></application> -->
 
     <!-- File Manager -->
-    <application class="Thunar"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="Nemo"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="Pcmanfm"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
-    <application class="Caja"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Thunar">                                                            <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Nemo">                                                              <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Pcmanfm">                                                           <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Caja">                                                              <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
 
     <!-- Run Launcher -->
-    <application class="Rofi"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position><decor>no</decor><layer>above</layer></application>
+    <application class="Rofi">                <decor>no</decor><layer>above</layer>         <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
 
     <!-- Menu -->
-    <application class="Xfce4-appfinder"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position><decor>no</decor><layer>above</layer></application>
+    <application class="Xfce4-appfinder">     <decor>no</decor><layer>above</layer>         <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
 
     <!-- GTK3/GTK4/Libadwaita window rule -->
      <!-- Text Editor -->
-    <application class="Gedit"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="Gedit">                                                             <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
 
     <!-- Web Browser -->
-    <application class="epiphany"><focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
+    <application class="epiphany">                                                          <focus>yes</focus><position force="yes"><x>center</x><y>center</y></position></application>
   </applications>
 </openbox_config>

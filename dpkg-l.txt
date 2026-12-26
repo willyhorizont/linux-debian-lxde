@@ -1937,7 +1937,6 @@ ii  rtkit                                 0.13-5.1                             a
 ii  rxvt-unicode                          9.31-3+b2                            amd64        RXVT-like terminal emulator with Unicode and 256-color support
 ii  samba-libs:amd64                      2:4.22.11+dfsg-0+deb13u3             amd64        Samba core libraries
 ii  sane-airscan                          0.99.35-1                            amd64        SANE backend for AirScan (eSCL) and WSD document scanner
-ii  scrot                                 1.12.1-1                             amd64        command line screen capture utility
 ii  sed                                   4.9-2+deb13u1                        amd64        GNU stream editor for filtering/transforming text
 ii  sensible-utils                        0.0.25                               all          Utilities for sensible alternative selection
 ii  sgml-base                             1.31+nmu1                            all          SGML infrastructure and SGML catalog file support

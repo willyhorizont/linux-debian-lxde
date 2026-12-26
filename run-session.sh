@@ -81,6 +81,7 @@ NEW_TABS=(
     "$HOME/Pictures/Screenshots"
     "$HOME/.local/share/applications"
     "/usr/share/applications"
+    "/var/lib/flatpak/exports/share/applications/"
 )
 "$HOME/willyhorizont.github.io/linux-debian-lxde/open-dir.sh" thunar "${NEW_TABS[@]}"
 set_ws_nms_len 6

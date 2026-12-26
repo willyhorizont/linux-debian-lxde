@@ -129,10 +129,15 @@ bindsym $super+t            exec x-terminal-emulator
 bindsym $super+e exec xdg-open .
 
 # screenshot
-bindsym $super+$prtsc exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
-
-# screenshot area
-bindsym $super+$shift+s exec --no-startup-id mkdir -p ~/Pictures/Screenshots && scrot --border --pointer --freeze --select --quality 100 ~/Pictures/Screenshots/screenshot-%Y-%m-%d-%H%M%S.jpg
+bindsym $prtsc                       exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh
+bindsym $super+$prtsc                exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full
+bindsym $super+p                     exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full
+bindsym $super+$shift+s              exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area
+bindsym $super+$meta+p               exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area
+bindsym $super+$control+$prtsc       exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full --delay
+bindsym $super+$control+p            exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full --delay
+bindsym $super+$control+$shift+s     exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area --delay
+bindsym $super+$control+$meta+p      exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area --delay
 
 ## kill focused window
 bindsym $meta+F4         kill

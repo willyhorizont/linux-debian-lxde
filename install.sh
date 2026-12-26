@@ -1,11 +1,4 @@
 #!/bin/bash
-clean_install() {
-    (( ${#LS_PKG[@]} > 0 )) && sudo apt install --no-install-recommends -y "${LS_PKG[@]}"
-}
-
-clean_purge() {
-    (( ${#LS_PKG[@]} > 0 )) && sudo apt purge -y "${LS_PKG[@]}" && sudo apt autoremove -y --purge
-}
 
 protect_core_pkgs() {
     "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Protect Core Desktop Packages"
@@ -29,7 +22,7 @@ protect_core_pkgs() {
         "lxmenu-data"
         "libmenu-cache-bin"
     )
-    clean_install
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 }
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Start"
@@ -40,7 +33,7 @@ sudo apt update
 LS_PKG=(
     "netselect-apt"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 TMP_SOURCES=$(mktemp)
 sudo netselect-apt -n -a "$(dpkg --print-architecture)" trixie -o "$TMP_SOURCES"
@@ -69,7 +62,7 @@ LS_PKG=(
     "dconf-gsettings-backend"
     "gsettings-desktop-schemas"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Utility Tools"
 LS_PKG=(
@@ -84,7 +77,7 @@ LS_PKG=(
     "imagemagick"
     # "xcape"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Text Editor"
 LS_PKG=(
@@ -110,14 +103,39 @@ LS_PKG=(
     "gedit-plugin-multi-edit"
     "gedit-plugin-code-comment"
 )
-clean_install
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Fix Neovim"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
+# Fix Neovim
 GH_HOST="github.com"
 REPO_PATH="savq/paq-nvim.git"
 TARGET_DIR="$HOME/.local/share/nvim/site/pack/paqs/start/paq-nvim"
 rm -rf "$TARGET_DIR"
 git clone --depth=1 "https://${GH_HOST}/${REPO_PATH}" "$TARGET_DIR"
+# Install Lite XL Text Editor
+# (
+#     GH_API="github.com"
+#     GH_REPO="lite-xl/lite-xl"
+#     LATEST_URL=$(curl -fsSL "https://${GH_API}/repos/${GH_REPO}/releases/latest" | jq -r '.assets[] | select(.name | test("addons-linux-x86_64-portable\\.tar\\.gz$")) | .browser_download_url' | head -n1)
+#     if [ -n "$LATEST_URL" ] && [ "$LATEST_URL" != "null" ]; then
+#         TMP_DIR=$(mktemp -d)
+#         if curl -fsSL "$LATEST_URL" -o "$TMP_DIR/lite-xl.tar.gz"; then
+#             tar -xzf "$TMP_DIR/lite-xl.tar.gz" -C "$TMP_DIR"
+#             rm -rf "$HOME/.local/share/lite-xl" "$HOME/.local/bin/lite-xl"
+#             mkdir -p "$HOME/.local/bin" "$HOME/.local/share/lite-xl"
+#             cp "$TMP_DIR/lite-xl/lite-xl" "$HOME/.local/bin/"
+#             cp -r "$TMP_DIR/lite-xl/data/"* "$HOME/.local/share/lite-xl/"
+#             chmod +x "$HOME/.local/bin/lite-xl"
+#             if ! grep -q '\.local/bin' "$HOME/.bashrc" 2>/dev/null; then
+#                 echo 'export PATH="$PATH:$HOME/.local/bin"' >> "$HOME/.bashrc"
+#             fi
+#             command -v xdg-desktop-menu >/dev/null 2>&1 && xdg-desktop-menu forceupdate >/dev/null 2>&1 || true
+#         else
+#             "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Lite XL failed to download"
+#         fi
+#         rm -rf "$TMP_DIR"
+#     else
+#         "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Lite XL release URL not found"
+#     fi
+# )
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Terminal Emulator"
 LS_PKG=(
@@ -132,7 +150,7 @@ LS_PKG=(
     # "terminator"
     # "gnome-console"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Version Control"
 LS_PKG=(
@@ -143,19 +161,19 @@ LS_PKG=(
     "diffuse"
     "tkdiff"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Font"
 LS_PKG=(
     "fonts-jetbrains-mono"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Cursor Theme"
 LS_PKG=(
     "dmz-cursor-theme"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 sudo update-alternatives --set x-cursor-theme /usr/share/icons/DMZ-White/cursor.theme
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Icon Theme"
@@ -165,32 +183,32 @@ LS_PKG=(
     "adwaita-icon-theme"
     "papirus-icon-theme"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Widget Theme"
 LS_PKG=(
     "breeze-gtk-theme"
     "gnome-themes-extra"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Brightness control"
 LS_PKG=(
     "brightnessctl"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Cron"
 LS_PKG=(
     "cron"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Blue Light Filter"
 LS_PKG=(
     "xsct"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Audio Tools"
 LS_PKG=(
@@ -198,14 +216,20 @@ LS_PKG=(
     "pipewire-pulse"
     "pulseaudio-utils"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Bluetooth Tools"
 LS_PKG=(
     "bluez"
     "bluez-tools"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Compositor"
+LS_PKG=(
+    "picom"
+)
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Desktop Manager"
 LS_PKG=(
@@ -217,13 +241,7 @@ LS_PKG=(
     "xfdesktop4"
     "caja"
 )
-clean_install
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Screensaver"
-LS_PKG=(
-    "xpenguins"
-)
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install File Manager"
 LS_PKG=(
@@ -234,7 +252,13 @@ LS_PKG=(
 
     "tumbler" # thumbnailer for thunar
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Screensaver"
+LS_PKG=(
+    "xpenguins"
+)
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Web Browser"
 LS_PKG=(
@@ -242,7 +266,7 @@ LS_PKG=(
     "chromium"
     # "epiphany-browser"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 curl -fsSL https://dl.brave.com/install.sh | sh >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Brave Web Browser failed to install"
 bash "$HOME/willyhorizont.github.io/linux-debian-lxde/download-web-browser-vivaldi.sh" >/dev/null || "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "WARNING: Vivaldi Web Browser failed to install"
 if curl -fsSL https://linux.firefox.com | sh -s -- -y >/dev/null; then
@@ -256,19 +280,19 @@ LS_PKG=(
     "lxtask"
     "btop"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Calendar"
 LS_PKG=(
     "calcurse"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Calculator"
 LS_PKG=(
     "galculator"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Panel or Bar"
 LS_PKG=(
@@ -277,27 +301,20 @@ LS_PKG=(
     "xfce4-docklike-plugin"
     "xfce4-genmon-plugin"
 )
-clean_install
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Compositor"
-LS_PKG=(
-    "picom"
-    # "xcompmgr"
-)
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install App Launcher"
 LS_PKG=(
     "rofi"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install App Power Tools"
 LS_PKG=(
     "power-profiles-daemon"
     "acpi"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Notification Manager"
 LS_PKG=(
@@ -305,7 +322,7 @@ LS_PKG=(
     "libnotify-bin"
     "inotify-tools"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Locker"
 LS_PKG=(
@@ -313,52 +330,46 @@ LS_PKG=(
     "xtrlock"
     "xss-lock"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Video Player"
 LS_PKG=(
     "mpv"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Audio Player"
 LS_PKG=(
     "lxmusic"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Image Viewer"
 LS_PKG=(
     "gpicview"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Torrent Download Manager"
 LS_PKG=(
     "transmission-gtk"
 )
-clean_install
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Screenshot Tools"
-LS_PKG=(
-    "scrot"
-)
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Clipboard Manager"
 LS_PKG=(
     "xclip"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install i3 Tiling Window Manager"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Tiling Window Manager"
 LS_PKG=(
     "i3-wm"
     # "autotiling"
 
     "awesome"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Enable Reverse Scroll and Turn On Touchpad Tapping"
 sudo mkdir -p /etc/X11/xorg.conf.d/ && cat << 'EOF' | sudo tee /etc/X11/xorg.conf.d/30-touchpad.conf > /dev/null
@@ -418,7 +429,7 @@ sudo systemctl disable --now ModemManager.service 2>/dev/null || true
 LS_PKG=(
     "lxlock"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 sudo ln -sf /usr/bin/xtrlock /usr/bin/lxlock
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Setup Display Manager"
@@ -430,15 +441,47 @@ indicators=~host;~spacer;~clock;~spacer;~session;~power
 clock-format=%a, %d %b %Y | %I:%M:%S %p
 EOF
 
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Setup Flatpak"
+LS_PKG=(
+    "flatpak"
+)
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+"$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Flatpak Apps"
+LS_FLATPKG=(
+    # Inkscape
+    "org.inkscape.Inkscape"
+
+    # GIMP
+    "org.gimp.GIMP"
+
+    # Epiphany GNOME Web Browser
+    "org.gnome.Epiphany"
+
+    # CudaText Text Editor
+    "io.github.cudatext.CudaText-Qt"
+
+    # NotepadNext Text Editor
+    "com.github.dail8859.NotepadNext"
+
+    # Screenshot Tools
+    "org.flameshot.Flameshot"
+
+    # OBS Studio Screenrecorder
+    "com.obsproject.Studio"
+)
+"$HOME/willyhorizont.github.io/linux-debian-lxde/flatinst.sh" -y "${LS_FLATPKG[@]}"
+
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge GUI User Management Tools"
 LS_PKG=(
     "libuser1"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 LS_PKG=(
     "usermode"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Network Manager Applet"
 LS_PKG=(
@@ -452,50 +495,50 @@ LS_PKG=(
     "libnma-common"
     "libnma0"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 LS_PKG=(
     "network-manager-applet"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Dictionary stuff"
 LS_PKG=(
     "goldendict-ng"
     "kasumi"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Video Player"
 LS_PKG=(
     "mplayer"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Power Indicator Applet"
 LS_PKG=(
     "fdpowermon"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Scanner Tools"
 LS_PKG=(
     "xsane"
     "sane-utils"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Printer Stuff"
 LS_PKG=(
     "system-config-printer"
     "system-config-printer-common"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge GUI Package Manager"
 LS_PKG=(
     "synaptic"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Torrent Download Manager"
 LS_PKG=(
@@ -503,13 +546,13 @@ LS_PKG=(
     "deluge-common"
     "deluge-gtk"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Screenshot Tools"
 LS_PKG=(
     "gnome-screenshot"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Locker"
 LS_PKG=(
@@ -523,7 +566,7 @@ LS_PKG=(
     "xsecurelock"
     "suckless-tools"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Qt"
 LS_PKG=(
@@ -591,7 +634,7 @@ LS_PKG=(
     "uim-qt6"
     "uim-qt6-immodule"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Non American English Input"
 LS_PKG=(
@@ -599,7 +642,7 @@ LS_PKG=(
     "xserver-xorg-input-libinput"
     "libinput-bin"
 )
-clean_install
+"$HOME/willyhorizont.github.io/linux-debian-lxde/minstall.sh" -y "${LS_PKG[@]}"
 LS_PKG=(
     "xiterm+thai"
     "ibus"
@@ -630,7 +673,7 @@ LS_PKG=(
     "xserver-xorg-input-synaptics"
     "im-config"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Clipboard Manager"
 LS_PKG=(
@@ -641,7 +684,7 @@ LS_PKG=(
     "clipster"
     "xsel"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Polkit Stuff"
 LS_PKG=(
@@ -649,7 +692,7 @@ LS_PKG=(
     "mate-polkit"
     "mate-polkit-common"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 # protect_core_pkgs
 
@@ -657,29 +700,30 @@ clean_purge
 LS_PKG=(
     "lxterminal"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused App Launcher"
 LS_PKG=(
     "lxlauncher"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Panel or Bar"
 LS_PKG=(
     "lxpanel"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Purge Unused Spell Checker"
 LS_PKG=(
     "hspell"
     "hspell-gui"
 )
-clean_purge
+"$HOME/willyhorizont.github.io/linux-debian-lxde/purgex.sh" -y "${LS_PKG[@]}"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Reset Config"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/reset.sh" >/dev/null 2>&1
+nvim --headless -c 'autocmd User PaqDoneInstall quitall' -c 'PaqInstall' >/dev/null 2>&1 || true
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Finish"
 

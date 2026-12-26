@@ -120,30 +120,30 @@ editor_cmd = terminal .. " -e " .. editor
 -- However, you can use another modifier like Mod1, but it may interact with others.
 modkey = "Mod4"
 
-key_meta        = "Mod1"
-key_super       = "Mod4"
-key_control     = "Control"
-key_shift       = "Shift"
-key_return      = "Return"
-key_space       = "space"
-key_escape      = "Escape"
-key_prtsc       = "Print"
-key_tab         = "Tab"
-key_grave       = "grave"
-key_delete      = "Delete"
-key_left        = "Left"
-key_down        = "Down"
-key_up          = "Up"
-key_right       = "Right"
-key_slash       = "slash"
-key_plus        = "equal"
-key_minus       = "minus"
-key_pgup        = "Prior" or "Page_Up"
-key_pgdn        = "Next" or "Page_Down"
-key_bracketleft  = "bracketleft"
-key_bracketright = "bracketright"
-key_period       = "period"
-key_comma        = "comma"
+key_meta          = "Mod1"
+key_super         = "Mod4"
+key_control       = "Control"
+key_shift         = "Shift"
+key_return        = "Return"
+key_space         = "space"
+key_escape        = "Escape"
+key_prtsc         = "Print"
+key_tab           = "Tab"
+key_grave         = "grave"
+key_delete        = "Delete"
+key_left          = "Left"
+key_down          = "Down"
+key_up            = "Up"
+key_right         = "Right"
+key_slash         = "slash"
+key_plus          = "equal"
+key_minus         = "minus"
+key_pgup          = "Prior" or "Page_Up"
+key_pgdn          = "Next" or "Page_Down"
+key_bracketleft   = "bracketleft"
+key_bracketright  = "bracketright"
+key_period        = "period"
+key_comma         = "comma"
 
 -- Table of layouts to cover with awful.layout.inc, order matters.
 awful.layout.layouts = {
@@ -1607,8 +1607,16 @@ local cmd_vol_up = [[pactl set-sink-volume @DEFAULT_SINK@ +5% && VOL=$(pactl get
 local cmd_mic_up = [[pactl set-source-volume @DEFAULT_SOURCE@ +5% && VOL=$(pactl get-source-volume @DEFAULT_SOURCE@ | awk '{print $5}' | head -n1 | tr -d '%'); if [ "${VOL:-0}" -gt 100 ]; then pactl set-source-volume @DEFAULT_SOURCE@ 100%; fi]]
 
 globalkeys = gears.table.join(
-    awful.key({ key_super, key_shift }, key_slash, hotkeys_popup.show_help,
-              {description = "show KB", group = "App"}),
+    awful.key({ key_super, key_shift }, key_slash,            hotkeys_popup.show_help,                                                                                                                  {description = "show KB",                       group = "App"}),
+    awful.key({ }, key_prtsc,                                 function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh"                                     ) end, {description = "screenshot",                    group = "I/O"}),
+    awful.key({ key_super }, key_prtsc,                       function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full"                              ) end, {description = "screenshot full",               group = "I/O"}),
+    awful.key({ key_super }, "p",                             function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full"                              ) end, {description = "screenshot full",               group = "I/O"}),
+    awful.key({ key_super, key_shift }, "s",                  function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area"                              ) end, {description = "screenshot area",               group = "I/O"}),
+    awful.key({ key_super, key_meta }, "p",                   function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area"                              ) end, {description = "screenshot area",               group = "I/O"}),
+    awful.key({ key_super, key_control }, key_prtsc,          function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full --delay"                      ) end, {description = "screenshot full with delay",    group = "I/O"}),
+    awful.key({ key_super, key_control }, "p",                function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --full --delay"                      ) end, {description = "screenshot full with delay",    group = "I/O"}),
+    awful.key({ key_super, key_control, key_shift }, "s",     function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area --delay"                      ) end, {description = "screenshot area with delay",    group = "I/O"}),
+    awful.key({ key_super, key_control, key_meta }, "p",      function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/screenshot.sh --area --delay"                      ) end, {description = "screenshot area with delay",    group = "I/O"}),
     awful.key({ }, "XF86ScreenSaver",                    function () awful.spawn.with_shell("xtrlock") end,
               {description = "lock",                     group = "I/O"}),
     awful.key({ key_super, key_shift }, "l",             function () awful.spawn.with_shell("xtrlock") end,
@@ -1943,6 +1951,7 @@ clientkeys = gears.table.join(
 -- end
 
 for i = 1, 10 do
+    local ws_pad = string.format("%02d", i)
     local keycode = "#" .. (i + 9)
     globalkeys = gears.table.join(globalkeys,
         -- go to other ws
@@ -1954,10 +1963,10 @@ for i = 1, 10 do
                           tag:view_only()
                       end
                   end,
-                  {description = "go to ws ["..i.."]", group = "Window Manager"}),
+                  {description = "go to ws ["..ws_pad.."]", group = "Window Manager"}),
         -- awful.key({ key_super }, keycode,
         --           function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws --number " .. i) end,
-        --           {description = "go to ws ["..i.."]", group = "Window Manager"}),
+        --           {description = "go to ws ["..ws_pad.."]", group = "Window Manager"}),
         -- move focused win to other ws
         awful.key({ key_super, key_shift }, keycode,
                   function ()
@@ -1969,10 +1978,10 @@ for i = 1, 10 do
                           end
                       end
                   end,
-                  {description = "move focused win to ws ["..i.."]", group = "Window Manager"}),
+                  {description = "move focused win to ws ["..ws_pad.."]", group = "Window Manager"}),
         -- awful.key({ key_super, key_shift }, keycode,
         --           function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-win --number " .. i) end,
-        --           {description = "move focused win to ws ["..i.."]", group = "Window Manager"}),
+        --           {description = "move focused win to ws ["..ws_pad.."]", group = "Window Manager"}),
         -- move all win in cur ws to other ws
         awful.key({ key_super, key_control, key_shift }, keycode,
                   function ()
@@ -1988,10 +1997,10 @@ for i = 1, 10 do
                           target_tag:view_only()
                       end
                   end,
-                  {description = "move all win in cur ws to ws ["..i.."]", group = "Window Manager"})
+                  {description = "move all win in cur ws to ws ["..ws_pad.."]", group = "Window Manager"})
         -- awful.key({ key_super, key_control, key_shift }, keycode,
         --           function () awful.spawn.with_shell("~/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --mov-cur-ws --number " .. i) end,
-        --           {description = "move all win in cur ws to ws ["..i.."]", group = "Window Manager"})
+        --           {description = "move all win in cur ws to ws ["..ws_pad.."]", group = "Window Manager"})
     )
 end
 
