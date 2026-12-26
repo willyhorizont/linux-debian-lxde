@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.21.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.21.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,7 +27,7 @@ M="
 [old]
 
 [new]
-update awesome rc lua config, make win can not overlap each other;
+update awesome rc lua config, small fix of making win can not overlap each other;
 
 [working on]
 rename dmn-screensavr.sh to idle.sh;

@@ -2138,33 +2138,6 @@ awful.rules.rules = {
 
 -- {{{ Signals
 -- Signal function to execute when a new client appears.
-client.connect_signal("manage", function (c)
-    -- Set the windows at the slave,
-    -- i.e. put it at the end of others instead of setting it master.
-    -- if not awesome.startup then awful.client.setslave(c) end
-    if awesome.startup
-      and not c.size_hints.user_position
-      and not c.size_hints.program_position then
-        -- Prevent clients from being unreachable after screen count changes.
-        awful.placement.no_offscreen(c)
-    end
-    c.maximized            = false
-    c.maximized_horizontal = false
-    c.maximized_vertical   = false
-    if c.screen then
-        awful.layout.arrange(c.screen)
-    end
-    enforce_no_overlap_tiling(c)
-end)
-
-client.connect_signal("request::maximize", function(c, context)
-    if context == "ewmh" and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
-        c.maximized = false
-        c.floating  = false
-        awful.layout.arrange(c.screen)
-    end
-end)
-
 local function is_launcher_win(c)
     local cls = c.class or ""
     return cls == "Rofi" or cls == "Xfce4-appfinder"
@@ -2193,6 +2166,33 @@ client.connect_signal("property::ontop", function(c)
         if c.screen and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
             c.ontop = false
         end
+    end
+end)
+
+client.connect_signal("manage", function (c)
+    -- Set the windows at the slave,
+    -- i.e. put it at the end of others instead of setting it master.
+    -- if not awesome.startup then awful.client.setslave(c) end
+    if awesome.startup
+      and not c.size_hints.user_position
+      and not c.size_hints.program_position then
+        -- Prevent clients from being unreachable after screen count changes.
+        awful.placement.no_offscreen(c)
+    end
+    c.maximized            = false
+    c.maximized_horizontal = false
+    c.maximized_vertical   = false
+    if c.screen then
+        awful.layout.arrange(c.screen)
+    end
+    enforce_no_overlap_tiling(c)
+end)
+
+client.connect_signal("request::maximize", function(c, context)
+    if context == "ewmh" and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
+        c.maximized = false
+        c.floating  = false
+        awful.layout.arrange(c.screen)
     end
 end)
 
