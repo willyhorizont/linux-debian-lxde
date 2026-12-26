@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.20.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.21.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,28 +27,13 @@ M="
 [old]
 
 [new]
-sync with text-editor.csv;
-update .bashrc, remove minstall purgex flatinst flatuninst termul;
-add minstall.sh, also improve and some fix and optimization;
-add purgex.sh, also improve and some fix and optimization;
-add flatinst.sh, also improve and some fix and optimization;
-add flatuninst.sh, also improve and some fix and optimization;
-add termul.sh;
--- install flameshot --;
--- fix screenshot, maybe try flameshot scrot i3-scrot --;
-add screenshot.sh;
-big update in install.sh, replace clean_install with minstall.sh, replace clean_purge with purgex.sh, remove scrot install, add Setup Flatpak, add flatinst LS_FLATPKG, add more neovim fix;
-update create-desktop-shortcuts.sh, cleanup flatpak pkgs, with text-editor.csv, add Screenshot Tool, add Screenrecorder;
-update awesome rc lua config, add screenshot kb;
-update i3 config, add screenshot kb;
-update lxde openbox rc xml config, add screenshot kb, format some xml block to oneline;
+update awesome rc lua config, make win can not overlap each other;
 
 [working on]
 rename dmn-screensavr.sh to idle.sh;
 update awesome rc lua config, add idle.sh;
 minstall more Widget theme;
 update xfce4-panel systray css height;
-update awesome rc lua config, make floating win can not be minimized;
 update awesome rc lua config, add dialog win rule to float;
 update awesome rc lua config ws widget, make it overflow scroll;
 

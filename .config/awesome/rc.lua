@@ -2154,6 +2154,7 @@ client.connect_signal("manage", function (c)
     if c.screen then
         awful.layout.arrange(c.screen)
     end
+    enforce_no_overlap_tiling(c)
 end)
 
 client.connect_signal("request::maximize", function(c, context)
@@ -2161,6 +2162,37 @@ client.connect_signal("request::maximize", function(c, context)
         c.maximized = false
         c.floating  = false
         awful.layout.arrange(c.screen)
+    end
+end)
+
+local function is_launcher_win(c)
+    local cls = c.class or ""
+    return cls == "Rofi" or cls == "Xfce4-appfinder"
+end
+
+local function enforce_no_overlap_tiling(c)
+    if not c or not c.valid or not c.screen then return end
+    if is_ignored_win(c) or is_launcher_win(c) then return end
+    if awful.layout.get(c.screen) ~= awful.layout.suit.floating then
+        c.floating             = false
+        c.maximized            = false
+        c.maximized_horizontal = false
+        c.maximized_vertical   = false
+        c.ontop                = false
+        c.above                = false
+        awful.layout.arrange(c.screen)
+    end
+end
+
+client.connect_signal("property::floating", function(c)
+    enforce_no_overlap_tiling(c)
+end)
+
+client.connect_signal("property::ontop", function(c)
+    if c.ontop and not is_ignored_win(c) and not is_launcher_win(c) then
+        if c.screen and awful.layout.get(c.screen) ~= awful.layout.suit.floating then
+            c.ontop = false
+        end
     end
 end)
 
