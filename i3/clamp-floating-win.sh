@@ -1,5 +1,12 @@
 #!/bin/bash
 
+SCRIPT_NAME="clamp-floating-win.sh"
+
+if ! command -v jq >/dev/null 2>&1; then
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [jq]"
+    exit 1
+fi
+
 WIN_INFO=$(i3-msg -t get_tree | jq -r '.. | objects | select(.focused == true) | "\(.floating) \(.rect.width) \(.rect.height)"' | head -n 1)
 
 read -r FLOATING_STATE WIN_W WIN_H <<< "$WIN_INFO"

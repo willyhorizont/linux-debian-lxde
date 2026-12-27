@@ -464,8 +464,8 @@ for_window [class=".*"] floating enable, move position center
 # for_window [instance="..."   class="..."   title="..."   window_type="normal"   window_role="..."   machine="..."   id="..."   con_id="..."   con_mark="..."   workspace="..."   urgent="latest"   tiling   tiling_from="auto"   floating   floating_from="auto"   all] floating disable
 
 # Mandatory [[
-for_window [                                 class="XTerm"                                                                  window_type="normal"] floating disable
-for_window [                                 class="URxvt"                                                                  window_type="normal"] floating disable
+for_window [instance="welcome-window"        class="XTerm"                                                                                      ] floating enable, move position center
+for_window [instance="idle-window"           class="XTerm"                                                                                      ] floating enable, move position center
 # ]]
 
 # Office [[

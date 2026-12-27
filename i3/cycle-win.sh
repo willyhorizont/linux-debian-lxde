@@ -1,5 +1,12 @@
 #!/bin/bash
 
+SCRIPT_NAME="cycle-win.sh"
+
+if ! command -v jq >/dev/null 2>&1; then
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [jq]"
+    exit 1
+fi
+
 DIR="${1:---next}"
 
 TREE_JSON=$(i3-msg -t get_tree)

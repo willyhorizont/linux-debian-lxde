@@ -22,12 +22,22 @@ get_genmon_ids() {
     GENMON_IDS=$(ls "$XFCE4_PANEL_ITEMS_DIR"/genmon-*.rc 2>/dev/null | sed -E 's/.*genmon-([0-9]+)\.rc/\1/')
 }
 
+# xfce4-panel --quit >/dev/null 2>&1 # already tried not working
+pkill -9 -x "xfce4-panel" 2>/dev/null
+while true; do
+    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
+    if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)" ]; then
+        break
+    fi
+    sleep 0.2
+done
+
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle-indctr.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*win-decor.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*decor-win.*"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libdocklike.*so 2 .*docklike Docklike.*"
@@ -70,15 +80,6 @@ done
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM.*"
 
-# xfce4-panel --quit >/dev/null 2>&1 # already tried not working
-pkill -9 -x "xfce4-panel" 2>/dev/null
-while true; do
-    OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    if [ -z "$(echo "$OPEN_WINS_DATA" | awk '$2 == "-1" && $7 == "xfce4-panel.Xfce4-panel" && $9 == "xfce4-panel" {print $0}' 2>/dev/null)" ]; then
-        break
-    fi
-    sleep 0.2
-done
 pkill -9 -x "xfce4-appfinder" 2>/dev/null
 pkill -9 -x "kupfer" 2>/dev/null
 pkill -9 -x "synapse" 2>/dev/null
@@ -289,7 +290,7 @@ xset s 240 240 >/dev/null 2>&1 &
 xset s noblank >/dev/null 2>&1 &
 pgrep -x "xss-lock" >/dev/null 2>&1 || setsid -f xss-lock --transfer-sleep-lock -- xtrlock >/dev/null 2>&1
 
-(until pactl info >/dev/null 2>&1; do true; done && pactl set-source-mute @DEFAULT_SOURCE@ 1) >/dev/null 2>&1 &
+setsid -f bash -c 'until pactl info >/dev/null 2>&1; do sleep 0.5; done && pactl set-source-mute @DEFAULT_SOURCE@ 1' </dev/null >/dev/null 2>&1
 
 setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/blu-lght-fltr.sh" >/dev/null 2>&1
 
@@ -379,12 +380,20 @@ case "$DESKTOP_SESSION" in
 
         # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
         # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --untrail-mode --numerize-mode >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --untrail-mode --numerize-mode </dev/null >/dev/null 2>&1
         ;;
     i3)
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --desktop-mode >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --desktop-mode </dev/null >/dev/null 2>&1
+        ;;
+    awesome)
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
         # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/win-decor.sh" >/dev/null 2>&1
+        ;;
+    qtile)
+        ;;
+    notion)
         ;;
     *)
         ;;

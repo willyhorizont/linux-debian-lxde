@@ -1,17 +1,18 @@
 #!/bin/bash
 
 SCRIPT_NAME="rofi-windows-task-view-mac-mission-control.sh"
+
 case "$DESKTOP_SESSION" in
     i3)
-        if ! command -v i3-msg >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME] Error: missing dependencies [i3-msg jq]"
+        if ! command -v jq >/dev/null 2>&1; then
+            notify-send "[$SCRIPT_NAME] Error: missing dependencies [jq]"
             exit 1
         fi
         ;;
     *)
         # LXDE|openbox or any EWMH compliant WM
         if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
+            notify-send "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
             exit 1
         fi
         ;;
@@ -217,7 +218,7 @@ while [[ $# -gt 0 ]]; do
                 exit 1
             fi
             OPEN_WINS_DATA=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
-            TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
+            TRGT_WIN_ID_HEX=$(printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
             WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v widdec="$TRGT_WIN_ID_DEC" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(widdec) || tolower($1) == tolower(widhex) {print $0}')
             WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
             FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=$4=$5=$6=$7=$8=""; sub(/^[ \t]+/, ""); print}')
@@ -369,7 +370,7 @@ fi
 if [ -z "$WIN_META" ] && [ -z "$FULL_NM" ]; then
     TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
     if [ -n "$TRGT_WIN_ID_DEC" ]; then
-        TRGT_WIN_ID_HEX=$(printf "0x%08llx" "$TRGT_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
+        TRGT_WIN_ID_HEX=$(printf "0x%08x" "$TRGT_WIN_ID_DEC" 2>/dev/null)
         WIN_DATA=$(echo "$OPEN_WINS_DATA" | awk -v widdec="$TRGT_WIN_ID_DEC" -v widhex="$TRGT_WIN_ID_HEX" 'tolower($1) == tolower(widdec) || tolower($1) == tolower(widhex) {print $0}')
         WIN_META=$(echo "$WIN_DATA" | awk '{print $1 " " $7}')
         FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=$4=$5=$6=$7=$8=""; sub(/^[ \t]+/, ""); print}')

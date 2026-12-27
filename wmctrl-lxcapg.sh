@@ -1,7 +1,9 @@
 #!/bin/bash
 
-if ! command -v xdotool >/dev/null 2>&1 || ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[wmctrl-lxcapg.sh] Error: missing dependencies [xdotool wmctrl xprop]"
+SCRIPT_NAME="wmctrl-lxcapg.sh"
+
+if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
     exit 1
 fi
 
@@ -11,7 +13,7 @@ WINDOW_LIST=$(wmctrl -l -x -G 2>/dev/null)
 
 while read -r WID_DEC; do
     [ -z "$WID_DEC" ] && continue
-    WID_HEX=$(printf "0x%08llx" "$WID_DEC" 2>/dev/null || printf "0x%08x" "$WID_DEC" 2>/dev/null)
+    WID_HEX=$(printf "0x%08x" "$WID_DEC" 2>/dev/null)
     if [ -n "$WINDOW_LIST" ] && echo "$WINDOW_LIST" | grep -q "^$WID_HEX"; then
         continue
     fi

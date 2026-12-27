@@ -1,5 +1,12 @@
 #!/bin/bash
 
+SCRIPT_NAME="toggle-show-desktop.sh"
+
+if ! command -v jq >/dev/null 2>&1; then
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [jq]"
+    exit 1
+fi
+
 LOCK_FILE="/tmp/i3-toggle-show-desktop.lock"
 exec 200>"$LOCK_FILE"
 flock -n 200 || exit 1

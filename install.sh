@@ -71,8 +71,8 @@ LS_PKG=(
     "wmctrl"
     "xdotool"
     "x11-utils" # xprop
-    "bc"
     "jq"
+    "bc"
     "ffmpeg"
     "imagemagick"
     # "xcape"

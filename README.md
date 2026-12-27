@@ -1,6 +1,6 @@
 # LXDELOS | Debian LXDE Post Install Script
 
-Lightweight, ~600 MB RAM usage on idle, familiar workflow, familiar UI/UX, and familiar keybinds.  
+Lightweight, ~800 MB RAM usage on idle, familiar workflow, familiar UI/UX, and familiar keybinds.  
 Automated post-installation setup and dotfile configuration for a **Debian LXDE** environment with **tiling window manager** support.
 
 ![Debian LXDE Screenshot](https://github.com/willyhorizont/linux-debian-lxde/blob/main/screenshot-lxde.jpg)  

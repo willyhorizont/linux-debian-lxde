@@ -1,11 +1,29 @@
 #!/bin/bash
 
+SCRIPT_NAME="idle.sh"
+
 trap 'echo "Exit signal received"; exit 0' SIGTERM SIGINT
-TOT_PROC=$(pgrep -f "$0" | grep -v "$$" | grep -v "$PPID" | wc -l)
-if [ "$TOT_PROC" -gt 0 ]; then
+PROC_PAT="[${SCRIPT_NAME:0:1}]${SCRIPT_NAME:1}"
+if pgrep -f "$PROC_PAT" | grep -qvE "^($$|$PPID)$"; then
     echo "$0 already running!"
     exit 1
 fi
+
+case "$DESKTOP_SESSION" in
+    i3)
+        if ! command -v jq >/dev/null 2>&1; then
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [jq]"
+            exit 1
+        fi
+        ;;
+    *)
+        # LXDE|openbox or any EWMH compliant WM
+        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
+            exit 1
+        fi
+        ;;
+esac
 
 CFG="$HOME/willyhorizont.github.io/.config/idle.conf"
 CFG_DIR=$(dirname "$CFG")
@@ -101,16 +119,29 @@ if ! command -v xprintidle >/dev/null 2>&1 || ! command -v wmctrl >/dev/null 2>&
     exit 1
 fi
 
-if [[ "$SHW_WIN" == "true" ]]; then
-    echo "Opening welcome-window..."
-    xterm -name "welcome-window" -hold -e fastfetch &
-    while true; do
-        if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "welcome-window.XTerm" && $9 == "fastfetch" {print $0}' 2>/dev/null)" ]; then
-            break
+case "$DESKTOP_SESSION" in
+    LXDE|openbox|awesome|i3)
+        if [[ "$SHW_WIN" == "true" ]]; then
+            echo "Opening welcome-window..."
+            xterm -name "welcome-window" -hold -e fastfetch &
+            while true; do
+                if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "welcome-window.XTerm" && $9 == "fastfetch" {print $0}' 2>/dev/null)" ]; then
+                    break
+                fi
+                sleep 0.2
+            done
         fi
-        sleep 0.2
-    done
-fi
+        ;;
+    qtile)
+        # COMING SOON
+        ;;
+    notion)
+        # COMING SOON
+        ;;
+    *)
+        # COMING SOON
+        ;;
+esac
 
 echo "=================================="
 echo " Locker Command    : $LOCKER_CMD"
@@ -119,59 +150,163 @@ echo " Show Tux          : $SHW_TUX"
 echo " Show Window       : $SHW_WIN"
 echo "=================================="
 
+WID_HEX_TUX_CONTAINER=""
+
 while true; do
     CUR_IDLE_MS=$(xprintidle 2>/dev/null)
     CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
+    CUR_ACTV_WIN_ID_HEX=""
     IS_CUR_ACTV_WIN_MAXED=false
     if [ -n "$CUR_ACTV_WIN_ID_DEC" ]; then
+        CUR_ACTV_WIN_ID_HEX=$(printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
         CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_DEC" _NET_WM_STATE 2>/dev/null)
-        CUR_ACTV_WIN_ID_HEX=$(printf "0x%08llx" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
         [ -z "$CUR_ACTV_WIN_STATE" ] && CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_HEX" _NET_WM_STATE 2>/dev/null)
         if echo "$CUR_ACTV_WIN_STATE" | grep -qE "MAXIMIZED_HORZ|MAXIMIZED_VERT" && ! echo "$CUR_ACTV_WIN_STATE" | grep -q "HIDDEN"; then
             IS_CUR_ACTV_WIN_MAXED=true
         fi
     fi
-    if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "idle-window.XTerm" && $9 == "fastfetch" {print $0}' 2>/dev/null)" ]; then IDLE_WIN_ALIVE=true; else IDLE_WIN_ALIVE=false; fi
-    if pgrep -x "xpenguins" >/dev/null; then TUX_ALIVE=true; else TUX_ALIVE=false; fi
-    if [ "$CUR_IDLE_MS" -ge "$IDLE_TM_MS" ]; then IS_IDLE=true; else IS_IDLE=false; fi
+    if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "idle-window.XTerm" && $9 == "fastfetch" {print $0}' 2>/dev/null)" ]; then
+        IDLE_WIN_ALIVE=true
+    else
+        IDLE_WIN_ALIVE=false
+    fi
+    TUX_TARGET_WID_HEX=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '($7 == "idle-window.XTerm" || $7 == "welcome-window.XTerm") && $9 == "fastfetch" {print $1; exit}' 2>/dev/null)
+    if pgrep -x "xpenguins" >/dev/null; then
+        TUX_ALIVE=true
+    else
+        TUX_ALIVE=false
+        WID_HEX_TUX_CONTAINER=""
+    fi
+    if [ "${CUR_IDLE_MS:-0}" -ge "$IDLE_TM_MS" ]; then IS_IDLE=true; else IS_IDLE=false; fi
     if pgrep -x "$LOCKER_CMD" >/dev/null; then IS_LOCKED=true; else IS_LOCKED=false; fi
-    if true \
-    && [[ "$SHW_WIN" == "true" ]] \
-    && [[ "$IDLE_WIN_ALIVE" == false ]] \
-    && [[ "$IS_IDLE" == true ]] \
-    && true; then
-        IS_ACTION_OPEN_IDLE_WINDOW=true
-    else
-        IS_ACTION_OPEN_IDLE_WINDOW=false
-    fi
-    if true \
-    && [[ "$SHW_WIN" == "true" ]] \
-    && [[ "$IDLE_WIN_ALIVE" == true ]] \
-    && [[ "$CUR_IDLE_MS" -lt 1000 ]] \
-    && [[ "$IS_LOCKED" == false ]] \
-    && true; then
-        IS_ACTION_CLOSE_IDLE_WINDOW=true
-    else
-        IS_ACTION_CLOSE_IDLE_WINDOW=false
-    fi
-    if true \
-    && [[ "$SHW_TUX" == "true" ]] \
-    && [[ "$TUX_ALIVE" == false ]] \
-    && [[ "$IS_CUR_ACTV_WIN_MAXED" == false || "$IS_IDLE" == true || "$IS_LOCKED" == true ]] \
-    && true; then
-        IS_ACTION_DEPLOY_TUX=true
-    else
-        IS_ACTION_DEPLOY_TUX=false
-    fi
-    if true \
-    && [[ "$SHW_TUX" == "true" ]] \
-    && [[ "$TUX_ALIVE" == true ]] \
-    && [[ "$IS_CUR_ACTV_WIN_MAXED" == true && "$IS_IDLE" == false && "$IS_LOCKED" == false ]] \
-    && true; then
-        IS_ACTION_KILL_TUX=true
-    else
-        IS_ACTION_KILL_TUX=false
-    fi
+    IS_ACTION_OPEN_IDLE_WINDOW=false
+    IS_ACTION_CLOSE_IDLE_WINDOW=false
+    IS_ACTION_DEPLOY_TUX=false
+    IS_ACTION_KILL_TUX=false
+    case "$DESKTOP_SESSION" in
+        LXDE|openbox)
+            if [[ true && \
+                "$SHW_WIN" == "true" && \
+                "$IDLE_WIN_ALIVE" == false && \
+                "$IS_IDLE" == true && \
+                true ]]; then
+                IS_ACTION_OPEN_IDLE_WINDOW=true
+            fi
+            if [[ true && \
+                "$SHW_WIN" == "true" && \
+                "$IDLE_WIN_ALIVE" == true && \
+                "$CUR_IDLE_MS" -lt 1000 && \
+                "$IS_LOCKED" == false && \
+                true ]]; then
+                IS_ACTION_CLOSE_IDLE_WINDOW=true
+            fi
+            if [[ true && \
+                "$SHW_TUX" == "true" && \
+                "$TUX_ALIVE" == false && \
+                ( "" || \
+                    "$IS_IDLE" == true || \
+                    "$IS_LOCKED" == true || \
+                    "$IS_CUR_ACTV_WIN_MAXED" == false || \
+                "" ) && \
+                true ]]; then
+                IS_ACTION_DEPLOY_TUX=true
+            fi
+            if [[ true && \
+                "$SHW_TUX" == "true" && \
+                "$TUX_ALIVE" == true && \
+                "$IS_IDLE" == false && \
+                "$IS_LOCKED" == false && \
+                "$IS_CUR_ACTV_WIN_MAXED" == true && \
+                true ]]; then
+                IS_ACTION_KILL_TUX=true
+            fi
+            ;;
+        i3)
+            if [[ true && \
+                "$SHW_WIN" == "true" && \
+                "$IDLE_WIN_ALIVE" == false && \
+                "$IS_IDLE" == true && \
+                true ]]; then
+                IS_ACTION_OPEN_IDLE_WINDOW=true
+            fi
+            if [[ true && \
+                "$SHW_WIN" == "true" && \
+                "$IDLE_WIN_ALIVE" == true && \
+                "$CUR_IDLE_MS" -lt 1000 && \
+                "$IS_LOCKED" == false && \
+                true ]]; then
+                IS_ACTION_CLOSE_IDLE_WINDOW=true
+            fi
+            if [[ true && \
+                "$SHW_TUX" == "true" && \
+                "$TUX_ALIVE" == false && \
+                -n "$TUX_TARGET_WID_HEX" && \
+                true ]]; then
+                IS_ACTION_DEPLOY_TUX=true
+            fi
+            if [[ true && \
+                "$SHW_TUX" == "true" && \
+                "$TUX_ALIVE" == true && \
+                ( "" || \
+                    -z "$TUX_TARGET_WID_HEX" || \
+                    "$TUX_TARGET_WID_HEX" != "$WID_HEX_TUX_CONTAINER" || \
+                "" ) && \
+                true ]]; then
+                IS_ACTION_KILL_TUX=true
+            fi
+            ;;
+        awesome)
+            IS_NO_ANY_FLOATING_WIN=true
+            if command -v awesome-client >/dev/null 2>&1; then
+                HAS_FLOAT=$(awesome-client "return dofile('$HOME/willyhorizont.github.io/linux-debian-lxde/awesome/is-any-floating-win.lua')" 2>/dev/null | awk '/boolean/ {print $2}')
+                [[ "$HAS_FLOAT" == "true" ]] && IS_NO_ANY_FLOATING_WIN=false
+            fi
+            if [[ true && \
+                "$SHW_WIN" == "true" && \
+                "$IDLE_WIN_ALIVE" == false && \
+                "$IS_IDLE" == true && \
+                true ]]; then
+                IS_ACTION_OPEN_IDLE_WINDOW=true
+            fi
+            if [[ true && \
+                "$SHW_WIN" == "true" && \
+                "$IDLE_WIN_ALIVE" == true && \
+                "$CUR_IDLE_MS" -lt 1000 && \
+                "$IS_LOCKED" == false && \
+                true ]]; then
+                IS_ACTION_CLOSE_IDLE_WINDOW=true
+            fi
+            if [[ true && \
+                "$SHW_TUX" == "true" && \
+                "$TUX_ALIVE" == false && \
+                ( "" || \
+                    "$IS_IDLE" == true || \
+                    "$IS_LOCKED" == true || \
+                    "$IS_NO_ANY_FLOATING_WIN" == false || \
+                "" ) && \
+                true ]]; then
+                IS_ACTION_DEPLOY_TUX=true
+            fi
+            if [[ true && \
+                "$SHW_TUX" == "true" && \
+                "$TUX_ALIVE" == true && \
+                "$IS_IDLE" == false && \
+                "$IS_LOCKED" == false && \
+                "$IS_NO_ANY_FLOATING_WIN" == true && \
+                true ]]; then
+                IS_ACTION_KILL_TUX=true
+            fi
+            ;;
+        qtile)
+            # COMING SOON
+            ;;
+        notion)
+            # COMING SOON
+            ;;
+        *)
+            # COMING SOON
+            ;;
+    esac
     if [[ "$IS_ACTION_OPEN_IDLE_WINDOW" == true ]]; then
         echo "Opening idle-window..."
         xterm -name "idle-window" -hold -e fastfetch &
@@ -185,7 +320,27 @@ while true; do
     fi
     if [[ "$IS_ACTION_DEPLOY_TUX" == true ]]; then
         echo "Deploying tux..."
-        xpenguins --nomenu --no-blood --no-angels --nodoublebuffer --ignorepopups --rectwin --delay 1000 --penguins 8 --lift 50 >/dev/null 2>&1 &
+        case "$DESKTOP_SESSION" in
+            LXDE|openbox|awesome)
+                xpenguins --nomenu --no-blood --no-angels --nodoublebuffer --ignorepopups --rectwin --delay 200 --penguins 8 --lift 50 >/dev/null 2>&1 &
+                ;;
+            i3)
+                WID_HEX_TUX_CONTAINER="$TUX_TARGET_WID_HEX"
+                if [ -n "$TUX_TARGET_WID_HEX" ]; then
+                    PARENT_WIN_ID=$(xwininfo -id "$TUX_TARGET_WID_HEX" -children 2>/dev/null | awk '/Parent window id:/ {print $4}')
+                    [ -n "$PARENT_WIN_ID" ] && xpenguins --nomenu --no-blood --no-angels --ignorepopups --rectwin --delay 200 --penguins 4 --lift 2 --theme "Penguins-Micro" --id "${PARENT_WIN_ID}" >/dev/null 2>&1 &
+                fi
+                ;;
+            qtile)
+                # COMING SOON
+                ;;
+            notion)
+                # COMING SOON
+                ;;
+            *)
+                # COMING SOON
+                ;;
+        esac
         TUX_ALIVE=true
     fi
     if [[ "$IS_ACTION_CLOSE_IDLE_WINDOW" == true ]]; then
@@ -197,6 +352,7 @@ while true; do
         echo "Killing tux..."
         pkill -9 -x "xpenguins" 2>/dev/null
         TUX_ALIVE=false
+        WID_HEX_TUX_CONTAINER=""
     fi
     sleep 1
 done

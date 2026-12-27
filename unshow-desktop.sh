@@ -12,7 +12,7 @@ case "$DESKTOP_SESSION" in
 esac
 
 if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl xprop xdotool]"
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
     exit 1
 fi
 
@@ -24,7 +24,7 @@ STATE_FILE="/tmp/is-showing-desktop.state"
 
 # CUR_ACTV_WIN_ID_HEX=$(xprop -root _NET_ACTIVE_WINDOW 2>/dev/null | awk '{print $NF}')
 CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
-CUR_ACTV_WIN_ID_HEX=$(printf "0x%08llx" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null || printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
+CUR_ACTV_WIN_ID_HEX=$(printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
 
 DESKTOP_MANAGER_FILE="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
 DESKTOP_MANAGER=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$DESKTOP_MANAGER_FILE" 2>/dev/null)
