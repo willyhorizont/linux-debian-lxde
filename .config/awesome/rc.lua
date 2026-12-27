@@ -2387,7 +2387,7 @@ end)
 client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus or "#FF1493" end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal or "#666666" end)
 
--- ws.sh --mgr-mode
+-- ws.sh --untrail-mode
 local is_syncing_ws = false
 local function sync_trailing_ws()
     is_syncing_ws = false

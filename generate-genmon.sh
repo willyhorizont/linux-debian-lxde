@@ -11,7 +11,7 @@ CMDS=(
     "\$HOME/willyhorizont.github.io/linux-debian-lxde/cam.sh --indicator --pref '| '"
     "\$HOME/willyhorizont.github.io/linux-debian-lxde/net.sh --indicator --pref '| '"
     "\$HOME/willyhorizont.github.io/linux-debian-lxde/bt.sh --indicator --pref '| '"
-    "\$HOME/willyhorizont.github.io/linux-debian-lxde/tux-indctr.sh"
+    "\$HOME/willyhorizont.github.io/linux-debian-lxde/idle-indctr.sh"
 )
 
 START_ID=7

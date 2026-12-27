@@ -148,10 +148,13 @@ mkdir -p ~/.config/gtk-4.0/
 "$HOME/willyhorizont.github.io/linux-debian-lxde/cp-and-replace-user-home.sh" ~/willyhorizont.github.io/linux-debian-lxde/.config/gtk-4.0/gtk.css ~/.config/gtk-4.0/gtk.css
 rm -rf ~/.themes/XL/
 mkdir -p ~/.themes/XL/
-cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/* ~/.themes/XL/
+cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/. ~/.themes/XL/
 rm -rf ~/.themes/XL/icons/
 mkdir -p ~/.themes/XL/icons/
-cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/icons/* ~/.themes/XL/icons/
+cp -r ~/willyhorizont.github.io/linux-debian-lxde/.themes/XL/icons/. ~/.themes/XL/icons/
+rm -rf ~/.xpenguins/themes/Penguins-Micro/
+mkdir -p ~/.xpenguins/themes/Penguins-Micro/
+cp -r ~/willyhorizont.github.io/linux-debian-lxde/.xpenguins/themes/Penguins-Micro/. ~/.xpenguins/themes/Penguins-Micro/
 if command -v flatpak >/dev/null 2>&1; then
     flatpak override --user \
         --filesystem=xdg-config/gtk-4.0:ro \
@@ -358,7 +361,7 @@ setup_bar_and_dock_config() {
 
     # xfce-panel Bar and Dock Config
     mkdir_xfce_config
-    cp -rf ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/* ~/.config/xfce4/panel/
+    cp -rf ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/panel/. ~/.config/xfce4/panel/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml
 }
 setup_bar_and_dock_config

@@ -24,8 +24,8 @@ get_genmon_ids() {
 
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-screensavr.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*tux-indctr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle-indctr.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*win-decor.*"
 
@@ -316,7 +316,7 @@ case "$DESKTOP_SESSION" in
                     [26]="cam.sh"
                     [27]="net.sh"
                     [28]="bt.sh"
-                    [29]="tux-indctr.sh"
+                    [29]="idle-indctr.sh"
                     [30]="ws.sh"
                     [41]="SPRM"
                     [42]="uptime"
@@ -374,10 +374,10 @@ case "$DESKTOP_SESSION" in
     LXDE|openbox)
         # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-auto-tiling.sh" >/dev/null 2>&1 &
 
-        # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1 &
-        # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1 &
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh" >/dev/null 2>&1
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --mgr-mode --nmbrz-mode >/dev/null 2>&1
+        # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
+        # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --untrail-mode --numerize-mode >/dev/null 2>&1
         ;;
     i3)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --desktop-mode >/dev/null 2>&1

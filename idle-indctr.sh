@@ -1,8 +1,8 @@
 #!/bin/bash
 
-SCRIPT_NAME="tux-indctr.sh"
+SCRIPT_NAME="idle-indctr.sh"
 
-CMD_CLICK="x-terminal-emulator -e $HOME/willyhorizont.github.io/linux-debian-lxde/screensavr-mgr.sh"
+CMD_CLICK="x-terminal-emulator -e $HOME/willyhorizont.github.io/linux-debian-lxde/idle-mgr.sh"
 
 declare -A ALL_MODES
 ALL_MODES=(
@@ -32,7 +32,7 @@ done
 
 TOOLTIP_TXT=$(cat << EOF
 $SCRIPT_NAME
-click to open screensavr-mgr.sh
+click to open idle-mgr.sh
 EOF
 )
 

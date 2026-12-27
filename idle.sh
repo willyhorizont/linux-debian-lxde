@@ -7,7 +7,7 @@ if [ "$TOT_PROC" -gt 0 ]; then
     exit 1
 fi
 
-CFG="$HOME/willyhorizont.github.io/.config/dmn-screensavr.conf"
+CFG="$HOME/willyhorizont.github.io/.config/idle.conf"
 CFG_DIR=$(dirname "$CFG")
 
 DFLT_LOCKER="xtrlock"
@@ -59,7 +59,7 @@ while [ "$#" -gt 0 ]; do
             fi
             ;;
         *)
-            echo "Usage: dmn-screensavr.sh [--locker <command>] [--idle-sec <seconds>] [--shw-tux <true|false>] [--shw-win <true|false>]"
+            echo "Usage: idle.sh [--locker <command>] [--idle-sec <seconds>] [--shw-tux <true|false>] [--shw-win <true|false>]"
             exit 1
             ;;
     esac
@@ -97,7 +97,7 @@ SHW_WIN=${FLAG_WIN:-${CFG_WIN:-$DFLT_SHW_WIN}}
 IDLE_TM_MS=$((IDLE_TM_SEC * 1000))
 
 if ! command -v xprintidle >/dev/null 2>&1 || ! command -v wmctrl >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[dmn-screensavr.sh] Error: missing dependencies [xprintidle wmctrl xdotool]"
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[idle.sh] Error: missing dependencies [xprintidle wmctrl xdotool]"
     exit 1
 fi
 
@@ -185,7 +185,7 @@ while true; do
     fi
     if [[ "$IS_ACTION_DEPLOY_TUX" == true ]]; then
         echo "Deploying tux..."
-        xpenguins --nomenu --no-blood --no-angels --nodoublebuffer --ignorepopups --rectwin --delay 1000 --penguins 8 --lift 50 &
+        xpenguins --nomenu --no-blood --no-angels --nodoublebuffer --ignorepopups --rectwin --delay 1000 --penguins 8 --lift 50 >/dev/null 2>&1 &
         TUX_ALIVE=true
     fi
     if [[ "$IS_ACTION_CLOSE_IDLE_WINDOW" == true ]]; then

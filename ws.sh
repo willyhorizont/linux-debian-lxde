@@ -18,8 +18,8 @@ case "$DESKTOP_SESSION" in
         ;;
 esac
 
-IS_MGR_MODE=false
-IS_NMBRZ_MODE=false
+IS_UNTRAIL_MODE=false
+IS_NUMERIZE_MODE=false
 IS_DSKTP_MODE=false
 SHOW_WINS=false
 REVERSE_ORDER=false
@@ -40,12 +40,12 @@ GENMON_ID=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --mgr-mode)
-            IS_MGR_MODE=true
+        --untrail-mode)
+            IS_UNTRAIL_MODE=true
             shift
             ;;
-        --nmbrz-mode)
-            IS_NMBRZ_MODE=true
+        --numerize-mode)
+            IS_NUMERIZE_MODE=true
             shift
             ;;
         --desktop-mode)
@@ -160,7 +160,7 @@ fetch_workspaces() {
                     "$HOME/willyhorizont.github.io/linux-debian-lxde/set-num-ws.sh" "$ws_nms_len_nu"
                     ws_nms_len="$ws_nms_len_nu"
                 fi
-                [ "$IS_MGR_MODE" = true ] && return 0
+                [ "$IS_UNTRAIL_MODE" = true ] && return 0
                 local start_loop
                 local end_loop
                 local step
@@ -456,11 +456,11 @@ handle_change() {
     fi
     "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh"
     fetch_workspaces || return 0
-    if [ "$IS_NMBRZ_MODE" = true ]; then
+    if [ "$IS_NUMERIZE_MODE" = true ]; then
         WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
         python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/numrz-wrkspc.py" "${WS_NMS_LEN:-1}"
     fi
-    [ "$IS_MGR_MODE" = true ] && return 0
+    [ "$IS_UNTRAIL_MODE" = true ] && return 0
     build_visible_items
     render_output
 }

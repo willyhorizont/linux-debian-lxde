@@ -1,7 +1,7 @@
 #!/bin/bash
 
-DMN_SCRNSVR="$HOME/willyhorizont.github.io/linux-debian-lxde/dmn-screensavr.sh"
-CFG="$HOME/willyhorizont.github.io/.config/dmn-screensavr.conf"
+DMN_SCRNSVR="$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh"
+CFG="$HOME/willyhorizont.github.io/.config/idle.conf"
 CFG_DIR=$(dirname "$CFG")
 
 while true; do
@@ -21,7 +21,7 @@ EOF
     if pgrep -f "$DMN_SCRNSVR" >/dev/null; then
         DMN_STAT="🎉 ACTIVE"
     fi
-    echo "screensavr-mgr.sh"
+    echo "idle-mgr.sh"
     echo "Screensaver Status : $DMN_STAT"
     echo "Idle Timeout       : $V_IDLE sec"
     echo "Show Tux           : $V_TUX"
