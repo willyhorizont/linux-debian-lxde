@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.2" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,8 +27,9 @@ M="
 [old]
 
 [new]
-fix .windowignore, add desktop manager;
-fix ws.sh, fix --desktop-mode, sync .windowignore in i3;
+fix awk multiline;
+fix start-desktop.sh, fix awk multiline;
+fix ws.sh, fix awk multiline;
 
 [working on]
 merge idle-indctr.sh idle-mgr.sh with idle.sh;

@@ -466,12 +466,12 @@ handle_change() {
         all_wins=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
         open_wins_data=$(echo "$all_wins" | "$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" --stdin)
         cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws {print $1}')
-        ls_wid_desktop_mgr=$(echo "$all_wins" | awk '(
-            ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") ||
-            ($7 == "spacefm.Spacefm"               && $9 == "spacefm") ||
-            ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") ||
-            ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") ||
-            ($7 == "desktop_window.Caja"           && $9 == "Desktop") ||
+        ls_wid_desktop_mgr=$(echo "$all_wins" | awk '(\
+            ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") || \
+            ($7 == "spacefm.Spacefm"               && $9 == "spacefm") || \
+            ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") || \
+            ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") || \
+            ($7 == "desktop_window.Caja"           && $9 == "Desktop") || \
         false) {print $1}')
         local desktop_manager_file="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
         local desktop_manager
