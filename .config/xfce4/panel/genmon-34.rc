@@ -1,0 +1,5 @@
+Command=sh -c '$HOME/willyhorizont.github.io/linux-debian-lxde/xfce4-panel-btn.sh --pref "" --suff "" --val-bg "#CCFF00" --val-fg "#000000" --pango --mode xfce4-panel --txt " < " --cmd-click "xdotool key ctrl+super+Left" --hover-txt "click to go to prev ws"'
+UseLabel=0
+Text=(genmon)
+UpdatePeriod=86400000
+Font=JetBrains Mono Bold 8

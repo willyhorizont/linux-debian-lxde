@@ -212,7 +212,11 @@ box.menu > widget.menu_item > grid > label {
 #genmon-27, #genmon-27 *,
 #genmon-28, #genmon-28 *,
 #genmon-29, #genmon-29 *,
-#genmon-30, #genmon-30 * {
+#genmon-30, #genmon-30 *,
+#genmon-34, #genmon-34 *,
+#genmon-35, #genmon-35 *,
+#genmon-36, #genmon-36 *,
+#genmon-1404, #genmon-1404 * {
     background-color: #FFFFFF;
     color: #000000;
 }
@@ -224,7 +228,8 @@ box.menu > widget.menu_item > grid > label {
 
 #genmon-41, #genmon-41 *,
 #genmon-42, #genmon-42 *,
-#genmon-43, #genmon-43 * {
+#genmon-43, #genmon-43 *,
+#genmon-2404, #genmon-2404 * {
     background-color: #000000;
     color: #FFFFFF;
 }

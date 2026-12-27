@@ -23,7 +23,6 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --clear-cache)
             rm -f "$CACHE_FILE"
-            notify-send "[$SCRIPT_NAME] cache cleared!"
             exit 0
             ;;
         --exit-mode)

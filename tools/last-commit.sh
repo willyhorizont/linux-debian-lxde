@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.23.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.23.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,17 +27,18 @@ M="
 [old]
 
 [new]
-add create-micro-xpenguins-theme.sh;
-rename dmn-screensavr.sh to idle.sh;
-rename tux-indctr.sh to idle-indctr.sh;
-rename screensavr-mgr.sh to idle-mgr.sh;
+-- update xfce4-panel systray css height --;
+rename and update top-bar-free-text.sh to xfce4-panel-btn.sh, add --cmd-click --hover-txt;
+update xfce4-panel, add button ws --prev --next --plus, make systray height smaller;
+update start-desktop.sh, add button ws --prev --next --plus;
+update ws.sh, fix --desktop-mode, add ws win count in tooltip;
+update get-open-wins.sh, add --stdin;
 
 [working on]
-merge idle-indctr.sh idle-mgr.sh with idle.sh;
 save wid_hex where tux run to wid_hex_tux_container, kill tux only if unindle and cur_wid_hex not eq wid_hex_tux_container;
 update start-desktop.sh, add idle.sh for i3, add idle.sh for awesome;
+merge idle-indctr.sh idle-mgr.sh with idle.sh;
 minstall more Widget theme;
-update xfce4-panel systray css height;
 update awesome rc lua config ws widget, make it overflow scroll;
 
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
@@ -117,5 +118,10 @@ git add .
 git commit -m "$M"
 git tag -d "$V" 2>/dev/null
 git tag -a "$V" -m "$M"
+if [ "$1" == "--force" ]; then
+    git push origin main --force
+    git push origin --tags --force
+    exit 0
+fi
 git push origin main
 git push origin --tags

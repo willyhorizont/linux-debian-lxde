@@ -22,12 +22,21 @@ case "$DESKTOP_SESSION" in
         ;;
 esac
 
+USE_STDIN=false
+[ "$1" = "--stdin" ] && USE_STDIN=true
+
 get_open_wins_data() {
+    local cmd
+    if [ "$USE_STDIN" = true ]; then
+        cmd="cat"
+    else
+        cmd="$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh"
+    fi
     if [ ! -f "$WINDOW_IGNORE_FILE" ]; then
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '{print $0}'
+        $cmd
         return 0
     fi
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk -v ignore_file="$WINDOW_IGNORE_FILE" '
+    $cmd | awk -v ignore_file="$WINDOW_IGNORE_FILE" '
         BEGIN {
             while ((getline < ignore_file) > 0) {
                 gsub(/^[ \t]+|[ \t]+$/, "");

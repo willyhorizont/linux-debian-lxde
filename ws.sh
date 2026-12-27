@@ -20,7 +20,7 @@ esac
 
 IS_UNTRAIL_MODE=false
 IS_NUMERIZE_MODE=false
-IS_DSKTP_MODE=false
+IS_DESKTOP_MODE=false
 SHOW_WINS=false
 REVERSE_ORDER=false
 USE_PANGO=false
@@ -49,7 +49,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --desktop-mode)
-            IS_DSKTP_MODE=true
+            IS_DESKTOP_MODE=true
             shift
             ;;
         --shw-wins)
@@ -98,6 +98,8 @@ done
 
 fetch_workspaces() {
     WS_NAMES=()
+    WS_RAW_NAMES=()
+    WS_WIN_COUNTS=()
     WS_FOCUSED=()
     CUR_IDX=0
     local idx=0
@@ -106,11 +108,16 @@ fetch_workspaces() {
         for item in "${items[@]}"; do
             if [ -z "$item" ]; then continue; fi
             if [[ "$item" == *"*" ]]; then
-                WS_NAMES+=("${item%\*}")
+                local clean_nm="${item%\*}"
+                WS_NAMES+=("$clean_nm")
+                WS_RAW_NAMES+=("$clean_nm")
+                WS_WIN_COUNTS+=(0)
                 WS_FOCUSED+=("true")
                 CUR_IDX=$idx
             else
                 WS_NAMES+=("$item")
+                WS_RAW_NAMES+=("$item")
+                WS_WIN_COUNTS+=(0)
                 WS_FOCUSED+=("false")
             fi
             idx=$((idx + 1))
@@ -119,14 +126,36 @@ fetch_workspaces() {
         case "$DESKTOP_SESSION" in
             i3)
                 local ws_data
+                local tree_data
+                local ws_counts_map
                 ws_data=$(i3-msg -t get_workspaces 2>/dev/null)
                 [ -z "$ws_data" ] && return 1
+                tree_data=$(i3-msg -t get_tree 2>/dev/null)
+                ws_counts_map=$(echo "$tree_data" | jq -r '
+                    [.. | objects | select(.type == "workspace" and .name != "__i3_scratch")] |
+                    map({
+                        key: .name,
+                        value: ([.. | objects | select(.window != null and .window_type != "desktop") |
+                            select((.window_properties | (
+                                (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
+                                (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
+                                (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or
+                                (.instance == "xfdesktop"        and .class == "Xfdesktop"      and .title == "Desktop") or
+                                (.instance == "desktop_window"   and .class == "Caja"           and .title == "Desktop") or
+                            false)) | not)
+                        ] | length)
+                    }) | from_entries
+                ')
                 local parsed_ws
                 parsed_ws=$(echo "$ws_data" | jq -r '.[] | "\(.name) \(.focused)"')
                 [ "$REVERSE_ORDER" = true ] && parsed_ws=$(echo "$parsed_ws" | tac)
                 while read -r name focused; do
                     if [ -z "$name" ]; then continue; fi
+                    local win_cnt=0
+                    [ -n "$ws_counts_map" ] && win_cnt=$(echo "$ws_counts_map" | jq -r --arg k "$name" '.[$k] // 0')
                     WS_NAMES+=("$name")
+                    WS_RAW_NAMES+=("$name")
+                    WS_WIN_COUNTS+=("$win_cnt")
                     WS_FOCUSED+=("$focused")
                     [ "$focused" = "true" ] && CUR_IDX=$idx
                     idx=$((idx + 1))
@@ -134,13 +163,13 @@ fetch_workspaces() {
                 ;;
             *)
                 # LXDE|openbox or any EWMH compliant WM
-                local cur_ws_i
                 local ls_ws
+                ls_ws=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2}')
+                local cur_ws_i
                 local max_open_wins_ws_i
                 local max_non_empty_or_cur_ws_i
                 local ws_nms_len_nu
                 cur_ws_i=$(xdotool get_desktop 2>/dev/null)
-                ls_ws=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk '{print $2}')
                 max_open_wins_ws_i=-1
                 if [ -n "$ls_ws" ]; then
                     max_open_wins_ws_i=$(echo "$ls_ws" | sort -nu | tail -n 1)
@@ -173,25 +202,24 @@ fetch_workspaces() {
                     end_loop=$((ws_nms_len - 1))
                     step=1
                 fi
+                local ws_nms
+                ws_nms=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')
                 local i
+                local exact_win_cnt
                 local open_wins_count
                 local ws_disp_nm
                 local el
                 for ((i = start_loop; step == 1 ? i <= end_loop : i >= end_loop; i += step)); do
+                    exact_win_cnt=0
+                    [ -n "$ls_ws" ] && exact_win_cnt=$(echo "$ls_ws" | grep -c -w "$i")
                     if [ "$SHOW_WINS" = true ]; then
-                        open_wins_count=$(echo "$ls_ws" | grep -c -w "$i")
+                        open_wins_count=$exact_win_cnt
                     else
-                        if echo "$ls_ws" | grep -q -w "$i"; then
-                            open_wins_count=1
-                        else
-                            open_wins_count=0
-                        fi
+                        [ "$exact_win_cnt" -gt 0 ] && open_wins_count=1 || open_wins_count=0
                     fi
                     if [ "$open_wins_count" -eq 0 ] && [ "$i" -ne "$cur_ws_i" ]; then
                         continue
                     fi
-                    local ws_nms
-                    ws_nms=$(xprop -root _NET_DESKTOP_NAMES 2>/dev/null | awk -F'"' '{for(i=2; i<=NF; i+=2) {gsub(/[^0-9]/, "", $i); print ($i != "" ? $i : "404")}}')
                     ws_disp_nm=$(echo "$ws_nms" | awk -v ws_i="$i" 'NR == ws_i + 1 {print $0}')
                     if [ "$SHOW_WINS" = true ]; then
                         el="${open_wins_count}wins@ws${ws_disp_nm}"
@@ -199,6 +227,8 @@ fetch_workspaces() {
                         el="${ws_disp_nm}"
                     fi
                     WS_NAMES+=("$el")
+                    WS_RAW_NAMES+=("$ws_disp_nm")
+                    WS_WIN_COUNTS+=("$exact_win_cnt")
                     if [ "$i" -eq "$cur_ws_i" ]; then
                         WS_FOCUSED+=("true")
                         CUR_IDX=$idx
@@ -350,6 +380,21 @@ render_output() {
             indic_output="${indic_output}${sep_styled}${el_styled}"
         fi
     done
+    local ws_tooltip_lines=""
+    for ((i = 0; i < ${#WS_RAW_NAMES[@]}; i++)); do
+        local line="[${WS_RAW_NAMES[$i]}] ${WS_WIN_COUNTS[$i]} windows"
+        if [ -z "$ws_tooltip_lines" ]; then
+            ws_tooltip_lines="$line"
+        else
+            ws_tooltip_lines="${ws_tooltip_lines}
+${line}"
+        fi
+    done
+    TOOLTIP_TXT="$SCRIPT_NAME"
+    [ -n "$ws_tooltip_lines" ] && TOOLTIP_TXT="${TOOLTIP_TXT}
+${ws_tooltip_lines}"
+    TOOLTIP_TXT="${TOOLTIP_TXT}
+click to open rofi-windows-task-view-mac-mission-control.sh"
     if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
         local safe_pref
         local safe_suff
@@ -358,91 +403,45 @@ render_output() {
         local click_cmd="$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh"
         printf "<txt>%s%s%s</txt>\n" "$safe_pref" "$indic_output" "$safe_suff"
         printf "<txtclick>%s</txtclick>\n" "$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$click_cmd")"
-        printf "<tool>%s\nclick to open rofi-windows-task-view-mac-mission-control.sh</tool>\n" "$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$SCRIPT_NAME")"
+        printf "<tool>%s</tool>\n" "$("$HOME/willyhorizont.github.io/linux-debian-lxde/escape-xml.sh" "$TOOLTIP_TXT")"
     elif [ "$USE_PANGO" = true ]; then
         echo "${PREF}${indic_output}${SUFF}"
     else
         echo "${PREF}${indic_output}${SUFF} "
     fi
+    printf "\e[2J%s\n" "$TOOLTIP_TXT" 1>&2
 }
 
 handle_change() {
-    if [ "$IS_DSKTP_MODE" = true ]; then
+    if [ "$IS_DESKTOP_MODE" = true ]; then
         local cur_ws_i
+        local all_wins
         local open_wins_data
         local cur_ws_wins
-        local wid_desktop_in_cur_ws
-        local wids_desktop_in_other_ws
+        local ls_wid_desktop_mgr
         cur_ws_i=$(xdotool get_desktop 2>/dev/null)
-        open_wins_data=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh")
-        local desktop_manager_file
+        all_wins=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
+        open_wins_data=$(echo "$all_wins" | "$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" --stdin)
+        cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws {print $1}')
+        ls_wid_desktop_mgr=$(echo "$all_wins" | awk '(
+            ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") ||
+            ($7 == "spacefm.Spacefm" && $9 == "spacefm") ||
+            ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") ||
+            ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") ||
+            ($7 == "desktop_window.Caja" && $9 == "Desktop") ||
+        false) {print $1}')
+        local desktop_manager_file="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
         local desktop_manager
-        desktop_manager_file="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
         desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$desktop_manager_file" 2>/dev/null)
         [ -z "$desktop_manager" ] && desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
-        case "$desktop_manager" in
-            "nemo-desktop &")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
-                ;;
-            "spacefm --desktop &")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "spacefm.Spacefm" && $9 == "spacefm") {print $1}')
-                ;;
-            "pcmanfm --desktop &")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") {print $1}')
-                ;;
-            "xfdesktop &")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") {print $1}')
-                ;;
-            "caja --force-desktop --no-default-window &")
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "desktop_window.Caja" && $9 == "Desktop") {print $1}')
-                ;;
-            *)
-                cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ! ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
-                wids_desktop_in_other_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 != ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
-                wid_desktop_in_cur_ws=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") {print $1}')
-                ;;
-        esac
-        close_desktop_mgr() {
-            [ -z "$desktop_manager" ] && desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
-            case "$desktop_manager" in
-                "nemo-desktop &")
-                    nemo-desktop --quit >/dev/null 2>&1
-                    ;;
-                "spacefm --desktop &")
-                    for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
-                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
-                    done
-                    ;;
-                "pcmanfm --desktop &")
-                    pcmanfm --desktop-off >/dev/null 2>&1
-                    ;;
-                "xfdesktop &")
-                    xfdesktop --quit >/dev/null 2>&1
-                    ;;
-                "caja --force-desktop --no-default-window &")
-                    for wid_hex in $wids_desktop_in_other_ws $wid_desktop_in_cur_ws; do
-                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
-                    done
-                    ;;
-                *)
-                    nemo-desktop --quit >/dev/null 2>&1
-                    ;;
-            esac
-        }
-        [ -n "$wids_desktop_in_other_ws" ] && close_desktop_mgr
         if [ -n "$cur_ws_wins" ]; then
-            [ -n "$wid_desktop_in_cur_ws" ] && close_desktop_mgr
-        elif [ -z "$wid_desktop_in_cur_ws" ]; then
+            nemo-desktop --quit >/dev/null 2>&1
+            pcmanfm --desktop-off >/dev/null 2>&1
+            xfdesktop --quit >/dev/null 2>&1
+            for wid_hex in $ls_wid_desktop_mgr; do
+                [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
+            done
+        elif [ -z "$ls_wid_desktop_mgr" ]; then
             case "$DESKTOP_SESSION" in
                 i3)
                     i3-msg "exec --no-startup-id ${desktop_manager% &}" >/dev/null 2>&1
@@ -477,7 +476,7 @@ if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
     case "$DESKTOP_SESSION" in
         i3)
             pgrep -f ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-            setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e '\''.container.window_properties | (false or (.instance == "nemo-desktop" and .class == "Nemo-desktop" and .title == "Desktop") or (.instance == "spacefm" and .class == "Spacefm" and .title == "spacefm") or (.instance == "pcmanfm" and .class == "Pcmanfm" and .title == "pcmanfm") or (.instance == "xfdesktop" and .class == "Xfdesktop" and .title == "Desktop") or (.instance == "desktop_window" and .class == "Caja" and .title == "Desktop") or false)'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
+            setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e '\''.container.window_properties | ((.instance == "nemo-desktop" and .class == "Nemo-desktop" and .title == "Desktop") or (.instance == "spacefm" and .class == "Spacefm" and .title == "spacefm") or (.instance == "pcmanfm" and .class == "Pcmanfm" and .title == "pcmanfm") or (.instance == "xfdesktop" and .class == "Xfdesktop" and .title == "Desktop") or (.instance == "desktop_window" and .class == "Caja" and .title == "Desktop"))'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
         *)
             # LXDE|openbox or any EWMH compliant WM
@@ -488,17 +487,10 @@ if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
     exit 0
 fi
 
-TOOLTIP_TXT=$(cat << EOF
-$SCRIPT_NAME
-click to open rofi-windows-task-view-mac-mission-control.sh
-EOF
-)
-printf "%s" "$TOOLTIP_TXT" 1>&2
-
 case "$DESKTOP_SESSION" in
     i3)
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
-            if echo "$event" | jq -e '.container.window_properties | (false or
+            if [ "$IS_DESKTOP_MODE" = false ] && echo "$event" | jq -e '.container.window_properties | (
                 (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
                 (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
                 (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or

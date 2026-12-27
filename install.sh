@@ -139,6 +139,7 @@ git clone --depth=1 "https://${GH_HOST}/${REPO_PATH}" "$TARGET_DIR"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/log.sh" "Install Terminal Emulator"
 LS_PKG=(
+    "fastfetch"
     "fzf"
 
     "xfce4-terminal"
