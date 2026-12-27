@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.0" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.1" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,9 +27,8 @@ M="
 [old]
 
 [new]
--- save wid_hex where tux run to wid_hex_tux_container, kill tux only if unindle and cur_wid_hex not eq wid_hex_tux_container --;
-update start-desktop.sh, add idle.sh for i3, add idle.sh for awesome, fix xfce4-panel;
-big update in idle.sh, support i3 awesome;
+fix .windowignore, add desktop manager;
+fix ws.sh, fix --desktop-mode, sync .windowignore in i3;
 
 [working on]
 merge idle-indctr.sh idle-mgr.sh with idle.sh;

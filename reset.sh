@@ -42,9 +42,9 @@ setup_window_manager_config() {
     mkdir -p ~/willyhorizont.github.io/.config/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/.windowignore
     mkdir -p ~/willyhorizont.github.io/.config/i3/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
     mkdir -p ~/willyhorizont.github.io/.config/awesome/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/awesome/.windowignore ~/willyhorizont.github.io/.config/awesome/.windowignore
+    cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/awesome/.windowignore
 }
 
 if [ "$SYNC_WM_CONF_ONLY" = true ]; then
@@ -62,7 +62,7 @@ safe_set_gsettings() {
     local VALUE="$3"
     local GS_CMD="${GS:-gsettings}"
     if $GS_CMD list-keys "$SCHEMA" 2>/dev/null | grep -qx -- "$KEY"; then
-        $GS_CMD set "$SCHEMA" "$KEY" "$VALUE"
+        $GS_CMD set "$SCHEMA" "$KEY" "$VALUE" 2>/dev/null
     fi
 }
 
@@ -420,9 +420,9 @@ setup_web_browser_config() {
         local EPI="org.gnome.Epiphany"
         local EPI_WEB="org.gnome.Epiphany.web:/org/gnome/epiphany/web/"
         local EPI_UI="org.gnome.Epiphany.ui"
-        $GS reset-recursively "$EPI"
-        $GS reset-recursively "$EPI_WEB"
-        $GS reset-recursively "$EPI_UI"
+        $GS reset-recursively "$EPI" 2>/dev/null
+        $GS reset-recursively "$EPI_WEB" 2>/dev/null
+        $GS reset-recursively "$EPI_UI" 2>/dev/null
         safe_set_gsettings "$EPI" use-google-search-suggestions true
         safe_set_gsettings "$EPI" ask-for-default false
         safe_set_gsettings "$EPI" content-filters "['https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part1.json', 'https://github.com/bnema/ublock-webkit-filters/releases/latest/download/combined-part2.json']"

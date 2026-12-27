@@ -131,18 +131,61 @@ fetch_workspaces() {
                 ws_data=$(i3-msg -t get_workspaces 2>/dev/null)
                 [ -z "$ws_data" ] && return 1
                 tree_data=$(i3-msg -t get_tree 2>/dev/null)
-                ws_counts_map=$(echo "$tree_data" | jq -r '
-                    [.. | objects | select(.type == "workspace" and .name != "__i3_scratch")] |
+                local ignore_file="$HOME/willyhorizont.github.io/.config/i3/.windowignore"
+                local ignore_rules_json="[]"
+                if [ -f "$ignore_file" ]; then
+                    ignore_rules_json=$(awk '
+                        BEGIN { printf "[" ; first = 1 }
+                        {
+                            gsub(/^[ \t]+|[ \t]+$/, "");
+                            if ($0 == "" || $0 ~ /^#/) next;
+                            col1 = $1;
+                            sub(/^[^ \t]+[ \t]*/, "");
+                            title = $0;
+                            n = length(col1);
+                            best_pos = 0;
+                            best_dist = n + 1;
+                            for (k = 1; k <= n; k++) {
+                                if (substr(col1, k, 1) == ".") {
+                                    dist = k - (n + 1) / 2;
+                                    if (dist < 0) dist = -dist;
+                                    if (dist < best_dist) {
+                                        best_dist = dist;
+                                        best_pos = k;
+                                    }
+                                }
+                            }
+                            if (best_pos > 0) {
+                                inst = substr(col1, 1, best_pos - 1);
+                                cls  = substr(col1, best_pos + 1);
+                            } else {
+                                inst = col1;
+                                cls  = col1;
+                            }
+                            gsub(/\\/, "\\\\", inst); gsub(/"/, "\\\"", inst);
+                            gsub(/\\/, "\\\\", cls);  gsub(/"/, "\\\"", cls);
+                            gsub(/\\/, "\\\\", title); gsub(/"/, "\\\"", title);
+                            if (!first) printf ",";
+                            first = 0;
+                            printf "{\"inst\":\"%s\",\"cls\":\"%s\",\"title\":\"%s\"}", inst, cls, title;
+                        }
+                        END { printf "]" }
+                    ' "$ignore_file")
+                fi
+                ws_counts_map=$(echo "$tree_data" | jq -r --argjson rules "$ignore_rules_json" '
+                    [.. | objects | select(.type == "workspace")] |
                     map({
                         key: .name,
-                        value: ([.. | objects | select(.window != null and .window_type != "desktop") |
-                            select((.window_properties | (
-                                (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
-                                (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
-                                (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or
-                                (.instance == "xfdesktop"        and .class == "Xfdesktop"      and .title == "Desktop") or
-                                (.instance == "desktop_window"   and .class == "Caja"           and .title == "Desktop") or
-                            false)) | not)
+                        value: ([.. | objects | select(.window != null) |
+                            . as $win |
+                            select(([
+                                $rules[] |
+                                select(
+                                    ($win.window_properties.instance == .inst) and
+                                    ($win.window_properties.class == .cls) and
+                                    (.title == "" or (($win.window_properties.title // "") | test(.title)))
+                                )
+                            ] | length) == 0)
                         ] | length)
                     }) | from_entries
                 ')
@@ -424,11 +467,11 @@ handle_change() {
         open_wins_data=$(echo "$all_wins" | "$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" --stdin)
         cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws {print $1}')
         ls_wid_desktop_mgr=$(echo "$all_wins" | awk '(
-            ($7 == "nemo-desktop.Nemo-desktop" && $9 == "Desktop") ||
-            ($7 == "spacefm.Spacefm" && $9 == "spacefm") ||
-            ($7 == "pcmanfm.Pcmanfm" && $9 == "pcmanfm") ||
-            ($7 == "xfdesktop.Xfdesktop" && $9 == "Desktop") ||
-            ($7 == "desktop_window.Caja" && $9 == "Desktop") ||
+            ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") ||
+            ($7 == "spacefm.Spacefm"               && $9 == "spacefm") ||
+            ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") ||
+            ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") ||
+            ($7 == "desktop_window.Caja"           && $9 == "Desktop") ||
         false) {print $1}')
         local desktop_manager_file="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
         local desktop_manager
@@ -438,6 +481,8 @@ handle_change() {
             nemo-desktop --quit >/dev/null 2>&1
             pcmanfm --desktop-off >/dev/null 2>&1
             xfdesktop --quit >/dev/null 2>&1
+            # pkill -9 -f "spacefm --desktop" 2>/dev/null
+            # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
             for wid_hex in $ls_wid_desktop_mgr; do
                 [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
             done
@@ -490,7 +535,7 @@ fi
 case "$DESKTOP_SESSION" in
     i3)
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
-            if [ "$IS_DESKTOP_MODE" = false ] && echo "$event" | jq -e '.container.window_properties | (
+            if echo "$event" | jq -e '.container.window_properties | (
                 (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
                 (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
                 (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or
