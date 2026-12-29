@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.6" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,7 +27,7 @@ M="
 [old]
 
 [new]
-update i3 .windowignore, re add idle-window welcome-window;
+update toggle-desktop.sh, fix for i3;
 
 [working on]
 replace missing dependencies with handle-deps.sh;
