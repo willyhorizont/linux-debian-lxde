@@ -132,6 +132,7 @@ fetch_workspaces() {
                 [ -z "$ws_data" ] && return 1
                 tree_data=$(i3-msg -t get_tree 2>/dev/null)
                 local ignore_file="$HOME/willyhorizont.github.io/.config/i3/.windowignore"
+                [ ! -f "$ignore_file" ] && ignore_file="$HOME/willyhorizont.github.io/.config/.windowignore"
                 local ignore_rules_json="[]"
                 if [ -f "$ignore_file" ]; then
                     ignore_rules_json=$(awk '

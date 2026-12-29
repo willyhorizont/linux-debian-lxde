@@ -42,9 +42,9 @@ setup_window_manager_config() {
     mkdir -p ~/willyhorizont.github.io/.config/
     cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/.windowignore
     mkdir -p ~/willyhorizont.github.io/.config/i3/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
+    cp ~/willyhorizont.github.io/linux-debian-lxde/i3/.windowignore ~/willyhorizont.github.io/.config/i3/.windowignore
     mkdir -p ~/willyhorizont.github.io/.config/awesome/
-    cp ~/willyhorizont.github.io/linux-debian-lxde/.windowignore ~/willyhorizont.github.io/.config/awesome/.windowignore
+    cp ~/willyhorizont.github.io/linux-debian-lxde/awesome/.windowignore ~/willyhorizont.github.io/.config/awesome/.windowignore
 }
 
 if [ "$SYNC_WM_CONF_ONLY" = true ]; then

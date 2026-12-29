@@ -8,3 +8,5 @@ spacefm.Spacefm                         spacefm
 pcmanfm.Pcmanfm                         pcmanfm
 xfdesktop.Xfdesktop                     Desktop
 desktop_window.Caja                     Desktop
+welcome-window.XTerm
+idle-window.XTerm
