@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.2" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.4" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,11 +27,19 @@ M="
 [old]
 
 [new]
-fix awk multiline;
-fix start-desktop.sh, fix awk multiline;
-fix ws.sh, fix awk multiline;
+-- update .windowignore, add welcome-window --;
+update .windowignore, remove idle-window;
+update i3 config, remove xterm urxvt from tiling whitelist;
+-- update awesome rc lua config, add tiled win margin/padding top 16px on idle and locked --;
+update idle.sh, big updates;
+update idle-indctr.sh, big updates, support i3 awesome;
+update awesome rc lua config, big updates and fixes, remove xterm urxvt from tiling whitelist, add idle-indctr.sh;
+add handle-deps.sh;
+update start-desktop.sh, some updates and fixes;
+rename unshow-desktop.sh to toggle-desktop, add --show --unshow --toggle --status;
 
 [working on]
+replace missing dependencies with handle-deps.sh;
 merge idle-indctr.sh idle-mgr.sh with idle.sh;
 minstall more Widget theme;
 update awesome rc lua config ws widget, make it overflow scroll;

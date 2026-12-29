@@ -9,9 +9,10 @@ while true; do
     if [ ! -f "$CFG" ]; then
         mkdir -p "$CFG_DIR"
         cat << EOF > "$CFG"
+locker_command = xtrlock
 idle_time_in_sec = 120
-show_tux = True
 show_window = True
+show_tux = True
 EOF
     fi
     V_IDLE=$(grep -E '^idle_time_in_sec' "$CFG" | sed 's/[[:space:]]//g' | cut -d= -f2)

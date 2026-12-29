@@ -34,34 +34,13 @@ done
 
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle-indctr.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*decor-win.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle\.sh.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock\.sh.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*decor-win\.sh.*"
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libwhiskermenu.*so 1 .*whiskermenu Whisker Menu.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libdocklike.*so 2 .*docklike Docklike.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*libsystray.*so 4 .*systray Status Tray Plugin.*"
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
 
 get_genmon_ids
 for genmon_id in $GENMON_IDS; do
@@ -70,15 +49,42 @@ done
 
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xfce4.*wrapper.*"
 
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*ws.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*bt.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*net.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*cam.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*mic.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*vol.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*powr-indctr.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM.*"
+case "$DESKTOP_SESSION" in
+    awesome)
+        ;;
+    *)
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
+
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*ws\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle-indctr\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*bt\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*net\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*cam\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*mic\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*vol\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*powr-indctr\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock\.sh.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM\.sh.*"
+        ;;
+esac
 
 pkill -9 -x "xfce4-appfinder" 2>/dev/null
 pkill -9 -x "kupfer" 2>/dev/null
@@ -387,10 +393,10 @@ case "$DESKTOP_SESSION" in
     i3)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --desktop-mode </dev/null >/dev/null 2>&1
+        # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/win-decor.sh" >/dev/null 2>&1
         ;;
     awesome)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
-        # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/win-decor.sh" >/dev/null 2>&1
         ;;
     qtile)
         ;;

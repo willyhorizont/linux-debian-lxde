@@ -36,45 +36,56 @@ click to open idle-mgr.sh
 EOF
 )
 
+OUT_TXT=""
+format_out() {
+    local val="$1"
+    if $USE_PANGO; then
+        if $USE_DARK; then
+            OUT_TXT=""
+            OUT_TXT="${OUT_TXT}<span background='#000000' foreground='#CCFF00'>${val}</span>"
+        else
+            OUT_TXT=""
+            OUT_TXT="${OUT_TXT}<span background='#FFFFFF' foreground='#000000'>${val}</span>"
+        fi
+    else
+        OUT_TXT="${val}"
+    fi
+}
+
 print_indicator() {
-    local out_txt=""
     case "$DESKTOP_SESSION" in
-        LXDE|openbox)
+        LXDE|openbox|i3|awesome)
             if pgrep -x "xpenguins" >/dev/null; then
                 if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
                     echo "<txt></txt>"
                     echo "<tool></tool>"
                 else
-                    echo ""
+                    format_out ""
+                    echo "${OUT_TXT}"
                     printf "\e[2J\n" 1>&2
                 fi
             else
-                if $USE_PANGO; then
-                    if $USE_DARK; then
-                        out_txt="<span background='#000000' foreground='#CCFF00'>🐧</span>"
-                    else
-                        out_txt="<span background='#FFFFFF' foreground='#000000'>🐧</span>"
-                    fi
-                else
-                    out_txt="🐧"
-                fi
+                format_out "🐧"
                 if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
-                    echo "<txt>${out_txt}</txt>"
+                    echo "<txt>${OUT_TXT}</txt>"
                     echo "<txtclick>$CMD_CLICK</txtclick>"
                     echo "<tool>$TOOLTIP_TXT</tool>"
                 else
-                    echo "${out_txt}"
+                    echo "${OUT_TXT}"
                     printf "\e[2J%s\n" "$TOOLTIP_TXT" 1>&2
                 fi
             fi
             ;;
         *)
-            if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
-                echo "<txt></txt>"
-                echo "<tool></tool>"
-            else
-                echo ""
-                printf "\e[2J\n" 1>&2
+            if pgrep -x "xpenguins" >/dev/null; then
+                if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
+                    echo "<txt></txt>"
+                    echo "<tool></tool>"
+                else
+                    format_out ""
+                    echo "${OUT_TXT}"
+                    printf "\e[2J\n" 1>&2
+                fi
             fi
             ;;
     esac
@@ -83,7 +94,7 @@ print_indicator() {
 print_indicator
 
 case "$DESKTOP_SESSION" in
-    LXDE|openbox)
+    LXDE|openbox|i3|awesome)
         ;;
     *)
         exit 0

@@ -1,4 +1,4 @@
-Command=sh -c 'echo "<txt>| _ </txt><txtclick>xdotool key ctrl+super+d</txtclick><tool>Toggle Show Desktop</tool>"'
+Command=sh -c 'echo "<txt>| _ </txt><txtclick>$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh</txtclick><tool>Toggle Show Desktop</tool>"'
 UseLabel=0
 Text=(genmon)
 UpdatePeriod=86400000

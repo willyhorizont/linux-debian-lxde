@@ -52,7 +52,7 @@ while [[ $# -gt 0 ]]; do
             IS_DESKTOP_MODE=true
             shift
             ;;
-        --shw-wins)
+        --show-wins)
             SHOW_WINS=true
             shift
             ;;
@@ -498,7 +498,7 @@ handle_change() {
         fi
         return 0
     fi
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh"
+    "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --unshow >/dev/null 2>&1
     fetch_workspaces || return 0
     if [ "$IS_NUMERIZE_MODE" = true ]; then
         WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
@@ -526,7 +526,7 @@ if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
         *)
             # LXDE|openbox or any EWMH compliant WM
             pgrep -f ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
+            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1 ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
     esac
     exit 0
@@ -554,7 +554,7 @@ case "$DESKTOP_SESSION" in
             sleep 0.2
             case "$ln" in
                 _NET_ACTIVE_WINDOW*)
-                    "$HOME/willyhorizont.github.io/linux-debian-lxde/unshow-desktop.sh" --on-active-window-change
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1
                     ;;
                 *)
                     handle_change

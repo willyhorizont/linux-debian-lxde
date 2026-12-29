@@ -1,6 +1,6 @@
 #!/bin/bash
 
-SCRIPT_NAME="unshow-desktop.sh"
+SCRIPT_NAME="toggle-desktop.sh"
 
 case "$DESKTOP_SESSION" in
     LXDE|openbox)
@@ -11,12 +11,32 @@ case "$DESKTOP_SESSION" in
         ;;
 esac
 
-if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
-    exit 1
-fi
+"$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
 
-LOCK_FILE="/tmp/unshow-desktop.lock"
+ACTION="toggle"
+case "$1" in
+    --show)
+        ACTION="show"
+        ;;
+    --unshow)
+        ACTION="unshow"
+        ;;
+    --status)
+        ACTION="status"
+        ;;
+    --on-active-window-change)
+        ACTION="on-active-window-change"
+        ;;
+    "")
+        ACTION="toggle"
+        ;;
+    *)
+        echo "Usage: $SCRIPT_NAME [--show | --unshow | --status | --on-active-window-change]"
+        exit 1
+        ;;
+esac
+
+LOCK_FILE="/tmp/toggle-desktop.lock"
 exec 200>"$LOCK_FILE"
 flock -w 1 200 || exit 1
 
@@ -50,9 +70,9 @@ case "$DESKTOP_MANAGER" in
         ;;
 esac
 
-IS_DESKTOP_ACTIVE=false
-if { [ -n "$DESKTOP_WID_HEX" ] && [ "$CUR_ACTV_WIN_ID_HEX" = "$DESKTOP_WID_HEX" ]; } || xprop -id "$CUR_ACTV_WIN_ID_HEX" _NET_WM_WINDOW_TYPE 2>/dev/null | grep -q "_NET_WM_WINDOW_TYPE_DESKTOP"; then
-    IS_DESKTOP_ACTIVE=true
+IS_SHOWING_DESKTOP=false
+if { [ -n "$DESKTOP_WID_HEX" ] && [ "$CUR_ACTV_WIN_ID_HEX" = "$DESKTOP_WID_HEX" ]; } || xprop -id "$CUR_ACTV_WIN_ID_HEX" _NET_WM_WINDOW_TYPE 2>/dev/null | grep -q "_NET_WM_WINDOW_TYPE_DESKTOP" || xprop -root _NET_SHOWING_DESKTOP 2>/dev/null | grep -q "= 1"; then
+    IS_SHOWING_DESKTOP=true
 fi
 
 restore_hidden_wins_in_cur_ws() {
@@ -68,16 +88,46 @@ restore_hidden_wins_in_cur_ws() {
     done < <("$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$cur_ws_i" '$2 == ws {print $1}')
 }
 
-if [ "$1" != "--on-active-window-change" ]; then
-    if [ "$IS_DESKTOP_ACTIVE" = true ] || xprop -root _NET_SHOWING_DESKTOP 2>/dev/null | grep -q "= 1"; then
-        rm -f "$STATE_FILE"
-        xdotool key ctrl+super+d
-    fi
-else
-    if [ "$IS_DESKTOP_ACTIVE" = true ] || xprop -root _NET_SHOWING_DESKTOP 2>/dev/null | grep -q "= 1"; then
-        touch "$STATE_FILE"
-    elif [ -f "$STATE_FILE" ] && [ -n "$CUR_ACTV_WIN_ID_HEX" ]; then
-        rm -f "$STATE_FILE"
-        restore_hidden_wins_in_cur_ws
-    fi
-fi
+toggle_desktop() {
+    xdotool key ctrl+super+d
+    # xdotool key ctrl+meta+d
+    # xdotool key super+F3
+}
+
+case "$ACTION" in
+    "toggle")
+        if [ "$IS_SHOWING_DESKTOP" = true ]; then
+            rm -f "$STATE_FILE"
+        else
+            touch "$STATE_FILE"
+        fi
+        toggle_desktop
+        ;;
+    "show")
+        if [ "$IS_SHOWING_DESKTOP" = false ]; then
+            touch "$STATE_FILE"
+            toggle_desktop
+        fi
+        ;;
+    "unshow")
+        if [ "$IS_SHOWING_DESKTOP" = true ]; then
+            rm -f "$STATE_FILE"
+            toggle_desktop
+        fi
+        ;;
+    "status")
+        if [ "$IS_SHOWING_DESKTOP" = true ]; then
+            echo "showing"
+        else
+            echo "unshowing"
+        fi
+        ;;
+    "on-active-window-change")
+        if [ "$IS_SHOWING_DESKTOP" = true ]; then
+            touch "$STATE_FILE"
+        elif [ -f "$STATE_FILE" ] && [ -n "$CUR_ACTV_WIN_ID_HEX" ]; then
+            rm -f "$STATE_FILE"
+            restore_hidden_wins_in_cur_ws
+        fi
+        ;;
+esac

@@ -345,7 +345,10 @@ local function create_stream_pango_widget(opts)
         ls_err_ln = {}
         local pid = awful.spawn.with_line_callback(opts.cmd, {
             stdout = function(line)
-                if line and line ~= "" then
+                if line == nil then return end
+                if line == "" then
+                    tb.text = ""
+                else
                     tb.markup = line
                 end
             end,
@@ -1288,6 +1291,7 @@ local function toggle_show_desktop()
         end
     end
 end
+_G.toggle_show_desktop = toggle_show_desktop
 
 local function run_vol_cmd(cmd)
     awful.spawn.easy_async_with_shell(cmd, function()
@@ -1517,6 +1521,10 @@ awful.screen.connect_for_each_screen(function(s)
     s.mysystray_container:connect_signal("mouse::leave", function()
         s.mysystray_container.bg = "#00000000"
     end)
+    local w_idle = create_stream_pango_widget({
+        cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/idle-indctr.sh --pango',
+        cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/idle-mgr.sh",
+    })
     local w_bt = create_stream_pango_widget({
         cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/bt.sh --indicator --pref "| " --pango',
         cmd_click = "x-terminal-emulator -e " .. home .. "/willyhorizont.github.io/linux-debian-lxde/bt.sh",
@@ -1582,6 +1590,7 @@ awful.screen.connect_for_each_screen(function(s)
             -- mykeyboardlayout,
             -- mytextclock,
             s.mysystray_container,
+            w_idle,
             w_bt,
             w_net,
             w_cam,
@@ -2041,8 +2050,6 @@ root.keys(globalkeys)
 -- Rules to apply to new clients (through the "manage" signal).
 local tiling_whitelist = {
     -- {{{ Mandatory
-    {                                         class = "XTerm",                                                      type = "normal", },
-    {                                         class = "URxvt",                                                      type = "normal", },
     -- }}}
     
     -- {{{ Office
@@ -2136,20 +2143,66 @@ local function is_tiling_allowed(c)
     return false
 end
 
-local desktop_mgr_props = {
-    sticky = true,
-    floating = true,
-    below = true,
-    ontop = false,
-    focusable = false,
-    border_width = 0,
-    titlebars_enabled = false,
-    skip_taskbar = true,
-    size_hints_honor = false,
+local desktop_managers = {
+    { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",    },
+    { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",    },
+    { instance = "pcmanfm",                   class = "Pcmanfm",                    name = "^pcmanfm$",    },
+    { instance = "xfdesktop",                 class = "Xfdesktop",                  name = "^Desktop$",    },
+    { instance = "desktop_window",            class = "Caja",                       name = "^Desktop$",    },
 }
+
+local function is_desktop_mgr(c)
+    if not c or not c.valid then return false end
+    local inst  = c.instance or ""
+    local cls   = c.class or ""
+    local title = c.name or ""
+    for _, dm in ipairs(desktop_managers) do
+        if inst == dm.instance and cls == dm.class and title:match(dm.name) then
+            return true
+        end
+    end
+    return false
+end
+
+local desktop_mgr_props = {
+    sticky            = true,
+    floating          = true,
+    fullscreen        = false,
+    maximized         = false,
+    below             = true,
+    ontop             = false,
+    border_width      = 0,
+    titlebars_enabled = false,
+    skip_taskbar      = true,
+    size_hints_honor  = false,
+}
+
+local function sync_desktop_mgr_geo(c)
+    if not c or not c.valid or not c.screen then return end
+    local wa = c.screen.workarea
+    local g  = c:geometry()
+    if g.x ~= wa.x or g.y ~= wa.y or g.width ~= wa.width or g.height ~= wa.height then
+        c:geometry(wa)
+    end
+end
+
 local function desktop_mgr_cb(c)
-    c:geometry(c.screen.workarea)
-    c:connect_signal("property::geometry", function() c:geometry(c.screen.workarea) end)
+    c.fullscreen   = false
+    c.maximized    = false
+    c.below        = true
+    c.ontop        = false
+    c.border_width = 0
+    c:lower()
+    sync_desktop_mgr_geo(c)
+    c:connect_signal("property::geometry", sync_desktop_mgr_geo)
+    c:connect_signal("property::fullscreen", function()
+        if c.fullscreen then c.fullscreen = false end
+        c:lower()
+    end)
+    c:connect_signal("property::ontop", function()
+        if c.ontop then c.ontop = false end
+        c:lower()
+    end)
 end
 
 awful.rules.rules = {
@@ -2181,14 +2234,14 @@ awful.rules.rules = {
         properties = { titlebars_enabled = true },
     },
     -- Desktop Manager rule
-    { rule = { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
-    { rule = { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
-    { rule = { instance = "pcmanfm",                   class = "Pcmanfm",                    name = "^pcmanfm$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
-    { rule = { instance = "xfdesktop",                 class = "Xfdesktop",                  name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
-    { rule = { instance = "desktop_window",            class = "Caja",                       name = "^Desktop$",             type = "desktop",    }, properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "nemo-desktop",              class = "Nemo-desktop",               name = "^Desktop$",                                  },             properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "spacefm",                   class = "Spacefm",                    name = "^spacefm$",                                  },             properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "pcmanfm",                   class = "Pcmanfm",                    name = "^pcmanfm$",                                  },             properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "xfdesktop",                 class = "Xfdesktop",                  name = "^Desktop$",                                  },             properties = desktop_mgr_props, callback = desktop_mgr_cb, },
+    { rule = { instance = "desktop_window",            class = "Caja",                       name = "^Desktop$",                                  },             properties = desktop_mgr_props, callback = desktop_mgr_cb, },
     -- Run Launcher and Menu rule
-    { rule = { instance = "rofi",                      class = "Rofi",                                                                            }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
-    { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder",                                                                 }, properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, buttons = gears.table.join(awful.button({ }, 1, function(c) c:emit_signal("request::activate", "mouse_click", { raise = true }) end)), } },
+    { rule = { instance = "rofi",                      class = "Rofi",                                                                            },             properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
+    { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder",                                                                 },             properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, buttons = gears.table.join(awful.button({ }, 1, function(c) c:emit_signal("request::activate", "mouse_click", { raise = true }) end)), } },
 }
 -- }}}
 
@@ -2214,19 +2267,29 @@ local function apply_window_mode(c)
 end
 
 client.connect_signal("manage", function (c)
-    -- Set the windows at the slave,
-    -- i.e. put it at the end of others instead of setting it master.
-    -- if not awesome.startup then awful.client.setslave(c) end
-    if awesome.startup
-      and not c.size_hints.user_position
-      and not c.size_hints.program_position then
-        -- Prevent clients from being unreachable after screen count changes.
-        awful.placement.no_offscreen(c)
-    end
+    -- -- Set the windows at the slave,
+    -- -- i.e. put it at the end of others instead of setting it master.
+    -- -- if not awesome.startup then awful.client.setslave(c) end
+    -- if awesome.startup
+    --   and not c.size_hints.user_position
+    --   and not c.size_hints.program_position then
+    --     -- Prevent clients from being unreachable after screen count changes.
+    --     awful.placement.no_offscreen(c)
+    -- end
+    c.hidden               = false
+    c.minimized            = false
     c.maximized            = false
     c.maximized_horizontal = false
     c.maximized_vertical   = false
+    awful.placement.no_offscreen(c)
     apply_window_mode(c)
+    if is_desktop_mgr(c) then
+        c.below = true
+        c.ontop = false
+        c:lower()
+    else
+        c:raise()
+    end
     if c.screen then
         awful.layout.arrange(c.screen)
     end
@@ -2252,9 +2315,17 @@ client.connect_signal("property::floating", function(c)
     end
 end)
 
+client.connect_signal("property::hidden", function(c)
+    if not c or not c.valid then return end
+    if c.hidden then
+        c.hidden = false
+    end
+end)
+
 client.connect_signal("property::minimized", function(c)
-    if not c or not c.valid or is_ignored_win(c) or is_launcher_win(c) then return end
-    if c.minimized and not is_tiling_allowed(c) then
+    if not c or not c.valid or is_desktop_mgr(c) then return end
+    local is_floating_layout = (c.screen and awful.layout.get(c.screen) == awful.layout.suit.floating)
+    if c.minimized and (not is_floating_layout or not is_tiling_allowed(c)) then
         c.minimized = false
     end
 end)
@@ -2285,6 +2356,7 @@ client.connect_signal("request::titlebars", function(c)
     float_btn:buttons(gears.table.join(
         awful.button({}, 1, function()
             if c.floating then
+                c.saved_float_geo      = c:geometry()
                 c.manual_tile_toggled  = true
                 c.manual_float_toggled = false
                 c.floating             = false
@@ -2293,8 +2365,26 @@ client.connect_signal("request::titlebars", function(c)
             else
                 c.manual_float_toggled = true
                 c.manual_tile_toggled  = false
+                c.fullscreen           = false
+                c.maximized            = false
+                c.maximized_horizontal = false
+                c.maximized_vertical   = false
                 c.floating             = true
                 c.ontop                = true
+                if c.saved_float_geo then
+                    c:geometry({
+                        width  = c.saved_float_geo.width,
+                        height = c.saved_float_geo.height,
+                    })
+                else
+                    local wa = c.screen and c.screen.workarea
+                    if wa then
+                        c:geometry({
+                            width  = math.floor(wa.width * 0.8),
+                            height = math.floor(wa.height * 0.8),
+                        })
+                    end
+                end
                 awful.placement.centered(c, { honor_workarea = true })
             end
             if c.screen then
@@ -2312,7 +2402,6 @@ client.connect_signal("request::titlebars", function(c)
     local function update_titlebar_buttons()
         if not c.valid or not c.screen then return end
         local is_floating_layout = (awful.layout.get(c.screen) == awful.layout.suit.floating)
-
         titlebar_btn_group:reset()
         if is_floating_layout then
             titlebar_btn_group:add(min_btn)
@@ -2384,7 +2473,16 @@ end)
 --     c:emit_signal("request::activate", "mouse_enter", {raise = false})
 -- end)
 
-client.connect_signal("focus", function(c) c.border_color = beautiful.border_focus or "#FF1493" end)
+client.connect_signal("focus", function(c)
+    if is_desktop_mgr(c) then
+        c.border_width = 0
+        c.below = true
+        c.ontop = false
+        c:lower()
+        return
+    end
+    c.border_color = beautiful.border_focus or "#FF1493"
+end)
 client.connect_signal("unfocus", function(c) c.border_color = beautiful.border_normal or "#666666" end)
 
 -- ws.sh --untrail-mode
