@@ -25,7 +25,9 @@ switch_workspace() {
             elif [ "$MOV_WS_MODE" = true ]; then
                 i3-msg "[workspace=\"$CUR_WS_NM\"] move container to workspace number $trgt_ws_nm" >/dev/null
             fi
-            i3-msg workspace "$trgt_ws_nm" >/dev/null
+            if [ "$STAY_CUR_WS" != true ]; then
+                i3-msg workspace "$trgt_ws_nm" >/dev/null
+            fi
             ;;
         *)
             # LXDE|openbox or any EWMH compliant WM
@@ -48,7 +50,9 @@ switch_workspace() {
                     [ -n "$WID_DEC" ] && xdotool set_desktop_for_window "$WID_DEC" "$trgt_ws_i"
                 done <<< "$CUR_WS_WIDS"
             fi
-            xdotool set_desktop "$trgt_ws_i"
+            if [ "$STAY_CUR_WS" != true ]; then
+                xdotool set_desktop "$trgt_ws_i"
+            fi
             ;;
     esac
 }
@@ -206,10 +210,11 @@ while [[ $# -gt 0 ]]; do
             FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=""; sub(/^[ \t]+/, ""); print}')
             shift
             ;;
-        --mov-cur-win)
+        --mov-cur-win|--move-away-cur-win)
             MODE_SELECTED=true
             MOV_WIN_MODE=true
             MOV_CUR_WIN_MODE=true
+            [ "$1" = "--move-away-cur-win" ] && STAY_CUR_WS=true
             TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
             if [ -z "$TRGT_WIN_ID_DEC" ]; then
                 notify-send "[$SCRIPT_NAME]" "Error: active window not found!"

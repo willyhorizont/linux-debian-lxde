@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.16" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.18" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -25,17 +25,13 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
-add txtclick on whatisthis to open fastfetch in xterm;
-update ws.sh, change to < > # x x x x x +;
-update ws-mgr, update --number only allow >= 0;
-update xpenguins theme, size = size / 2;
--- update i3, add xpenguins on second non active wins --;
 
 [new]
-update awesome rc lua config, fix ws widget not showing all ws;
+-- update awesome, change titlebar btn group to A/E - O X, - same as +, O same as E --;
+update awesome rc lua config, update cycle win and ws, fix move cur win, remove conditional titlebar button group from [A/E][X] nonfloating layout and [-][O/V][X] floating layout to [A/E][-][O/V][X] in every layout;
 
 [working on]
-update awesome, change titlebar btn group to A/E - O X, - same as +, O same as E
+update awesome rc lua config, limit max 1 floating win per ws and swap instead;
 update awesome ws, change + to bg black fg yellow, add # on the left;
 replace cp-and-replace-user-home.sh to replace-user-home.sh s d | cp;
 update desktop manager config, set ask instead of exec .desktop;

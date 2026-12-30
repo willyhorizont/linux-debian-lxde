@@ -1005,28 +1005,57 @@ local function add_new_ws()
     end
 end
 
-local function cycle_win_next()
-    awful.client.focus.byidx(1)
-    if client.focus then
-        client.focus:raise()
+local function cycle_all_wins(step)
+    local s = awful.screen.focused()
+    if not s then return end
+    local all_wins = {}
+    local seen = {}
+    for _, t in ipairs(s.tags) do
+        for _, c in ipairs(client.get(s)) do
+            if not seen[c] and not is_ignored_win(c) and is_client_on_tag(c, t) then
+                seen[c] = true
+                table.insert(all_wins, c)
+            end
+        end
+    end
+    local count = #all_wins
+    if count == 0 then return end
+    local cur_idx = nil
+    for i, c in ipairs(all_wins) do
+        if client.focus == c then
+            cur_idx = i
+            break
+        end
+    end
+    local next_idx
+    if cur_idx then
+        next_idx = ((cur_idx - 1 + step) % count) + 1
+    else
+        next_idx = (step > 0) and 1 or count
+    end
+    local target = all_wins[next_idx]
+    if target and target.valid then
+        if target.first_tag and not target.first_tag.selected then
+            target.first_tag:view_only()
+        end
+        target.minimized = false
+        target:emit_signal("request::activate", "cycle_win", { raise = true })
     end
 end
 
+local function cycle_win_next()
+    cycle_all_wins(1)
+end
+
 local function cycle_win_prev()
-    awful.client.focus.byidx(-1)
-    if client.focus then
-        client.focus:raise()
-    end
+    cycle_all_wins(-1)
 end
 
 local function smart_cycle_next()
     local s = awful.screen.focused()
     if not s then return end
     if awful.layout.get(s) == awful.layout.suit.floating then
-        awful.client.focus.byidx(1)
-        if client.focus then
-            client.focus:raise()
-        end
+        cycle_win_next()
     else
         local active_tags = {}
         local cur_pos = 1
@@ -1049,10 +1078,7 @@ local function smart_cycle_prev()
     local s = awful.screen.focused()
     if not s then return end
     if awful.layout.get(s) == awful.layout.suit.floating then
-        awful.client.focus.byidx(-1)
-        if client.focus then
-            client.focus:raise()
-        end
+        cycle_win_prev()
     else
         local active_tags = {}
         local cur_pos = 1
@@ -2039,7 +2065,7 @@ for i = 1, 10 do
                       if client.focus then
                           local tag = ensure_tag(client.focus.screen, i)
                           if tag then
-                              client.focus:move_to_tag(tag)
+                              client.focus:tags({ tag })
                               tag:view_only()
                           end
                       end
@@ -2055,9 +2081,9 @@ for i = 1, 10 do
                       local cur_tag = screen.selected_tag
                       local target_tag = ensure_tag(screen, i)
                       if cur_tag and target_tag and cur_tag ~= target_tag then
-                          for _, c in ipairs(cur_tag:clients()) do
-                              if not is_ignored_win(c) then
-                                  c:move_to_tag(target_tag)
+                          for _, c in ipairs(client.get(screen)) do
+                              if not is_ignored_win(c) and is_client_on_tag(c, cur_tag) then
+                                  c:tags({ target_tag })
                               end
                           end
                           target_tag:view_only()
@@ -2451,35 +2477,144 @@ client.connect_signal("request::titlebars", function(c)
             end
         end)
     ))
-    local min_btn    = awful.titlebar.widget.minimizebutton(c)
-    local max_btn    = awful.titlebar.widget.maximizedbutton(c)
-    local close_btn  = awful.titlebar.widget.closebutton(c)
+
+    local function get_next_empty_ws_num(s)
+        local max_ws_num = 1
+        for _, t in ipairs(s.tags) do
+            if t.selected or get_is_ws_not_empty(t) then
+                local num = tonumber(t.name)
+                if num and num > max_ws_num then
+                    max_ws_num = num
+                end
+            end
+        end
+        return max_ws_num + 1
+    end
+
+    local function count_cur_tag_wins(s, cur_tag)
+        if not s or not cur_tag then return 0 end
+        local cnt = 0
+        for _, win in ipairs(client.get(s)) do
+            if not is_ignored_win(win) and is_client_on_tag(win, cur_tag) then
+                cnt = cnt + 1
+            end
+        end
+        return cnt
+    end
+
+    -- [-] Move window to next empty workspace without switching workspace (--move-away-cur-win)
+    local min_btn = awful.titlebar.widget.minimizebutton(c)
+    min_btn:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            local s = c.screen
+            if not s then return end
+            local tgt_num = get_next_empty_ws_num(s)
+            local target_tag = ensure_tag(s, tgt_num)
+            if target_tag then
+                c:tags({ target_tag })
+                awful.layout.arrange(s)
+            end
+        end)
+    ))
+
+    -- [O] Move window to next empty workspace & follow (--mov-cur-win)
+    -- [V] When solo in workspace, tile together with the workspace on its left
+    local max_is_hovered = false
+    local max_btn = wibox.widget {
+        image  = beautiful.titlebar_maximized_button_focus_inactive,
+        resize = true,
+        widget = wibox.widget.imagebox,
+    }
+    local function update_max_btn_icon()
+        if not c.valid or not c.screen then return end
+        local cur_tag = c.first_tag
+        local is_solo = (count_cur_tag_wins(c.screen, cur_tag) <= 1)
+        if is_solo then
+            max_btn.image = max_is_hovered
+                and beautiful.titlebar_maximized_button_focus_active_hover
+                or  beautiful.titlebar_maximized_button_focus_active
+        else
+            max_btn.image = max_is_hovered
+                and beautiful.titlebar_maximized_button_focus_inactive_hover
+                or  beautiful.titlebar_maximized_button_focus_inactive
+        end
+    end
+    max_btn:connect_signal("mouse::enter", function()
+        max_is_hovered = true
+        update_max_btn_icon()
+    end)
+    max_btn:connect_signal("mouse::leave", function()
+        max_is_hovered = false
+        update_max_btn_icon()
+    end)
+    max_btn:buttons(gears.table.join(
+        awful.button({}, 1, function()
+            local s = c.screen
+            if not s then return end
+            local cur_tag = c.first_tag
+            local is_solo = (count_cur_tag_wins(s, cur_tag) <= 1)
+            if is_solo then
+                -- [V] Tile together with the workspace on the left
+                local left_tag = nil
+                for _, t in ipairs(s.tags) do
+                    if t == cur_tag then
+                        break
+                    end
+                    if get_is_ws_not_empty(t) then
+                        left_tag = t
+                    end
+                end
+                if not left_tag and cur_tag and cur_tag.index > 1 then
+                    left_tag = s.tags[cur_tag.index - 1]
+                end
+                if left_tag then
+                    c.manual_tile_toggled  = true
+                    c.manual_float_toggled = false
+                    c.floating             = false
+                    c.ontop                = false
+                    c.above                = false
+                    c:tags({ left_tag })
+                    left_tag:view_only()
+                    awful.layout.arrange(s)
+                end
+            else
+                -- [O] Move window to next empty workspace & switch to it
+                local tgt_num = get_next_empty_ws_num(s)
+                local target_tag = ensure_tag(s, tgt_num)
+                if target_tag then
+                    c:tags({ target_tag })
+                    target_tag:view_only()
+                    awful.layout.arrange(s)
+                end
+            end
+        end)
+    ))
+
+    local close_btn = awful.titlebar.widget.closebutton(c)
 
     local titlebar_btn_group = wibox.layout.fixed.horizontal()
     titlebar_btn_group.spacing = 4
+    titlebar_btn_group:add(float_btn)
+    titlebar_btn_group:add(min_btn)
+    titlebar_btn_group:add(max_btn)
+    titlebar_btn_group:add(close_btn)
 
-    local function update_titlebar_buttons()
-        if not c.valid or not c.screen then return end
-        local is_floating_layout = (awful.layout.get(c.screen) == awful.layout.suit.floating)
-        titlebar_btn_group:reset()
-        if is_floating_layout then
-            titlebar_btn_group:add(min_btn)
-            titlebar_btn_group:add(max_btn)
-        else
-            titlebar_btn_group:add(float_btn)
-        end
-        titlebar_btn_group:add(close_btn)
+    local function schedule_update_max_btn()
+        gears.timer.delayed_call(update_max_btn_icon)
     end
-
-    tag.connect_signal("property::layout", update_titlebar_buttons)
-    tag.connect_signal("property::selected", update_titlebar_buttons)
-    c:connect_signal("property::screen", update_titlebar_buttons)
+    client.connect_signal("manage", schedule_update_max_btn)
+    client.connect_signal("unmanage", schedule_update_max_btn)
+    client.connect_signal("tagged", schedule_update_max_btn)
+    client.connect_signal("untagged", schedule_update_max_btn)
+    tag.connect_signal("property::selected", schedule_update_max_btn)
     c:connect_signal("unmanage", function()
-        tag.disconnect_signal("property::layout", update_titlebar_buttons)
-        tag.disconnect_signal("property::selected", update_titlebar_buttons)
+        client.disconnect_signal("manage", schedule_update_max_btn)
+        client.disconnect_signal("unmanage", schedule_update_max_btn)
+        client.disconnect_signal("tagged", schedule_update_max_btn)
+        client.disconnect_signal("untagged", schedule_update_max_btn)
+        tag.disconnect_signal("property::selected", schedule_update_max_btn)
     end)
-
-    update_titlebar_buttons()
+    update_max_btn_icon()
 
     awful.titlebar(c, { size = 16 }) : setup {
         { -- Left
@@ -2581,7 +2716,13 @@ end
 client.connect_signal("untagged", function(c)
     if not c or not c.valid or is_desktop_mgr(c) or c.class == "Xpenguins" then return end
     if #c:tags() == 0 and c.screen and c.screen.selected_tag then
-        c:move_to_tag(c.screen.selected_tag)
+        c:tags({ c.screen.selected_tag })
+    end
+end)
+client.connect_signal("tagged", function(c, new_tag)
+    if not c or not c.valid or is_desktop_mgr(c) or c.class == "Xpenguins" then return end
+    if #c:tags() > 1 and new_tag then
+        c:tags({ new_tag })
     end
 end)
 local function schedule_sync_trailing_ws()
