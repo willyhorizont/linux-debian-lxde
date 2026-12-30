@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.14" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.16" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -25,16 +25,34 @@ H=$(sed -e '/./,$!d' <<< "$H")
 # ! DON'T FORGET TO CHANGE COMMIT MESSAGE BEFORE RUNNING !!!!
 M="
 [old]
+add txtclick on whatisthis to open fastfetch in xterm;
+update ws.sh, change to < > # x x x x x +;
+update ws-mgr, update --number only allow >= 0;
+update xpenguins theme, size = size / 2;
+-- update i3, add xpenguins on second non active wins --;
 
 [new]
-replace missing dependencies checks with handle-deps.sh;
-update awesome rc lua config, small fix on --empty-ws-mode fix ghost welcome window;
-update ws.sh, small fix on --empty-ws-mode fix ghost welcome window;
+update awesome rc lua config, fix ws widget not showing all ws;
 
 [working on]
+update awesome, change titlebar btn group to A/E - O X, - same as +, O same as E
+update awesome ws, change + to bg black fg yellow, add # on the left;
+replace cp-and-replace-user-home.sh to replace-user-home.sh s d | cp;
+update desktop manager config, set ask instead of exec .desktop;
+prioritize local .desktop;
+delete XL theme;
+clone breeze theme;
+minstall python3-i3ipc;
+
 merge idle-indctr.sh idle-mgr.sh with idle.sh;
 minstall more Widget theme;
 update awesome rc lua config ws widget, make it overflow scroll;
+
+add swallow;
+try xmobar;
+try dwm default bar;
+try bspwm;
+try spectrwm default bar;
 
 try AwesomeWM bar (awful.widget.watch + awful.tooltip + widget:buttons(...));
 try Qtile bar (GenPollCommand / GenPollText + qtile-extras TooltipMixin + mouse_callbacks={'Button1': lazy.spawn(...)});
@@ -103,6 +121,7 @@ backup ~/.profile after another setup;
 remove LXfcDE;
 remove debian netinst based;
 add run-session*.sh to ~/.bashrc;
+add tuxcursor;
 "
 M=$(sed -e '/./,$!d' <<< "$M")
 M="$H

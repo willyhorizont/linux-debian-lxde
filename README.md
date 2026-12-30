@@ -1,4 +1,4 @@
-# LXDELOS | Debian LXDE Post Install Script
+# LXXLE | Debian LXDE XL Edition | Post Install Script
 
 Lightweight, ~800 MB RAM usage on idle, familiar workflow, familiar UI/UX, and familiar keybinds.  
 Automated post-installation setup and dotfile configuration for a **Debian LXDE** environment with **tiling window manager** support.

@@ -967,10 +967,20 @@ local function ensure_tag(s, target_num)
     return s.tags[target_num]
 end
 
+local function is_client_on_tag(c, t)
+    if not c or not c.valid or not t then return false end
+    for _, ct in ipairs(c:tags()) do
+        if ct == t then
+            return true
+        end
+    end
+    return false
+end
+
 local function get_is_ws_not_empty(t)
-    if not t then return false end
-    for _, c in ipairs(t:clients()) do
-        if not is_ignored_win(c) then
+    if not t or not t.screen then return false end
+    for _, c in ipairs(client.get(t.screen)) do
+        if not is_ignored_win(c) and is_client_on_tag(c, t) then
             return true
         end
     end
@@ -1068,10 +1078,10 @@ local function create_ws_widget(s)
     local ws_layout = wibox.layout.fixed.horizontal()
     ws_layout.spacing = 0
     local function count_tag_wins(t)
-        if not t then return 0 end
+        if not t or not t.screen then return 0 end
         local count = 0
-        for _, c in ipairs(t:clients()) do
-            if not is_ignored_win(c) then
+        for _, c in ipairs(client.get(t.screen)) do
+            if not is_ignored_win(c) and is_client_on_tag(c, t) then
                 count = count + 1
             end
         end
@@ -1234,11 +1244,20 @@ local function create_ws_widget(s)
             ws_layout:add(ws_box)
         end
     end
-    for _, sig in ipairs({ "manage", "unmanage", "tagged", "untagged", "property::skip_taskbar", "property::name" }) do
-        client.connect_signal(sig, update_ws)
+    local is_updating_ws = false
+    local function schedule_update_ws()
+        if is_updating_ws then return end
+        is_updating_ws = true
+        gears.timer.delayed_call(function()
+            is_updating_ws = false
+            update_ws()
+        end)
     end
-    tag.connect_signal("property::selected", update_ws)
-    tag.connect_signal("property::name", update_ws)
+    for _, sig in ipairs({ "manage", "unmanage", "tagged", "untagged", "property::skip_taskbar", "property::name", "property::hidden" }) do
+        client.connect_signal(sig, schedule_update_ws)
+    end
+    tag.connect_signal("property::selected", schedule_update_ws)
+    tag.connect_signal("property::name", schedule_update_ws)
     update_ws()
     return wibox.widget {
         ws_layout,
@@ -1518,7 +1537,7 @@ awful.screen.connect_for_each_screen(function(s)
         icon    = "workspace-switcher",
     })
     -- Create the custom dock & workspace switcher widgets
-    s.mydock = create_dock_widget(s)
+    s.suck_my_dock = create_dock_widget(s)
     s.myws   = create_ws_widget(s)
 
     -- wibar bottom panel
@@ -1601,7 +1620,7 @@ awful.screen.connect_for_each_screen(function(s)
             -- s.mypromptbox,
             s.btn_menu,
             s.btn_launcher,
-            s.mydock,
+            s.suck_my_dock,
             s.btn_taskview,
             s.myws,
             s.mylayoutbox_container,
@@ -2307,6 +2326,9 @@ client.connect_signal("manage", function (c)
     c.maximized            = false
     c.maximized_horizontal = false
     c.maximized_vertical   = false
+    if not is_desktop_mgr(c) and c.class ~= "Xpenguins" then
+        c.sticky = false
+    end
     awful.placement.no_offscreen(c)
     apply_window_mode(c)
     if false or
@@ -2349,6 +2371,13 @@ client.connect_signal("property::hidden", function(c)
     if not c or not c.valid then return end
     if c.hidden then
         c.hidden = false
+    end
+end)
+
+client.connect_signal("property::sticky", function(c)
+    if not c or not c.valid or is_desktop_mgr(c) or c.class == "Xpenguins" then return end
+    if c.sticky then
+        c.sticky = false
     end
 end)
 
