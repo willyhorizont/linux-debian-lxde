@@ -2,26 +2,13 @@
 
 SCRIPT_NAME="toggle-desktop.sh"
 
+"$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
+
 toggle_desktop() {
     xdotool key ctrl+super+d
     # xdotool key ctrl+meta+d
     # xdotool key super+F3
 }
-
-"$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
-
-case "$DESKTOP_SESSION" in
-    LXDE|openbox)
-        ;;
-    i3)
-        toggle_desktop
-        exit 0
-        ;;
-    *)
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
-        exit 1
-        ;;
-esac
 
 ACTION="toggle"
 case "$1" in
@@ -42,6 +29,25 @@ case "$1" in
         ;;
     *)
         echo "Usage: $SCRIPT_NAME [--show | --unshow | --status | --on-active-window-change]"
+        exit 1
+        ;;
+esac
+
+case "$DESKTOP_SESSION" in
+    LXDE|openbox)
+        ;;
+    i3)
+        case "$ACTION" in
+            "toggle")
+                toggle_desktop
+                exit 0
+                ;;
+        esac
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
+        exit 1
+        ;;
+    *)
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Unsupported DESKTOP_SESSION: [$DESKTOP_SESSION]"
         exit 1
         ;;
 esac

@@ -1102,6 +1102,7 @@ local function create_ws_widget(s)
                 hover_bg  = cur and "#33C2E6" or "#2A2A2A",
                 hover_fg  = cur and "#000000" or "#FFFFFF",
                 win_count = count_tag_wins(t),
+                tooltip   = string.format("%d windows", count_tag_wins(t)),
                 on_lmb    = function()
                     if s.close_dock_menu then s.close_dock_menu() end
                     t:view_only()
@@ -1116,12 +1117,26 @@ local function create_ws_widget(s)
                 hover_bg  = "#2A2A2A",
                 hover_fg  = "#FFFFFF",
                 win_count = count_tag_wins(target_tag),
+                tooltip   = (label == "<") and "click to go to prev ws" or "click to go to next ws",
                 on_lmb    = function()
                     if s.close_dock_menu then s.close_dock_menu() end
                     target_tag:view_only()
                 end,
             }
         end
+        table.insert(items, {
+            label     = "#",
+            bg_col    = "#CCFF00",
+            fg_col    = "#000000",
+            hover_bg  = "#B8E600",
+            hover_fg  = "#000000",
+            tooltip   = "click to go to other ws",
+            win_count = 0,
+            on_lmb    = function()
+                if s.close_dock_menu then s.close_dock_menu() end
+                awful.spawn.with_shell(home .. "/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws")
+            end,
+        })
         if n <= max_ws_count or max_ws_count < 3 then
             for i = 1, n do
                 table.insert(items, make_tag_entry(active_tags[i]))
@@ -1157,6 +1172,7 @@ local function create_ws_widget(s)
             hover_bg  = "#B8E600",
             hover_fg  = "#000000",
             win_count = 0,
+            tooltip   = "click to add new ws",
             on_lmb    = function()
                 if s.close_dock_menu then s.close_dock_menu() end
                 add_new_ws()
@@ -1200,10 +1216,10 @@ local function create_ws_widget(s)
                 ws_box.bg = entry.bg_col
                 tb.markup = normal_markup
             end)
-            if entry.win_count and entry.win_count > 1 then
+            if entry.tooltip then
                 awful.tooltip {
                     objects      = { ws_box },
-                    text         = string.format("%d windows", entry.win_count),
+                    text         = entry.tooltip,
                     delay_show   = 0.2,
                     bg           = "#000000",
                     fg           = "#CCFF00",
@@ -1413,24 +1429,32 @@ awful.screen.connect_for_each_screen(function(s)
         interval = 30,
     })
     local w_space = create_free_text_widget({
-        txt = " SPACE ",
+        txt       = " SPACE ",
+        cmd_click = "xdg-open https://willyhorizont.github.io",
+        tooltip   = "https://willyhorizont.github.io",
     })
     local w_available = create_free_text_widget({
-        txt = " AVAILABLE ",
+        txt       = " AVAILABLE ",
+        cmd_click = "xdg-open https://willyhorizont.github.io",
+        tooltip   = "https://willyhorizont.github.io",
     })
     local w_whatisthis = create_free_text_widget({
-        txt    = " " .. desktop_session .. " @ Linux Debian LXDE ",
-        pref   = "|",
-        suff   = "",
-        val_bg = "#CCFF00",
-        val_fg = "#000000",
+        txt       = " " .. desktop_session .. " @ Linux Debian LXDE ",
+        pref      = "|",
+        suff      = "",
+        val_bg    = "#CCFF00",
+        val_fg    = "#000000",
+        cmd_click = 'x-terminal-emulator -e sh -c "fastfetch; exec $SHELL" &',
+        tooltip   = "click to open fastfetch",
     })
     local w_whoami = create_free_text_widget({
-        txt    = " willyhorizont.github.io ",
-        pref   = "|",
-        suff   = "",
-        val_bg = "#00ADD8",
-        val_fg = "#000000",
+        txt       = " willyhorizont.github.io ",
+        pref      = "|",
+        suff      = "",
+        val_bg    = "#00ADD8",
+        val_fg    = "#000000",
+        cmd_click = "xdg-open https://willyhorizont.github.io",
+        tooltip   = "click to open https://willyhorizont.github.io",
     })
     local w_suckmyclock = create_pango_cmd_widget({
         cmd       = home .. '/willyhorizont.github.io/linux-debian-lxde/SuckMyClock-c --pango --pref "| " --suff " "',
@@ -2242,6 +2266,8 @@ awful.rules.rules = {
     -- Run Launcher and Menu rule
     { rule = { instance = "rofi",                      class = "Rofi",                                                                            },             properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, }, },
     { rule = { instance = "xfce4-appfinder",           class = "Xfce4-appfinder",                                                                 },             properties = { floating = true, border_width = 0, titlebars_enabled = false, ontop = true, placement = awful.placement.centered, buttons = gears.table.join(awful.button({ }, 1, function(c) c:emit_signal("request::activate", "mouse_click", { raise = true }) end)), } },
+    -- Idle rule
+    { rule = { instance = "xpenguins",                 class = "Xpenguins",                                                                       },             properties = { floating = true, border_width = 0, titlebars_enabled = false, focusable = false, skip_taskbar = true, sticky = true, below = true, ontop = false } },
 }
 -- }}}
 
@@ -2283,7 +2309,11 @@ client.connect_signal("manage", function (c)
     c.maximized_vertical   = false
     awful.placement.no_offscreen(c)
     apply_window_mode(c)
-    if is_desktop_mgr(c) then
+    if false or
+        is_desktop_mgr(c) or
+        c.class == "Xpenguins" or
+        false then
+        c.border_width = 0
         c.below = true
         c.ontop = false
         c:lower()

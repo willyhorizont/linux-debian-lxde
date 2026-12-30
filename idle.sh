@@ -127,48 +127,28 @@ fi
 
 IDLE_TM_MS=$((IDLE_TM_SEC * 1000))
 
-case "$DESKTOP_SESSION" in
-    LXDE|openbox|i3|awesome)
-        if $SHOW_FASTFETCH_WIN; then
-            echo "Opening welcome-window..."
-            xterm -name "welcome-window" -geometry 88x33 -hold -e fastfetch &
-            while true; do
-                if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "welcome-window.XTerm" && $9 == "fastfetch" {print $0}' 2>/dev/null)" ]; then
-                    break
-                fi
-                sleep 0.2
-            done
-        fi
-        ;;
-    qtile)
-        # COMING SOON
-        ;;
-    notion)
-        # COMING SOON
-        ;;
-    *)
-        # COMING SOON
-        ;;
-esac
-
 DID_IDLE_SHOW_DESKTOP=false
 
 while true; do
     CUR_IDLE_MS=$(xprintidle 2>/dev/null)
-    CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
-    CUR_ACTV_WIN_ID_HEX=""
-    IS_CUR_ACTV_WIN_MAXED=false
-    if [ -n "$CUR_ACTV_WIN_ID_DEC" ]; then
-        CUR_ACTV_WIN_ID_HEX=$(printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
-        CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_DEC" _NET_WM_STATE 2>/dev/null)
-        [ -z "$CUR_ACTV_WIN_STATE" ] && CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_HEX" _NET_WM_STATE 2>/dev/null)
-        if echo "$CUR_ACTV_WIN_STATE" | grep -qE "MAXIMIZED_HORZ|MAXIMIZED_VERT" && ! echo "$CUR_ACTV_WIN_STATE" | grep -q "HIDDEN"; then
-            IS_CUR_ACTV_WIN_MAXED=true
-        fi
-    fi
+    case "$DESKTOP_SESSION" in
+        LXDE|openbox)
+            CUR_ACTV_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
+            CUR_ACTV_WIN_ID_HEX=""
+            IS_CUR_ACTV_WIN_MAXED=false
+            if [ -n "$CUR_ACTV_WIN_ID_DEC" ]; then
+                CUR_ACTV_WIN_ID_HEX=$(printf "0x%08x" "$CUR_ACTV_WIN_ID_DEC" 2>/dev/null)
+                CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_DEC" _NET_WM_STATE 2>/dev/null)
+                [ -z "$CUR_ACTV_WIN_STATE" ] && CUR_ACTV_WIN_STATE=$(xprop -id "$CUR_ACTV_WIN_ID_HEX" _NET_WM_STATE 2>/dev/null)
+                if echo "$CUR_ACTV_WIN_STATE" | grep -qE "MAXIMIZED_HORZ|MAXIMIZED_VERT" && ! echo "$CUR_ACTV_WIN_STATE" | grep -q "HIDDEN"; then
+                    IS_CUR_ACTV_WIN_MAXED=true
+                fi
+            fi
+            ;;
+    esac
     ALL_WINS=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
-    FASTFETCH_WELCOME_WIN_ID_HEX=$(echo "$ALL_WINS" | awk '$7 == "welcome-window.XTerm" && $9 == "fastfetch" {print $1; exit}' 2>/dev/null)
-    FASTFETCH_IDLE_WIN_ID_HEX=$(echo "$ALL_WINS" | awk '$7 == "idle-window.XTerm" && $9 == "fastfetch" {print $1; exit}' 2>/dev/null)
+    FASTFETCH_WELCOME_WIN_ID_HEX=$(echo "$ALL_WINS" | awk '$7 == "welcome-window.XTerm" {print $1; exit}' 2>/dev/null)
+    FASTFETCH_IDLE_WIN_ID_HEX=$(echo "$ALL_WINS" | awk '$7 == "idle-window.XTerm" {print $1; exit}' 2>/dev/null)
     if pgrep -x "xpenguins" >/dev/null; then TUX_ALIVE=true; else TUX_ALIVE=false; fi
     if [ "${CUR_IDLE_MS:-0}" -ge "$IDLE_TM_MS" ]; then IS_IDLE=true; else IS_IDLE=false; fi
     if pgrep -x "$LOCKER_CMD" >/dev/null; then IS_LOCKED=true; else IS_LOCKED=false; fi
@@ -248,6 +228,8 @@ while true; do
                 ( "" || \
                     "$IS_IDLE" == true || \
                     "$IS_LOCKED" == true || \
+                    -n "$FASTFETCH_WELCOME_WIN_ID_HEX" || \
+                    -n "$FASTFETCH_IDLE_WIN_ID_HEX" || \
                 "" ) && \
                 true ]]; then
                 IS_ACTION_DEPLOY_TUX=true
@@ -257,6 +239,8 @@ while true; do
                 "$TUX_ALIVE" == true && \
                 "$IS_IDLE" == false && \
                 "$IS_LOCKED" == false && \
+                -z "$FASTFETCH_WELCOME_WIN_ID_HEX" && \
+                -z "$FASTFETCH_IDLE_WIN_ID_HEX" && \
                 true ]]; then
                 IS_ACTION_KILL_TUX=true
             fi
@@ -274,7 +258,10 @@ while true; do
     case "$DESKTOP_SESSION" in
         awesome)
             CUR_WS_I=$(xdotool get_desktop 2>/dev/null)
-            CUR_WS_VISIBLE_WINS=$(echo "$ALL_WINS" | "$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" | awk -v ws="$CUR_WS_I" '$2 == ws {print $1}')
+            CUR_WS_VISIBLE_WINS=$(echo "$ALL_WINS" | "$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" --stdin | awk -v ws="$CUR_WS_I" '$2 == ws && !(\
+                ($7 == "welcome-window.XTerm"       ) || \
+                ($7 == "idle-window.XTerm"          ) || \
+            false) {print $1}')
             ;;
     esac
     if [[ "$IS_ACTION_OPEN_IDLE_WINDOW" == true ]]; then
@@ -289,9 +276,9 @@ while true; do
                 fi
                 ;;
         esac
-        xterm -name "idle-window" -geometry 88x33 -hold -e fastfetch &
+        setsid -f xterm -name "idle-window" -geometry 88x33 -hold -e fastfetch </dev/null >/dev/null 2>&1
         while true; do
-            if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "idle-window.XTerm" && $9 == "fastfetch" {print $0}' 2>/dev/null)" ]; then
+            if [ -n "$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh" | awk '$7 == "idle-window.XTerm" {print $0}' 2>/dev/null)" ]; then
                 break
             fi
             sleep 0.2
@@ -333,6 +320,7 @@ while true; do
         case "$DESKTOP_SESSION" in
             awesome)
                 if [[ "$DID_IDLE_SHOW_DESKTOP" == true ]]; then
+                    sleep 0.2
                     awesome-client 'toggle_show_desktop()' >/dev/null 2>&1
                     DID_IDLE_SHOW_DESKTOP=false
                 fi

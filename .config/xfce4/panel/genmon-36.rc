@@ -1,4 +1,4 @@
-Command=sh -c '$HOME/willyhorizont.github.io/linux-debian-lxde/xfce4-panel-btn.sh --pref "" --suff "" --val-bg "#CCFF00" --val-fg "#000000" --pango --mode xfce4-panel --txt " + " --cmd-click "xdotool key ctrl+super+n" --hover-txt "click to add new ws"'
+Command=sh -c '$HOME/willyhorizont.github.io/linux-debian-lxde/xfce4-panel-btn.sh --pref "" --suff "" --val-bg "#CCFF00" --val-fg "#000000" --pango --mode xfce4-panel --txt " # " --cmd-click "$HOME/willyhorizont.github.io/linux-debian-lxde/rofi-windows-task-view-mac-mission-control.sh --goto-ws" --hover-txt "click to go to other ws"'
 UseLabel=0
 Text=(genmon)
 UpdatePeriod=86400000

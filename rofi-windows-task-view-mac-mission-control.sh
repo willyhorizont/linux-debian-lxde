@@ -35,7 +35,11 @@ switch_workspace() {
             ;;
         *)
             # LXDE|openbox or any EWMH compliant WM
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --unshow >/dev/null 2>&1
+            case "$DESKTOP_SESSION" in
+                LXDE|openbox)
+                    "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --unshow >/dev/null 2>&1
+                    ;;
+            esac
             local ws_nms_len
             local trgt_ws_i
             trgt_ws_i=$((trgt_ws_nm - 1))

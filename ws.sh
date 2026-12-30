@@ -4,23 +4,17 @@ SCRIPT_NAME="ws.sh"
 
 case "$DESKTOP_SESSION" in
     i3)
-        if ! command -v jq >/dev/null 2>&1; then
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [jq]"
-            exit 1
-        fi
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool jq || exit 1
         ;;
     *)
         # LXDE|openbox or any EWMH compliant WM
-        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
-            exit 1
-        fi
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
         ;;
 esac
 
 IS_UNTRAIL_MODE=false
 IS_NUMERIZE_MODE=false
-IS_DESKTOP_MODE=false
+IS_EMPTY_WS_MODE=false
 SHOW_WINS=false
 REVERSE_ORDER=false
 USE_PANGO=false
@@ -48,8 +42,8 @@ while [[ $# -gt 0 ]]; do
             IS_NUMERIZE_MODE=true
             shift
             ;;
-        --desktop-mode)
-            IS_DESKTOP_MODE=true
+        --empty-ws-mode)
+            IS_EMPTY_WS_MODE=true
             shift
             ;;
         --show-wins)
@@ -456,54 +450,95 @@ click to open rofi-windows-task-view-mac-mission-control.sh"
     printf "\e[2J%s\n" "$TOOLTIP_TXT" 1>&2
 }
 
+close_desktop_mgr() {
+    nemo-desktop --quit >/dev/null 2>&1
+    pcmanfm --desktop-off >/dev/null 2>&1
+    xfdesktop --quit >/dev/null 2>&1
+    # pkill -9 -f "spacefm --desktop" 2>/dev/null
+    # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
+    for wid_hex in "$@"; do
+        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
+    done
+}
+
+PREV_WS_I=""
+
 handle_change() {
-    if [ "$IS_DESKTOP_MODE" = true ]; then
+    if [ "$IS_EMPTY_WS_MODE" = true ]; then
         local cur_ws_i
         local all_wins
         local open_wins_data
         local cur_ws_wins
-        local ls_wid_desktop_mgr
+        local cur_ws_welcome_win
+        local other_ws_welcome_win
         cur_ws_i=$(xdotool get_desktop 2>/dev/null)
         all_wins=$("$HOME/willyhorizont.github.io/linux-debian-lxde/wmctrl-lxcapg.sh")
         open_wins_data=$(echo "$all_wins" | "$HOME/willyhorizont.github.io/linux-debian-lxde/get-open-wins.sh" --stdin)
-        cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws {print $1}')
-        ls_wid_desktop_mgr=$(echo "$all_wins" | awk '(\
-            ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") || \
-            ($7 == "spacefm.Spacefm"               && $9 == "spacefm") || \
-            ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") || \
-            ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") || \
-            ($7 == "desktop_window.Caja"           && $9 == "Desktop") || \
+        cur_ws_wins=$(echo "$open_wins_data" | awk -v ws="$cur_ws_i" '$2 == ws && !(\
+            ($7 == "welcome-window.XTerm"                            ) || \
+            ($7 == "idle-window.XTerm"                               ) || \
         false) {print $1}')
-        local desktop_manager_file="$HOME/willyhorizont.github.io/.config/desktop-manager.sh"
-        local desktop_manager
-        desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$desktop_manager_file" 2>/dev/null)
-        [ -z "$desktop_manager" ] && desktop_manager=$("$HOME/willyhorizont.github.io/linux-debian-lxde/get-cmd-line.sh" "$HOME/willyhorizont.github.io/linux-debian-lxde/desktop-manager.sh" 2>/dev/null)
-        if [ -n "$cur_ws_wins" ]; then
-            nemo-desktop --quit >/dev/null 2>&1
-            pcmanfm --desktop-off >/dev/null 2>&1
-            xfdesktop --quit >/dev/null 2>&1
-            # pkill -9 -f "spacefm --desktop" 2>/dev/null
-            # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
-            for wid_hex in $ls_wid_desktop_mgr; do
-                [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
-            done
-        elif [ -z "$ls_wid_desktop_mgr" ]; then
-            case "$DESKTOP_SESSION" in
-                i3)
-                    i3-msg "exec --no-startup-id ${desktop_manager% &}" >/dev/null 2>&1
-                    ;;
-                *)
-                    setsid -f ${desktop_manager% &} >/dev/null 2>&1
-                    ;;
-            esac
-        fi
+        cur_ws_welcome_win=$(echo "$all_wins" | awk -v ws="$cur_ws_i" '$2 == ws && $7 == "welcome-window.XTerm" {print $1}')
+        other_ws_welcome_win=$(echo "$all_wins" | awk -v ws="$cur_ws_i" '$2 != ws && $7 == "welcome-window.XTerm" {print $1}')
+        case "$DESKTOP_SESSION" in
+            i3)
+                local cur_ws_desktop_mgr
+                local other_ws_desktop_mgr
+                cur_ws_desktop_mgr=$(echo "$all_wins" | awk -v ws="$cur_ws_i" '$2 == ws && (\
+                    ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") || \
+                    ($7 == "spacefm.Spacefm"               && $9 == "spacefm") || \
+                    ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") || \
+                    ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") || \
+                    ($7 == "desktop_window.Caja"           && $9 == "Desktop") || \
+                false) {print $1}')
+                other_ws_desktop_mgr=$(echo "$all_wins" | awk -v ws="$cur_ws_i" '$2 != ws && (\
+                    ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") || \
+                    ($7 == "spacefm.Spacefm"               && $9 == "spacefm") || \
+                    ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") || \
+                    ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") || \
+                    ($7 == "desktop_window.Caja"           && $9 == "Desktop") || \
+                false) {print $1}')
+                if [ -n "$cur_ws_wins" ]; then
+                    close_desktop_mgr $cur_ws_desktop_mgr $other_ws_desktop_mgr
+                else
+                    [ -n "$other_ws_desktop_mgr" ] && close_desktop_mgr $other_ws_desktop_mgr
+                    [ -z "$cur_ws_desktop_mgr" ] && setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/setup-desktop-manager.sh" </dev/null >/dev/null 2>&1
+                fi
+                ;;
+        esac
+        case "$DESKTOP_SESSION" in
+            LXDE|openbox|i3|awesome)
+                if [ -n "$cur_ws_wins" ]; then
+                    for wid_hex in $cur_ws_welcome_win $other_ws_welcome_win; do
+                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
+                    done
+                    PREV_WS_I=""
+                else
+                    for wid_hex in $other_ws_welcome_win; do
+                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
+                    done
+                    if [ "$cur_ws_i" != "$PREV_WS_I" ] && [ -z "$cur_ws_welcome_win" ] && ! pgrep -f "xterm.*-name (welcome|idle)-window" >/dev/null 2>&1; then
+                        setsid -f xterm -name "welcome-window" -geometry 88x33 -hold -e fastfetch </dev/null >/dev/null 2>&1
+                    fi
+                    PREV_WS_I="$cur_ws_i"
+                fi
+                ;;
+        esac
         return 0
     fi
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --unshow >/dev/null 2>&1
+    case "$DESKTOP_SESSION" in
+        LXDE|openbox)
+            "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --unshow >/dev/null 2>&1
+            ;;
+    esac
     fetch_workspaces || return 0
     if [ "$IS_NUMERIZE_MODE" = true ]; then
-        WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
-        python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/numrz-wrkspc.py" "${WS_NMS_LEN:-1}"
+        case "$DESKTOP_SESSION" in
+            LXDE|openbox)
+                WS_NMS_LEN=$(xdotool get_num_desktops 2>/dev/null)
+                python3 "$HOME/willyhorizont.github.io/linux-debian-lxde/numrz-wrkspc.py" "${WS_NMS_LEN:-1}"
+                ;;
+        esac
     fi
     [ "$IS_UNTRAIL_MODE" = true ] && return 0
     build_visible_items
@@ -524,10 +559,10 @@ if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
             pgrep -f ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
             setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e '\''.container.window_properties | ((.instance == "nemo-desktop" and .class == "Nemo-desktop" and .title == "Desktop") or (.instance == "spacefm" and .class == "Spacefm" and .title == "spacefm") or (.instance == "pcmanfm" and .class == "Pcmanfm" and .title == "pcmanfm") or (.instance == "xfdesktop" and .class == "Xfdesktop" and .title == "Desktop") or (.instance == "desktop_window" and .class == "Caja" and .title == "Desktop"))'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
-        *)
+        LXDE|openbox)
             # LXDE|openbox or any EWMH compliant WM
             pgrep -f ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1 ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
+            setsid -f bash -c 'xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS 2>/dev/null | while read -r ln; do sleep 0.2; case "$ln" in _NET_ACTIVE_WINDOW*) case "$DESKTOP_SESSION" in LXDE|openbox) "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1 ;; *) [ "$IS_EMPTY_WS_MODE" = true ] && handle_change ;; esac ;; *) pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1 ;; esac; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
     esac
     exit 0
@@ -555,7 +590,14 @@ case "$DESKTOP_SESSION" in
             sleep 0.2
             case "$ln" in
                 _NET_ACTIVE_WINDOW*)
-                    "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1
+                    case "$DESKTOP_SESSION" in
+                        LXDE|openbox)
+                            "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1
+                            ;;
+                        *)
+                            [ "$IS_EMPTY_WS_MODE" = true ] && handle_change
+                            ;;
+                    esac
                     ;;
                 *)
                     handle_change

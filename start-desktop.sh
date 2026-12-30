@@ -33,8 +33,12 @@ while true; do
 done
 
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
-"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle\.sh.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*ws\.sh.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
+pkill -9 -f "xterm.*-name welcome-window" 2>/dev/null
+pkill -9 -f "xterm.*-name idle-window" 2>/dev/null
+
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*rofi-windows-taskbar-mac-dock\.sh.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*decor-win\.sh.*"
 
@@ -73,7 +77,6 @@ case "$DESKTOP_SESSION" in
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
 
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*ws\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle-indctr\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*bt\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*net\.sh.*"
@@ -81,8 +84,10 @@ case "$DESKTOP_SESSION" in
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*mic\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*vol\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*powr-indctr\.sh.*"
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock\.sh.*"
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM\.sh.*"
+
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*uptime.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SuckMyClock.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*SPRM.*"
         ;;
 esac
 
@@ -389,14 +394,16 @@ case "$DESKTOP_SESSION" in
         # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --untrail-mode --numerize-mode </dev/null >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --empty-ws-mode </dev/null >/dev/null 2>&1
         ;;
     i3)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
-        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --desktop-mode </dev/null >/dev/null 2>&1
-        # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/win-decor.sh" >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --empty-ws-mode </dev/null >/dev/null 2>&1
+        # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/decor-win.sh" >/dev/null 2>&1
         ;;
     awesome)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --empty-ws-mode </dev/null >/dev/null 2>&1
         ;;
     qtile)
         ;;

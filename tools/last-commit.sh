@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.8" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.12" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -28,6 +28,12 @@ M="
 
 [new]
 update toggle-desktop.sh, fix for i3;
+update i3 .windowignore, re remove idle-window welcome-window;
+update ws.sh, fix i3 open and close desktop manager on ws change, rename i3 --desktop-mode to --empty-ws-mode, update --empty-ws-mode to open fastfetch win on empty ws, add --empty-ws-mode feature for lxde openbox awesome, update --empty-ws-mode feature for i3;
+update start-desktop.sh, fix killing, add ws.sh --empty-ws-mode for lxde openbox awesome;
+update idle.sh, big updates and fixes, remove open welcome win, add open fastfetch win for awesome;
+update awesome rc lua config, fix tooltip, add gotows btn;
+update xfce4-panl, add gotows btn;
 
 [working on]
 replace missing dependencies with handle-deps.sh;
