@@ -1938,6 +1938,69 @@ globalkeys = gears.table.join(
     {}
 )
 
+local function set_client_tiling(c)
+    if not c or not c.valid then return end
+    if c.floating then
+        c.saved_float_geo = c:geometry()
+    end
+    c.manual_tile_toggled  = true
+    c.manual_float_toggled = false
+    c.floating             = false
+    c.ontop                = false
+    c.above                = false
+end
+
+local function set_client_floating(c)
+    if not c or not c.valid then return end
+    local s = c.screen
+    local cur_tag = c.first_tag or (s and s.selected_tag)
+    if s and cur_tag then
+        for _, other in ipairs(client.get(s)) do
+            if other ~= c and other.valid and other.floating and not is_ignored_win(other) and
+            other.instance ~= "welcome-window" and
+            other.instance ~= "idle-window" and
+            is_client_on_tag(other, cur_tag) then
+                set_client_tiling(other)
+            end
+        end
+    end
+    c.manual_float_toggled = true
+    c.manual_tile_toggled  = false
+    c.fullscreen           = false
+    c.maximized            = false
+    c.maximized_horizontal = false
+    c.maximized_vertical   = false
+    c.floating             = true
+    c.ontop                = true
+    if c.saved_float_geo then
+        c:geometry({
+            width  = c.saved_float_geo.width,
+            height = c.saved_float_geo.height,
+        })
+    else
+        local wa = s and s.workarea
+        if wa then
+            c:geometry({
+                width  = math.floor(wa.width * 0.8),
+                height = math.floor(wa.height * 0.8),
+            })
+        end
+    end
+    awful.placement.centered(c, { honor_workarea = true })
+end
+
+local function toggle_client_float_tile(c)
+    if not c or not c.valid then return end
+    if c.floating then
+        set_client_tiling(c)
+    else
+        set_client_floating(c)
+    end
+    if c.screen then
+        awful.layout.arrange(c.screen)
+    end
+end
+
 clientkeys = gears.table.join(
     -- awful.key({ modkey }, "f",
     --     function (c)
@@ -1955,6 +2018,8 @@ clientkeys = gears.table.join(
               {description = "kill focused window", group = "Window Manager"}),
     awful.key({ key_super, key_shift }, "q",   function (c) c:kill()                         end,
               {description = "kill focused window", group = "Window Manager"}),
+    awful.key({ key_super, "Control" }, "t", toggle_client_float_tile,
+              {description = "toggle floating",     group = "Window Manager"}),
     -- awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
     --           {description = "toggle floating", group = "client"}),
     -- awful.key({ modkey, "Control" }, "Return", function (c) c:swap(awful.client.getmaster()) end,
@@ -2330,6 +2395,22 @@ local function apply_window_mode(c)
         c.above                = false
         awful.layout.arrange(c.screen)
     elseif not is_tiling_allowed(c) and not c.manual_tile_toggled then
+        if true and
+        c.instance ~= "welcome-window" and
+        c.instance ~= "idle-window" and
+        true then
+            local cur_tag = c.first_tag or c.screen.selected_tag
+            if cur_tag then
+                for _, other in ipairs(client.get(c.screen)) do
+                    if other ~= c and other.valid and other.floating and not is_ignored_win(other) and
+                    other.instance ~= "welcome-window" and
+                    other.instance ~= "idle-window" and
+                    is_client_on_tag(other, cur_tag) then
+                        set_client_tiling(other)
+                    end
+                end
+            end
+        end
         c.floating  = true
         c.ontop     = true
         c.minimized = false
@@ -2440,41 +2521,7 @@ client.connect_signal("request::titlebars", function(c)
     local float_btn  = awful.titlebar.widget.floatingbutton(c)
     float_btn:buttons(gears.table.join(
         awful.button({}, 1, function()
-            if c.floating then
-                c.saved_float_geo      = c:geometry()
-                c.manual_tile_toggled  = true
-                c.manual_float_toggled = false
-                c.floating             = false
-                c.ontop                = false
-                c.above                = false
-            else
-                c.manual_float_toggled = true
-                c.manual_tile_toggled  = false
-                c.fullscreen           = false
-                c.maximized            = false
-                c.maximized_horizontal = false
-                c.maximized_vertical   = false
-                c.floating             = true
-                c.ontop                = true
-                if c.saved_float_geo then
-                    c:geometry({
-                        width  = c.saved_float_geo.width,
-                        height = c.saved_float_geo.height,
-                    })
-                else
-                    local wa = c.screen and c.screen.workarea
-                    if wa then
-                        c:geometry({
-                            width  = math.floor(wa.width * 0.8),
-                            height = math.floor(wa.height * 0.8),
-                        })
-                    end
-                end
-                awful.placement.centered(c, { honor_workarea = true })
-            end
-            if c.screen then
-                awful.layout.arrange(c.screen)
-            end
+            toggle_client_float_tile(c)
         end)
     ))
 

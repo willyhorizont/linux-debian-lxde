@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.18" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.20" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,11 +27,9 @@ M="
 [old]
 
 [new]
--- update awesome, change titlebar btn group to A/E - O X, - same as +, O same as E --;
-update awesome rc lua config, update cycle win and ws, fix move cur win, remove conditional titlebar button group from [A/E][X] nonfloating layout and [-][O/V][X] floating layout to [A/E][-][O/V][X] in every layout;
+update awesome rc lua config, limit max 1 floating win per ws and swap instead, add toggle float kb;
 
 [working on]
-update awesome rc lua config, limit max 1 floating win per ws and swap instead;
 update awesome ws, change + to bg black fg yellow, add # on the left;
 replace cp-and-replace-user-home.sh to replace-user-home.sh s d | cp;
 update desktop manager config, set ask instead of exec .desktop;
