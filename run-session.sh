@@ -62,17 +62,17 @@ while true; do
 done
 set_ws_nms_len 6
 
-goto_ws 5
-wid_vsc_lnx=$(wmctrl -l -x -G | awk -v wid_blckls="$wid_vsc_lxde" '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux") || index($0, "linux | ~/Codes/linux")) && $1 != wid_blckls {print $1}' 2>/dev/null)
-if [ -z "$wid_vsc_lnx" ]; then
-    code "$HOME/Codes/linux/" &
-fi
-while true; do
-    wid_vsc_lnx=$(wmctrl -l -x -G | awk -v wid_blckls="$wid_vsc_lxde" '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux") || index($0, "linux | ~/Codes/linux")) && $1 != wid_blckls {print $1}' 2>/dev/null)
-    [ -n "$wid_vsc_lnx" ] && break
-    sleep 0.2
-done
-set_ws_nms_len 6
+# goto_ws 5
+# wid_vsc_lnx=$(wmctrl -l -x -G | awk -v wid_blckls="$wid_vsc_lxde" '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux") || index($0, "linux | ~/Codes/linux")) && $1 != wid_blckls {print $1}' 2>/dev/null)
+# if [ -z "$wid_vsc_lnx" ]; then
+#     code "$HOME/Codes/linux/" &
+# fi
+# while true; do
+#     wid_vsc_lnx=$(wmctrl -l -x -G | awk -v wid_blckls="$wid_vsc_lxde" '$7 == "com.microsoft.vscode.com.microsoft.VSCode" && (index($0, "linux") || index($0, "linux | ~/Codes/linux")) && $1 != wid_blckls {print $1}' 2>/dev/null)
+#     [ -n "$wid_vsc_lnx" ] && break
+#     sleep 0.2
+# done
+# set_ws_nms_len 6
 
 goto_ws 3
 NEW_TABS=(

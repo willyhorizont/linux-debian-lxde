@@ -1,9 +1,13 @@
 #!/bin/bash
 
-if ! command -v inotifywait >/dev/null 2>&1; then
-    notify-send "[cam.sh] Error: missing dependencies [inotify-tools]"
-    exit 1
-fi
+SCRIPT_NAME="cam.sh"
+
+case "$DESKTOP_SESSION" in
+    *)
+        # LXDE|openbox or any EWMH compliant WM
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" inotifywait || exit 1
+        ;;
+esac
 
 CMD_CLICK="x-terminal-emulator -e $HOME/willyhorizont.github.io/linux-debian-lxde/cam.sh"
 
@@ -86,7 +90,7 @@ print_indicator() {
     fi
     local tooltip_txt
     tooltip_txt=$(cat << EOF
-cam.sh
+${SCRIPT_NAME}
 --ic-init    = ${IC_INIT}
 --ic-on      = ${IC_ON}
 --ic-standby = ${IC_STB}
@@ -149,7 +153,7 @@ fi
 
 while true; do
     clear
-    echo "cam.sh"
+    echo "$SCRIPT_NAME"
     get_cam_stat
     case "$STATE" in
         NONE)

@@ -2,10 +2,11 @@
 
 SCRIPT_NAME="clamp-floating-win.sh"
 
-if ! command -v jq >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [jq]"
-    exit 1
-fi
+case "$DESKTOP_SESSION" in
+    i3)
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" jq || exit 1
+        ;;
+esac
 
 WIN_INFO=$(i3-msg -t get_tree | jq -r '.. | objects | select(.focused == true) | "\(.floating) \(.rect.width) \(.rect.height)"' | head -n 1)
 

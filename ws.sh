@@ -517,7 +517,8 @@ handle_change() {
                     for wid_hex in $other_ws_welcome_win; do
                         [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
                     done
-                    if [ "$cur_ws_i" != "$PREV_WS_I" ] && [ -z "$cur_ws_welcome_win" ] && ! pgrep -f "xterm.*-name (welcome|idle)-window" >/dev/null 2>&1; then
+                    if [ "$cur_ws_i" != "$PREV_WS_I" ] && [ -z "$cur_ws_welcome_win" ] && ! pgrep -f "xterm.*-name idle-window" >/dev/null 2>&1; then
+                        pkill -9 -f "xterm.*-name welcome-window" 2>/dev/null
                         setsid -f xterm -name "welcome-window" -geometry 88x33 -hold -e fastfetch </dev/null >/dev/null 2>&1
                     fi
                     PREV_WS_I="$cur_ws_i"

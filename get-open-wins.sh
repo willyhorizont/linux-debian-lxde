@@ -1,10 +1,5 @@
 #!/bin/bash
 
-if ! command -v wmctrl >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[get-open-wins.sh] Error: missing dependencies [wmctrl]"
-    exit 1
-fi
-
 WINDOW_IGNORE_FILE="$HOME/willyhorizont.github.io/.config/.windowignore"
 
 case "$DESKTOP_SESSION" in

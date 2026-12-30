@@ -2,10 +2,12 @@
 
 SCRIPT_NAME="wmctrl-lxcapg.sh"
 
-if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-    "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
-    exit 1
-fi
+case "$DESKTOP_SESSION" in
+    *)
+        # LXDE|openbox or any EWMH compliant WM
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
+        ;;
+esac
 
 WINDOW_LIST=""
 

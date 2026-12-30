@@ -1,9 +1,13 @@
 #!/bin/bash
 
-if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-    echo "[dmn-auto-tiling.sh] Error: missing dependencies 'wmctrl xdotool'..."
-    exit 1
-fi
+SCRIPT_NAME="dmn-auto-tiling.sh"
+
+case "$DESKTOP_SESSION" in
+    *)
+        # LXDE|openbox or any EWMH compliant WM
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
+        ;;
+esac
 
 kb=""
 while [[ $# -gt 0 ]]; do

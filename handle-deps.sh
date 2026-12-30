@@ -1,6 +1,7 @@
 #!/bin/bash
 
 CALLER_NAME="unknown"
+USE_NOTIFY=false
 DEPS=()
 
 while [ "$#" -gt 0 ]; do
@@ -13,6 +14,10 @@ while [ "$#" -gt 0 ]; do
                 echo "Error: Missing value for --name!"
                 exit 1
             fi
+            ;;
+        --notify)
+            USE_NOTIFY=true
+            shift
             ;;
         *)
             DEPS+=("$1")
@@ -56,6 +61,9 @@ done
 
 if [ "${#MISSING_PKGS[@]}" -gt 0 ]; then
     "$HOME/willyhorizont.github.io/linux-debian-lxde/append-log-msg.sh" "[$CALLER_NAME] Error: missing dependencies [${MISSING_PKGS[*]}]"
+    if [ "$USE_NOTIFY" = true ] && command -v notify-send >/dev/null 2>&1; then
+        notify-send "[$CALLER_NAME]" "Error: missing dependencies [${MISSING_PKGS[*]}]"
+    fi
     exit 1
 fi
 

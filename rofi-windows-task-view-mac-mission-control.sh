@@ -4,17 +4,11 @@ SCRIPT_NAME="rofi-windows-task-view-mac-mission-control.sh"
 
 case "$DESKTOP_SESSION" in
     i3)
-        if ! command -v jq >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME] Error: missing dependencies [jq]"
-            exit 1
-        fi
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool jq || exit 1
         ;;
     *)
         # LXDE|openbox or any EWMH compliant WM
-        if ! command -v wmctrl >/dev/null 2>&1 || ! command -v xprop >/dev/null 2>&1 || ! command -v xdotool >/dev/null 2>&1; then
-            notify-send "[$SCRIPT_NAME] Error: missing dependencies [wmctrl x11-utils xdotool]"
-            exit 1
-        fi
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/handle-deps.sh" --name "$SCRIPT_NAME" wmctrl xprop xdotool || exit 1
         ;;
 esac
 

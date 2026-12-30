@@ -2538,12 +2538,23 @@ local function sync_trailing_ws()
             for i = cur_len, target_len + 1, -1 do
                 local t = s.tags[i]
                 if t and t.screen and not t.selected and not get_is_ws_not_empty(t) then
+                    for _, c in ipairs(t:clients()) do
+                        if c.valid and not is_desktop_mgr(c) and c.class ~= "Xpenguins" then
+                            c:kill()
+                        end
+                    end
                     t:delete()
                 end
             end
         end
     end
 end
+client.connect_signal("untagged", function(c)
+    if not c or not c.valid or is_desktop_mgr(c) or c.class == "Xpenguins" then return end
+    if #c:tags() == 0 and c.screen and c.screen.selected_tag then
+        c:move_to_tag(c.screen.selected_tag)
+    end
+end)
 local function schedule_sync_trailing_ws()
     if is_syncing_ws then return end
     is_syncing_ws = true
