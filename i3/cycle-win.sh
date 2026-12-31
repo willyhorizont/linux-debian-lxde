@@ -9,17 +9,25 @@ case "$DESKTOP_SESSION" in
 esac
 
 DIR="${1:---next}"
-
+IGNORE_RULES_JSON=$("$HOME/willyhorizont.github.io/linux-debian-lxde/i3/get-window-ignore-rules.sh")
 TREE_JSON=$(i3-msg -t get_tree)
 
-mapfile -t WIN_IDS < <(echo "$TREE_JSON" | jq -r '[.. | objects | select(.type == "workspace") | select(.. | objects | select(.focused == true))] | first | [.. | objects | select(.window != null and .window_type != "desktop") | .id] | .[]')
+mapfile -t WIN_IDS < <(echo "$TREE_JSON" | jq -r -L "$HOME/willyhorizont.github.io/linux-debian-lxde" --argjson rules "$IGNORE_RULES_JSON" '
+    include "i3/win-utils";
+    [.. | objects | select(.type == "workspace")] |
+    sort_by(.num) |
+    [ .[] | .. | objects | select(.window != null) |
+        select(is_ignored(.; $rules) | not) |
+        .id
+    ] | .[]
+')
 
 TOTAL=${#WIN_IDS[@]}
 [ "$TOTAL" -le 1 ] && exit 0
 
 CUR_ID=$(echo "$TREE_JSON" | jq -r '.. | objects | select(.focused == true and .window != null) | .id' | head -n 1)
 
-CUR_IDX=0
+CUR_IDX=-1
 for i in "${!WIN_IDS[@]}"; do
     if [ "${WIN_IDS[$i]}" = "$CUR_ID" ]; then
         CUR_IDX=$i
@@ -27,7 +35,9 @@ for i in "${!WIN_IDS[@]}"; do
     fi
 done
 
-if [ "$DIR" = "--prev" ]; then
+if [ "$CUR_IDX" -lt 0 ]; then
+    [ "$DIR" = "--prev" ] && NEXT_IDX=$((TOTAL - 1)) || NEXT_IDX=0
+elif [ "$DIR" = "--prev" ]; then
     NEXT_IDX=$(( (CUR_IDX - 1 + TOTAL) % TOTAL ))
 else
     NEXT_IDX=$(( (CUR_IDX + 1) % TOTAL ))

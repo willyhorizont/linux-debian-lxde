@@ -212,14 +212,19 @@ bindsym $super+F3          exec --no-startup-id ~/willyhorizont.github.io/linux-
 # enter fullscreen mode for the focused container
 #bindsym $control+$super+f fullscreen toggle
 
-# change container layout (stacked, tabbed, toggle split)
-bindsym $control+$super+s layout stacking
-bindsym $control+$super+w layout tabbed
-bindsym $control+$super+t layout toggle split
+# # change container layout (stacked, tabbed, toggle split)
+# bindsym $control+$super+s layout stacking
+# bindsym $control+$super+w layout tabbed
+# bindsym $control+$super+t layout toggle split
+
+# cycle layout (dwindle -> spiral -> master-stack -> tabbed -> stacking)
+bindsym $super+$shift+$pgdn exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/layout-win.sh --next
+bindsym $super+$shift+$pgup exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/layout-win.sh --prev
 
 # toggle tiling / floating
-# bindsym $control+$super+f floating toggle, exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/clamp-floating-win.sh
-bindsym $control+$super+f floating toggle
+# bindsym $super+$shift+t floating toggle, exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/clamp-floating-win.sh
+# bindsym $super+$shift+t floating toggle
+bindsym $super+$shift+t exec --no-startup-id ~/willyhorizont.github.io/linux-debian-lxde/i3/toggle-float-tile.sh
 
 # change focus between tiling / floating windows
 #bindsym $shift+$super+t focus mode_toggle

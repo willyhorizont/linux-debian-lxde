@@ -33,8 +33,10 @@ while true; do
 done
 
 # "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*dmn-auto-tiling.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*layout-win\.sh.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle\.sh.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*ws\.sh.*"
+"$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*toggle-float-tile\.sh.*"
 "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xpenguins.*"
 pkill -9 -f "xterm.*-name welcome-window" 2>/dev/null
 pkill -9 -f "xterm.*-name idle-window" 2>/dev/null
@@ -399,6 +401,8 @@ case "$DESKTOP_SESSION" in
     i3)
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --empty-ws-mode </dev/null >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/toggle-float-tile.sh" --daemon </dev/null >/dev/null 2>&1
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/layout-win.sh" </dev/null >/dev/null 2>&1
         # setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/i3/decor-win.sh" >/dev/null 2>&1
         ;;
     awesome)

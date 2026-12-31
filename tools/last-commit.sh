@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.20" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.22" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,9 +27,19 @@ M="
 [old]
 
 [new]
-update awesome rc lua config, limit max 1 floating win per ws and swap instead, add toggle float kb;
+update ws.sh, rename --max-width to --max-ws-count, fix --max-ws-count;
+add i3 toggle-float-tile.sh;
+add i3 layout-win.sh;
+add i3 get-window-ignore-rules.sh;
+add i3 toggle-float-tile.sh;
+add i3 win-utils.jq;
+add parse-windowignore-json.awk;
+update i3 cycle-win.sh;
+update start-desktop.sh, big updates and fixed, add i3 toggle-float-tile.sh, add i3 layout-win.sh;
+update i3 config, add cycle layout kb, toggle tiling / floating kb;
 
 [working on]
+update rofi-windows-task-view-mac-mission-control.sh, remove list because it makes can not match unexisted ws, add --away;
 update awesome ws, change + to bg black fg yellow, add # on the left;
 replace cp-and-replace-user-home.sh to replace-user-home.sh s d | cp;
 update desktop manager config, set ask instead of exec .desktop;

@@ -2018,7 +2018,7 @@ clientkeys = gears.table.join(
               {description = "kill focused window", group = "Window Manager"}),
     awful.key({ key_super, key_shift }, "q",   function (c) c:kill()                         end,
               {description = "kill focused window", group = "Window Manager"}),
-    awful.key({ key_super, "Control" }, "t", toggle_client_float_tile,
+    awful.key({ key_super, key_shift }, "t", toggle_client_float_tile,
               {description = "toggle floating",     group = "Window Manager"}),
     -- awful.key({ modkey, "Control" }, "space",  awful.client.floating.toggle                     ,
     --           {description = "toggle floating", group = "client"}),

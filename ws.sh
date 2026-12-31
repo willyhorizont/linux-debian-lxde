@@ -18,7 +18,7 @@ IS_EMPTY_WS_MODE=false
 SHOW_WINS=false
 REVERSE_ORDER=false
 USE_PANGO=false
-MAX_WIDTH=0
+MAX_WS_COUNT=0
 MOCK_DATA=""
 PREF=""
 SUFF=""
@@ -58,8 +58,12 @@ while [[ $# -gt 0 ]]; do
             USE_PANGO=true
             shift
             ;;
-        --max-width)
-            MAX_WIDTH="$2"
+        --max-ws-count)
+            if [[ "$2" =~ ^[0-9]+$ ]] && [ "$2" -gt 5 ]; then
+                MAX_WS_COUNT="$2"
+            else
+                MAX_WS_COUNT=5
+            fi
             shift 2
             ;;
         --data)
@@ -125,62 +129,15 @@ fetch_workspaces() {
                 ws_data=$(i3-msg -t get_workspaces 2>/dev/null)
                 [ -z "$ws_data" ] && return 1
                 tree_data=$(i3-msg -t get_tree 2>/dev/null)
-                local ignore_file="$HOME/willyhorizont.github.io/.config/i3/.windowignore"
-                [ ! -f "$ignore_file" ] && ignore_file="$HOME/willyhorizont.github.io/.config/.windowignore"
-                local ignore_rules_json="[]"
-                if [ -f "$ignore_file" ]; then
-                    ignore_rules_json=$(awk '
-                        BEGIN { printf "[" ; first = 1 }
-                        {
-                            gsub(/^[ \t]+|[ \t]+$/, "");
-                            if ($0 == "" || $0 ~ /^#/) next;
-                            col1 = $1;
-                            sub(/^[^ \t]+[ \t]*/, "");
-                            title = $0;
-                            n = length(col1);
-                            best_pos = 0;
-                            best_dist = n + 1;
-                            for (k = 1; k <= n; k++) {
-                                if (substr(col1, k, 1) == ".") {
-                                    dist = k - (n + 1) / 2;
-                                    if (dist < 0) dist = -dist;
-                                    if (dist < best_dist) {
-                                        best_dist = dist;
-                                        best_pos = k;
-                                    }
-                                }
-                            }
-                            if (best_pos > 0) {
-                                inst = substr(col1, 1, best_pos - 1);
-                                cls  = substr(col1, best_pos + 1);
-                            } else {
-                                inst = col1;
-                                cls  = col1;
-                            }
-                            gsub(/\\/, "\\\\", inst); gsub(/"/, "\\\"", inst);
-                            gsub(/\\/, "\\\\", cls);  gsub(/"/, "\\\"", cls);
-                            gsub(/\\/, "\\\\", title); gsub(/"/, "\\\"", title);
-                            if (!first) printf ",";
-                            first = 0;
-                            printf "{\"inst\":\"%s\",\"cls\":\"%s\",\"title\":\"%s\"}", inst, cls, title;
-                        }
-                        END { printf "]" }
-                    ' "$ignore_file")
-                fi
-                ws_counts_map=$(echo "$tree_data" | jq -r --argjson rules "$ignore_rules_json" '
+                local ignore_rules_json
+                ignore_rules_json=$("$HOME/willyhorizont.github.io/linux-debian-lxde/i3/get-window-ignore-rules.sh")
+                ws_counts_map=$(echo "$tree_data" | jq -r -L "$HOME/willyhorizont.github.io/linux-debian-lxde" --argjson rules "$ignore_rules_json" '
+                    include "i3/win-utils";
                     [.. | objects | select(.type == "workspace")] |
                     map({
                         key: .name,
                         value: ([.. | objects | select(.window != null) |
-                            . as $win |
-                            select(([
-                                $rules[] |
-                                select(
-                                    ($win.window_properties.instance == .inst) and
-                                    ($win.window_properties.class == .cls) and
-                                    (.title == "" or (($win.window_properties.title // "") | test(.title)))
-                                )
-                            ] | length) == 0)
+                            select(is_ignored(.; $rules) | not)
                         ] | length)
                     }) | from_entries
                 ')
@@ -282,103 +239,67 @@ fetch_workspaces() {
     return 0
 }
 
-item_visual_width() {
-    local text="$1"
-    local is_focused="$2"
-    local len=${#text}
-    if [ "$USE_PANGO" = true ]; then
-        echo "$len"
-    else
-        [ "$is_focused" = "true" ] && echo $((len + 1)) || echo "$len"
-    fi
-}
-
-calc_range_width() {
-    local l="$1"
-    local r="$2"
-    local n=${#WS_NAMES[@]}
-    local total=0
-    local count=0
-    local start_mid=0
-    local end_mid=$((n - 1))
-    if [ "$l" -gt 1 ]; then
-        local foc="false"
-        { [ "$CUR_IDX" -eq 0 ] || [ "$CUR_IDX" -eq "$l" ]; } && foc="true"
-        total=$((total + $(item_visual_width "${WS_NAMES[0]}...${WS_NAMES[$l]}" "$foc")))
-        count=$((count + 1))
-        start_mid=$((l + 1))
-    fi
-    [ "$r" -lt $((n - 2)) ] && end_mid=$((r - 1))
-    local i
-    for ((i = start_mid; i <= end_mid; i++)); do
-        total=$((total + $(item_visual_width "${WS_NAMES[$i]}" "${WS_FOCUSED[$i]}")))
-        count=$((count + 1))
-    done
-    if [ "$r" -lt $((n - 2)) ]; then
-        local foc="false"
-        { [ "$CUR_IDX" -eq "$r" ] || [ "$CUR_IDX" -eq $((n - 1)) ]; } && foc="true"
-        total=$((total + $(item_visual_width "${WS_NAMES[$r]}...${WS_NAMES[$((n - 1))]}" "$foc")))
-        count=$((count + 1))
-    fi
-    [ "$count" -gt 1 ] && total=$((total + count - 1))
-    echo "$total"
-}
-
 build_visible_items() {
     FINAL_TEXTS=()
     FINAL_FOCUS=()
     local n=${#WS_NAMES[@]}
-    local l=0
-    local r=$((n - 1))
-    local eff_max_width=0
-    if [ "$MAX_WIDTH" -gt 0 ]; then
-        eff_max_width=$((MAX_WIDTH - ${#PREF} - ${#SUFF}))
-        [ "$eff_max_width" -lt 1 ] && eff_max_width=1
-    fi
-    if [ "$eff_max_width" -gt 0 ] && [ "$(calc_range_width 0 $((n - 1)))" -gt "$eff_max_width" ]; then
-        l=$CUR_IDX
-        r=$CUR_IDX
-        while true; do
-            local expanded=false
-            if [ "$l" -gt 0 ]; then
-                local next_l=$((l - 1))
-                [ "$next_l" -eq 1 ] && next_l=0
-                if [ "$(calc_range_width "$next_l" "$r")" -le "$eff_max_width" ]; then
-                    l=$next_l
-                    expanded=true
-                fi
-            fi
-            if [ "$r" -lt $((n - 1)) ]; then
-                local next_r=$((r + 1))
-                [ "$next_r" -eq $((n - 2)) ] && next_r=$((n - 1))
-                if [ "$(calc_range_width "$l" "$next_r")" -le "$eff_max_width" ]; then
-                    r=$next_r
-                    expanded=true
-                fi
-            fi
-            [ "$expanded" = false ] && break
+    if [ "$MAX_WS_COUNT" -le 0 ]; then
+        local i
+        for ((i = 0; i < n; i++)); do
+            FINAL_TEXTS+=("${WS_NAMES[$i]}")
+            FINAL_FOCUS+=("${WS_FOCUSED[$i]}")
         done
+        return
     fi
-    local start_mid=0
-    local end_mid=$((n - 1))
-    if [ "$l" -gt 1 ]; then
-        local foc="false"
-        { [ "$CUR_IDX" -eq 0 ] || [ "$CUR_IDX" -eq "$l" ]; } && foc="true"
-        FINAL_TEXTS+=("${WS_NAMES[0]}...${WS_NAMES[$l]}")
-        FINAL_FOCUS+=("$foc")
-        start_mid=$((l + 1))
+    [ "$MAX_WS_COUNT" -lt 5 ] && MAX_WS_COUNT=5
+    if [ "$n" -le "$MAX_WS_COUNT" ]; then
+        local i
+        for ((i = 0; i < n; i++)); do
+            FINAL_TEXTS+=("${WS_NAMES[$i]}")
+            FINAL_FOCUS+=("${WS_FOCUSED[$i]}")
+        done
+        return
     fi
-    [ "$r" -lt $((n - 2)) ] && end_mid=$((r - 1))
-    local i
-    for ((i = start_mid; i <= end_mid; i++)); do
-        FINAL_TEXTS+=("${WS_NAMES[$i]}")
-        FINAL_FOCUS+=("${WS_FOCUSED[$i]}")
-    done
-    if [ "$r" -lt $((n - 2)) ]; then
+    local edge_limit=$((MAX_WS_COUNT - 1))
+    if [ "$CUR_IDX" -lt "$edge_limit" ]; then
+        # Cur WS on the LEFT -> example: 1 | 3 | 4 | 5...404
+        local i
+        for ((i = 0; i < edge_limit - 1; i++)); do
+            FINAL_TEXTS+=("${WS_NAMES[$i]}")
+            FINAL_FOCUS+=("${WS_FOCUSED[$i]}")
+        done
+        local right_idx=$((edge_limit - 1))
         local foc="false"
-        { [ "$CUR_IDX" -eq "$r" ] || [ "$CUR_IDX" -eq $((n - 1)) ]; } && foc="true"
-        FINAL_TEXTS+=("${WS_NAMES[$r]}...${WS_NAMES[$((n - 1))]}")
+        { [ "$CUR_IDX" -eq "$right_idx" ] || [ "$CUR_IDX" -eq $((n - 1)) ]; } && foc="true"
+        FINAL_TEXTS+=("${WS_NAMES[$right_idx]}...${WS_NAMES[$((n - 1))]}")
         FINAL_FOCUS+=("$foc")
+    elif [ "$CUR_IDX" -ge $((n - edge_limit)) ]; then
+        # Cur WS on the RIGHT -> example: 1...27 | 44 | 69 | 404
+        local left_idx=$((n - edge_limit))
+        local foc="false"
+        { [ "$CUR_IDX" -eq 0 ] || [ "$CUR_IDX" -eq "$left_idx" ]; } && foc="true"
+        FINAL_TEXTS+=("${WS_NAMES[0]}...${WS_NAMES[$left_idx]}")
+        FINAL_FOCUS+=("$foc")
+        local i
+        for ((i = left_idx + 1; i < n; i++)); do
+            FINAL_TEXTS+=("${WS_NAMES[$i]}")
+            FINAL_FOCUS+=("${WS_FOCUSED[$i]}")
+        done
+    else
+        # Cur WS in the MIDDLE -> example: 1...6 | 7 | 13...404
+        local mid_radius=$(( (MAX_WS_COUNT - 3) / 2 ))
+        [ "$mid_radius" -lt 1 ] && mid_radius=1
+        local left_idx=$((CUR_IDX - mid_radius))
+        local right_idx=$((CUR_IDX + mid_radius))
+        FINAL_TEXTS+=("${WS_NAMES[0]}...${WS_NAMES[$left_idx]}")
+        FINAL_FOCUS+=("false")
+        local i
+        for ((i = left_idx + 1; i <= right_idx - 1; i++)); do
+            FINAL_TEXTS+=("${WS_NAMES[$i]}")
+            FINAL_FOCUS+=("${WS_FOCUSED[$i]}")
+        done
+        FINAL_TEXTS+=("${WS_NAMES[$right_idx]}...${WS_NAMES[$((n - 1))]}")
+        FINAL_FOCUS+=("false")
     fi
 }
 
@@ -558,7 +479,7 @@ if [ "$MODE" = "${ALL_MODES["xfce4-panel"]}" ]; then
     case "$DESKTOP_SESSION" in
         i3)
             pgrep -f ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*" >/dev/null && exit 0
-            setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e '\''.container.window_properties | ((.instance == "nemo-desktop" and .class == "Nemo-desktop" and .title == "Desktop") or (.instance == "spacefm" and .class == "Spacefm" and .title == "spacefm") or (.instance == "pcmanfm" and .class == "Pcmanfm" and .title == "pcmanfm") or (.instance == "xfdesktop" and .class == "Xfdesktop" and .title == "Desktop") or (.instance == "desktop_window" and .class == "Caja" and .title == "Desktop"))'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
+            setsid -f bash -c 'i3-msg -t subscribe -m '\''["workspace", "window"]'\'' 2>/dev/null | while read -r event; do if echo "$event" | jq -e -L "$HOME/willyhorizont.github.io/linux-debian-lxde" '\''include "i3/win-utils"; .container.window_properties | is_desktop_mgr(.)'\'' >/dev/null 2>&1; then continue; fi; sleep 0.2; pgrep -x "xfce4-panel" >/dev/null && xfce4-panel --plugin-event="$1:refresh:bool:true" >/dev/null 2>&1; done' _ "$GENMON_ID" >/dev/null 2>&1
             ;;
         LXDE|openbox)
             # LXDE|openbox or any EWMH compliant WM
@@ -572,13 +493,7 @@ fi
 case "$DESKTOP_SESSION" in
     i3)
         i3-msg -t subscribe -m '["workspace", "window"]' 2>/dev/null | while read -r event; do
-            if echo "$event" | jq -e '.container.window_properties | (
-                (.instance == "nemo-desktop"     and .class == "Nemo-desktop"   and .title == "Desktop") or
-                (.instance == "spacefm"          and .class == "Spacefm"        and .title == "spacefm") or
-                (.instance == "pcmanfm"          and .class == "Pcmanfm"        and .title == "pcmanfm") or
-                (.instance == "xfdesktop"        and .class == "Xfdesktop"      and .title == "Desktop") or
-                (.instance == "desktop_window"   and .class == "Caja"           and .title == "Desktop") or
-                false)' >/dev/null 2>&1; then
+            if echo "$event" | jq -e -L "$HOME/willyhorizont.github.io/linux-debian-lxde" 'include "i3/win-utils"; .container.window_properties | is_desktop_mgr(.)' >/dev/null 2>&1; then
                 continue
             fi
             sleep 0.2

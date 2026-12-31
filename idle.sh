@@ -301,7 +301,7 @@ while true; do
                     FASTFETCH_WIN_ID_HEX="$FASTFETCH_IDLE_WIN_ID_HEX"
                 fi
                 [ -n "$FASTFETCH_WIN_ID_HEX" ] && FASTFETCH_PARENT_WIN_ID_HEX=$(xwininfo -id "$FASTFETCH_WIN_ID_HEX" -children 2>/dev/null | awk '/Parent window id:/ {print $4}')
-                [ -n "$FASTFETCH_PARENT_WIN_ID_HEX" ] && xpenguins --nomenu --no-blood --no-angels --ignorepopups --rectwin --delay 200 --penguins 4 --lift 2 --theme "Penguins-Micro" --id "${FASTFETCH_PARENT_WIN_ID_HEX}" >/dev/null 2>&1 &
+                [ -n "$FASTFETCH_PARENT_WIN_ID_HEX" ] && xpenguins --nomenu --no-blood --no-angels --ignorepopups --rectwin --delay 200 --penguins 2 --lift 2 --theme "Penguins-Micro" --id "${FASTFETCH_PARENT_WIN_ID_HEX}" >/dev/null 2>&1 &
                 ;;
             qtile)
                 # COMING SOON
