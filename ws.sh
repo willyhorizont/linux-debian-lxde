@@ -433,11 +433,15 @@ handle_change() {
                     for wid_hex in $cur_ws_welcome_win $other_ws_welcome_win; do
                         [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
                     done
+                    pkill -9 -f "xterm.*-name welcome-window" 2>/dev/null
                     PREV_WS_I=""
                 else
-                    for wid_hex in $other_ws_welcome_win; do
-                        [ -n "$wid_hex" ] && xdotool windowclose "$wid_hex" >/dev/null 2>&1
-                    done
+                    if [ -n "$other_ws_welcome_win" ]; then
+                        for wid_hex in $other_ws_welcome_win; do
+                            xdotool windowclose "$wid_hex" >/dev/null 2>&1
+                        done
+                        pkill -9 -f "xterm.*-name welcome-window" 2>/dev/null
+                    fi
                     if [ "$cur_ws_i" != "$PREV_WS_I" ] && [ -z "$cur_ws_welcome_win" ] && ! pgrep -f "xterm.*-name idle-window" >/dev/null 2>&1; then
                         pkill -9 -f "xterm.*-name welcome-window" 2>/dev/null
                         setsid -f xterm -name "welcome-window" -geometry 88x33 -hold -e fastfetch </dev/null >/dev/null 2>&1
@@ -506,14 +510,14 @@ case "$DESKTOP_SESSION" in
             sleep 0.2
             case "$ln" in
                 _NET_ACTIVE_WINDOW*)
-                    case "$DESKTOP_SESSION" in
-                        LXDE|openbox)
-                            "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1
-                            ;;
-                        *)
-                            [ "$IS_EMPTY_WS_MODE" = true ] && handle_change
-                            ;;
-                    esac
+                    if [ "$IS_EMPTY_WS_MODE" = true ]; then
+                        handle_change
+                    elif false ||
+                        [ "$DESKTOP_SESSION" = "LXDE" ] ||
+                        [ "$DESKTOP_SESSION" = "openbox" ] ||
+                        false; then
+                        "$HOME/willyhorizont.github.io/linux-debian-lxde/toggle-desktop.sh" --on-active-window-change >/dev/null 2>&1
+                    fi
                     ;;
                 *)
                     handle_change

@@ -9,6 +9,7 @@ FILES_TO_DRAG=(
     "$HOME/Codes/linux-debian-lxde/mic.sh"
     "$HOME/Codes/linux-debian-lxde/vol.sh"
     "$HOME/Codes/linux-debian-lxde/powr-indctr.sh"
+    "$HOME/Codes/linux-debian-lxde/idle-indctr.sh"
 )
 
 rm -rf "$path_dir_files_to_drag"

@@ -11,7 +11,7 @@ case "$DESKTOP_SESSION" in
         ;;
 esac
 
-STATE_FILE="/tmp/i3-layout-win.state"
+STATE_FILE="/tmp/i3-win-layout.state"
 LAYOUTS=("dwindle" "spiral" "master-stack" "tabbed" "stacking")
 
 get_cur_layout() {

@@ -59,26 +59,29 @@ case "$DESKTOP_SESSION" in
     awesome)
         ;;
     *)
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*win-layout\.state.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*video0.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*xfce4-panel.*--plugin-event.*:refresh:bool:true.*"
 
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*win-layout\.state.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pidwait.*xpenguins.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*xprop -root -spy _NET_ACTIVE_WINDOW _NET_CURRENT_DESKTOP _NET_NUMBER_OF_DESKTOPS.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*i3-msg -t subscribe -m.*workspace.*window.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*dbus-monitor.*bluez.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*nmcli monitor.*"
-        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*"
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*inotifywait.*video0.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*source.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*pactl subscribe.*sink.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*udevadm monitor --udev --subsystem-match=power_supply --subsystem-match=backlight.*"
-
+        
+        "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*win-layout\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*idle-indctr\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*bt\.sh.*"
         "$HOME/willyhorizont.github.io/linux-debian-lxde/kill-until-die.sh" ".*willyhorizont.*net\.sh.*"
@@ -116,11 +119,11 @@ xfdesktop --quit >/dev/null 2>&1
 gsettings set org.mate.background show-desktop-icons false
 # pkill -9 -f "caja --force-desktop --no-default-window" 2>/dev/null
 DESKTOP_MGR_WIDS=$(echo "$OPEN_WINS_DATA" | awk '(\
-    ($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") || \
-    ($7 == "spacefm.Spacefm"               && $9 == "spacefm") || \
-    ($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") || \
-    ($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") || \
-    ($7 == "desktop_window.Caja"           && $9 == "Desktop") || \
+($7 == "nemo-desktop.Nemo-desktop"     && $9 == "Desktop") || \
+($7 == "spacefm.Spacefm"               && $9 == "spacefm") || \
+($7 == "pcmanfm.Pcmanfm"               && $9 == "pcmanfm") || \
+($7 == "xfdesktop.Xfdesktop"           && $9 == "Desktop") || \
+($7 == "desktop_window.Caja"           && $9 == "Desktop") || \
 false) {print $1}')
 for DESKTOP_MGR_WID_HEX in $DESKTOP_MGR_WIDS; do
     [ -n "$DESKTOP_MGR_WID_HEX" ] && xdotool windowclose "$DESKTOP_MGR_WID_HEX" >/dev/null 2>&1
@@ -335,7 +338,9 @@ case "$DESKTOP_SESSION" in
                     [30]="ws"
                     [34]="ws btn prev"
                     [35]="ws btn next"
-                    [36]="ws btn plus"
+                    [36]="ws btn goto"
+                    [37]="ws btn plus"
+                    [38]="win-layout.sh"
                     [41]="SPRM"
                     [42]="uptime"
                     [43]="SuckMyClock"
@@ -394,6 +399,7 @@ case "$DESKTOP_SESSION" in
 
         # setsid bash -c "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
         # setsid "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" >/dev/null 2>&1 &
+        setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/layout-win.sh" </dev/null >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/idle.sh" </dev/null >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --untrail-mode --numerize-mode </dev/null >/dev/null 2>&1
         setsid -f "$HOME/willyhorizont.github.io/linux-debian-lxde/ws.sh" --empty-ws-mode </dev/null >/dev/null 2>&1

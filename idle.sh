@@ -152,6 +152,7 @@ while true; do
     if pgrep -x "xpenguins" >/dev/null; then TUX_ALIVE=true; else TUX_ALIVE=false; fi
     if [ "${CUR_IDLE_MS:-0}" -ge "$IDLE_TM_MS" ]; then IS_IDLE=true; else IS_IDLE=false; fi
     if pgrep -x "$LOCKER_CMD" >/dev/null; then IS_LOCKED=true; else IS_LOCKED=false; fi
+    if pgrep -f ".*willyhorizont.*layout-win\.sh.*" >/dev/null 2>&1; then IS_LAYOUT_WIN_ALIVE=true; else IS_LAYOUT_WIN_ALIVE=false; fi
     IS_ACTION_OPEN_IDLE_WINDOW=false
     IS_ACTION_CLOSE_IDLE_WINDOW=false
     IS_ACTION_DEPLOY_TUX=false
@@ -176,52 +177,53 @@ while true; do
     fi
     case "$DESKTOP_SESSION" in
         LXDE|openbox)
-            if [[ true && \
-                "$SHOW_TUX" == true && \
-                "$TUX_ALIVE" == false && \
-                ( "" || \
-                    "$IS_IDLE" == true || \
-                    "$IS_LOCKED" == true || \
-                    "$IS_CUR_ACTV_WIN_MAXED" == false || \
-                "" ) && \
-                true ]]; then
-                IS_ACTION_DEPLOY_TUX=true
-            fi
-            if [[ true && \
-                "$SHOW_TUX" == true && \
-                "$TUX_ALIVE" == true && \
-                "$IS_IDLE" == false && \
-                "$IS_LOCKED" == false && \
-                "$IS_CUR_ACTV_WIN_MAXED" == true && \
-                true ]]; then
-                IS_ACTION_KILL_TUX=true
+            if [ "$IS_LAYOUT_WIN_ALIVE" = true ]; then
+                if [[ true && \
+                    "$SHOW_TUX" == true && \
+                    "$TUX_ALIVE" == false && \
+                    ( "" || \
+                        "$IS_IDLE" == true || \
+                        "$IS_LOCKED" == true || \
+                        -n "$FASTFETCH_WELCOME_WIN_ID_HEX" || \
+                        -n "$FASTFETCH_IDLE_WIN_ID_HEX" || \
+                    "" ) && \
+                    true ]]; then
+                    IS_ACTION_DEPLOY_TUX=true
+                fi
+                if [[ true && \
+                    "$SHOW_TUX" == true && \
+                    "$TUX_ALIVE" == true && \
+                    "$IS_IDLE" == false && \
+                    "$IS_LOCKED" == false && \
+                    -z "$FASTFETCH_WELCOME_WIN_ID_HEX" && \
+                    -z "$FASTFETCH_IDLE_WIN_ID_HEX" && \
+                    true ]]; then
+                    IS_ACTION_KILL_TUX=true
+                fi
+            else
+                if [[ true && \
+                    "$SHOW_TUX" == true && \
+                    "$TUX_ALIVE" == false && \
+                    ( "" || \
+                        "$IS_IDLE" == true || \
+                        "$IS_LOCKED" == true || \
+                        "$IS_CUR_ACTV_WIN_MAXED" == false || \
+                    "" ) && \
+                    true ]]; then
+                    IS_ACTION_DEPLOY_TUX=true
+                fi
+                if [[ true && \
+                    "$SHOW_TUX" == true && \
+                    "$TUX_ALIVE" == true && \
+                    "$IS_IDLE" == false && \
+                    "$IS_LOCKED" == false && \
+                    "$IS_CUR_ACTV_WIN_MAXED" == true && \
+                    true ]]; then
+                    IS_ACTION_KILL_TUX=true
+                fi
             fi
             ;;
-        i3)
-            if [[ true && \
-                "$SHOW_TUX" == true && \
-                "$TUX_ALIVE" == false && \
-                ( "" || \
-                    "$IS_IDLE" == true || \
-                    "$IS_LOCKED" == true || \
-                    -n "$FASTFETCH_WELCOME_WIN_ID_HEX" || \
-                    -n "$FASTFETCH_IDLE_WIN_ID_HEX" || \
-                "" ) && \
-                true ]]; then
-                IS_ACTION_DEPLOY_TUX=true
-            fi
-            if [[ true && \
-                "$SHOW_TUX" == true && \
-                "$TUX_ALIVE" == true && \
-                "$IS_IDLE" == false && \
-                "$IS_LOCKED" == false && \
-                -z "$FASTFETCH_WELCOME_WIN_ID_HEX" && \
-                -z "$FASTFETCH_IDLE_WIN_ID_HEX" && \
-                true ]]; then
-                IS_ACTION_KILL_TUX=true
-            fi
-            ;;
-        awesome)
+        i3|awesome)
             if [[ true && \
                 "$SHOW_TUX" == true && \
                 "$TUX_ALIVE" == false && \

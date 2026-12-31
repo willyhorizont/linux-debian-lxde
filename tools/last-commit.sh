@@ -2,7 +2,7 @@
 
 SD=$(dirname "$(realpath "$0")")
 RD=$(realpath "$SD/..")
-V="0.24.24" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
+V="0.24.26" # ! DON'T FORGET TO CHANGE VERSION BEFORE RUNNING !!!!
 T=$(date "+%d %b %Y @ %I:%M %p")
 cd "$RD" || exit
 esc_v() {
@@ -27,10 +27,19 @@ M="
 [old]
 
 [new]
--- update rofi-windows-task-view-mac-mission-control.sh, remove list because it makes can not match unexisted ws, add --away --;
-update rofi-windows-task-view-mac-mission-control.sh, fix ws pick match, add --away;
+-- create tiling wm autotiling program --;
+add layout-win.sh (auto tiling program) for LXDE|openbox or any EWMH compliant WM;
+add win-layout.sh (win layout widget) for LXDE|openbox or any EWMH compliant WM;
+update idle.sh, handle layout-win.sh for LXDE|openbox;
+update rofi-windows-task-view-mac-mission-control.sh, big updates, sync features across all supported wm;
+update ws.sh, fix --empty-ws-mode, fix killing welcome-window;
+update LXDE openbox rc xml config, fix --prev --next ws not using --i3-mode, add layout win kb, add and update some win rules, change minimize btn behavior to layout-win.sh --on-minimize-btn</command></action>, change maximize btn behavior to layout-win.sh --on-maximize-btn</command></action>;
+update start-desktop.sh, add layout-win.sh to LXDE|openbox;
 
 [working on]
+delete dmn-auto-tiling.sh.sh;
+delete kb-tile-cur-wrkspc.sh;
+update LXDE openbox rc xml config, delete old tile kb;
 add gen-fastfetch-config.sh;
 update awesome ws, change + to bg black fg yellow, add # on the left;
 replace cp-and-replace-user-home.sh to replace-user-home.sh s d | cp;
@@ -74,7 +83,6 @@ add fastfetch on click avatar whiskermenu;
 try running xpenguins on i3 container;
 try running xpenguins on all desktop manager in i3;
 tinkering with lightdm, theming, session position;
-create tiling wm autotiling program;
 
 [TODO #1 i3]
 fix i3 openbox logo not showing in lightdm session picker;

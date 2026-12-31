@@ -36,7 +36,7 @@
         {
             "key": "CPU",
             "type": "cpu",
-            "format": "Intel Core i7-3520M, 3th Gen \"Ivy Bridge-M\", 22nm",
+            "format": "Intel Core i7-3520M, 3th Gen \"Ivy Bridge-M\", 22nm,",
             // "format": "AMD Ryzen 7 5850U, Zen 3 / GCN5 based \"Cezanne-U\", TSMC 7nm",
         },
         {
@@ -86,14 +86,14 @@
         "initsystem",
 
         {
-            "type": "shell",
-            "format": "bash"
-        },
-
-        {
             "key": "Boot Manager",
             "type": "bootmgr",
             "format": "{1}"
+        },
+
+        {
+            "type": "shell",
+            "format": "bash"
         },
 
         // !!! customize here !!!
