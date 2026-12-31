@@ -140,6 +140,7 @@ MODE_SELECTED=false
 GOTO_WS_MODE=false
 MOV_WIN_MODE=false
 MOV_CUR_WIN_MODE=false
+STAY_CUR_WS=false
 MOV_CUR_WS_WIN_MODE=false
 MOV_WS_MODE=false
 TRGT_WIN_ID_DEC=""
@@ -210,11 +211,10 @@ while [[ $# -gt 0 ]]; do
             FULL_NM=$(echo "$WIN_DATA" | awk '{$1=$2=$3=""; sub(/^[ \t]+/, ""); print}')
             shift
             ;;
-        --mov-cur-win|--move-away-cur-win)
+        --mov-cur-win)
             MODE_SELECTED=true
             MOV_WIN_MODE=true
             MOV_CUR_WIN_MODE=true
-            [ "$1" = "--move-away-cur-win" ] && STAY_CUR_WS=true
             TRGT_WIN_ID_DEC=$(xdotool getactivewindow 2>/dev/null)
             if [ -z "$TRGT_WIN_ID_DEC" ]; then
                 notify-send "[$SCRIPT_NAME]" "Error: active window not found!"
@@ -232,6 +232,10 @@ while [[ $# -gt 0 ]]; do
             MOV_WS_MODE=true
             shift
             ;;
+        --away)
+            STAY_CUR_WS=true
+            shift
+            ;;
         --plus|--prev|--next)
             ACTION="$1"
             shift
@@ -241,7 +245,7 @@ while [[ $# -gt 0 ]]; do
             shift 2
             ;;
         *)
-            echo "Usage: $0 [--i3-mode] [--goto-win] [--goto-ws [--number N]] [--mov-win] [--mov-cur-win [--number N]] [--mov-cur-ws-win [--number N]] [--mov-cur-ws [--number N]] [--plus] [--prev] [--next]"
+            echo "Usage: $0 [--i3-mode] [--goto-win] [--goto-ws [--number N]] [--mov-win [--away]] [--mov-cur-win [--away] [--number N]] [--mov-cur-ws-win [--away] [--number N]] [--mov-cur-ws [--away] [--number N]] [--plus] [--prev] [--next]"
             exit 1
             ;;
     esac
@@ -398,16 +402,20 @@ if [ -n "$OPEN_WINS_DATA" ]; then
     MAIN_MENU_OPTIONS+=(
         "Go to Window"
         "Move Window to Other Workspace"
+        "Move Window Away to Other Workspace"
     )
     if [ -n "$WIN_DATA" ]; then
         MAIN_MENU_OPTIONS+=(
             "Move $WIN_NM to Workspace"
+            "Move $WIN_NM Away to Workspace"
         )
     fi
     if [ -n "$CUR_WS_WIDS" ]; then
         MAIN_MENU_OPTIONS+=(
             "Move Window in Workspace $WS_NM to Other Workspace"
+            "Move Window in Workspace $WS_NM Away to Other Workspace"
             "Move All Window in Workspace $WS_NM to Other Workspace"
+            "Move All Window in Workspace $WS_NM Away to Other Workspace"
         )
     fi
 fi
@@ -430,14 +438,26 @@ if [ "$MODE_SELECTED" = false ]; then
         "Move Window to Other Workspace")
             exec "$0" --mov-win
             ;;
+        "Move Window Away to Other Workspace")
+            exec "$0" --mov-win --away
+            ;;
         "Move $WIN_NM to Workspace")
             exec "$0" --mov-cur-win
+            ;;
+        "Move $WIN_NM Away to Workspace")
+            exec "$0" --mov-cur-win --away
             ;;
         "Move Window in Workspace $WS_NM to Other Workspace")
             exec "$0" --mov-cur-ws-win
             ;;
+        "Move Window in Workspace $WS_NM Away to Other Workspace")
+            exec "$0" --mov-cur-ws-win --away
+            ;;
         "Move All Window in Workspace $WS_NM to Other Workspace")
             exec "$0" --mov-cur-ws
+            ;;
+        "Move All Window in Workspace $WS_NM Away to Other Workspace")
+            exec "$0" --mov-cur-ws --away
             ;;
         "New Workspace")
             exec "$0" --plus
@@ -471,22 +491,24 @@ if [ -n "$WS_NMS" ]; then
             ws_nm = $0;
             ws_i = NR - 1;
             w_cnt = cnt[ws_i] + 0;
-            printf "Workspace %s (%d windows)\n", ws_nm, w_cnt;
+            printf "%s) %d windows\n", ws_nm, w_cnt;
         }
     ')
 fi
 
 ROFI_LIST="Back"
 [ -n "$WS_LN" ] && ROFI_LIST="${ROFI_LIST}\n${WS_LN}"
+AWAY_LBL=""
+[ "$STAY_CUR_WS" = true ] && AWAY_LBL=" Away"
 if [ "$MOV_WIN_MODE" = true ]; then
-    PROMPT_MSG="[$SCRIPT_NAME] Move $WIN_NM to Workspace"
-    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
+    PROMPT_MSG="[$SCRIPT_NAME] Move ${WIN_NM}${AWAY_LBL} to Workspace"
+    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -matching normal -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 elif [ "$MOV_WS_MODE" = true ]; then
-    PROMPT_MSG="[$SCRIPT_NAME] Move All Window in Workspace $WS_NM to Other Workspace"
-    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
+    PROMPT_MSG="[$SCRIPT_NAME] Move All Window in Workspace ${WS_NM}${AWAY_LBL} to Other Workspace"
+    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -matching normal -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 else
     PROMPT_MSG="[$SCRIPT_NAME] Go to Workspace"
-    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
+    ROFI_INPUT=$(echo -e "$ROFI_LIST" | rofi -dmenu -i -matching normal -p "$PROMPT_MSG" -theme-str 'window { width: 90%; }')
 fi
 
 if [ -z "$ROFI_INPUT" ]; then
@@ -495,7 +517,7 @@ elif [ "$ROFI_INPUT" = "Back" ]; then
     exec "$0"
 fi
 
-if [[ "$ROFI_INPUT" =~ ^Workspace[[:space:]]+([0-9]+) ]]; then
+if [[ "$ROFI_INPUT" =~ ^([0-9]+)\) ]]; then
     TRGT_WS_NM="${BASH_REMATCH[1]}"
 else
     TRGT_WS_NM="$ROFI_INPUT"

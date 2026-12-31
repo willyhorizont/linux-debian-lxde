@@ -2549,7 +2549,7 @@ client.connect_signal("request::titlebars", function(c)
         return cnt
     end
 
-    -- [-] Move window to next empty workspace without switching workspace (--move-away-cur-win)
+    -- [-] Move window to next empty workspace without switching workspace (rofi-windows-task-view-mac-mission-control.sh --move-cur-win --away)
     local min_btn = awful.titlebar.widget.minimizebutton(c)
     min_btn:buttons(gears.table.join(
         awful.button({}, 1, function()
